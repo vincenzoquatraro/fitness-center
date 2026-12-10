@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<title>Fitness Center – Gestione schede</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js" onerror="void 0"></script>
+<style>
+:root{
+  --bg:#0B0B0C; --card:#151517; --card2:#1E1E21; --card3:#232327;
+  --line:#26262A; --line2:#2E2E33; --line3:#3A3A40;
+  --text:#F5F3F0; --soft:#D6D6DA; --muted:#A1A1A8; --dim:#8A8A92; --faint:#6E6E76;
+  --red:#E5161E; --redt:#FF4148; --redA10:rgba(229,22,30,.10); --redA25:rgba(229,22,30,.25);
+  --amber:#FFB020; --green:#4ADE95; --sad:#FF8A8F;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--redt)}
+:focus-visible{outline:2px solid var(--redt);outline-offset:2px}
+.h1{margin:0;font-family:var(--cond);font-style:italic;font-weight:800;font-size:30px;line-height:1;text-transform:uppercase}
+.h2{margin:0;font-family:var(--cond);font-style:italic;font-weight:800;font-size:21px;text-transform:uppercase}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sub{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.row{display:flex;align-items:center;gap:8px}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line3);color:var(--soft);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{border-color:transparent;color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.fi{height:40px;border-radius:9px;border:1px solid #2A2A2E;background:#1A1A1D;padding:0 11px;font-size:14px;width:100%;min-width:0}
+textarea.fi{height:auto;padding:9px 11px;resize:vertical;line-height:1.4}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top img{width:36px;height:36px;border-radius:50%}
+.top .h2{flex:1}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.side{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+.main{padding:22px 26px 120px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.mem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;text-align:left;width:100%}
+.mem:hover{background:var(--card)}
+.mem.on{background:var(--card2)}
+.mem .n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mem .n b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .n small{font-size:12px;color:var(--dim)}
+.mem.off .n b{color:var(--dim);text-decoration:line-through}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{padding:10px 14px;font-weight:600;font-size:14px;color:var(--dim);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-bottom-color:var(--red)}
+.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.1em;font-weight:700;background:var(--card2);padding:3px 8px;border-radius:6px;font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.day{padding:14px;display:flex;flex-direction:column;gap:10px}
+.dayh{display:flex;align-items:center;gap:10px}
+.tag{background:var(--red);color:#fff;font-family:var(--cond);font-weight:900;font-style:italic;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table.grid{border-collapse:separate;border-spacing:0 4px;min-width:1240px;width:100%}
+.grid th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 4px 2px;white-space:nowrap}
+.grid td{padding:0 2px;vertical-align:middle}
+.grid tr.circ td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.ci{height:36px;width:100%;background:#1A1A1D;border:1px solid #2A2A2E;border-radius:7px;padding:0 7px;font-size:13px;min-width:0}
+.ci.c{text-align:center}
+.ci:focus{border-color:var(--line3);background:#202024}
+.ck{width:20px;height:20px;accent-color:var(--red);display:block;margin:0 auto}
+.ib{width:30px;height:30px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.ib:hover{background:var(--card2);color:var(--text)}
+.ib.del:hover{color:var(--sad)}
+.hint{font-size:12px;color:var(--dim);line-height:1.5;margin:0}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:12px;pointer-events:none}
+.savebar > div{pointer-events:auto;background:var(--text);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-weight:700;font-size:14px}
+.savebar .btn{border:0}
+.fbs{display:flex;flex-direction:column;gap:8px;padding:14px}
+.fbs .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fline{display:grid;grid-template-columns:minmax(0,220px) 80px 24px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
+.fline .w{color:var(--dim)}
+.face{display:inline-flex;vertical-align:middle}
+.face[data-f="0"]{color:var(--sad)}.face[data-f="1"]{color:var(--amber)}.face[data-f="2"]{color:var(--green)}
+.empty{padding:40px 20px;text-align:center;color:var(--dim);font-size:14px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:14px;font-weight:600;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw}
+.login{max-width:380px;margin:12vh auto;padding:28px;display:flex;flex-direction:column;gap:14px}
+.err{color:var(--sad);font-size:13px;margin:0}
+.back{display:none}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .wrap.sel .side{display:none}
+  .back{display:inline-flex}
+  .main{padding:16px 14px 120px}
+  .g3{grid-template-columns:1fr}
+  .fline{grid-template-columns:minmax(0,1fr) 70px 24px;}
+  .fline .nt{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const API = String(window.FC_API || '').trim();
+const HEAD = ['Giorno','Titolo giorno','Circuito','Esercizio','Serie / giri','Ripetizioni','Recupero (s)','Kg','Attrezzo','Timer tenuta (s)','Per lato','Tempo esecuzione','Dettaglio','Nota del trainer','Muscoli'];
+const F = ['day','title','circ','name','sets','reps','rest','kg','eq','hold','sides','tempo','extra','note','mus'];
+const COLS = [
+  ['circ','Circuito',110], ['name','Esercizio',220], ['sets','Serie',58,'c'], ['reps','Rip.',70,'c'], ['rest','Rec. (s)',66,'c'],
+  ['kg','Kg',56,'c'], ['eq','Attrezzo',170], ['hold','Timer (s)',64,'c'], ['sides','Per lato',56], ['tempo','Tempo',110],
+  ['extra','Dettaglio',120], ['note','Nota del trainer',210], ['mus','Muscoli',150]
+];
+const VOTI = ['Male','Così così','Bene'];
+const ICON = {
+  sad:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/>',
+  meh:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 15h7"/>',
+  happy:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2.3 3.5 2.3s2.5-.8 3.5-2.3"/>',
+  up:'<path d="M6 15l6-6 6 6"/>', down:'<path d="M6 9l6 6 6-6"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', back:'<path d="M15 6l-6 6 6 6"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  reload:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/>'
+};
+const ic = (n, s = 18, w = 2.2) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const face = (v, s = 18) => v >= 0 && v <= 2 ? `<span class="face" data-f="${v}" title="${VOTI[v]}">${ic(['sad','meh','happy'][v], s, 2)}</span>` : '<span class="face" style="color:var(--faint)">–</span>';
+const dateIt = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', { weekday:'short', day:'numeric', month:'short' }) : esc(d); };
+const appUrl = code => new URL('./', location.href).href + '?c=' + encodeURIComponent(code);
+
+const T = {
+  pw: sessionStorage.getItem('fc-trainer-pw') || '', authed:false, err:'', busy:'',
+  members:null, equip:[], q:'', sel:null, m:null, days:[], fb:[], tab:'scheda', dirty:false,
+  paste:false, pasteTxt:'', adding:false, recent:null, fbDays:60
+};
+const root = document.getElementById('root');
+
+async function api(body) {
+  const r = await fetch(API, { method:'POST', body: JSON.stringify(Object.assign({ pw: T.pw }, body)), redirect:'follow' });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Errore del server');
+  return j;
+}
+function toast(msg) {
+  let el = document.querySelector('.toast');
+  if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg;
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.remove(), 2800);
+}
+async function run(label, fn) {
+  T.busy = label; render();
+  try { await fn(); } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    if (/password/i.test(msg)) { T.authed = false; T.pw = ''; sessionStorage.removeItem('fc-trainer-pw'); T.err = msg; }
+    else toast(/fetch|network|json/i.test(msg) ? 'Nessuna risposta dal foglio: controlla la connessione e config.js' : msg);
+  }
+  T.busy = ''; render();
+}
+
+/* ---------- Righe del foglio <-> giorni ---------- */
+const isYes = v => v === true || /^(s[iì]|x|1|y|yes|vero|true)$/i.test(String(v || '').trim());
+const newRow = () => ({ circ:'', name:'', sets:'3', reps:'10/12', rest:'90', kg:'', eq:'', hold:'', sides:false, tempo:'', extra:'', note:'', mus:'' });
+function toDays(rows) {
+  const days = [];
+  let cur = null;
+  rows.forEach(r => {
+    const o = {};
+    F.forEach((k, i) => { o[k] = r[i] == null ? '' : String(r[i]); });
+    const L = o.day.trim().toUpperCase() || (cur ? cur.key : 'A');
+    if (!cur || cur.key !== L) {
+      cur = days.find(d => d.key === L);
+      if (!cur) { cur = { key: L, title: '', rows: [] }; days.push(cur); }
+    }
+    if (!cur.title && o.title) cur.title = o.title;
+    o.sides = isYes(o.sides);
+    delete o.day; delete o.title;
+    cur.rows.push(o);
+  });
+  return days;
+}
+const letter = i => String.fromCharCode(65 + i);
+function toRows(days) {
+  const out = [];
+  days.forEach((d, i) => d.rows.forEach(r => {
+    if (!String(r.name).trim()) return;
+    out.push(F.map(k => k === 'day' ? letter(i) : k === 'title' ? (d.title || 'Giorno ' + letter(i)) : k === 'sides' ? (r.sides ? 'sì' : '') : String(r[k] == null ? '' : r[k]).trim()));
+  }));
+  return out;
+}
+/* Incolla da Excel: stesse regole dell'app (intestazioni riconosciute per nome) */
+function splitTable(txt) {
+  txt = String(txt || '').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  const first = txt.split('\n').find(l => l.trim()) || '';
+  const sep = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && cell === '') q = true;
+    else if (c === sep) { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  row.push(cell); rows.push(row);
+  return rows.map(r => r.map(c => c.trim()));
+}
+const KEYS = [['titolo','title'],['circuito','circ'],['esercizio','name'],['serie','sets'],['ripetiz','reps'],['recupero','rest'],['kg','kg'],['carico','kg'],['attrezzo','eq'],['tenuta','hold'],['per lato','sides'],['tempo','tempo'],['dettaglio','extra'],['nota','note'],['muscoli','mus'],['giorno','day']];
+function parsePaste(txt) {
+  const rows = splitTable(txt);
+  const hi = rows.findIndex(r => r.some(c => /esercizio/i.test(c)) && r.some(c => /giorno/i.test(c)));
+  if (hi < 0) throw new Error('Non trovo la riga di intestazione (Giorno, Esercizio…)');
+  const meta = {};
+  rows.slice(0, hi).forEach(r => { const k = (r[0] || '').toLowerCase(), v = r.slice(1).find(c => c); if (!v) return; if (k.includes('dal')) meta.since = v; });
+  const col = {};
+  rows[hi].forEach((h, i) => { const n = h.toLowerCase(); const k = KEYS.find(([w, key]) => n.includes(w) && col[key] == null); if (k) col[k[1]] = i; });
+  const out = rows.slice(hi + 1).filter(r => col.name != null && (r[col.name] || '').trim()).map(r => F.map(k => col[k] == null ? '' : (r[col[k]] || '')));
+  if (!out.length) throw new Error('Nessun esercizio sotto le intestazioni');
+  return { days: toDays(out), meta };
+}
+function tsvOf(days) {
+  const cell = v => { v = String(v == null ? '' : v); return /[\t\n"]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return [['Iscritto', T.m ? T.m.name : ''], ['Scheda dal', T.m ? T.m.since : ''], [], HEAD].concat(toRows(days)).map(l => l.map(cell).join('\t')).join('\n');
+}
+
+/* ---------- Caricamenti ---------- */
+const loadMembers = () => api({ a:'members' }).then(j => { T.members = j.members; T.equip = j.equip || []; T.authed = true; });
+const loadRecent = () => api({ a:'feedbackAll', days: 14 }).then(j => { T.recent = j.feedback; });
+async function openMember(code) {
+  if (T.dirty && !confirm('Ci sono modifiche non salvate. Le perdi?')) return;
+  await run('Carico…', async () => {
+    const j = await api({ a:'member', code, days: T.fbDays });
+    T.sel = code; T.m = j.member; T.days = toDays(j.rows); T.fb = j.feedback; T.dirty = false; T.paste = false;
+    if (!T.days.length) T.days = [{ key:'A', title:'', rows:[newRow()] }];
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Viste ---------- */
+function vLogin() {
+  return `<form class="card login" data-form="login">
+    <img src="assets/logo.png" alt="" width="64" height="64" style="border-radius:50%;align-self:center">
+    <h1 class="h1" style="text-align:center">Gestione schede</h1>
+    <p class="sub" style="text-align:center">Area del trainer. Le schede e i feedback stanno nel Google Sheet della palestra.</p>
+    <label class="fl">Password<input class="fi" type="password" name="pw" autocomplete="current-password" required autofocus></label>
+    ${T.err ? `<p class="err" role="alert">${esc(T.err)}</p>` : ''}
+    <button class="btn pri" style="justify-content:center;height:46px" ${T.busy ? 'disabled' : ''}>${T.busy ? 'Accesso…' : 'Entra'}</button>
+  </form>`;
+}
+function vNoConfig() {
+  return `<div class="card login"><h1 class="h1">Manca il collegamento</h1>
+    <p class="sub">Apri <b>config.js</b> e incolla l'indirizzo della web app di Google Apps Script (finisce con <span class="code">/exec</span>). Le istruzioni sono in LEGGIMI.md.</p></div>`;
+}
+function vSide() {
+  const q = T.q.trim().toLowerCase();
+  const list = (T.members || []).filter(m => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q))
+    .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it'));
+  return `<aside class="side" aria-label="Iscritti">
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">Iscritti · ${(T.members || []).length}</span>
+      <button type="button" class="btn ghost" data-a="home" style="height:32px;padding:0 8px">Feedback recenti</button></div>
+    <input class="fi" data-in="q" placeholder="Cerca nome o codice" value="${esc(T.q)}" aria-label="Cerca iscritto">
+    ${T.adding ? `<form class="card" data-form="add" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+        <label class="fl">Nome e cognome<input class="fi" name="name" required autofocus></label>
+        <label class="fl">Parti dalla scheda di<select class="fi" name="copy"><option value="">Scheda vuota</option>${(T.members || []).map(m => `<option value="${esc(m.code)}">${esc(m.name)}</option>`).join('')}</select></label>
+        <div class="row"><button class="btn pri" ${T.busy ? 'disabled' : ''}>Crea</button><button type="button" class="btn ghost" data-a="addCancel">Annulla</button></div>
+      </form>` : `<button type="button" class="btn" data-a="addOpen" style="justify-content:center">${ic('plus',16)}Nuovo iscritto</button>`}
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      ${list.map(m => `<button type="button" class="mem${m.code === T.sel ? ' on' : ''}${m.active ? '' : ' off'}" data-a="open" data-c="${esc(m.code)}">
+        <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)} · ${m.exercises} esercizi${m.fb && m.fb.lastDate ? ' · ' + dateIt(m.fb.lastDate) : ''}</small></span>
+        ${m.fb && m.fb.lastVote != null && m.fb.lastVote >= 0 ? face(m.fb.lastVote, 20) : ''}
+        ${m.fb && m.fb.count14 ? `<span class="badge" title="Feedback negli ultimi 14 giorni">${m.fb.count14}</span>` : ''}
+      </button>`).join('') || `<p class="hint" style="padding:10px">${T.members && T.members.length ? 'Nessun risultato.' : 'Nessun iscritto: crea il primo.'}</p>`}
+    </nav>
+  </aside>`;
+}
+/* feedback raggruppati per iscritto e allenamento */
+function fbGroups(list, withName) {
+  const g = {};
+  list.forEach(f => { const k = f.code + '|' + f.date + '|' + f.day; (g[k] = g[k] || { code: f.code, name: f.name, date: f.date, day: f.day, general: null, items: [] }); if (f.what === 'Allenamento') g[k].general = f; else g[k].items.push(f); });
+  const arr = Object.values(g).sort((a, b) => b.date.localeCompare(a.date));
+  if (!arr.length) return `<div class="card empty">Ancora nessun feedback in questo periodo.</div>`;
+  return arr.map(s => {
+    const vs = s.items.map(f => VOTI.indexOf(f.vote)).filter(v => v >= 0);
+    const cnt = [0, 1, 2].map(v => vs.filter(x => x === v).length);
+    const gv = s.general ? VOTI.indexOf(s.general.vote) : -1;
+    const items = s.items.slice().sort((a, b) => (a.ex + a.what).localeCompare(b.ex + b.what, 'it', { numeric: true }));
+    return `<section class="card fbs">
+      <div class="hd">
+        ${face(gv, 26)}
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <b style="font-size:15px">${withName ? `<button type="button" data-a="open" data-c="${esc(s.code)}" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">${esc(s.name)}</button> · ` : ''}${dateIt(s.date)}</b>
+          <span class="sub">Giorno ${esc(s.day)}</span>
+        </div>
+        <span class="row" style="gap:10px;font-size:13px;color:var(--muted)">${cnt.map((c, v) => c ? `<span class="row" style="gap:3px">${face(v, 16)}${c}</span>` : '').join('')}</span>
+      </div>
+      ${s.general && s.general.note ? `<p style="margin:0;font-size:14px;line-height:1.5;color:var(--text);background:var(--card2);padding:10px 12px;border-radius:10px">“${esc(s.general.note)}”</p>` : ''}
+      ${items.length ? `<div>${items.map(f => `<div class="fline"><span>${esc(f.ex)}</span><span class="w">${esc(f.what)}</span>${face(VOTI.indexOf(f.vote), 18)}<span class="nt" style="color:var(--soft)">${esc(f.note)}</span></div>`).join('')}</div>` : ''}
+    </section>`;
+  }).join('');
+}
+function vHome() {
+  if (T.recent === null) { loadRecent().then(render, () => { T.recent = []; render(); }); return `<p class="sub">Carico i feedback…</p>`; }
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap">
+      <div><h1 class="h1">Feedback recenti</h1><p class="sub">Ultimi 14 giorni, da tutti gli iscritti.</p></div>
+      <button type="button" class="btn" data-a="reloadRecent">${ic('reload',16)}Aggiorna</button>
+    </header>${fbGroups(T.recent, true)}`;
+}
+function eqSel(d, r, v) {
+  const opts = T.equip.slice();
+  if (v && !opts.includes(v)) opts.unshift(v);
+  return `<select class="ci" data-in="cell" data-d="${d}" data-r="${r}" data-k="eq" aria-label="Attrezzo"><option value="">—</option>${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+}
+function vPlan() {
+  return `${T.paste ? `<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+      <span class="h2">Incolla da Excel</span>
+      <p class="hint">Nel file Excel della scheda seleziona tutte le celle, intestazioni comprese, copia e incolla qui. Sostituisce la scheda qui sotto (salvi tu dopo aver controllato).</p>
+      <textarea class="fi" rows="6" data-in="paste" placeholder="Incolla qui">${esc(T.pasteTxt)}</textarea>
+      <div class="row"><button type="button" class="btn pri" data-a="pasteApply">Usa questa scheda</button><button type="button" class="btn ghost" data-a="pasteToggle">Annulla</button></div>
+    </section>` : ''}
+    ${T.days.map((d, di) => `<section class="card day" aria-label="Giorno ${letter(di)}">
+      <div class="dayh">
+        <span class="tag">${letter(di)}</span>
+        <input class="fi" data-in="title" data-d="${di}" value="${esc(d.title)}" placeholder="Titolo del giorno, es. Petto · Bicipiti" aria-label="Titolo del giorno ${letter(di)}" style="max-width:420px;font-weight:600">
+        <span style="flex:1"></span>
+        <button type="button" class="ib" data-a="dayMove" data-d="${di}" data-v="-1" ${di ? '' : 'disabled'} aria-label="Sposta su">${ic('up',16)}</button>
+        <button type="button" class="ib" data-a="dayMove" data-d="${di}" data-v="1" ${di < T.days.length - 1 ? '' : 'disabled'} aria-label="Sposta giù">${ic('down',16)}</button>
+        <button type="button" class="ib del" data-a="dayDel" data-d="${di}" aria-label="Elimina il giorno ${letter(di)}">${ic('x',16)}</button>
+      </div>
+      <div class="tw"><table class="grid">
+        <colgroup>${COLS.map(c => `<col style="width:${c[2]}px">`).join('')}<col style="width:126px"></colgroup>
+        <thead><tr>${COLS.map(c => `<th scope="col">${c[1]}</th>`).join('')}<th></th></tr></thead>
+        <tbody>${d.rows.map((r, ri) => `<tr class="${String(r.circ).trim() ? 'circ' : ''}">
+          ${COLS.map(([k, l, w, cl]) => `<td>${k === 'eq' ? eqSel(di, ri, r.eq) : k === 'sides'
+            ? `<input type="checkbox" class="ck" data-in="cell" data-d="${di}" data-r="${ri}" data-k="sides" ${r.sides ? 'checked' : ''} aria-label="Per lato">`
+            : `<input class="ci${cl ? ' c' : ''}" data-in="cell" data-d="${di}" data-r="${ri}" data-k="${k}" value="${esc(r[k])}" aria-label="${l}"${k === 'name' ? ' placeholder="Nome esercizio"' : ''}>`}</td>`).join('')}
+          <td style="white-space:nowrap">
+            <button type="button" class="ib" data-a="rowMove" data-d="${di}" data-r="${ri}" data-v="-1" aria-label="Sposta su">${ic('up',15)}</button><button type="button" class="ib" data-a="rowMove" data-d="${di}" data-r="${ri}" data-v="1" aria-label="Sposta giù">${ic('down',15)}</button><button type="button" class="ib" data-a="rowDup" data-d="${di}" data-r="${ri}" aria-label="Duplica">${ic('copy',15)}</button><button type="button" class="ib del" data-a="rowDel" data-d="${di}" data-r="${ri}" aria-label="Elimina">${ic('x',15)}</button>
+          </td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="row"><button type="button" class="btn ghost" data-a="rowAdd" data-d="${di}">${ic('plus',16)}Esercizio</button></div>
+    </section>`).join('')}
+    <div class="row" style="flex-wrap:wrap">
+      <button type="button" class="btn" data-a="dayAdd" ${T.days.length >= 6 ? 'disabled' : ''}>${ic('plus',16)}Giorno</button>
+      <button type="button" class="btn ghost" data-a="pasteToggle">Incolla da Excel</button>
+      <button type="button" class="btn ghost" data-a="exportTsv">Copia per Excel</button>
+    </div>
+    <p class="hint"><b>Circuiti:</b> righe una dopo l'altra con lo stesso nome nella colonna Circuito formano un circuito; per il circuito la colonna Serie indica i giri e Recupero il riposo tra i giri.
+      <b>Serie</b> "2+1" = 2 serie più 1 facoltativa. <b>Recupero</b> in secondi (90) oppure 1:30. <b>Timer</b> = secondi di tenuta (es. plank); spunta Per lato se va fatto a destra e sinistra.</p>`;
+}
+function vMember() {
+  const m = T.m;
+  const nFb = T.fb.length;
+  return `<header style="display:flex;flex-direction:column;gap:10px">
+      <button type="button" class="btn ghost back" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}Iscritti</button>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">${esc(m.name)}</h1>
+          <span class="row" style="gap:8px;flex-wrap:wrap"><span class="code">${esc(m.code)}</span><span class="sub">${m.updated ? 'Aggiornata il ' + esc(m.updated) : ''}</span></span></div>
+        <div class="row" style="flex-wrap:wrap">
+          <button type="button" class="btn" data-a="copyLink">${ic('link',16)}Copia link per l'iscritto</button>
+          <a class="btn" href="${esc(appUrl(m.code))}" target="_blank" rel="noopener">${ic('eye',16)}Anteprima app</a>
+        </div>
+      </div>
+    </header>
+    <section class="g3">
+      <label class="fl">Nome e cognome<input class="fi" data-in="meta" data-k="name" value="${esc(m.name)}"></label>
+      <label class="fl">Scheda valida dal<input class="fi" data-in="meta" data-k="since" value="${esc(m.since)}" placeholder="es. 30 novembre 2026"></label>
+      <label class="fl">Stato<select class="fi" data-in="meta" data-k="active"><option value="1" ${m.active ? 'selected' : ''}>Attivo</option><option value="0" ${m.active ? '' : 'selected'}>Sospeso (l'app non scarica la scheda)</option></select></label>
+    </section>
+    <label class="fl">Messaggio del trainer (compare nella schermata Oggi dell'app)<textarea class="fi" rows="2" data-in="meta" data-k="msg" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento.">${esc(m.msg)}</textarea></label>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" class="${T.tab === 'scheda' ? 'on' : ''}" aria-selected="${T.tab === 'scheda'}" data-a="tab" data-t="scheda">Scheda</button>
+      <button type="button" role="tab" class="${T.tab === 'feedback' ? 'on' : ''}" aria-selected="${T.tab === 'feedback'}" data-a="tab" data-t="feedback">Feedback${nFb ? ' · ' + nFb : ''}</button>
+    </div>
+    ${T.tab === 'scheda' ? vPlan() : `<p class="sub">Ultimi ${T.fbDays} giorni.</p>${fbGroups(T.fb, false)}`}`;
+}
+function render() {
+  if (!API) { root.innerHTML = vNoConfig(); return; }
+  if (!T.authed) { root.innerHTML = vLogin(); return; }
+  const y = window.scrollY;
+  root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2">Gestione schede</span>
+      ${T.busy ? `<span class="sub" role="status">${esc(T.busy)}</span>` : ''}
+      <button type="button" class="btn ghost" data-a="logout">Esci</button></header>
+    <div class="wrap${T.sel ? ' sel' : ''}">${vSide()}<main class="main">${T.sel && T.m ? vMember() : vHome()}</main></div>
+    ${T.dirty ? `<div class="savebar"><div role="region" aria-label="Salvataggio">Modifiche non salvate
+      <button type="button" class="btn ghost" data-a="discard" style="color:#55555C">Annulla</button>
+      <button type="button" class="btn pri" data-a="save" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva nel foglio'}</button></div></div>` : ''}`;
+  window.scrollTo(0, y);
+}
+function dirty() {
+  if (T.dirty) return;
+  T.dirty = true;
+  render();
+}
+
+/* ---------- Azioni ---------- */
+const A = {
+  open(el) { openMember(el.dataset.c); },
+  home() { if (T.dirty && !confirm('Ci sono modifiche non salvate. Le perdi?')) return; T.sel = null; T.m = null; T.dirty = false; T.recent = null; render(); },
+  reloadRecent() { T.recent = null; render(); },
+  logout() { sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; render(); },
+  addOpen() { T.adding = true; render(); },
+  addCancel() { T.adding = false; render(); },
+  tab(el) { T.tab = el.dataset.t; render(); },
+  rowAdd(el) { T.days[+el.dataset.d].rows.push(newRow()); dirty(); render(); const ins = root.querySelectorAll(`[data-d="${el.dataset.d}"][data-k="name"]`); if (ins.length) ins[ins.length - 1].focus(); },
+  rowDel(el) { const rows = T.days[+el.dataset.d].rows; rows.splice(+el.dataset.r, 1); if (!rows.length) rows.push(newRow()); dirty(); render(); },
+  rowDup(el) { const rows = T.days[+el.dataset.d].rows, i = +el.dataset.r; rows.splice(i + 1, 0, Object.assign({}, rows[i])); dirty(); render(); },
+  rowMove(el) {
+    let d = +el.dataset.d, i = +el.dataset.r, v = +el.dataset.v, rows = T.days[d].rows;
+    const j = i + v;
+    if (j >= 0 && j < rows.length) [rows[i], rows[j]] = [rows[j], rows[i]];
+    else if (T.days[d + v]) { const [r] = rows.splice(i, 1); if (v < 0) T.days[d - 1].rows.push(r); else T.days[d + 1].rows.unshift(r); if (!rows.length) rows.push(newRow()); }
+    else return;
+    dirty(); render();
+  },
+  dayAdd() { T.days.push({ key: letter(T.days.length), title: '', rows: [newRow()] }); dirty(); render(); },
+  dayDel(el) {
+    const d = +el.dataset.d;
+    if (!confirm('Eliminare il giorno ' + letter(d) + ' e tutti i suoi esercizi?')) return;
+    T.days.splice(d, 1); if (!T.days.length) T.days.push({ key:'A', title:'', rows:[newRow()] }); dirty(); render();
+  },
+  dayMove(el) { const i = +el.dataset.d, j = i + (+el.dataset.v); if (!T.days[j]) return; [T.days[i], T.days[j]] = [T.days[j], T.days[i]]; dirty(); render(); },
+  pasteToggle() { T.paste = !T.paste; render(); },
+  pasteApply() {
+    try {
+      const { days, meta } = parsePaste(T.pasteTxt);
+      T.days = days; if (meta.since) T.m.since = meta.since;
+      T.paste = false; T.pasteTxt = ''; T.dirty = true; render();
+      toast('Scheda incollata: ' + days.length + ' giorni. Controlla e premi Salva.');
+    } catch (e) { toast(e.message); }
+  },
+  exportTsv() {
+    const t = tsvOf(T.days);
+    navigator.clipboard.writeText(t).then(() => toast('Copiata: incollala in Excel'), () => toast('Copia non riuscita'));
+  },
+  copyLink() {
+    const u = appUrl(T.m.code);
+    navigator.clipboard.writeText(u).then(() => toast('Link copiato: mandalo all\'iscritto'), () => prompt('Copia il link:', u));
+  },
+  discard() { if (confirm('Annullare le modifiche non salvate?')) { T.dirty = false; openMember(T.sel); } },
+  save() {
+    const rows = toRows(T.days);
+    run('Salvo…', async () => {
+      await api({ a:'save', code: T.m.code, name: T.m.name, since: T.m.since, msg: T.m.msg, active: T.m.active, rows });
+      T.dirty = false;
+      toast('Salvato: l\'app dell\'iscritto si aggiorna alla prossima apertura');
+      await loadMembers();
+    });
+  }
+};
+
+root.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el && A[el.dataset.a] && !el.disabled) A[el.dataset.a](el);
+});
+root.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, kind = f.dataset.form;
+  if (kind === 'login') {
+    T.pw = f.pw.value; T.err = '';
+    run('Accesso…', async () => { await loadMembers(); sessionStorage.setItem('fc-trainer-pw', T.pw); });
+  } else if (kind === 'add') {
+    const name = f.name.value.trim(), copy = f.copy.value;
+    if (!name) return;
+    run('Creo…', async () => {
+      const j = await api({ a:'add', name, copyFrom: copy });
+      T.adding = false; await loadMembers(); T.busy = '';
+      await openMember(j.code);
+      toast('Creato ' + name + ' · codice ' + j.code);
+    });
+  }
+});
+root.addEventListener('input', e => {
+  const el = e.target, k = el.dataset.in;
+  if (!k) return;
+  if (k === 'q') { T.q = el.value; const pos = el.selectionStart; render(); const i = root.querySelector('[data-in="q"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
+  if (k === 'paste') { T.pasteTxt = el.value; return; }
+  if (k === 'title') { T.days[+el.dataset.d].title = el.value; }
+  else if (k === 'meta') { T.m[el.dataset.k] = el.dataset.k === 'active' ? el.value === '1' : el.value; }
+  else if (k === 'cell') {
+    const r = T.days[+el.dataset.d].rows[+el.dataset.r];
+    r[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+    if (el.dataset.k === 'circ') { const tr = el.closest('tr'); if (tr) tr.classList.toggle('circ', !!el.value.trim()); }
+  }
+  if (!T.dirty) { T.dirty = true; const a = document.activeElement, s = a && a.selectionStart; render(); restoreFocus(a, s); }
+});
+root.addEventListener('change', e => { const el = e.target; if (el.tagName === 'SELECT' || el.type === 'checkbox') el.dispatchEvent(new Event('input', { bubbles: true })); });
+function restoreFocus(a, s) {
+  if (!a || !a.dataset) return;
+  const sel = ['in', 'd', 'r', 'k'].filter(x => a.dataset[x] != null).map(x => `[data-${x}="${a.dataset[x]}"]`).join('');
+  const b = sel && root.querySelector(sel);
+  if (b) { b.focus(); try { if (s != null) b.setSelectionRange(s, s); } catch (er) {} }
+}
+window.addEventListener('beforeunload', e => { if (T.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+render();
+if (API && T.pw) run('Accesso…', loadMembers);
+}
+</script>
+</body>
+</html>
