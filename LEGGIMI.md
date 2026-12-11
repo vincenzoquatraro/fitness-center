@@ -16,7 +16,7 @@ Se il foglio e lo sportello esistono già:
 
 1. Nel foglio: **Estensioni › Apps Script**, sostituisci tutto con il nuovo `apps-script/Code.gs` e salva.
 2. **Esegui il deployment › Gestisci deployment › matita › Versione: Nuova versione › Esegui il deployment.** L'indirizzo resta lo stesso: `config.js` non cambia.
-3. Torna sul foglio, ricarica e lancia **Fitness Center › 1 · Prepara il foglio**. Aggiunge le schede **Ingressi** e **Pagamenti** e, a destra in Iscritti, le colonne nuove (telefono, abbonamento, certificato…). I dati che ci sono restano.
+3. Torna sul foglio, ricarica e lancia **Fitness Center › 1 · Prepara il foglio**. Aggiunge le schede **Ingressi**, **Pagamenti**, **Piani** e **Allenamenti** e, a destra in Iscritti, le colonne nuove (telefono, abbonamento, certificato…). I dati che ci sono restano.
 4. Carica su GitHub i file nuovi della cartella `web` (index.html, gestione.html, manifest.webmanifest, sw.js, assets).
 
 Fai i passi in quest'ordine: se le pagine nuove arrivano prima dello script nuovo, lo swipe d'ingresso risponde "Azione sconosciuta".
@@ -103,18 +103,40 @@ In alto ci sono tre sezioni, a sinistra l'elenco degli iscritti (sul telefono è
   - **Profilo**: anagrafica, stato (attivo o sospeso), abbonamento (tipo, dal, al), certificato medico (tipo, scadenza), note della reception;
   - **Presenze**: calendario delle ultime 18 settimane, giorni per mese, elenco degli ingressi;
   - **Pagamenti**: registra una quota e, con la spunta **Rinnova l'abbonamento**, sposta la scadenza (le date si calcolano dalla causale: mensile, trimestrale…);
-  - **Scheda**: come prima;
+  - **Scheda**: in alto le versioni della scheda. **Salva nel foglio** corregge la scheda attiva; **Salva come nuova scheda** archivia quella attuale e ne inizia una nuova. Le schede archiviate si possono vedere e usare come base;
   - **Feedback**: come prima.
 
-Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certificato mancante), Sospesi. Il pallino verde vuol dire "in palestra adesso", il triangolo vuol dire "da sistemare".
+Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certificato mancante), Sospesi, e il menu dei **trainer** (il trainer si sceglie nel Profilo dell'iscritto). In Presenze c'è anche la tabella degli **allenamenti** registrati dall'app. Il pallino verde vuol dire "in palestra adesso", il triangolo vuol dire "da sistemare".
 
-**Dieci schede, o cento, nel foglio?** Va bene. Nel foglio ogni scheda è solo un gruppo di righe con lo stesso codice nella colonna Iscritto: non devi mai aprirlo, lavori da `gestione.html`. Google Sheets regge senza problemi qualche migliaio di righe. Il foglio diventa lento verso le decine di migliaia di righe di ingressi (qualche anno con 100 iscritti): a quel punto si archiviano gli ingressi vecchi in un altro foglio, oppure si passa a un database vero.
+**Tanti iscritti: serve un file per trainer?** No. Resta un solo foglio, organizzato così:
+
+- **Piani**: una riga per ogni versione di scheda di ogni iscritto, con gli esercizi dentro una cella. 100 iscritti con 5 schede l'anno sono 500 righe.
+- **Allenamenti**: una riga per ogni allenamento fatto con l'app (serie, kg, ripetizioni, voto).
+- La colonna **Trainer** in Iscritti, e il filtro per trainer nel gestionale.
+- Lo script cerca solo le righe dell'iscritto che serve, senza leggere tutto il foglio.
+
+Dividere in più file renderebbe più difficili cruscotto, ingressi e pagamenti, che sono della palestra e non del trainer. Quando ci saranno più trainer servirà un accesso con password per ognuno: è il prossimo passo, non un file in più. Le schede che crescono di più sono Feedback e Ingressi: dopo qualche anno si archiviano le righe vecchie.
+
+La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al primo salvataggio la scheda di quell'iscritto passa in Piani e le sue righe in Schede vengono tolte.
 
 ## L'app dell'iscritto
 
 - **Prima schermata**: niente menu. In alto **Apri l'app** entra senza registrare l'ingresso; in basso si **scorre verso destra per entrare in palestra**. L'app controlla abbonamento e certificato, registra l'ingresso nel foglio e mostra l'animazione. Se qualcosa è scaduto spiega cosa fare.
-- In palestra, in **Oggi** compare da quanto sei dentro e il tasto **Esci**. Senza uscita registrata, dopo 4 ore l'ingresso si chiude da solo.
-- Menu in basso: **Oggi · Scheda · Progressi · Profilo**. Mappa degli attrezzi, timer e diario sono in Profilo › Strumenti.
+- Per uscire: **Profilo › Esci dalla palestra**. Senza uscita registrata, dopo 4 ore l'ingresso si chiude da solo.
+- Menu in basso: **Oggi · Scheda · Progressi · Strumenti · Profilo**. Strumenti ha la **Mappa** e il **Timer**. Il calendario degli allenamenti è in **Progressi › Calendario**.
+- **Progressi**:
+  - periodo (4 settimane, 3 mesi, scheda attuale) e tre numeri in alto: allenamenti, serie andate bene, carico;
+  - come ti senti settimana per settimana, con la linea della nuova scheda;
+  - risultati per gruppo muscolare e per esercizio, con l'avviso "da controllare";
+  - costanza nelle ultime 12 settimane, serie a settimana rispetto alla scheda, record personali;
+  - toccando un esercizio: carico per seduta, ripetizioni rispetto all'obiettivo, voti serie per serie, note;
+  - **Storico delle schede**: le schede precedenti e cosa è cambiato.
+  - Prima del primo allenamento si può premere **Vedi con dati di esempio**.
+- **Durante l'allenamento**:
+  - dietro le serie si vede, sfumato, il video dell'esercizio. **Scorrendo verso sinistra** (o con il tasto "Come si esegue") si apre il video intero con le istruzioni;
+  - sui **kg** tieni premuto: trascinando **in su** copi il peso della serie sopra (per la prima serie, quello dell'ultima volta); trascinando **in giù** si apre un selettore che scorri a destra o a sinistra. Quando lasci il dito il peso è scritto;
+  - sotto ogni serie c'è la sua **nota**; in fondo c'è la **nota sull'esercizio**. Le note delle serie arrivano al trainer insieme alle faccine.
+- I **video** vanno nella cartella `assets/video/` del sito, con il nome dell'esercizio in minuscolo e i trattini: "Panca piana" → `panca-piana.mp4`, "Curl su panca 60°" → `curl-su-panca-60.mp4`. Finché il video manca l'app mostra un segnaposto.
 - **Profilo**: in alto abbonamento (giorni rimasti e barra), poi certificato medico, presenze per settimana e ultimi ingressi.
 - Un iscritto senza scheda può comunque entrare e vedere il profilo: in Scheda legge "Non è ancora pronta".
 
@@ -136,8 +158,8 @@ Per ora l'ingresso lo registrano l'app (swipe) o la reception. Ogni ingresso è 
 
 ## Come funziona ogni giorno
 
-- **Il trainer cambia la scheda** in `gestione.html`, o direttamente nella scheda Schede del foglio. L'app dell'iscritto la scarica quando viene aperta. Le note personali dell'iscritto restano.
-- **L'iscritto si allena**: le faccine e le note arrivano nella scheda Feedback del foglio pochi secondi dopo. Senza rete restano sul telefono e partono appena torna la connessione.
+- **Il trainer cambia la scheda** in `gestione.html`. L'app dell'iscritto la scarica quando viene aperta. Le note personali dell'iscritto restano.
+- **L'iscritto si allena**: le faccine e le note arrivano nella scheda Feedback del foglio pochi secondi dopo, serie, kg e ripetizioni nella scheda Allenamenti. Senza rete restano sul telefono e partono appena torna la connessione.
 - **Il trainer legge**:
   - in `gestione.html` apri **Feedback recenti** per vedere tutti gli iscritti, oppure la scheda Feedback di un iscritto;
   - il pallino rosso nell'elenco indica quanti feedback sono arrivati negli ultimi 14 giorni.

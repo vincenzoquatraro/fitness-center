@@ -233,6 +233,7 @@ const T = {
   pw: sessionStorage.getItem('fc-trainer-pw') || '', authed:false, err:'', busy:'',
   members:null, equip:[], q:'', sel:null, m:null, days:[], fb:[], tab:'scheda', dirty:false,
   paste:false, pasteTxt:'', adding:false, recent:null, fbDays:60,
+  trainers:[], trainerF:'', versions:[], log:[], preview:null,
   sec:'dash', dash:null, ing:null, ingDays:1, filter:'all', plans:[],
   st:null, visits:[], inside:null, pays:[], p:null, pdirty:false, payForm:false, refused:null
 };
@@ -326,11 +327,12 @@ function tsvOf(days) {
 }
 
 /* ---------- Caricamenti ---------- */
-const loadMembers = () => api({ a:'members' }).then(j => { T.members = j.members; T.equip = j.equip || []; T.plans = j.plans || []; T.authed = true; });
+const loadMembers = () => api({ a:'members' }).then(j => { T.members = j.members; T.equip = j.equip || []; T.plans = j.plans || []; T.trainers = j.trainers || []; T.authed = true; });
 const loadDash = () => api({ a:'dashboard' }).then(j => { T.dash = j; });
 const loadIng = () => api({ a:'ingressi', days: T.ingDays }).then(j => { T.ing = j.list; });
-const PKEYS = ['name','phone','email','birth','plan','planFrom','planTo','cert','certTo','notes','active'];
+const PKEYS = ['name','phone','email','birth','plan','planFrom','planTo','cert','certTo','notes','active','trainer'];
 function setMemberData(j) {
+  T.versions = j.versions || []; T.log = j.log || []; T.preview = null;
   T.m = j.member; T.st = j.status; T.visits = j.visits || []; T.inside = j.inside || null; T.pays = j.payments || [];
   T.p = {}; PKEYS.forEach(k => { T.p[k] = j.member[k]; }); T.pdirty = false;
 }
@@ -365,7 +367,7 @@ function vSide() {
   const q = T.q.trim().toLowerCase();
   const F = { all: () => true, inside: m => m.inside, due: m => m.active && worst(m.status) !== 'ok', off: m => !m.active };
   const all = T.members || [];
-  const list = all.filter(m => (!q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)) && F[T.filter](m))
+  const list = all.filter(m => (!q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)) && F[T.filter](m) && (!T.trainerF || (T.trainerF === '-' ? !m.trainer : m.trainer === T.trainerF)))
     .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it'));
   const nIn = all.filter(F.inside).length, nDue = all.filter(F.due).length, nOff = all.filter(F.off).length;
   return `<aside class="side" aria-label="Iscritti">
@@ -376,15 +378,18 @@ function vSide() {
       ${[['all','Tutti'],['inside','In palestra · ' + nIn],['due','Da sistemare · ' + nDue],['off','Sospesi · ' + nOff]].map(([k, l]) =>
         `<button type="button" class="${T.filter === k ? 'on' : ''}" aria-pressed="${T.filter === k}" data-a="filter" data-f="${k}">${l}</button>`).join('')}
     </div>
+    ${T.trainers.length ? `<select class="fi" data-in="trainerF" aria-label="Filtra per trainer" style="height:36px;font-size:13px"><option value="">Tutti i trainer</option>${T.trainers.map(x => `<option ${T.trainerF === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}<option value="-" ${T.trainerF === '-' ? 'selected' : ''}>Senza trainer</option></select>` : ''}
     ${T.adding ? `<form class="card" data-form="add" style="padding:10px;display:flex;flex-direction:column;gap:8px">
         <label class="fl">Nome e cognome<input class="fi" name="name" required autofocus></label>
+        <label class="fl">Trainer<input class="fi" name="trainer" list="dl-tr" value="${esc(T.trainerF && T.trainerF !== '-' ? T.trainerF : '')}" placeholder="es. Adriano"></label>
+        <datalist id="dl-tr">${T.trainers.map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist>
         <label class="fl">Parti dalla scheda di<select class="fi" name="copy"><option value="">Scheda vuota</option>${(T.members || []).map(m => `<option value="${esc(m.code)}">${esc(m.name)}</option>`).join('')}</select></label>
         <div class="row"><button class="btn pri" ${T.busy ? 'disabled' : ''}>Crea</button><button type="button" class="btn ghost" data-a="addCancel">Annulla</button></div>
       </form>` : `<button type="button" class="btn" data-a="addOpen" style="justify-content:center">${ic('plus',16)}Nuovo iscritto</button>`}
     <nav style="display:flex;flex-direction:column;gap:2px">
       ${list.map(m => `<button type="button" class="mem${m.code === T.sel ? ' on' : ''}${m.active ? '' : ' off'}" data-a="open" data-c="${esc(m.code)}">
         ${m.inside ? `<span class="dotin" title="In palestra dalle ${esc(m.inside)}"></span>` : ''}
-        <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)} · ${m.visits && m.visits.n30 ? m.visits.n30 + ' presenze in 30 gg' : 'nessuna presenza in 30 gg'}</small></span>
+        <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)}${m.trainer ? ' · ' + esc(m.trainer) : ''} · ${m.visits && m.visits.n30 ? m.visits.n30 + ' presenze in 30 gg' : 'nessuna presenza in 30 gg'}</small></span>
         ${m.active && worst(m.status) !== 'ok' ? `<span class="st" data-s="${worst(m.status)}" title="${esc([m.status.plan.state !== 'ok' ? 'Abbonamento' : '', m.status.cert.state !== 'ok' ? 'Certificato' : ''].filter(Boolean).join(' e ') + ' da sistemare')}">${ic('alert',13,2.6)}</span>` : ''}
         ${m.fb && m.fb.lastVote != null && m.fb.lastVote >= 0 ? face(m.fb.lastVote, 20) : ''}
         ${m.fb && m.fb.count14 ? `<span class="badge" title="Feedback negli ultimi 14 giorni">${m.fb.count14}</span>` : ''}
@@ -573,6 +578,7 @@ function vProfilo() {
         ${f('phone', 'Telefono', 'tel', 'autocomplete="off"')}
         ${f('email', 'Email', 'email', 'autocomplete="off"')}
         ${f('birth', 'Data di nascita', 'date')}
+        <label class="fl">Trainer<input class="fi" data-in="prof" data-k="trainer" list="dl-tr2" value="${esc(P.trainer || '')}" placeholder="es. Adriano"><datalist id="dl-tr2">${T.trainers.map(x => `<option value="${esc(x)}"></option>`).join('')}</datalist></label>
         <label class="fl">Stato<select class="fi" data-in="prof" data-k="active"><option value="1" ${P.active ? 'selected' : ''}>Attivo</option><option value="0" ${P.active ? '' : 'selected'}>Sospeso (non entra e l'app non scarica la scheda)</option></select></label>
       </div>
       <label class="fl">Note della reception<textarea class="fi" rows="2" data-in="prof" data-k="notes" placeholder="es. paga a fine mese, infortunio alla spalla">${esc(P.notes || '')}</textarea></label>
@@ -618,6 +624,11 @@ function vPresenze() {
       <div class="row" style="gap:14px;font-size:12px;color:var(--muted)"><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--red)"></i>Presente</span><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--card2)"></i>Assente</span></div>
     </section>
     ${mk.length ? `<section class="card box"><header><span class="h2">Per mese</span></header><div class="lst">${mk.map(k => `<div class="lr"><span class="grow">${['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][+k.slice(5) - 1]} ${k.slice(0, 4)}</span><b>${Object.keys(months[k]).length}</b><span class="t">giorni</span></div>`).join('')}</div></section>` : ''}
+    <section class="card box" aria-label="Allenamenti registrati"><header><span class="h2">Allenamenti</span><span class="sub">registrati dall'app · ultimi 90 giorni</span></header>
+      ${T.log.length ? `<div class="tw"><table class="tb"><thead><tr><th>Giorno</th><th>Scheda</th><th>Serie</th><th>Minuti</th><th>Carichi</th></tr></thead><tbody>${T.log.map(l => {
+        const top = {}; l.sets.forEach(x => { const k = +String(x.kg).replace(',', '.'); if (k && (!top[x.ex] || k > top[x.ex])) top[x.ex] = k; });
+        return `<tr><td>${esc(dateIt(l.date))}</td><td>${esc(l.letter)} · ${esc(l.title)}</td><td>${l.sets.length}</td><td>${l.min || '—'}</td><td class="hint">${Object.entries(top).slice(0, 4).map(([e, k]) => esc(e) + ' ' + String(k).replace('.', ',')).join(' · ')}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="hint">Ancora nessun allenamento registrato dall\'app.</p>'}
+    </section>
     <section class="card box"><header><span class="h2">Ingressi</span><span class="sub">ultimi 180 giorni</span></header>${ingTable(T.visits, true, true)}</section>`;
 }
 function vPagamenti() {
@@ -649,12 +660,25 @@ function vPagamenti() {
         ${T.pays.map(p => `<tr><td>${fd(p.date)}</td><td>${esc(p.what)}</td><td>${esc(p.method)}</td><td style="text-align:right;font-weight:600">${euro(p.amount)}</td><td class="hint">${esc(p.note)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nessun pagamento registrato.</p>'}
     </section>`;
 }
+function vVersions() {
+  const V = T.versions, act = V.find(v => v.state === 'attiva'), old = V.filter(v => v.state !== 'attiva');
+  const pv = T.preview;
+  return `<section class="card box" aria-label="Storico schede">
+      <header><span class="h2">Schede</span><span class="sub">${act ? 'Attiva dal ' + esc(act.since || '—') + ' · aggiornata ' + fd(act.updated) : 'Scheda non ancora salvata nel formato nuovo'}</span></header>
+      <p class="hint"><b>Salva nel foglio</b> corregge la scheda attiva. <b>Salva come nuova scheda</b> archivia quella attuale (resta nello storico dell'iscritto, con allenamenti e feedback) e ne inizia una nuova dalla data "Scheda valida dal".</p>
+      ${old.length ? `<div class="lst">${old.map(v => `<div class="lr"><span class="grow">Dal ${esc(v.since || '—')} al ${fd(v.until)}</span><span class="t">${v.days} giorni · ${v.n} esercizi${v.trainer ? ' · ' + esc(v.trainer) : ''}</span>
+        <button type="button" class="btn ghost" style="height:32px" data-a="verView" data-id="${esc(v.id)}">${pv && pv.id === v.id ? 'Chiudi' : 'Vedi'}</button></div>`).join('')}</div>` : '<p class="hint">Nessuna scheda precedente.</p>'}
+      ${pv ? `<div style="background:var(--card2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+        ${toDays(pv.rows).map((d, i) => `<div><b style="font-size:13px">${letter(i)} · ${esc(d.title)}</b><div class="hint">${d.rows.map(r => esc(r.name) + ' ' + esc(r.sets) + '×' + esc(r.reps) + (r.kg ? ' · ' + esc(r.kg) + ' kg' : '')).join(' — ')}</div></div>`).join('')}
+        <div class="row"><button type="button" class="btn" data-a="verRestore">Usa questa come base</button><span class="hint">La copia nell'editor qui sotto: poi salvi tu.</span></div></div>` : ''}
+    </section>`;
+}
 function vMember() {
   const m = T.m;
   const nFb = T.fb.length;
   const TABS = [['profilo','Profilo'],['presenze','Presenze'],['pagamenti','Pagamenti'],['scheda','Scheda'],['feedback','Feedback' + (nFb ? ' · ' + nFb : '')]];
   const body = { profilo: vProfilo, presenze: vPresenze, pagamenti: vPagamenti,
-    scheda: () => `<section class="g3" style="grid-template-columns:minmax(0,220px) minmax(0,1fr)">
+    scheda: () => `${vVersions()}<section class="g3" style="grid-template-columns:minmax(0,220px) minmax(0,1fr)">
         <label class="fl">Scheda valida dal<input class="fi" data-in="meta" data-k="since" value="${esc(m.since)}" placeholder="es. 30 novembre 2026"></label>
         <label class="fl">Messaggio del trainer (compare nella schermata Oggi dell'app)<input class="fi" data-in="meta" data-k="msg" value="${esc(m.msg)}" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento."></label>
       </section>${vPlan()}`,
@@ -689,6 +713,7 @@ function render() {
     <div class="wrap${T.sel ? ' sel' : ''}${T.sec === 'mem' ? ' secmem' : ''}">${vSide()}<main class="main">${main}</main></div>
     ${T.dirty ? `<div class="savebar"><div role="region" aria-label="Salvataggio">Modifiche non salvate
       <button type="button" class="btn ghost" data-a="discard" style="color:#55555C">Annulla</button>
+      ${T.tab === 'scheda' ? `<button type="button" class="btn" data-a="save" data-new="1" style="color:var(--bg);border-color:#BDBDC2" ${T.busy ? 'disabled' : ''}>Salva come nuova scheda</button>` : ''}
       <button type="button" class="btn pri" data-a="save" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva nel foglio'}</button></div></div>` : ''}`;
   window.scrollTo(0, y);
 }
@@ -770,15 +795,23 @@ const A = {
     navigator.clipboard.writeText(u).then(() => toast('Link copiato: mandalo all\'iscritto'), () => prompt('Copia il link:', u));
   },
   discard() { if (confirm('Annullare le modifiche non salvate?')) { T.dirty = false; T.pdirty = false; openMember(T.sel); } },
-  save() {
-    const rows = toRows(T.days);
+  save(el) {
+    const rows = toRows(T.days), nuova = !!(el && el.dataset.new);
+    if (nuova && !confirm('Archiviare la scheda attuale e iniziarne una nuova dal ' + (T.m.since || 'oggi') + '?')) return;
     run('Salvo…', async () => {
-      await api({ a:'save', code: T.m.code, name: T.m.name, since: T.m.since, msg: T.m.msg, active: T.m.active, rows });
+      await api({ a:'save', code: T.m.code, name: T.m.name, since: T.m.since, msg: T.m.msg, active: T.m.active, rows, newVersion: nuova });
       T.dirty = false;
-      toast('Salvato: l\'app dell\'iscritto si aggiorna alla prossima apertura');
+      toast(nuova ? 'Nuova scheda salvata: la precedente è nello storico' : 'Salvato: l\'app dell\'iscritto si aggiorna alla prossima apertura');
       await loadMembers();
+      const j = await api({ a:'member', code: T.m.code, days: T.fbDays }); T.versions = j.versions || []; T.log = j.log || [];
     });
-  }
+  },
+  verView(el) {
+    const id = el.dataset.id;
+    if (T.preview && T.preview.id === id) { T.preview = null; render(); return; }
+    run('Carico…', async () => { const j = await api({ a:'version', code: T.m.code, id }); T.preview = { id, rows: j.rows }; });
+  },
+  verRestore() { if (!T.preview) return; T.days = toDays(T.preview.rows); T.preview = null; T.dirty = true; render(); toast('Scheda copiata nell\'editor: controlla e salva'); }
 };
 
 function leaveOk() {
@@ -846,7 +879,9 @@ root.addEventListener('submit', e => {
     const name = f.name.value.trim(), copy = f.copy.value;
     if (!name) return;
     run('Creo…', async () => {
+      const trainer = f.trainer.value.trim();
       const j = await api({ a:'add', name, copyFrom: copy });
+      if (trainer) await api({ a:'profile', code: j.code, profile: { trainer } });
       T.adding = false; await loadMembers(); T.busy = '';
       await openMember(j.code);
       toast('Creato ' + name + ' · codice ' + j.code);
@@ -858,6 +893,7 @@ root.addEventListener('input', e => {
   if (!k) return;
   if (k === 'q') { T.q = el.value; const pos = el.selectionStart; render(); const i = root.querySelector('[data-in="q"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (k === 'paste') { T.pasteTxt = el.value; return; }
+  if (k === 'trainerF') { T.trainerF = el.value; render(); return; }
   if (k === 'prof') {
     T.p[el.dataset.k] = el.dataset.k === 'active' ? el.value === '1' : el.value;
     if (!T.pdirty) { T.pdirty = true; const b = root.querySelector('[data-pbtn]'); if (b) b.disabled = !!T.busy; const msg = root.querySelector('[data-pmsg]'); if (msg) msg.textContent = 'Modifiche non salvate'; }

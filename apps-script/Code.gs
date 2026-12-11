@@ -6,7 +6,10 @@
  *
  * Il foglio ha sei schede:
  *   Iscritti  – un iscritto per riga: codice, anagrafica, abbonamento, certificato medico
- *   Schede    – una riga per esercizio, colonna "Iscritto" = codice (stesse colonne dell'Excel della scheda)
+ *   Piani     – una riga per scheda (versione): iscritto, trainer, dal, stato attiva/archiviata, esercizi in formato dati.
+ *               Una riga per scheda regge migliaia di iscritti: salvare una scheda tocca solo la sua riga.
+ *   Schede    – formato della prima versione (una riga per esercizio): viene letto solo per le schede non ancora risalvate
+ *   Allenamenti – scritto dall'app: una riga per allenamento, con serie, chili e ripetizioni
  *   Feedback  – scritto dall'app: faccine e note per serie, giro e allenamento
  *   Ingressi  – una riga per ogni entrata in palestra (app, reception o tornello)
  *   Pagamenti – quote incassate
@@ -18,11 +21,14 @@
 
 const HEAD = ['Giorno', 'Titolo giorno', 'Circuito', 'Esercizio', 'Serie / giri', 'Ripetizioni', 'Recupero (s)', 'Kg', 'Attrezzo',
   'Timer tenuta (s)', 'Per lato', 'Tempo esecuzione', 'Dettaglio', 'Nota del trainer', 'Muscoli'];
+const T_PIANI = 'Piani', T_ALLEN = 'Allenamenti';
+const H_PIANI = ['ID', 'Iscritto', 'Nome', 'Trainer', 'Dal', 'Fino al', 'Stato', 'Giorni', 'Esercizi', 'Aggiornata', 'Scheda (dati)'];
+const H_ALLEN = ['ID', 'Iscritto', 'Nome', 'Data', 'Giorno', 'Titolo', 'Scheda dal', 'Minuti', 'Serie', 'Dati'];
 const T_ISCRITTI = 'Iscritti', T_SCHEDE = 'Schede', T_FEEDBACK = 'Feedback', T_ATTREZZI = 'Attrezzi', T_INGRESSI = 'Ingressi', T_PAGAMENTI = 'Pagamenti';
 /* Le prime 7 colonne sono quelle della prima versione: le nuove si aggiungono a destra, così i fogli già in uso restano validi */
 const H_ISCRITTI = ['Codice', 'Nome', 'Scheda dal', 'Messaggio del trainer', 'Data messaggio', 'Attivo', 'Aggiornata il',
-  'Telefono', 'Email', 'Data di nascita', 'Abbonamento', 'Inizio abbonamento', 'Fine abbonamento', 'Certificato', 'Scadenza certificato', 'Note'];
-const P_FIELDS = ['phone', 'email', 'birth', 'plan', 'planFrom', 'planTo', 'cert', 'certTo', 'notes']; // colonne 8-16
+  'Telefono', 'Email', 'Data di nascita', 'Abbonamento', 'Inizio abbonamento', 'Fine abbonamento', 'Certificato', 'Scadenza certificato', 'Note', 'Trainer'];
+const P_FIELDS = ['phone', 'email', 'birth', 'plan', 'planFrom', 'planTo', 'cert', 'certTo', 'notes', 'trainer']; // colonne 8-17
 const P_DATES = { birth: 1, planFrom: 1, planTo: 1, certTo: 1 };
 const H_INGRESSI = ['Data', 'Iscritto', 'Nome', 'Entrata', 'Uscita', 'Origine'];
 const H_PAGAMENTI = ['Data', 'Iscritto', 'Nome', 'Importo', 'Causale', 'Metodo', 'Note', 'Registrato'];
@@ -58,6 +64,7 @@ function prepara() {
   const isc = tab_(T_ISCRITTI, H_ISCRITTI);
   const sch = tab_(T_SCHEDE, H_SCHEDE);
   tab_(T_FEEDBACK, H_FEEDBACK);
+  [[T_PIANI, H_PIANI], [T_ALLEN, H_ALLEN]].forEach(([n, h]) => { const t = tab_(n, h); t.getRange(1, 1, t.getMaxRows(), h.length).setNumberFormat('@'); });
   const ing = tab_(T_INGRESSI, H_INGRESSI);
   const pag = tab_(T_PAGAMENTI, H_PAGAMENTI);
   ing.getRange(1, 1, ing.getMaxRows(), H_INGRESSI.length).setNumberFormat('@');
@@ -116,6 +123,7 @@ function route_(q) {
   if (q.a === 'feedback') return saveFeedback_(q.code, q.items);
   if (q.a === 'checkin') return checkin_(q.code, 'app', false);
   if (q.a === 'checkout') return checkout_(q.code);
+  if (q.a === 'log') return saveLog_(q.code, q.sessions);
   // Trainer: serve la password
   checkPw_(q.pw);
   switch (q.a) {
@@ -132,6 +140,8 @@ function route_(q) {
     case 'checkoutDesk': return checkout_(q.code);
     case 'pay': return pay_(q);
     case 'payments': return { ok: true, list: payments_(q.code, q.days || 400) };
+    case 'version': return { ok: true, rows: versionRows_(q.code, q.id) };
+    case 'logs': return { ok: true, sessions: logList_(q.code, q.days || 180) };
   }
   throw new Error('Azione sconosciuta');
 }
@@ -142,8 +152,11 @@ function plan_(code) {
   const m = findMember_(code);
   if (!m || !m.active) throw new Error('Codice non valido: chiedi al trainer');
   const visits = ingressi_(m.code, 120);
-  return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, rows: planRows_(m.code),
-    status: status_(m), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_() };
+  const vers = versions_(m.code);
+  const prev = vers.filter(x => x.state !== 'attiva')[0];
+  return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, trainer: m.trainer, rows: planRows_(m.code),
+    status: status_(m), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_(),
+    history: vers.map(versionMeta_), prevRows: prev ? prev.rows() : [], log: logList_(m.code, 200) };
 }
 
 /* ---------------- Ingressi ---------------- */
@@ -282,6 +295,8 @@ function members_() {
   const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1);
   const counts = {};
   tab_(T_SCHEDE, H_SCHEDE).getDataRange().getDisplayValues().slice(1).forEach(r => { const c = norm_(r[0]); if (c) counts[c] = (counts[c] || 0) + 1; });
+  const pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow();
+  if (pl > 1) pi.getRange(2, 1, pl - 1, 9).getDisplayValues().forEach(r => { if (r[6] === 'attiva') counts[norm_(r[1])] = +r[8] || 0; });
   const visits = {};
   const ing = ingressi_(null, 30);
   const inside = {};
@@ -292,10 +307,11 @@ function members_() {
     const c = norm_(r[0]);
     const m = rowToMember_(r, i + 2);
     return { code: c, name: r[1], since: r[2], active: m.active, updated: r[6], exercises: counts[c] || 0, fb: by[c] || null,
-      phone: m.phone, plan: m.plan, status: status_(m), visits: visits[c] || { last: '', n30: 0 }, inside: inside[c] || '' };
+      phone: m.phone, plan: m.plan, trainer: m.trainer, status: status_(m), visits: visits[c] || { last: '', n30: 0 }, inside: inside[c] || '' };
   });
+  const trainers = Object.keys(members.reduce((o, x) => { if (x.trainer) o[x.trainer] = 1; return o; }, {})).sort();
   const equip = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']).getDataRange().getDisplayValues().slice(1).map(r => r[0]).filter(String);
-  return { ok: true, members: members, equip: equip, plans: ABBONAMENTI, today: today_() };
+  return { ok: true, members: members, equip: equip, plans: ABBONAMENTI, trainers: trainers, today: today_() };
 }
 
 function member_(code, days) {
@@ -303,7 +319,8 @@ function member_(code, days) {
   if (!m) throw new Error('Iscritto non trovato');
   const visits = ingressi_(m.code, 180);
   return { ok: true, member: m, status: status_(m), rows: planRows_(m.code), feedback: feedbackList_(m.code, days || 60),
-    visits: visits, inside: insideOf_(visits), payments: payments_(m.code, 730), today: today_() };
+    visits: visits, inside: insideOf_(visits), payments: payments_(m.code, 730), today: today_(),
+    versions: versions_(m.code).map(versionMeta_), log: logList_(m.code, 90) };
 }
 
 function saveMember_(q) {
@@ -317,19 +334,12 @@ function saveMember_(q) {
     const msgWhen = msg && msg !== m.msg ? oggi_() : (msg ? m.msgWhen : '');
     isc.getRange(m.row, 2, 1, 6).setValues([[clean_(q.name, 80) || m.name, clean_(q.since, 40), msg, msgWhen, q.active === false ? 'no' : 'sì', oggi_()]]);
 
-    const sch = tab_(T_SCHEDE, H_SCHEDE);
-    const width = H_SCHEDE.length;
-    const last = sch.getLastRow();
-    const all = last > 1 ? sch.getRange(2, 1, last - 1, width).getValues() : [];
-    const keep = all.filter(r => norm_(r[0]) && norm_(r[0]) !== m.code);
     const mine = (Array.isArray(q.rows) ? q.rows : []).slice(0, 300).map(r => {
-      const row = [m.code];
-      for (let i = 0; i < HEAD.length; i++) row.push(clean_(r[i], 600));
+      const row = [];
+      for (let i = 0; i < HEAD.length; i++) row.push(clean_(r[i], 600).replace(/^'(?=[=+\-@])/, ''));
       return row;
-    }).filter(r => r[4]);
-    const out = keep.concat(mine);
-    if (last > 1) sch.getRange(2, 1, last - 1, width).clearContent();
-    if (out.length) sch.getRange(2, 1, out.length, width).setNumberFormat('@').setValues(out);
+    }).filter(r => r[3]);
+    writeVersion_(m, mine, clean_(q.since, 40), !!q.newVersion);
     return { ok: true, saved: mine.length };
   } finally {
     lock.releaseLock();
@@ -353,10 +363,7 @@ function addMember_(name, copyFrom) {
     const src = norm_(copyFrom);
     if (src) {
       const rows = planRows_(src);
-      if (rows.length) {
-        const sch = tab_(T_SCHEDE, H_SCHEDE);
-        sch.getRange(sch.getLastRow() + 1, 1, rows.length, H_SCHEDE.length).setNumberFormat('@').setValues(rows.map(r => [code].concat(r)));
-      }
+      if (rows.length) writeVersion_({ code: code, name: name, trainer: '' }, rows, oggi_(), true);
     }
     return { ok: true, code: code };
   } finally {
@@ -389,6 +396,7 @@ function saveProfile_(q) {
     if (p.active === true || p.active === false) isc.getRange(m.row, 6).setValue(p.active ? 'sì' : 'no');
     isc.getRange(m.row, 7).setValue(oggi_());
     const m2 = findMember_(m.code);
+    if (m2.trainer !== m.trainer) versions_(m.code).filter(v => v.state === 'attiva').forEach(v => tab_(T_PIANI, H_PIANI).getRange(v.row, 4).setValue(m2.trainer));
     return { ok: true, member: m2, status: status_(m2) };
   } finally {
     lock.releaseLock();
@@ -473,6 +481,109 @@ function dashboard_() {
     cashMonth: Math.round(cash * 100) / 100 };
 }
 
+/* ---------------- Schede: una riga per versione ---------------- */
+
+/* Righe della tabella che hanno quel codice nella colonna col (1 = A): usa la ricerca di Google, non legge tutto il foglio */
+function rowsFor_(sh, col, code, width) {
+  const last = sh.getLastRow();
+  if (last < 2 || !code) return [];
+  const found = sh.getRange(2, col, last - 1, 1).createTextFinder(code).matchEntireCell(true).findAll();
+  return found.map(r => ({ row: r.getRow(), v: sh.getRange(r.getRow(), 1, 1, width).getValues()[0] }));
+}
+
+/* Versioni della scheda di un iscritto, dalla più recente */
+function versions_(code) {
+  code = norm_(code);
+  const sh = tab_(T_PIANI, H_PIANI);
+  return rowsFor_(sh, 2, code, H_PIANI.length).map(x => {
+    const r = x.v;
+    return { row: x.row, id: String(r[0]), since: String(r[4]), until: String(r[5]), state: String(r[6]), days: +r[7] || 0, n: +r[8] || 0,
+      updated: r[9] instanceof Date ? Utilities.formatDate(r[9], TZ_(), 'yyyy-MM-dd') : String(r[9]), trainer: String(r[3]),
+      rows: () => { try { return JSON.parse(String(r[10] || '[]')); } catch (e) { return []; } } };
+  }).sort((a, b) => (b.state === 'attiva') - (a.state === 'attiva') || b.id.localeCompare(a.id));
+}
+const versionMeta_ = v => ({ id: v.id, since: v.since, until: v.until, state: v.state, days: v.days, n: v.n, updated: v.updated, trainer: v.trainer });
+
+function planRows_(code) {
+  const act = versions_(code).filter(v => v.state === 'attiva')[0];
+  return act ? act.rows() : legacyRows_(code);
+}
+function versionRows_(code, id) {
+  const v = versions_(code).filter(x => x.id === String(id))[0];
+  if (!v) throw new Error('Scheda non trovata');
+  return v.rows();
+}
+/* Prima versione: una riga per esercizio nella scheda Schede */
+function legacyRows_(code) {
+  code = norm_(code);
+  const sh = tab_(T_SCHEDE, H_SCHEDE);
+  return rowsFor_(sh, 1, code, H_SCHEDE.length)
+    .map(x => x.v.slice(1, HEAD.length + 1).map(c => String(c).replace(/^'/, '')))
+    .filter(r => String(r[3]).trim());
+}
+
+/* Salva la scheda: aggiorna la versione attiva, oppure archivia quella e ne crea una nuova (nuova = true) */
+function writeVersion_(m, rows, since, nuova) {
+  const sh = tab_(T_PIANI, H_PIANI);
+  const vers = versions_(m.code);
+  const act = vers.filter(v => v.state === 'attiva')[0];
+  const days = {};
+  rows.forEach(r => { days[String(r[0]).trim().toUpperCase() || 'A'] = 1; });
+  const data = JSON.stringify(rows);
+  if (data.length > 45000) throw new Error('Scheda troppo lunga: dividila in meno esercizi');
+  const meta = [m.name, m.trainer || '', since || (act ? act.since : oggi_()), '', 'attiva', String(Object.keys(days).length), String(rows.length), today_(), data];
+  if (act && !nuova) {
+    sh.getRange(act.row, 3, 1, meta.length).setNumberFormat('@').setValues([meta]);
+  } else {
+    if (act) sh.getRange(act.row, 6, 1, 2).setValues([[today_(), 'archiviata']]);
+    const id = today_().replace(/-/g, '') + '-' + ('00' + (vers.length + 1)).slice(-3);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, H_PIANI.length).setNumberFormat('@').setValues([[id, m.code].concat(meta)]);
+  }
+  // la scheda è passata al formato nuovo: via le righe vecchie (dal basso, così i numeri di riga restano validi)
+  const old = tab_(T_SCHEDE, H_SCHEDE);
+  rowsFor_(old, 1, m.code, 1).map(x => x.row).sort((a, b) => b - a).forEach(r => old.deleteRow(r));
+}
+
+/* ---------------- Allenamenti (registro dell'app) ---------------- */
+
+function saveLog_(code, sessions) {
+  const m = findMember_(code);
+  if (!m || !m.active) throw new Error('Codice non valido');
+  if (!Array.isArray(sessions) || !sessions.length) return { ok: true, saved: 0 };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = tab_(T_ALLEN, H_ALLEN);
+    const mine = {};
+    rowsFor_(sh, 2, m.code, 1).forEach(x => { mine[String(sh.getRange(x.row, 1).getValue())] = x.row; });
+    const add = [];
+    sessions.slice(0, 60).forEach(se => {
+      const id = m.code + '|' + clean_(se.id, 40);
+      const sets = Array.isArray(se.sets) ? se.sets.slice(0, 120) : [];
+      const data = JSON.stringify(sets.map(x => ({ k: String(x.k || '').slice(0, 20), ex: String(x.ex || '').slice(0, 80), mus: String(x.mus || '').slice(0, 60),
+        kg: x.kg == null ? '' : String(x.kg).slice(0, 8), reps: x.reps == null ? '' : String(x.reps).slice(0, 8),
+        v: x.v === 0 || x.v === 1 || x.v === 2 ? x.v : null, t: String(x.t || '').slice(0, 12) })));
+      const row = [id, m.code, m.name, isoDate_(se.date), clean_(se.letter, 4), clean_(se.title, 120), clean_(se.since, 40), String(Math.max(0, Math.round(+se.min || 0))), String(sets.length), data];
+      if (mine[id]) sh.getRange(mine[id], 1, 1, row.length).setNumberFormat('@').setValues([row]);
+      else add.push(row);
+    });
+    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, H_ALLEN.length).setNumberFormat('@').setValues(add);
+    return { ok: true, saved: sessions.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function logList_(code, days) {
+  const from = addDays_(today_(), -(days || 180));
+  return rowsFor_(tab_(T_ALLEN, H_ALLEN), 2, norm_(code), H_ALLEN.length).map(x => {
+    const r = x.v;
+    let sets = [];
+    try { sets = JSON.parse(String(r[9] || '[]')); } catch (e) {}
+    return { id: String(r[0]).split('|').slice(1).join('|'), date: isoDate_(r[3]), letter: String(r[4]), title: String(r[5]), since: String(r[6]), min: +r[7] || 0, sets: sets };
+  }).filter(x => x.date && x.date >= from).sort((a, b) => b.date.localeCompare(a.date));
+}
+
 /* ---------------- Utilità ---------------- */
 
 function tab_(name, head) {
@@ -543,13 +654,6 @@ function rowToMember_(r, row) {
   const m = { row: row, code: norm_(r[0]), name: g(1), since: g(2), msg: g(3), msgWhen: g(4), active: !/^no$/i.test(g(5).trim()), updated: g(6) };
   P_FIELDS.forEach((k, j) => { m[k] = P_DATES[k] ? isoDate_(r[7 + j]) : g(7 + j); });
   return m;
-}
-
-function planRows_(code) {
-  code = norm_(code);
-  return tab_(T_SCHEDE, H_SCHEDE).getDataRange().getDisplayValues().slice(1)
-    .filter(r => norm_(r[0]) === code && String(r[4]).trim())
-    .map(r => r.slice(1, HEAD.length + 1).map(c => String(c).replace(/^'/, '')));
 }
 
 function feedbackList_(code, days) {
