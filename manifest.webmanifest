@@ -1,0 +1,22 @@
+{
+  "name": "Fitness Center",
+  "short_name": "Fitness Center",
+  "description": "Entra in palestra, consulta la scheda e segui i tuoi progressi.",
+  "lang": "it",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Entra in palestra", "short_name": "Entra", "url": "./?app=1#entra", "icons": [{ "src": "assets/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Scheda di oggi", "short_name": "Scheda", "url": "./?app=1#scheda", "icons": [{ "src": "assets/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Profilo e abbonamento", "short_name": "Profilo", "url": "./?app=1#profilo", "icons": [{ "src": "assets/icon-96.png", "sizes": "96x96" }] }
+  ]
+}

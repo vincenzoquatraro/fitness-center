@@ -4,17 +4,31 @@
  * Dove va: nel Google Sheet, menu Estensioni › Apps Script. Sostituisci tutto il contenuto con questo file.
  * Come si usa: segui LEGGIMI.md (prepara il foglio, imposta la password, pubblica come applicazione web).
  *
- * Il foglio ha quattro schede:
- *   Iscritti  – un iscritto per riga, con il suo codice personale
+ * Il foglio ha sei schede:
+ *   Iscritti  – un iscritto per riga: codice, anagrafica, abbonamento, certificato medico
  *   Schede    – una riga per esercizio, colonna "Iscritto" = codice (stesse colonne dell'Excel della scheda)
  *   Feedback  – scritto dall'app: faccine e note per serie, giro e allenamento
+ *   Ingressi  – una riga per ogni entrata in palestra (app, reception o tornello)
+ *   Pagamenti – quote incassate
  *   Attrezzi  – elenco degli attrezzi per il menu a tendina
+ *
+ * Le date nuove sono scritte come testo AAAA-MM-GG (si ordinano bene e non cambiano con il formato del foglio).
+ * Se scrivi a mano una data come 31/12/2026 viene letta lo stesso.
  */
 
 const HEAD = ['Giorno', 'Titolo giorno', 'Circuito', 'Esercizio', 'Serie / giri', 'Ripetizioni', 'Recupero (s)', 'Kg', 'Attrezzo',
   'Timer tenuta (s)', 'Per lato', 'Tempo esecuzione', 'Dettaglio', 'Nota del trainer', 'Muscoli'];
-const T_ISCRITTI = 'Iscritti', T_SCHEDE = 'Schede', T_FEEDBACK = 'Feedback', T_ATTREZZI = 'Attrezzi';
-const H_ISCRITTI = ['Codice', 'Nome', 'Scheda dal', 'Messaggio del trainer', 'Data messaggio', 'Attivo', 'Aggiornata il'];
+const T_ISCRITTI = 'Iscritti', T_SCHEDE = 'Schede', T_FEEDBACK = 'Feedback', T_ATTREZZI = 'Attrezzi', T_INGRESSI = 'Ingressi', T_PAGAMENTI = 'Pagamenti';
+/* Le prime 7 colonne sono quelle della prima versione: le nuove si aggiungono a destra, così i fogli già in uso restano validi */
+const H_ISCRITTI = ['Codice', 'Nome', 'Scheda dal', 'Messaggio del trainer', 'Data messaggio', 'Attivo', 'Aggiornata il',
+  'Telefono', 'Email', 'Data di nascita', 'Abbonamento', 'Inizio abbonamento', 'Fine abbonamento', 'Certificato', 'Scadenza certificato', 'Note'];
+const P_FIELDS = ['phone', 'email', 'birth', 'plan', 'planFrom', 'planTo', 'cert', 'certTo', 'notes']; // colonne 8-16
+const P_DATES = { birth: 1, planFrom: 1, planTo: 1, certTo: 1 };
+const H_INGRESSI = ['Data', 'Iscritto', 'Nome', 'Entrata', 'Uscita', 'Origine'];
+const H_PAGAMENTI = ['Data', 'Iscritto', 'Nome', 'Importo', 'Causale', 'Metodo', 'Note', 'Registrato'];
+const ABBONAMENTI = ['Mensile', 'Trimestrale', 'Semestrale', 'Annuale', 'Ingresso singolo', '10 ingressi', 'Prova'];
+const DENTRO_MAX_MIN = 240; // senza uscita registrata, dopo 4 ore l'iscritto non risulta più in palestra
+const AVVISO_GIORNI = 14;   // scadenze mostrate in anticipo
 const H_SCHEDE = ['Iscritto'].concat(HEAD);
 const H_FEEDBACK = ['Ricevuto', 'Iscritto', 'Nome', 'Data', 'Giorno', 'Esercizio', 'Serie / giro', 'Voto', 'Nota', 'ID'];
 const VOTI = ['Male', 'Così così', 'Bene'];
@@ -44,6 +58,10 @@ function prepara() {
   const isc = tab_(T_ISCRITTI, H_ISCRITTI);
   const sch = tab_(T_SCHEDE, H_SCHEDE);
   tab_(T_FEEDBACK, H_FEEDBACK);
+  const ing = tab_(T_INGRESSI, H_INGRESSI);
+  const pag = tab_(T_PAGAMENTI, H_PAGAMENTI);
+  ing.getRange(1, 1, ing.getMaxRows(), H_INGRESSI.length).setNumberFormat('@');
+  pag.getRange(1, 1, pag.getMaxRows(), H_PAGAMENTI.length).setNumberFormat('@');
   const att = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']);
   if (att.getLastRow() < 2) att.getRange(2, 1, ATTREZZI.length, 2).setValues(ATTREZZI);
   // Testo semplice: così "6/8" non diventa una data e "2+1" non diventa un numero
@@ -96,6 +114,8 @@ function route_(q) {
   // Iscritto: basta il codice
   if (q.a === 'plan') return plan_(q.code);
   if (q.a === 'feedback') return saveFeedback_(q.code, q.items);
+  if (q.a === 'checkin') return checkin_(q.code, 'app', false);
+  if (q.a === 'checkout') return checkout_(q.code);
   // Trainer: serve la password
   checkPw_(q.pw);
   switch (q.a) {
@@ -105,6 +125,13 @@ function route_(q) {
     case 'save': return saveMember_(q);
     case 'add': return addMember_(q.name, q.copyFrom);
     case 'feedbackAll': return { ok: true, feedback: feedbackList_(null, q.days || 14) };
+    case 'profile': return saveProfile_(q);
+    case 'dashboard': return dashboard_();
+    case 'ingressi': return { ok: true, list: ingressi_(null, q.days || 7) };
+    case 'checkinDesk': return checkin_(q.code, 'reception', !!q.force);
+    case 'checkoutDesk': return checkout_(q.code);
+    case 'pay': return pay_(q);
+    case 'payments': return { ok: true, list: payments_(q.code, q.days || 400) };
   }
   throw new Error('Azione sconosciuta');
 }
@@ -114,7 +141,95 @@ function route_(q) {
 function plan_(code) {
   const m = findMember_(code);
   if (!m || !m.active) throw new Error('Codice non valido: chiedi al trainer');
-  return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, rows: planRows_(m.code) };
+  const visits = ingressi_(m.code, 120);
+  return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, rows: planRows_(m.code),
+    status: status_(m), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_() };
+}
+
+/* ---------------- Ingressi ---------------- */
+
+/* Entrata: dall'app (swipe), dalla reception o, domani, dal tornello. Controlla iscrizione, abbonamento e certificato. */
+function checkin_(code, origin, force) {
+  const m = findMember_(code);
+  if (!m) throw new Error('Codice non valido: chiedi in reception');
+  const st = status_(m);
+  if (!force) {
+    if (!m.active) return { ok: false, refused: 'sospeso', error: 'Iscrizione sospesa: passa in reception' };
+    if (st.plan.state === 'expired') return { ok: false, refused: 'abbonamento', error: 'Abbonamento scaduto il ' + itDate_(st.plan.to) + ': rinnovalo in reception', status: st };
+    if (st.cert.state === 'expired') return { ok: false, refused: 'certificato', error: 'Certificato medico scaduto il ' + itDate_(st.cert.to) + ': portane uno nuovo in reception', status: st };
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const open = insideOf_(ingressi_(m.code, 1));
+    if (open) return { ok: true, already: true, date: open.date, in: open.in, status: st, warn: warn_(st) };
+    const sh = tab_(T_INGRESSI, H_INGRESSI);
+    const t = now_();
+    sh.getRange(sh.getLastRow() + 1, 1, 1, H_INGRESSI.length).setNumberFormat('@').setValues([[t.date, m.code, m.name, t.time, '', origin]]);
+    return { ok: true, date: t.date, in: t.time, status: st, warn: warn_(st) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function checkout_(code) {
+  const m = findMember_(code);
+  if (!m) throw new Error('Codice non valido');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const open = insideOf_(ingressi_(m.code, 1));
+    if (!open) return { ok: true, none: true };
+    const t = now_();
+    tab_(T_INGRESSI, H_INGRESSI).getRange(open.row, 5).setNumberFormat('@').setValue(t.time);
+    return { ok: true, date: open.date, in: open.in, out: t.time, minutes: Math.max(0, mins_(t.time) - mins_(open.in)) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* Ingressi degli ultimi giorni (code vuoto = tutti), dal più recente */
+function ingressi_(code, days) {
+  const sh = tab_(T_INGRESSI, H_INGRESSI);
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const from = addDays_(today_(), -(days || 7) + 1);
+  const c = norm_(code);
+  const out = [];
+  sh.getRange(2, 1, last - 1, H_INGRESSI.length).getDisplayValues().forEach((r, i) => {
+    const d = isoDate_(r[0]);
+    if (!d || d < from || (c && norm_(r[1]) !== c)) return;
+    out.push({ row: i + 2, date: d, code: norm_(r[1]), name: String(r[2]), in: hhmm_(r[3]), out: hhmm_(r[4]), origin: String(r[5]) });
+  });
+  return out.sort((a, b) => (b.date + b.in).localeCompare(a.date + a.in));
+}
+
+/* L'ingresso aperto (oggi, senza uscita, da meno di 4 ore), se c'è */
+function insideOf_(list) {
+  const t = now_();
+  return list.find(v => v.date === t.date && !v.out && mins_(t.time) - mins_(v.in) < DENTRO_MAX_MIN && mins_(t.time) >= mins_(v.in)) || null;
+}
+
+/* ---------------- Abbonamento e certificato ---------------- */
+
+function status_(m) {
+  const td = today_();
+  const one = (to, from) => {
+    if (!to) return { state: 'none', to: '', from: from || '', days: null };
+    const days = diffDays_(td, to);
+    return { state: days < 0 ? 'expired' : days <= AVVISO_GIORNI ? 'expiring' : 'ok', to: to, from: from || '', days: days };
+  };
+  const plan = one(m.planTo, m.planFrom); plan.type = m.plan;
+  const cert = one(m.certTo); cert.type = m.cert;
+  return { active: m.active, plan: plan, cert: cert };
+}
+
+function warn_(st) {
+  const w = [];
+  if (st.plan.state === 'expiring') w.push('Abbonamento in scadenza ' + (st.plan.days ? 'tra ' + st.plan.days + (st.plan.days === 1 ? ' giorno' : ' giorni') : 'oggi'));
+  if (st.cert.state === 'expiring') w.push('Certificato medico in scadenza ' + (st.cert.days ? 'tra ' + st.cert.days + (st.cert.days === 1 ? ' giorno' : ' giorni') : 'oggi'));
+  if (st.cert.state === 'none') w.push('Manca il certificato medico: portalo in reception');
+  return w;
 }
 
 function saveFeedback_(code, items) {
@@ -167,18 +282,28 @@ function members_() {
   const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1);
   const counts = {};
   tab_(T_SCHEDE, H_SCHEDE).getDataRange().getDisplayValues().slice(1).forEach(r => { const c = norm_(r[0]); if (c) counts[c] = (counts[c] || 0) + 1; });
-  const members = v.filter(r => norm_(r[0])).map(r => {
+  const visits = {};
+  const ing = ingressi_(null, 30);
+  const inside = {};
+  ing.forEach(e => { const o = visits[e.code] || (visits[e.code] = { last: '', n30: 0, days: {} }); if (!o.days[e.date]) { o.days[e.date] = 1; o.n30++; } if (!o.last || e.date > o.last) o.last = e.date; });
+  Object.keys(visits).forEach(k => { delete visits[k].days; });
+  ing.forEach(e => { if (!inside[e.code] && insideOf_([e])) inside[e.code] = e.in; });
+  const members = v.filter(r => norm_(r[0])).map((r, i) => {
     const c = norm_(r[0]);
-    return { code: c, name: r[1], since: r[2], active: !/^no$/i.test(String(r[5]).trim()), updated: r[6], exercises: counts[c] || 0, fb: by[c] || null };
+    const m = rowToMember_(r, i + 2);
+    return { code: c, name: r[1], since: r[2], active: m.active, updated: r[6], exercises: counts[c] || 0, fb: by[c] || null,
+      phone: m.phone, plan: m.plan, status: status_(m), visits: visits[c] || { last: '', n30: 0 }, inside: inside[c] || '' };
   });
   const equip = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']).getDataRange().getDisplayValues().slice(1).map(r => r[0]).filter(String);
-  return { ok: true, members: members, equip: equip };
+  return { ok: true, members: members, equip: equip, plans: ABBONAMENTI, today: today_() };
 }
 
 function member_(code, days) {
   const m = findMember_(code);
   if (!m) throw new Error('Iscritto non trovato');
-  return { ok: true, member: m, rows: planRows_(m.code), feedback: feedbackList_(m.code, days || 60) };
+  const visits = ingressi_(m.code, 180);
+  return { ok: true, member: m, status: status_(m), rows: planRows_(m.code), feedback: feedbackList_(m.code, days || 60),
+    visits: visits, inside: insideOf_(visits), payments: payments_(m.code, 730), today: today_() };
 }
 
 function saveMember_(q) {
@@ -223,7 +348,8 @@ function addMember_(name, copyFrom) {
     const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     do { code = ''; for (let i = 0; i < 6; i++) code += abc[Math.floor(Math.random() * abc.length)]; } while (used[code]);
-    isc.appendRow([code, name, oggi_(), '', '', 'sì', oggi_()]);
+    const row = [code, name, oggi_(), '', '', 'sì', oggi_()].concat(P_FIELDS.map(() => ''));
+    isc.getRange(isc.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
     const src = norm_(copyFrom);
     if (src) {
       const rows = planRows_(src);
@@ -238,6 +364,115 @@ function addMember_(name, copyFrom) {
   }
 }
 
+/* Anagrafica, abbonamento e certificato (colonne 8-16 di Iscritti); il nome e lo stato attivo stanno nelle colonne 2 e 6 */
+function saveProfile_(q) {
+  const m = findMember_(q.code);
+  if (!m) throw new Error('Iscritto non trovato');
+  const p = q.profile || {};
+  const vals = P_FIELDS.map(k => {
+    if (!Object.prototype.hasOwnProperty.call(p, k)) return P_DATES[k] ? m[k] : clean_(m[k], 1000); // campo non inviato: resta com'è
+    if (P_DATES[k]) {
+      const raw = String(p[k] == null ? '' : p[k]).trim();
+      const d = isoDate_(raw);
+      if (raw && !d) throw new Error('Data non valida: ' + raw + ' (usa GG/MM/AAAA)');
+      return d;
+    }
+    return clean_(p[k], k === 'notes' ? 1000 : 120);
+  });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const isc = tab_(T_ISCRITTI, H_ISCRITTI);
+    isc.getRange(m.row, 8, 1, vals.length).setNumberFormat('@').setValues([vals]);
+    const name = clean_(p.name, 80);
+    if (name) isc.getRange(m.row, 2).setValue(name);
+    if (p.active === true || p.active === false) isc.getRange(m.row, 6).setValue(p.active ? 'sì' : 'no');
+    isc.getRange(m.row, 7).setValue(oggi_());
+    const m2 = findMember_(m.code);
+    return { ok: true, member: m2, status: status_(m2) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* Pagamento: lo registra e, se richiesto, rinnova l'abbonamento */
+function pay_(q) {
+  const m = findMember_(q.code);
+  if (!m) throw new Error('Iscritto non trovato');
+  const amount = String(q.amount == null ? '' : q.amount).replace(',', '.').trim();
+  if (!amount || isNaN(+amount)) throw new Error('Scrivi l\'importo');
+  const date = isoDate_(q.date) || today_();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = tab_(T_PAGAMENTI, H_PAGAMENTI);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, H_PAGAMENTI.length).setNumberFormat('@')
+      .setValues([[date, m.code, m.name, (+amount).toFixed(2).replace('.', ','), clean_(q.what, 80), clean_(q.method, 40), clean_(q.note, 300), new Date().toISOString()]]);
+    const r = q.renew;
+    if (r && isoDate_(r.to)) {
+      const isc = tab_(T_ISCRITTI, H_ISCRITTI);
+      isc.getRange(m.row, 11, 1, 3).setNumberFormat('@').setValues([[clean_(r.plan, 80) || m.plan, isoDate_(r.from) || date, isoDate_(r.to)]]);
+    }
+    const m2 = findMember_(m.code);
+    return { ok: true, status: status_(m2), payments: payments_(m.code, 730) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function payments_(code, days) {
+  const sh = tab_(T_PAGAMENTI, H_PAGAMENTI);
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const from = addDays_(today_(), -(days || 365));
+  const c = norm_(code);
+  return sh.getRange(2, 1, last - 1, H_PAGAMENTI.length).getDisplayValues()
+    .map(r => ({ date: isoDate_(r[0]), code: norm_(r[1]), name: String(r[2]), amount: +String(r[3]).replace(/[^\d,.-]/g, '').replace(',', '.') || 0, what: String(r[4]).replace(/^'/, ''), method: String(r[5]), note: String(r[6]).replace(/^'/, '') }))
+    .filter(p => p.date && p.date >= from && (!c || p.code === c))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/* Cruscotto della reception */
+function dashboard_() {
+  const td = today_();
+  const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1);
+  const all = v.map((r, i) => rowToMember_(r, i + 2)).filter(m => m.code);
+  const names = {};
+  all.forEach(m => { names[m.code] = m.name; });
+  const ing = ingressi_(null, 28);
+  const inside = [];
+  const seen = {};
+  ing.forEach(e => { if (!seen[e.code] && insideOf_([e])) { seen[e.code] = 1; inside.push({ code: e.code, name: names[e.code] || e.name, in: e.in, origin: e.origin }); } });
+  const today = ing.filter(e => e.date === td).map(e => ({ code: e.code, name: names[e.code] || e.name, in: e.in, out: e.out, origin: e.origin }));
+  // presenze per giorno (iscritti diversi), ultimi 28 giorni
+  const perDay = {};
+  ing.forEach(e => { (perDay[e.date] = perDay[e.date] || {})[e.code] = 1; });
+  const days = [];
+  for (let i = 27; i >= 0; i--) { const d = addDays_(td, -i); days.push({ date: d, n: Object.keys(perDay[d] || {}).length }); }
+  // per fascia oraria (ingressi degli ultimi 28 giorni)
+  const hours = {};
+  ing.forEach(e => { const h = +String(e.in).slice(0, 2); if (!isNaN(h)) hours[h] = (hours[h] || 0) + 1; });
+  // scadenze
+  const due = [];
+  all.filter(m => m.active).forEach(m => {
+    const st = status_(m);
+    if (st.plan.state === 'expired' || st.plan.state === 'expiring') due.push({ code: m.code, name: m.name, what: 'Abbonamento', to: st.plan.to, days: st.plan.days, type: m.plan });
+    if (st.cert.state === 'expired' || st.cert.state === 'expiring') due.push({ code: m.code, name: m.name, what: 'Certificato', to: st.cert.to, days: st.cert.days, type: m.cert });
+    if (st.cert.state === 'none') due.push({ code: m.code, name: m.name, what: 'Certificato', to: '', days: null, type: 'mancante' });
+  });
+  due.sort((a, b) => (a.days == null ? -9999 : a.days) - (b.days == null ? -9999 : b.days));
+  // iscritti attivi che non vengono da più di 14 giorni
+  const lastSeen = {};
+  ingressi_(null, 120).forEach(e => { if (!lastSeen[e.code] || e.date > lastSeen[e.code]) lastSeen[e.code] = e.date; });
+  const away = all.filter(m => m.active).map(m => ({ code: m.code, name: m.name, last: lastSeen[m.code] || '', days: lastSeen[m.code] ? diffDays_(lastSeen[m.code], td) : null }))
+    .filter(x => x.days === null || x.days > 14).sort((a, b) => (b.days == null ? 999 : b.days) - (a.days == null ? 999 : a.days)).slice(0, 30);
+  const month = td.slice(0, 7);
+  const cash = payments_(null, 62).filter(p => p.date.slice(0, 7) === month).reduce((s, p) => s + p.amount, 0);
+  return { ok: true, today: td, now: now_().time, inside: inside, entries: today, days: days, hours: hours, due: due, away: away,
+    counts: { members: all.length, active: all.filter(m => m.active).length, planOk: all.filter(m => m.active && status_(m).plan.state !== 'expired' && m.planTo).length },
+    cashMonth: Math.round(cash * 100) / 100 };
+}
+
 /* ---------------- Utilità ---------------- */
 
 function tab_(name, head) {
@@ -247,6 +482,11 @@ function tab_(name, head) {
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
     sh.setFrozenRows(1);
+  } else {
+    // foglio della versione precedente: aggiunge a destra le colonne nuove
+    const cur = sh.getRange(1, 1, 1, head.length).getDisplayValues()[0];
+    const miss = head.findIndex((h, i) => !String(cur[i] || '').trim());
+    if (miss >= 0) sh.getRange(1, miss + 1, 1, head.length - miss).setValues([head.slice(miss)]).setFontWeight('bold');
   }
   return sh;
 }
@@ -262,6 +502,30 @@ function clean_(v, max) {
 
 function oggi_() { const d = new Date(); return d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
 
+const TZ_ = () => Session.getScriptTimeZone() || 'Europe/Rome';
+function now_() { const d = new Date(); return { date: Utilities.formatDate(d, TZ_(), 'yyyy-MM-dd'), time: Utilities.formatDate(d, TZ_(), 'HH:mm') }; }
+function today_() { return now_().date; }
+/* Accetta 2026-12-31, 31/12/2026, 31-12-26, 31.12.2026 o una data del foglio; restituisce AAAA-MM-GG oppure '' */
+function isoDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, TZ_(), 'yyyy-MM-dd');
+  const s = String(v == null ? '' : v).trim().replace(/^'/, '');
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return okDate_(+m[1], +m[2], +m[3]);
+  m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+  if (m) return okDate_(m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]);
+  return '';
+}
+function okDate_(y, mo, d) {
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return '';
+  return y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + d).slice(-2);
+}
+function addDays_(iso, n) { const p = iso.split('-'); const t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return t.toISOString().slice(0, 10); }
+function diffDays_(a, b) { const f = s => { const p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }; return Math.round((f(b) - f(a)) / 864e5); }
+function itDate_(iso) { const p = String(iso).split('-'); return p.length === 3 ? +p[2] + ' ' + MESI[+p[1] - 1] + ' ' + p[0] : iso; }
+function hhmm_(v) { const m = String(v || '').match(/(\d{1,2})[:.](\d{2})/); return m ? ('0' + m[1]).slice(-2) + ':' + m[2] : ''; }
+function mins_(t) { const m = String(t || '').match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 0; }
+
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function findMember_(code) {
@@ -269,11 +533,16 @@ function findMember_(code) {
   if (!code) return null;
   const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues();
   for (let i = 1; i < v.length; i++) {
-    if (norm_(v[i][0]) === code) {
-      return { row: i + 1, code: code, name: v[i][1], since: v[i][2], msg: String(v[i][3]).replace(/^'/, ''), msgWhen: v[i][4], active: !/^no$/i.test(String(v[i][5]).trim()), updated: v[i][6] };
-    }
+    if (norm_(v[i][0]) === code) return rowToMember_(v[i], i + 1);
   }
   return null;
+}
+
+function rowToMember_(r, row) {
+  const g = i => String(r[i] == null ? '' : r[i]).replace(/^'/, '');
+  const m = { row: row, code: norm_(r[0]), name: g(1), since: g(2), msg: g(3), msgWhen: g(4), active: !/^no$/i.test(g(5).trim()), updated: g(6) };
+  P_FIELDS.forEach((k, j) => { m[k] = P_DATES[k] ? isoDate_(r[7 + j]) : g(7 + j); });
+  return m;
 }
 
 function planRows_(code) {

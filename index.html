@@ -7,6 +7,12 @@
 <title>Fitness Center – App editabile</title>
 <meta name="claude:search" content="Prototipo interattivo e personalizzabile di app mobile per gli iscritti di una palestra, in nero e rosso. Ha una modalità modifica per riscrivere i testi e nascondere le sezioni, e un pannello per cambiare nome, logo, colore, menu e la scheda di allenamento con esercizi, serie, ripetizioni e recuperi. Include allenamento guidato, mappa degli attrezzi, timer Tabata, diario e progressi.">
 <link rel="icon" href="assets/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness Center">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,6 +77,51 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid #2A2A2E;ba
 @media (prefers-reduced-motion:reduce){.fade-in{animation:none}}
 .caption{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#55555C;pointer-events:none}
 @media (max-width:520px){.caption{display:none}}
+
+/* --- Porta d'ingresso (prima schermata) --- */
+.porta{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 22px 30px;gap:18px;overflow:hidden}
+.porta-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.porta-open{min-height:44px;padding:0 6px 0 16px;border-radius:22px;background:var(--card);border:1px solid var(--line2);color:var(--text);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.porta-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
+.porta-hi{margin:0;font-family:var(--cond);font-style:italic;font-weight:900;font-size:58px;line-height:.9;text-transform:uppercase}
+.porta-day{font-size:15px;color:var(--soft);line-height:1.45}
+.porta-day b{color:var(--text)}
+.pst{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 11px 6px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.pst[data-s="ok"] i{color:#4ADE95}.pst[data-s="expiring"] i{color:var(--amber)}.pst[data-s="expired"] i,.pst[data-s="none"] i{color:#FF8A8F}
+.pst i{display:inline-flex;font-style:normal}
+.swipe{position:relative;z-index:2;height:76px;border-radius:38px;background:var(--card);border:1px solid var(--line2);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.swipe-fill{position:absolute;left:0;top:0;bottom:0;width:76px;background:var(--redA28);border-radius:38px}
+.swipe-lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:60px;font-family:var(--cond);font-style:italic;font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);pointer-events:none;background:linear-gradient(90deg,var(--soft) 0%,var(--soft) 40%,#fff 50%,var(--soft) 60%,var(--soft) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.swipe-knob{position:absolute;left:6px;top:6px;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:grab;touch-action:none}
+.swipe.back .swipe-knob,.swipe.back .swipe-fill{transition:transform .28s cubic-bezier(.3,1.4,.5,1),width .28s ease}
+.swipe.busy .swipe-lbl{animation:none;-webkit-text-fill-color:var(--soft)}
+.swipe.no{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.porta-err{margin:0;font-size:14px;line-height:1.45;color:#FF8A8F;text-align:center;position:relative;z-index:2}
+.gate{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;pointer-events:none}
+.gate-bg{position:absolute;inset:0;background:var(--red);clip-path:circle(0 at var(--gx,50%) var(--gy,90%));animation:gateOpen .55s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes gateOpen{to{clip-path:circle(150% at var(--gx,50%) var(--gy,90%))}}
+.gate-ic{position:relative;width:104px;height:104px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);animation:pop .4s .38s cubic-bezier(.3,1.6,.5,1) forwards}
+.gate-ic svg{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .35s .6s ease-out forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gate-t{position:relative;font-family:var(--cond);font-style:italic;font-weight:900;font-size:44px;line-height:.95;text-transform:uppercase;opacity:0;animation:up .35s .55s ease-out forwards}
+.gate-s{position:relative;font-size:15px;font-weight:600;opacity:0;animation:up .35s .7s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.swipe-lbl,.gate-bg,.gate-ic,.gate-ic svg,.gate-t,.gate-s{animation-duration:.01s!important;animation-delay:0s!important}}
+.inbar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:rgba(74,222,149,.10);border:1px solid rgba(74,222,149,.28);font-size:14px}
+.inbar .dot{background:#4ADE95;box-shadow:0 0 0 4px rgba(74,222,149,.2)}
+.inbar b{font-variant-numeric:tabular-nums}
+.outbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 6px 0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--muted);text-decoration:none}
+/* --- Profilo --- */
+.avatar{width:60px;height:60px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-style:italic;font-weight:900;font-size:26px;flex:none}
+.pbar{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}
+.pbar > span{display:block;height:100%;border-radius:4px;background:var(--red)}
+.prow2{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-bottom:1px solid var(--line);font-size:15px;color:var(--text);text-decoration:none;width:100%;text-align:left}
+.prow2:last-child{border-bottom:0}
+.prow2 .l{display:flex;align-items:center;gap:12px}
+.prow2 .l > span:first-child{color:var(--redt);display:flex}
 
 /* --- Modalità modifica --- */
 .fab{position:absolute;right:14px;bottom:98px;width:48px;height:48px;border-radius:50%;background:rgba(30,30,33,.94);border:1px solid var(--line3);color:var(--text);z-index:8;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
@@ -242,7 +293,16 @@ const ICON = {
   sad:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 16.5c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/>',
   meh:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 15h7"/>',
   happy:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2.3 3.5 2.3s2.5-.8 3.5-2.3"/>',
-  sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
+  sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
+  door:'<path d="M5 21V4a1 1 0 0 1 1-1h9l4 2v16M3 21h18M14 12h.01"/>',
+  logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M9 12h12M17 8l4 4-4 4"/>',
+  install:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  widget:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const ic = (n, s = 20, w = 2.2) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -358,9 +418,9 @@ const BLOCKS = {
   'prog.chart':['Progressi','Grafico del carico'],
   'prog.records':['Progressi','Record personali'],
   'prog.weight':['Progressi','Peso corporeo'],
-  'nav.mappa':['Menu in basso','Mappa'],
-  'nav.diario':['Menu in basso','Diario'],
-  'nav.timer':['Menu in basso','Timer']
+  'nav.progressi':['Menu in basso','Progressi'],
+  'nav.profilo':['Menu in basso','Profilo'],
+  'porta.status':['Prima schermata','Abbonamento e certificato']
 };
 
 /* ---------- Configurazione salvata ---------- */
@@ -421,7 +481,8 @@ const S = {
   month: 'dic', prog: 0,
   w: { active:false, day:TD(), step:0, elapsed:0, data:{}, timer:null, notes:{}, noteOpen:false },
   tab: { work:20, rest:10, rounds:8, phase:'idle', left:20, round:1, running:false },
-  edit: false, panel: false, pDay: TD(), pMode: null, confirmReset: false
+  edit: false, panel: false, pDay: TD(), pMode: null, confirmReset: false,
+  entering: false, portaErr: '', widgetHelp: false
 };
 
 /* ---------- Testi modificabili e blocchi rimovibili ---------- */
@@ -442,7 +503,7 @@ function route() {
   const [name, ...args] = h.split(/[\/-]/);
   return { name, args };
 }
-const NAV = [['oggi','Oggi','home'], ['scheda','Scheda','list'], ['mappa','Mappa','map'], ['diario','Diario','cal'], ['timer','Timer','timer']];
+const NAV = [['oggi','Oggi','home'], ['scheda','Scheda','list'], ['progressi','Progressi','chart'], ['profilo','Profilo','user']];
 function navHtml(active) {
   const tabs = NAV.filter(([id]) => !hid('nav.' + id));
   return `<nav class="nav" aria-label="Navigazione principale" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(([id, l, i]) =>
@@ -494,6 +555,9 @@ function vOggi() {
     </header>
 
     ${linkCard(false)}
+    ${(() => { const ins = insideNow(); return ins
+      ? `<div class="inbar" role="status"><span class="dot" aria-hidden="true"></span><span style="flex:1">In palestra da <b data-live="inmin">${durTxt(ins.mins)}</b> <span style="color:var(--muted)">· dalle ${esc(ins.in)}</span></span><button type="button" class="btn-ghost" data-a="leave" style="height:36px;flex:none;border-color:rgba(74,222,149,.35)">Esci</button></div>`
+      : `<a href="#porta" class="outbar"><span class="row" style="gap:10px"><span style="color:var(--redt);display:flex">${ic('door',18,2)}</span>Non sei ancora entrato</span><span class="row" style="gap:2px;color:var(--text);font-weight:600">Entra${ic('chev',18,2.4)}</span></a>`; })()}
     ${blk('oggi.hero', `<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;margin-top:8px;border-radius:18px" aria-label="Allenamento di oggi">
       <div class="row" style="gap:10px"><span class="tag">Giorno ${d.letter}</span></div>
       <h2 style="margin:0;font-family:var(--cond);font-style:italic;font-weight:900;font-size:46px;line-height:.92;text-transform:uppercase">${titleLines}</h2>
@@ -1343,10 +1407,10 @@ function sheetOf(plan) {
 /* L'indirizzo arriva da config.js (window.FC_API). Senza indirizzo l'app resta locale come prima. */
 const API = String(window.FC_API || '').trim();
 const SYNC_KEY = 'fc-sync-v1';
-const SY = { code:'', hash:'', at:0, err:'', sent:{} };
+const SY = { code:'', hash:'', at:0, err:'', sent:{}, status:null, visits:[], inside:null, today:'' };
 try { Object.assign(SY, JSON.parse(localStorage.getItem(SYNC_KEY)) || {}); } catch (e) {}
 const sySave = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) {} };
-(() => { const m = String(location.search || "").match(/[?&]c=([A-Za-z0-9]{4,12})/); if (m && m[1].toUpperCase() !== SY.code) { SY.code = m[1].toUpperCase(); SY.hash = ''; sySave(); } })();
+(() => { const m = String(location.search || "").match(/[?&]c=([A-Za-z0-9]{4,12})/); if (m && m[1].toUpperCase() !== SY.code) { SY.code = m[1].toUpperCase(); SY.hash = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); } })();
 async function api(body) {
   const r = await fetch(API, { method:'POST', body: JSON.stringify(body), redirect:'follow' });
   const j = await r.json();
@@ -1360,6 +1424,12 @@ async function syncPlan(manual) {
   S.sync = 'busy'; if (manual) softRender();
   try {
     const j = await api({ a:'plan', code: SY.code });
+    /* abbonamento, certificato e ingressi: cambiano ogni giorno, si salvano sempre */
+    SY.status = j.status || null; SY.visits = (j.visits || []).slice(0, 150); SY.today = j.today || '';
+    SY.inside = j.inside ? { date: j.inside.date, in: j.inside.in } : null;
+    SY.linked = true;
+    if (j.name) SY.name = String(j.name).trim();
+    if (j.name && !CFG.fullName) { CFG.fullName = String(j.name).trim(); save(); }
     if (!j.rows || !j.rows.length) throw new Error('Il trainer non ha ancora caricato la tua scheda');
     const tsv = [SHEET_HEAD].concat(j.rows).map(l => l.map(tsvCell).join('\t')).join('\n');
     const h = hashStr(tsv + '|' + (j.name || '') + '|' + (j.since || '') + '|' + (j.msg || ''));
@@ -1370,7 +1440,7 @@ async function syncPlan(manual) {
       PLAN.forEach((p, i) => p.blocks.forEach(b => (b.circuit ? b.items : [b]).forEach(x => { if (x.myNote) notes[i + '|' + x.name] = x.myNote; })));
       plan.forEach((p, i) => p.blocks.forEach(b => (b.circuit ? b.items : [b]).forEach(x => { if (notes[i + '|' + x.name]) x.myNote = notes[i + '|' + x.name]; })));
       CFG.plan = plan; PLAN = CFG.plan;
-      if (j.name) CFG.name = String(j.name).trim().split(/\s+/)[0];
+      if (j.name) { CFG.name = String(j.name).trim().split(/\s+/)[0]; CFG.fullName = String(j.name).trim(); }
       if (j.since) CFG.since = j.since;
       if (j.msg) { CFG.text['oggi.trainerMsg'] = j.msg; if (j.msgWhen) CFG.text['oggi.trainerWhen'] = j.msgWhen; }
       CFG.today = Math.min(CFG.today | 0, PLAN.length - 1);
@@ -1422,6 +1492,25 @@ function vWelcome() {
     </div>
   </div>`;
 }
+function vNoPlan() {
+  const ins = insideNow();
+  return `<div class="scroll">
+    <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="eyebrow" style="color:var(--muted)">${esc(new Date().toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' }))}</span>
+        <h1 class="h1">Ciao, ${esc(String(SY.name || CFG.name).split(/\s+/)[0])}</h1></div>
+      <img src="${esc(logoSrc())}" alt="" width="56" height="56" style="flex:none;border-radius:50%">
+    </header>
+    ${ins ? `<div class="inbar" role="status"><span class="dot" aria-hidden="true"></span><span style="flex:1">In palestra da <b data-live="inmin">${durTxt(ins.mins)}</b></span><button type="button" class="btn-ghost" data-a="leave" style="height:36px;flex:none">Esci</button></div>`
+      : `<a href="#porta" class="outbar"><span class="row" style="gap:10px"><span style="color:var(--redt);display:flex">${ic('door',18,2)}</span>Non sei ancora entrato</span><span class="row" style="gap:2px;color:var(--text);font-weight:600">Entra${ic('chev',18,2.4)}</span></a>`}
+    <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px;border-radius:18px">
+      <span class="eyebrow red">La tua scheda</span>
+      <h2 class="h2" style="font-size:26px">Non è ancora pronta</h2>
+      <p class="sub" style="font-size:14px;line-height:1.5">Il trainer la sta preparando: appena la carica comparirà qui da sola. Intanto puoi entrare in palestra e vedere abbonamento e presenze nel Profilo.</p>
+      <button type="button" class="btn-ghost" data-a="syncLink" style="align-self:flex-start">Controlla di nuovo</button>
+      <input type="hidden" data-code="1" value="${esc(SY.code)}">
+    </section>
+  </div>`;
+}
 function linkCard(inPanel) {
   if (!API) return inPanel ? `<p>Non attivo: scrivi l'indirizzo della web app di Google in <b>config.js</b>.</p>` : '';
   if (SY.code && !inPanel) return '';
@@ -1436,8 +1525,233 @@ function linkCard(inPanel) {
   ${inPanel ? '' : '</section>'}`;
 }
 
-/* ---------- Render ---------- */
 const app = document.getElementById('app');
+/* ---------- Ingresso in palestra, abbonamento, certificato ---------- */
+/* Senza collegamento al foglio (prototipo) mostra dati di esempio */
+const isoAdd = (iso, n) => { const p = iso.split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const isoDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const hhmmNow = () => { const n = new Date(); return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); };
+const MESI3 = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const fdIt = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MESI3[+m[2] - 1] + ' ' + m[1] : ''; };
+let DEMO = null;
+function demoData() {
+  if (DEMO) return DEMO;
+  const td = todayIso(), st = (from, to, type) => { const days = isoDiff(td, to); return { type, from, to, days, state: days < 0 ? 'expired' : days <= 14 ? 'expiring' : 'ok' }; };
+  const visits = [];
+  for (let i = 1; i < 70; i++) if ([1, 3, 5].includes(new Date(isoAdd(td, -i) + 'T12:00').getDay())) visits.push({ date: isoAdd(td, -i), in: '18:' + String(10 + (i % 4) * 9).padStart(2, '0'), out: '19:' + String(15 + (i % 3) * 11).padStart(2, '0') });
+  DEMO = { status: { active: true, plan: st(isoAdd(td, -200), isoAdd(td, 165), 'Annuale'), cert: st(isoAdd(td, -325), isoAdd(td, 40), 'Non agonistico') }, visits };
+  return DEMO;
+}
+const memb = () => API ? { status: SY.status || null, visits: SY.visits || [] } : demoData();
+function insideNow() {
+  const x = SY.inside;
+  if (!x || x.date !== todayIso()) return null;
+  const [h, m] = String(x.in).split(':').map(Number), n = new Date(), mins = n.getHours() * 60 + n.getMinutes() - (h * 60 + m);
+  return mins >= 0 && mins < 240 ? Object.assign({ mins }, x) : null;
+}
+const durTxt = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
+function stTxt(x, what) {
+  if (!x || x.state === 'none') return what === 'cert' ? 'Certificato medico da consegnare' : 'Abbonamento non registrato';
+  const w = what === 'cert' ? 'Certificato' : 'Abbonamento';
+  if (x.state === 'expired') return w + ' scaduto il ' + fdIt(x.to);
+  if (x.state === 'expiring') return w + (x.days === 0 ? ' scade oggi' : ' scade tra ' + x.days + (x.days === 1 ? ' giorno' : ' giorni'));
+  return w + ' valido fino al ' + fdIt(x.to);
+}
+const stIcon = st => st === 'ok' ? 'check' : st === 'expiring' ? 'timer' : 'warn';
+const pst = (x, what) => `<span class="pst" data-s="${x ? x.state : 'none'}"><i>${ic(stIcon(x ? x.state : 'none'), 15, 2.6)}</i>${esc(stTxt(x, what))}</span>`;
+
+function vPorta() {
+  const td = TD(), d = PLAN[td], M = memb(), st = M.status, ins = insideNow();
+  const dateLbl = new Date().toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
+  const chips = !st ? '' : [st.plan ? pst(st.plan, 'plan') : '', st.cert && st.cert.state !== 'ok' ? pst(st.cert, 'cert') : ''].join('');
+  return `<div class="porta">
+    ${hid('oggi.slash') ? '' : '<div class="slash" aria-hidden="true" style="top:-70px;right:-90px;width:260px;height:230px"></div>'}
+    <div class="porta-top">
+      <img src="${esc(logoSrc())}" alt="${esc(CFG.gym || 'Fitness Center')}" width="48" height="48" style="border-radius:50%;object-fit:cover">
+      <a href="#oggi" class="porta-open" data-a="portaOpen">Apri l'app${ic('chev',18,2.4)}</a>
+    </div>
+    <div class="porta-mid">
+      <span class="eyebrow" style="color:var(--muted)">${esc(dateLbl.charAt(0).toUpperCase() + dateLbl.slice(1))}</span>
+      <h1 class="porta-hi">Ciao,<br>${esc(API && SY.name ? SY.name.split(/\s+/)[0] : CFG.name)}</h1>
+      ${d && (!API || SY.hash) ? `<p class="porta-day" style="margin:0">Oggi: <b>Giorno ${d.letter} · ${esc(d.title)}</b><br>${blockCount(td)}</p>` : ''}
+      ${chips && !hid('porta.status') ? `<div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">${chips}</div>` : ''}
+    </div>
+    ${S.portaErr ? `<p class="porta-err" role="alert">${esc(S.portaErr)}</p>` : ''}
+    ${ins ? `<div class="inbar"><span class="dot" aria-hidden="true"></span><span style="flex:1">Sei in palestra dalle <b>${esc(ins.in)}</b></span></div>
+      <a href="#oggi" class="btn-primary" style="position:relative;z-index:2;height:64px;border-radius:32px">Vai all'allenamento${ic('arrow',22,2.4)}</a>`
+    : `<div class="swipe" data-swipe="1">
+      <span class="swipe-fill" aria-hidden="true"></span>
+      <span class="swipe-lbl" aria-hidden="true">${S.entering ? 'Un attimo…' : 'Scorri per entrare'}</span>
+      <button type="button" class="swipe-knob" aria-label="Entra in palestra: trascina verso destra, oppure premi Invio">${ic('arrow',28,2.6)}</button>
+    </div>`}
+  </div>`;
+}
+async function doEnter() {
+  if (S.entering) return;
+  S.entering = true; S.portaErr = '';
+  const box = app.querySelector('[data-swipe]');
+  if (box) { box.classList.add('busy'); const l = box.querySelector('.swipe-lbl'); if (l) l.textContent = 'Un attimo…'; }
+  try {
+    let res;
+    if (!API) { await new Promise(r => setTimeout(r, 450)); res = { in: hhmmNow(), warn: [] }; }
+    else {
+      if (!SY.code) throw new Error('Collega prima la tua scheda con il codice del trainer');
+      res = await api({ a:'checkin', code: SY.code });
+      if (res.status) SY.status = res.status;
+    }
+    SY.inside = { date: res.date || todayIso(), in: res.in };
+    if (API) { SY.visits = [{ date: SY.inside.date, in: res.in, out: '' }].concat((SY.visits || []).filter(v => !(v.date === SY.inside.date && v.in === res.in))); }
+    sySave();
+    try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch (e) {}
+    const k = app.querySelector('.swipe-knob'), ar = app.getBoundingClientRect(), kr = k ? k.getBoundingClientRect() : null;
+    const gx = kr ? kr.left + kr.width / 2 - ar.left : ar.width / 2, gy = kr ? kr.top + kr.height / 2 - ar.top : ar.height * .9;
+    app.insertAdjacentHTML('beforeend', `<div class="gate" role="status" style="--gx:${gx}px;--gy:${gy}px"><div class="gate-bg"></div>
+      <div class="gate-ic">${ic('check',56,3)}</div><div class="gate-t">${res.already ? 'Sei già dentro' : 'Buon allenamento'}</div>
+      <div class="gate-s">${res.already ? 'Entrato alle ' + esc(res.in) : 'Entrato alle ' + esc(res.in)}${res.warn && res.warn.length ? '<br><span style="font-weight:500;opacity:.9">' + esc(res.warn[0]) + '</span>' : ''}</div></div>`);
+    setTimeout(() => { S.entering = false; location.hash = '#oggi'; }, res.warn && res.warn.length ? 2600 : 1700);
+  } catch (e) {
+    S.entering = false;
+    S.portaErr = e && e.message && !/fetch|network|json|load/i.test(e.message) ? e.message : 'Nessuna connessione: riprova, oppure fatti registrare in reception';
+    render();
+    const b = app.querySelector('[data-swipe]'); if (b) { b.classList.add('no'); try { navigator.vibrate && navigator.vibrate(200); } catch (er) {} }
+  }
+}
+async function doLeave() {
+  const ins = insideNow(); if (!ins) return;
+  try {
+    let out = hhmmNow();
+    if (API) { const j = await api({ a:'checkout', code: SY.code }); if (j.out) out = j.out; }
+    SY.visits = (SY.visits || []).map(v => v.date === ins.date && v.in === ins.in ? Object.assign({}, v, { out }) : v);
+    SY.inside = null; sySave(); render();
+    toast('Uscita registrata · ' + durTxt(ins.mins) + ' in palestra');
+  } catch (e) { toast('Nessuna connessione: riprova tra poco'); }
+}
+/* trascinamento della manopola */
+let SW = null;
+const swApply = dx => { if (!SW) return; SW.k.style.transform = `translateX(${dx}px)`; SW.fill.style.width = (76 + dx) + 'px'; SW.lbl.style.opacity = String(Math.max(0, 1 - dx / (SW.max * .7))); };
+app.addEventListener('pointerdown', e => {
+  const k = e.target.closest('.swipe-knob');
+  if (!k || S.entering) return;
+  const box = k.parentElement;
+  box.classList.remove('back', 'no');
+  SW = { k, box, fill: box.querySelector('.swipe-fill'), lbl: box.querySelector('.swipe-lbl'), x0: e.clientX, max: box.clientWidth - k.offsetWidth - 12, dx: 0 };
+  try { k.setPointerCapture(e.pointerId); } catch (er) {}
+  e.preventDefault();
+});
+document.addEventListener('pointermove', e => { if (!SW) return; SW.dx = Math.max(0, Math.min(SW.max, e.clientX - SW.x0)); swApply(SW.dx); });
+const swEnd = () => {
+  if (!SW) return;
+  const done = SW.dx >= SW.max * .82;
+  if (done) { swApply(SW.max); SW = null; doEnter(); return; }
+  SW.box.classList.add('back');
+  if (SW.dx < 6) { SW.lbl.textContent = 'Trascina verso destra'; }
+  swApply(0); SW = null;
+};
+document.addEventListener('pointerup', swEnd);
+document.addEventListener('pointercancel', swEnd);
+app.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.swipe-knob')) { e.preventDefault(); doEnter(); } });
+
+/* ---------- Profilo ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (route().name === 'profilo') softRender(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('App installata: la trovi nella schermata Home'); });
+const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const NATIVE = window.FCNative || null;
+function vProfilo() {
+  const M = memb(), st = M.status, ins = insideNow(), td = todayIso();
+  const full = (API && SY.name) || CFG.fullName || CFG.name;
+  const initials = String(full).trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const pl = st && st.plan, ce = st && st.cert;
+  let pct = 0;
+  if (pl && pl.from && pl.to) { const tot = Math.max(1, isoDiff(pl.from, pl.to)); pct = Math.max(0, Math.min(100, Math.round(isoDiff(pl.from, td) / tot * 100))); }
+  // presenze: giorni distinti per settimana, ultime 8 settimane (da lunedì)
+  const days = {}; (M.visits || []).forEach(v => { days[v.date] = 1; });
+  const dow = (new Date().getDay() + 6) % 7, mon0 = isoAdd(td, -dow);
+  const weeks = []; for (let w = 7; w >= 0; w--) { const st0 = isoAdd(mon0, -7 * w); let n = 0; for (let i = 0; i < 7; i++) if (days[isoAdd(st0, i)]) n++; weeks.push({ st0, n }); }
+  const mx = Math.max(3, ...weeks.map(w => w.n));
+  const month = td.slice(0, 7), nMonth = Object.keys(days).filter(d => d.slice(0, 7) === month).length;
+  const last = (M.visits || []).slice(0, 5);
+  const bw = 30, gap = 8, H = 70;
+  const svg = `<svg viewBox="0 0 ${weeks.length * (bw + gap) - gap} ${H + 16}" style="display:block;width:100%;height:auto" role="img" aria-label="Giorni in palestra per settimana, ultime 8 settimane: ${weeks.map(w => w.n).join(', ')}">
+    <line x1="0" x2="${weeks.length * (bw + gap)}" y1="${H + .5}" y2="${H + .5}" stroke="#33333A"/>
+    ${weeks.map((w, i) => { const h = w.n ? Math.max(4, w.n / mx * (H - 14)) : 0, x = i * (bw + gap), y = H - h, r = 4;
+      return (h ? `<path d="M${x},${H} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${H} Z" style="fill:${i === weeks.length - 1 ? 'var(--red)' : '#55555C'}"><title>Settimana del ${fdIt(w.st0)}: ${w.n} ${w.n === 1 ? 'giorno' : 'giorni'}</title></path><text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" style="fill:var(--soft);font-size:11px;font-weight:700">${w.n}</text>` : '')
+        + (i % 2 === 1 || i === weeks.length - 1 ? `<text x="${x + bw / 2}" y="${H + 13}" text-anchor="middle" style="fill:var(--dim);font-size:10px">${i === weeks.length - 1 ? 'questa' : fdIt(w.st0).split(' ').slice(0, 2).join(' ')}</text>` : ''); }).join('')}
+  </svg>`;
+  const installRow = standalone() ? `<div class="prow2"><span class="l"><span>${ic('check',20)}</span>App installata</span></div>`
+    : `<button type="button" class="prow2" data-a="install"><span class="l"><span>${ic('install',20)}</span>Installa l'app sul telefono</span>${ic('chev',18)}</button>`;
+  return `<div class="scroll">
+    <header class="row" style="gap:14px">
+      <span class="avatar" aria-hidden="true">${esc(initials || '?')}</span>
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+        <h1 class="h1" style="font-size:30px">${esc(full)}</h1>
+        <span class="sub">${API && SY.code ? 'Codice ' + esc(SY.code) : 'Iscritto'}${ins ? ' · <span style="color:#4ADE95;font-weight:600">in palestra</span>' : ''}</span>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Abbonamento" style="padding:16px;display:flex;flex-direction:column;gap:12px;border-radius:18px">
+      <div class="between" style="align-items:center"><span class="eyebrow">Abbonamento</span>${pl && pl.state !== 'none' ? `<span class="pst" data-s="${pl.state}"><i>${ic(stIcon(pl.state), 15, 2.6)}</i>${pl.state === 'ok' ? 'Attivo' : pl.state === 'expiring' ? 'In scadenza' : 'Scaduto'}</span>` : ''}</div>
+      ${pl && pl.state !== 'none' ? `
+        <div class="between"><span style="font-family:var(--cond);font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">${esc(pl.type || 'Abbonamento')}</span>
+          <span style="text-align:right;display:flex;flex-direction:column;gap:2px"><span class="num" style="font-size:26px;line-height:1;${pl.state === 'ok' ? '' : 'color:' + (pl.state === 'expired' ? '#FF8A8F' : 'var(--amber)')}">${pl.days < 0 ? 0 : pl.days}</span><span style="font-size:11px;color:var(--dim)">giorni rimasti</span></span></div>
+        ${pl.from ? `<div class="pbar" role="img" aria-label="Trascorso il ${pct}% dell'abbonamento"><span style="width:${pct}%"></span></div>
+        <div class="between" style="font-size:12px;color:var(--muted)"><span>dal ${fdIt(pl.from)}</span><span>al ${fdIt(pl.to)}</span></div>` : ''}
+        ${pl.state !== 'ok' ? `<p class="sub" style="line-height:1.45">${pl.state === 'expired' ? 'Rinnovalo in reception per entrare.' : 'Ricordati di rinnovarlo in reception.'}</p>` : ''}`
+      : `<p class="sub" style="line-height:1.45">${API ? 'Non risulta ancora registrato: chiedi in reception.' : 'Non registrato.'}</p>`}
+    </section>
+
+    <section class="card" aria-label="Certificato medico" style="padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:18px">
+      <span class="eyebrow">Certificato medico</span>
+      ${ce && ce.state !== 'none' ? `<div class="between" style="align-items:center"><b style="font-size:16px">${esc(ce.type || 'Certificato')}</b><span style="font-size:13px;color:var(--muted)">scade il ${fdIt(ce.to)}</span></div>${pst(ce, 'cert')}`
+        : `${pst(ce || { state:'none' }, 'cert')}<p class="sub" style="line-height:1.45">Senza certificato valido non puoi entrare: portalo in reception.</p>`}
+    </section>
+
+    <section class="card" aria-label="Presenze" style="padding:16px;display:flex;flex-direction:column;gap:12px;border-radius:18px">
+      <div class="between" style="align-items:baseline"><span class="eyebrow">Presenze</span><span style="font-size:13px;color:var(--muted)"><b class="num" style="font-size:22px;color:var(--text)">${nMonth}</b> questo mese</span></div>
+      ${svg}
+      ${last.length ? `<div>${last.map(v => `<div class="between" style="align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px"><span>${esc(new Date(v.date + 'T12:00').toLocaleDateString('it-IT', { weekday:'short', day:'numeric', month:'short' }))}</span><span style="color:var(--muted);font-variant-numeric:tabular-nums">${esc(v.in)}${v.out ? '–' + esc(v.out) : v.date === td && ins ? ' · ora' : ''}</span></div>`).join('')}</div>` : '<p class="sub">Ancora nessun ingresso registrato.</p>'}
+    </section>
+
+    <section aria-label="Strumenti" style="display:flex;flex-direction:column;gap:8px">
+      <h2 class="h2">Strumenti</h2>
+      <div class="card" style="border-radius:14px;overflow:hidden">
+        <a class="prow2" href="#mappa"><span class="l"><span>${ic('map',20)}</span>Mappa degli attrezzi</span>${ic('chev',18)}</a>
+        <a class="prow2" href="#timer"><span class="l"><span>${ic('timer',20)}</span>Timer Tabata</span>${ic('chev',18)}</a>
+        <a class="prow2" href="#diario"><span class="l"><span>${ic('cal',20)}</span>Diario degli allenamenti</span>${ic('chev',18)}</a>
+      </div>
+    </section>
+
+    <section aria-label="App" style="display:flex;flex-direction:column;gap:8px">
+      <h2 class="h2">App</h2>
+      <div class="card" style="border-radius:14px;overflow:hidden">
+        ${NATIVE ? '' : installRow}
+        <button type="button" class="prow2" data-a="widgetHelp"><span class="l"><span>${ic('widget',20)}</span>Widget sulla schermata Home</span>${ic('chev',18)}</button>
+        <button type="button" class="prow2" data-a="panelOpen"><span class="l"><span>${ic('sliders',20)}</span>Personalizza l'app</span>${ic('chev',18)}</button>
+        ${ins ? `<button type="button" class="prow2" data-a="leave"><span class="l"><span>${ic('logout',20)}</span>Esci dalla palestra</span><span class="sub">dalle ${esc(ins.in)}</span></button>` : `<a class="prow2" href="#porta"><span class="l"><span>${ic('door',20)}</span>Entra in palestra</span>${ic('chev',18)}</a>`}
+      </div>
+      ${S.widgetHelp ? `<div class="card" style="padding:14px;border-radius:14px;font-size:13px;line-height:1.5;color:var(--soft);display:flex;flex-direction:column;gap:6px">
+        ${NATIVE ? `<b style="color:var(--text)">Aggiungi il widget</b><span>Tieni premuto su uno spazio vuoto della schermata Home › <b>Widget</b> › <b>Fitness Center</b>. Il widget mostra l'allenamento di oggi e ha i tasti Entra e Scheda.</span>`
+          : `<b style="color:var(--text)">Con l'app Android</b><span>Installa l'APK della palestra: poi tieni premuto sulla schermata Home › <b>Widget</b> › <b>Fitness Center</b>.</span>
+             <b style="color:var(--text)">Con l'app installata da Chrome</b><span>Tieni premuta l'icona dell'app: compaiono le scorciatoie <b>Entra in palestra</b> e <b>Scheda di oggi</b>, che puoi trascinare sulla schermata Home.</span>`}
+      </div>` : ''}
+    </section>
+
+    ${API ? `<section class="card" aria-label="Collegamento" style="padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:18px"><span class="eyebrow">Collegamento con la palestra</span>${linkCard(true)}</section>` : ''}
+  </div>`;
+}
+/* widget del telefono (solo app Android): gli passa l'allenamento di oggi */
+let widgetLast = '';
+function pushWidget() {
+  if (!NATIVE || !NATIVE.setWidget) return;
+  const d = PLAN[TD()], ins = insideNow(), st = memb().status;
+  const data = JSON.stringify({ name: CFG.name, day: d ? 'Giorno ' + d.letter : '', title: d ? d.title : '', info: d ? blockCount(TD()) : '',
+    inside: ins ? 'In palestra dalle ' + ins.in : '', plan: st && st.plan && st.plan.state !== 'ok' ? stTxt(st.plan, 'plan') : '' });
+  if (data === widgetLast) return;
+  widgetLast = data;
+  try { NATIVE.setWidget(data); } catch (e) {}
+}
+
+/* ---------- Render ---------- */
 let lastKey = '';
 let toastTimer = null;
 function render() {
@@ -1449,15 +1763,19 @@ function render() {
   const ptop = ps ? ps.scrollTop : 0;
   let html = '', nav = r.name;
   /* Collegata al foglio ma senza una scheda scaricata: niente scheda di esempio, solo il collegamento */
-  if (API && !SY.hash) { html = vWelcome(); nav = null; }
+  /* Collegata ma senza scheda: si entra in palestra e si vede il profilo, la scheda non c'è ancora */
+  if (API && !SY.hash && !SY.linked) { html = vWelcome(); nav = null; }
+  else if (API && !SY.hash && ['oggi', 'scheda', 'esercizio', 'allenamento'].includes(r.name)) { html = vNoPlan(); nav = r.name === 'scheda' ? 'scheda' : 'oggi'; }
   else switch (r.name) {
     case 'scheda': html = vScheda(); break;
     case 'esercizio': html = vEsercizio(r.args); nav = 'scheda'; break;
     case 'allenamento': html = vAllenamento(); nav = null; break;
-    case 'mappa': html = vMappa(); break;
-    case 'timer': html = vTimer(); break;
-    case 'diario': html = vDiario(); break;
-    case 'progressi': html = vProgressi(); nav = 'diario'; break;
+    case 'porta': case 'entra': html = vPorta(); nav = null; break;
+    case 'profilo': html = vProfilo(); break;
+    case 'mappa': html = vMappa(); nav = 'profilo'; break;
+    case 'timer': html = vTimer(); nav = 'profilo'; break;
+    case 'diario': html = vDiario(); nav = 'progressi'; break;
+    case 'progressi': html = vProgressi(); break;
     default: html = vOggi(); nav = 'oggi';
   }
   let chrome = '';
@@ -1475,6 +1793,7 @@ function render() {
   const ps2 = app.querySelector('.panel-scroll');
   if (ps2) ps2.scrollTop = ptop;
   lastKey = key;
+  pushWidget();
   if (S.scrollFocus) {
     S.scrollFocus = false;
     const f = app.querySelector('.blk.focus');
@@ -1492,6 +1811,8 @@ function liveUpdate() {
     const bar = app.querySelector('[data-live="tbar"]');
     if (bar) bar.style.width = timerPct(tm) + '%';
   }
+  const ins = insideNow();
+  if (ins) put('inmin', durTxt(ins.mins));
   const tb = S.tab, shown = tb.phase === 'idle' ? tb.work : tb.left;
   put('tab', (shown < 10 ? '0' : '') + shown);
 }
@@ -1596,10 +1917,18 @@ const A = {
   syncLink() {
     const i = app.querySelector('[data-code]'), c = String(i ? i.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (c.length < 4) { toast('Scrivi il codice che ti ha dato il trainer'); return; }
-    if (c !== SY.code) { SY.code = c; SY.hash = ''; SY.err = ''; sySave(); }
+    if (c !== SY.code) { SY.code = c; SY.hash = ''; SY.err = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); }
     syncPlan(true); sendFeedback();
   },
-  syncUnlink() { SY.code = ''; SY.hash = ''; SY.at = 0; SY.err = ''; sySave(); render(); toast('Scollegato: la scheda resta sul telefono'); },
+  portaOpen() { S.portaErr = ''; },
+  leave() { doLeave(); },
+  install() {
+    if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(() => { installEvt = null; render(); }, () => {}); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    toast(ios ? 'In Safari: tasto Condividi › Aggiungi alla schermata Home' : 'In Chrome: menu ⋮ › Installa app (o Aggiungi a schermata Home)');
+  },
+  widgetHelp() { S.widgetHelp = !S.widgetHelp; render(); },
+  syncUnlink() { SY.code = ''; SY.hash = ''; SY.at = 0; SY.err = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); render(); toast('Scollegato: la scheda resta sul telefono'); },
   setView(el) { CFG.view = el.dataset.v === 'live' ? 'live' : 'list'; save(); render(); },
   focusOff() { S.focus = null; render(); },
   fb(el) {
@@ -1920,7 +2249,7 @@ app.addEventListener('pointerdown', e => {
   if (e.target.closest('[data-logo]')) pressTimer = setTimeout(() => { S.edit = !S.edit; render(); toast(S.edit ? 'Modifica attiva' : 'Modifica chiusa'); }, 700);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => app.addEventListener(ev, () => clearTimeout(pressTimer)));
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => { if (!/^#(porta|entra)/.test(location.hash)) S.portaErr = ''; render(); });
 
 /* ---------- Orologio ---------- */
 /* Ogni secondo cambia solo il numero: la pagina si ridisegna solo quando cambia una fase */
@@ -1953,7 +2282,7 @@ setInterval(() => {
       buzz(); full = true;
     } else { Object.assign(T, { phase:'work', left:T.work, round:T.round + 1 }); buzz(); full = true; }
   }
-  if (!full && !live) return;
+  if (!full && !live) { if (SY.inside && Date.now() % 30000 < 1000) liveUpdate(); return; }
   liveUpdate();
   if (full) {
     if (isBusy() || S.panel || S.picker) S.dirty = true;
@@ -1963,7 +2292,12 @@ setInterval(() => {
 
 relabel();
 applyTheme();
+/* All'apertura: la porta d'ingresso (se non sei già in palestra) */
+if ((!location.hash || /^#\/?(oggi)?$/.test(location.hash)) && !insideNow()) history.replaceState(null, '', '#porta');
 render();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
 if (API) {
   syncPlan(false); sendFeedback();
   window.addEventListener('online', () => { syncPlan(false); sendFeedback(); });

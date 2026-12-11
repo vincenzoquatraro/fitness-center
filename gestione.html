@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0B0C">
-<title>Fitness Center – Gestione schede</title>
+<title>Fitness Center – Gestionale</title>
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ textarea.fi{height:auto;padding:9px 11px;resize:vertical;line-height:1.4}
 
 .top{height:60px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .top img{width:36px;height:36px;border-radius:50%}
-.top .h2{flex:1}
+
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 60px)}
 .side{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
 .main{padding:22px 26px 120px;min-width:0;display:flex;flex-direction:column;gap:18px}
@@ -89,6 +89,53 @@ table.grid{border-collapse:separate;border-spacing:0 4px;min-width:1240px;width:
 .login{max-width:380px;margin:12vh auto;padding:28px;display:flex;flex-direction:column;gap:14px}
 .err{color:var(--sad);font-size:13px;margin:0}
 .back{display:none}
+/* --- Gestionale --- */
+.secnav{display:flex;gap:2px;margin-left:8px}
+.secnav button{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:9px;font-weight:600;font-size:14px;color:var(--dim)}
+.secnav button.on{background:var(--card2);color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:var(--cond);font-weight:800;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box > header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lst{display:flex;flex-direction:column}
+.lr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;min-width:0}
+.lr:first-child{border-top:0}
+.lr .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line3);text-align:left}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px 3px 6px;border-radius:999px;white-space:nowrap;background:var(--card2);color:var(--soft)}
+.st[data-s="ok"]{color:var(--green)}
+.st[data-s="expiring"]{color:var(--amber)}
+.st[data-s="expired"],.st[data-s="none"]{color:var(--sad)}
+.st[data-s="in"]{color:var(--green);background:rgba(74,222,149,.12)}
+.dotin{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 3px rgba(74,222,149,.18)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:30px;padding:0 10px;border-radius:15px;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line2)}
+.chips button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart .bar{fill:var(--red)}
+.chart .hit:hover + .bar,.chart .bar.hl{fill:var(--redt)}
+.chart text{fill:var(--dim);font-size:10px;font-family:Inter,system-ui,sans-serif}
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--text);color:var(--bg);font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+.cal{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:3px}
+.cal i{border-radius:3px;background:var(--card2)}
+.cal i.on{background:var(--red)}
+.cal i.td{outline:1.5px solid var(--text);outline-offset:-1.5px}
+.cal i.fut{background:none}
+.pform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sum{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sum .l{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.sum b{font-size:16px}
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tb td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tb tr:last-child td{border-bottom:0}
+.mob{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
@@ -98,6 +145,17 @@ table.grid{border-collapse:separate;border-spacing:0 4px;min-width:1240px;width:
   .g3{grid-template-columns:1fr}
   .fline{grid-template-columns:minmax(0,1fr) 70px 24px;}
   .fline .nt{grid-column:1/-1}
+  .secnav{margin-left:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+  .secnav button{flex:none;padding:0 10px}
+  .top{padding:0 10px;gap:6px}
+  .top .h2,.top .sp{display:none}
+  .top img{display:none}
+  .top > .btn.ghost{padding:0 6px}
+  .mob{display:inline-flex}
+  .wrap:not(.secmem):not(.sel) .side{display:none}
+  .wrap.secmem:not(.sel) .main{display:none}
+  .pform,.sum3{grid-template-columns:minmax(0,1fr)}
+  .side{top:auto}
 }
 </style>
 </head>
@@ -122,18 +180,61 @@ const ICON = {
   x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', back:'<path d="M15 6l-6 6 6 6"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  reload:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/>'
+  reload:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', alert:'<path d="M12 3 2 20h20L12 3zM12 10v4M12 17.5v.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', minus:'<path d="M5 12h14"/>',
+  login:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h12M11 8l4 4-4 4"/>',
+  logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M9 12h12M17 8l4 4-4 4"/>'
 };
 const ic = (n, s = 18, w = 2.2) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const face = (v, s = 18) => v >= 0 && v <= 2 ? `<span class="face" data-f="${v}" title="${VOTI[v]}">${ic(['sad','meh','happy'][v], s, 2)}</span>` : '<span class="face" style="color:var(--faint)">–</span>';
 const dateIt = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', { weekday:'short', day:'numeric', month:'short' }) : esc(d); };
 const appUrl = code => new URL('./', location.href).href + '?c=' + encodeURIComponent(code);
+const MES = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const fd = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MES[+m[2] - 1] + ' ' + m[1] : (iso ? esc(iso) : '—'); };
+const fdShort = iso => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? +m[3] + ' ' + MES[+m[2] - 1] : ''; };
+const addDaysIso = (iso, n) => { const p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); };
+const addMonthsIso = (iso, n) => { const p = iso.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1 + n, p[2])); if (d.getUTCDate() !== p[2]) d.setUTCDate(0); return d.toISOString().slice(0, 10); };
+const todayLocal = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+const euro = n => (+n || 0).toLocaleString('it-IT', { style:'currency', currency:'EUR' });
+const PLAN_MONTHS = { 'mensile':1, 'trimestrale':3, 'semestrale':6, 'annuale':12 };
+/* stato di abbonamento o certificato: sempre icona + testo, mai solo colore */
+function stChip(x, what) {
+  if (!x) return '';
+  const st = x.state;
+  const txt = st === 'none' ? (what === 'cert' ? 'Certificato mancante' : 'Nessun abbonamento')
+    : st === 'expired' ? 'Scaduto il ' + fd(x.to)
+    : st === 'expiring' ? (x.days === 0 ? 'Scade oggi' : 'Scade tra ' + x.days + (x.days === 1 ? ' giorno' : ' giorni'))
+    : 'Valido fino al ' + fd(x.to);
+  return `<span class="st" data-s="${st}">${ic(st === 'ok' ? 'check' : st === 'expiring' ? 'clock' : 'alert', 13, 2.6)}${txt}</span>`;
+}
+const worst = s => !s ? 'ok' : [s.plan.state, s.cert.state].includes('expired') ? 'expired' : [s.plan.state, s.cert.state].includes('expiring') ? 'expiring' : s.cert.state === 'none' ? 'none' : 'ok';
+/* barre verticali: una serie, estremità arrotondate, tooltip al passaggio */
+function bars(data, opt) {
+  const W = 560, H = 130, padB = 18, n = data.length, gap = 2;
+  const max = Math.max(1, ...data.map(d => d.v));
+  const bw = (W - gap * (n - 1)) / n;
+  const r = Math.min(4, bw / 2);
+  const top = H - padB;
+  let out = `<line x1="0" x2="${W}" y1="${top + .5}" y2="${top + .5}" stroke="#33333A"/>`;
+  const maxI = data.reduce((b, d, i) => d.v > data[b].v ? i : b, 0);
+  data.forEach((d, i) => {
+    const x = i * (bw + gap), h = d.v ? Math.max(3, (d.v / max) * (top - 14)) : 0, y = top - h;
+    out += `<rect class="hit" x="${x}" y="0" width="${bw + gap}" height="${top}" fill="transparent" data-tip="${esc(d.tip)}"/>`;
+    if (h) out += `<path class="bar" d="M${x},${top} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${top} Z"/>`;
+    if (d.lbl) out += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle">${esc(d.lbl)}</text>`;
+    if (i === maxI && d.v) out += `<text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" style="fill:var(--soft);font-weight:700">${d.v}</text>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label)}">${out}</svg>`;
+}
 
 const T = {
   pw: sessionStorage.getItem('fc-trainer-pw') || '', authed:false, err:'', busy:'',
   members:null, equip:[], q:'', sel:null, m:null, days:[], fb:[], tab:'scheda', dirty:false,
-  paste:false, pasteTxt:'', adding:false, recent:null, fbDays:60
+  paste:false, pasteTxt:'', adding:false, recent:null, fbDays:60,
+  sec:'dash', dash:null, ing:null, ingDays:1, filter:'all', plans:[],
+  st:null, visits:[], inside:null, pays:[], p:null, pdirty:false, payForm:false, refused:null
 };
 const root = document.getElementById('root');
 
@@ -225,13 +326,21 @@ function tsvOf(days) {
 }
 
 /* ---------- Caricamenti ---------- */
-const loadMembers = () => api({ a:'members' }).then(j => { T.members = j.members; T.equip = j.equip || []; T.authed = true; });
+const loadMembers = () => api({ a:'members' }).then(j => { T.members = j.members; T.equip = j.equip || []; T.plans = j.plans || []; T.authed = true; });
+const loadDash = () => api({ a:'dashboard' }).then(j => { T.dash = j; });
+const loadIng = () => api({ a:'ingressi', days: T.ingDays }).then(j => { T.ing = j.list; });
+const PKEYS = ['name','phone','email','birth','plan','planFrom','planTo','cert','certTo','notes','active'];
+function setMemberData(j) {
+  T.m = j.member; T.st = j.status; T.visits = j.visits || []; T.inside = j.inside || null; T.pays = j.payments || [];
+  T.p = {}; PKEYS.forEach(k => { T.p[k] = j.member[k]; }); T.pdirty = false;
+}
 const loadRecent = () => api({ a:'feedbackAll', days: 14 }).then(j => { T.recent = j.feedback; });
 async function openMember(code) {
-  if (T.dirty && !confirm('Ci sono modifiche non salvate. Le perdi?')) return;
+  if (!leaveOk()) return;
   await run('Carico…', async () => {
     const j = await api({ a:'member', code, days: T.fbDays });
-    T.sel = code; T.m = j.member; T.days = toDays(j.rows); T.fb = j.feedback; T.dirty = false; T.paste = false;
+    if (T.sel !== code) { T.tab = 'profilo'; T.payForm = false; T.refused = null; }
+    T.sel = code; setMemberData(j); T.days = toDays(j.rows); T.fb = j.feedback; T.dirty = false; T.paste = false;
     if (!T.days.length) T.days = [{ key:'A', title:'', rows:[newRow()] }];
   });
   window.scrollTo(0, 0);
@@ -241,8 +350,8 @@ async function openMember(code) {
 function vLogin() {
   return `<form class="card login" data-form="login">
     <img src="assets/logo.png" alt="" width="64" height="64" style="border-radius:50%;align-self:center">
-    <h1 class="h1" style="text-align:center">Gestione schede</h1>
-    <p class="sub" style="text-align:center">Area del trainer. Le schede e i feedback stanno nel Google Sheet della palestra.</p>
+    <h1 class="h1" style="text-align:center">Gestionale</h1>
+    <p class="sub" style="text-align:center">Area della palestra: iscritti, ingressi, abbonamenti, certificati e schede. I dati stanno nel Google Sheet della palestra.</p>
     <label class="fl">Password<input class="fi" type="password" name="pw" autocomplete="current-password" required autofocus></label>
     ${T.err ? `<p class="err" role="alert">${esc(T.err)}</p>` : ''}
     <button class="btn pri" style="justify-content:center;height:46px" ${T.busy ? 'disabled' : ''}>${T.busy ? 'Accesso…' : 'Entra'}</button>
@@ -254,12 +363,19 @@ function vNoConfig() {
 }
 function vSide() {
   const q = T.q.trim().toLowerCase();
-  const list = (T.members || []).filter(m => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q))
+  const F = { all: () => true, inside: m => m.inside, due: m => m.active && worst(m.status) !== 'ok', off: m => !m.active };
+  const all = T.members || [];
+  const list = all.filter(m => (!q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)) && F[T.filter](m))
     .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it'));
+  const nIn = all.filter(F.inside).length, nDue = all.filter(F.due).length, nOff = all.filter(F.off).length;
   return `<aside class="side" aria-label="Iscritti">
-    <div class="row" style="justify-content:space-between"><span class="eyebrow">Iscritti · ${(T.members || []).length}</span>
-      <button type="button" class="btn ghost" data-a="home" style="height:32px;padding:0 8px">Feedback recenti</button></div>
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">Iscritti · ${all.length}</span>
+      <button type="button" class="ib" data-a="reloadAll" aria-label="Aggiorna" title="Aggiorna">${ic('reload',16)}</button></div>
     <input class="fi" data-in="q" placeholder="Cerca nome o codice" value="${esc(T.q)}" aria-label="Cerca iscritto">
+    <div class="chips" role="group" aria-label="Filtra">
+      ${[['all','Tutti'],['inside','In palestra · ' + nIn],['due','Da sistemare · ' + nDue],['off','Sospesi · ' + nOff]].map(([k, l]) =>
+        `<button type="button" class="${T.filter === k ? 'on' : ''}" aria-pressed="${T.filter === k}" data-a="filter" data-f="${k}">${l}</button>`).join('')}
+    </div>
     ${T.adding ? `<form class="card" data-form="add" style="padding:10px;display:flex;flex-direction:column;gap:8px">
         <label class="fl">Nome e cognome<input class="fi" name="name" required autofocus></label>
         <label class="fl">Parti dalla scheda di<select class="fi" name="copy"><option value="">Scheda vuota</option>${(T.members || []).map(m => `<option value="${esc(m.code)}">${esc(m.name)}</option>`).join('')}</select></label>
@@ -267,10 +383,12 @@ function vSide() {
       </form>` : `<button type="button" class="btn" data-a="addOpen" style="justify-content:center">${ic('plus',16)}Nuovo iscritto</button>`}
     <nav style="display:flex;flex-direction:column;gap:2px">
       ${list.map(m => `<button type="button" class="mem${m.code === T.sel ? ' on' : ''}${m.active ? '' : ' off'}" data-a="open" data-c="${esc(m.code)}">
-        <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)} · ${m.exercises} esercizi${m.fb && m.fb.lastDate ? ' · ' + dateIt(m.fb.lastDate) : ''}</small></span>
+        ${m.inside ? `<span class="dotin" title="In palestra dalle ${esc(m.inside)}"></span>` : ''}
+        <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)} · ${m.visits && m.visits.n30 ? m.visits.n30 + ' presenze in 30 gg' : 'nessuna presenza in 30 gg'}</small></span>
+        ${m.active && worst(m.status) !== 'ok' ? `<span class="st" data-s="${worst(m.status)}" title="${esc([m.status.plan.state !== 'ok' ? 'Abbonamento' : '', m.status.cert.state !== 'ok' ? 'Certificato' : ''].filter(Boolean).join(' e ') + ' da sistemare')}">${ic('alert',13,2.6)}</span>` : ''}
         ${m.fb && m.fb.lastVote != null && m.fb.lastVote >= 0 ? face(m.fb.lastVote, 20) : ''}
         ${m.fb && m.fb.count14 ? `<span class="badge" title="Feedback negli ultimi 14 giorni">${m.fb.count14}</span>` : ''}
-      </button>`).join('') || `<p class="hint" style="padding:10px">${T.members && T.members.length ? 'Nessun risultato.' : 'Nessun iscritto: crea il primo.'}</p>`}
+      </button>`).join('') || `<p class="hint" style="padding:10px">${all.length ? 'Nessun risultato.' : 'Nessun iscritto: crea il primo.'}</p>`}
     </nav>
   </aside>`;
 }
@@ -305,6 +423,93 @@ function vHome() {
       <div><h1 class="h1">Feedback recenti</h1><p class="sub">Ultimi 14 giorni, da tutti gli iscritti.</p></div>
       <button type="button" class="btn" data-a="reloadRecent">${ic('reload',16)}Aggiorna</button>
     </header>${fbGroups(T.recent, true)}`;
+}
+const memName = (code, name) => `<button type="button" class="lnk grow" data-a="open" data-c="${esc(code)}">${esc(name)}</button>`;
+function checkinBox() {
+  const act = (T.members || []).filter(m => m.active && !m.inside).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+  const rf = T.refused;
+  return `<form class="card box" data-form="desk">
+      <header><span class="h2">Ingresso dalla reception</span></header>
+      <p class="hint">Per chi non ha l'app con sé. Quando collegheremo il tornello, gli ingressi arriveranno da soli.</p>
+      <div class="row" style="gap:8px">
+        <input class="fi" name="who" list="dl-mem" placeholder="Nome o codice" aria-label="Iscritto che entra" autocomplete="off" value="${rf ? esc(rf.label) : ''}">
+        <datalist id="dl-mem">${act.map(m => `<option value="${esc(m.name)} · ${esc(m.code)}"></option>`).join('')}</datalist>
+        <button class="btn pri" ${T.busy ? 'disabled' : ''}>${ic('login',16)}Entra</button>
+      </div>
+      ${rf ? `<div role="alert" style="display:flex;flex-direction:column;gap:8px;background:var(--card2);border-radius:10px;padding:10px 12px">
+          <span class="row" style="gap:8px;align-items:flex-start"><span class="st" data-s="expired" style="flex:none">${ic('alert',13,2.6)}Rifiutato</span><span style="font-size:13px;line-height:1.45">${esc(rf.error)}</span></span>
+          <span class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-a="deskForce">Fai entrare comunque</button><button type="button" class="btn ghost" data-a="deskCancel">Annulla</button></span></div>` : ''}
+    </form>`;
+}
+function vDash() {
+  const D = T.dash;
+  if (!D) { loadDash().then(render, e => { toast(e.message); }); return `<p class="sub">Carico il cruscotto…</p>`; }
+  const days = D.days.map((d, i) => ({ v: d.n, tip: fdShort(d.date) + ': ' + d.n + (d.n === 1 ? ' iscritto' : ' iscritti'), lbl: i % 7 === 6 ? fdShort(d.date) : '' }));
+  const hrs = []; for (let h = 6; h <= 22; h++) hrs.push({ v: D.hours[h] || 0, tip: h + ':00–' + (h + 1) + ':00 · ' + (D.hours[h] || 0) + ' ingressi', lbl: h % 2 ? '' : String(h) });
+  const dueTxt = x => x.what === 'Certificato' && !x.to ? 'mancante' : x.days < 0 ? 'scaduto il ' + fd(x.to) : x.days === 0 ? 'scade oggi' : 'scade il ' + fd(x.to);
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap">
+      <div><h1 class="h1">Cruscotto</h1><p class="sub">${esc(dateIt(D.today))} · aggiornato alle ${esc(D.now)}</p></div>
+      <button type="button" class="btn" data-a="reloadDash">${ic('reload',16)}Aggiorna</button>
+    </header>
+    <section class="kpis" aria-label="Numeri di oggi">
+      <div class="card kpi"><b>${D.inside.length}</b><span>in palestra ora</span></div>
+      <div class="card kpi"><b>${D.entries.length}</b><span>ingressi oggi</span></div>
+      <div class="card kpi"><b>${D.counts.active}</b><span>iscritti attivi su ${D.counts.members}</span></div>
+      <div class="card kpi"><b style="font-size:30px">${euro(D.cashMonth)}</b><span>incassato questo mese</span></div>
+    </section>
+    <div class="g2">
+      <section class="card box" aria-label="In palestra ora">
+        <header><span class="h2">In palestra ora</span><span class="sub">${D.inside.length}</span></header>
+        <div class="lst">${D.inside.map(x => `<div class="lr"><span class="dotin"></span>${memName(x.code, x.name)}<span class="t">dalle ${esc(x.in)}</span>
+          <button type="button" class="btn ghost" style="height:32px" data-a="deskOut" data-c="${esc(x.code)}">${ic('logout',15)}Uscita</button></div>`).join('') || '<p class="hint">Nessuno in questo momento.</p>'}</div>
+      </section>
+      ${checkinBox()}
+    </div>
+    <div class="g2">
+      <section class="card box" aria-label="Presenze degli ultimi 28 giorni">
+        <header><span class="h2">Presenze</span><span class="sub">iscritti al giorno · ultimi 28 giorni</span></header>
+        ${bars(days, { label: 'Iscritti entrati ogni giorno negli ultimi 28 giorni, massimo ' + Math.max(...D.days.map(d => d.n)) })}
+      </section>
+      <section class="card box" aria-label="Orari di ingresso">
+        <header><span class="h2">Orari</span><span class="sub">ingressi per fascia · ultimi 28 giorni</span></header>
+        ${bars(hrs, { label: 'Ingressi per ora del giorno negli ultimi 28 giorni' })}
+      </section>
+    </div>
+    <div class="g2">
+      <section class="card box" aria-label="Scadenze">
+        <header><span class="h2">Scadenze</span><span class="sub">scaduti e prossimi 14 giorni</span></header>
+        <div class="lst">${D.due.map(x => `<div class="lr">${memName(x.code, x.name)}<span class="st" data-s="${!x.to ? 'none' : x.days < 0 ? 'expired' : 'expiring'}">${ic(x.days != null && x.days >= 0 ? 'clock' : 'alert', 13, 2.6)}${esc(x.what)} ${dueTxt(x)}</span></div>`).join('') || '<p class="hint">Tutto in regola.</p>'}</div>
+      </section>
+      <section class="card box" aria-label="Iscritti che non vengono da più di 14 giorni">
+        <header><span class="h2">Non si vedono da un po'</span><span class="sub">più di 14 giorni</span></header>
+        <div class="lst">${D.away.map(x => `<div class="lr">${memName(x.code, x.name)}<span class="t">${x.last ? 'ultima volta ' + fd(x.last) : 'mai entrato'}</span></div>`).join('') || '<p class="hint">Tutti gli attivi sono passati nelle ultime due settimane.</p>'}</div>
+      </section>
+    </div>
+    <section class="card box" aria-label="Ingressi di oggi">
+      <header><span class="h2">Ingressi di oggi</span><button type="button" class="btn ghost" data-a="sec" data-s="ing" style="height:32px">Tutti gli ingressi</button></header>
+      ${ingTable(D.entries.map(e => Object.assign({ date: D.today }, e)), false)}
+    </section>`;
+}
+const ORIG = { app:'App', reception:'Reception', tornello:'Tornello' };
+function ingTable(list, withDate, noName) {
+  if (!list.length) return '<p class="hint">Nessun ingresso.</p>';
+  const dur = e => e.out ? (() => { const a = e.in.split(':'), b = e.out.split(':'); const m = (+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1]); return m >= 0 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') : '—'; })() : '';
+  return `<div class="tw"><table class="tb"><thead><tr>${withDate ? '<th>Giorno</th>' : ''}${noName ? '' : '<th>Iscritto</th>'}<th>Entrata</th><th>Uscita</th><th>Durata</th><th>Da</th></tr></thead><tbody>
+    ${list.map(e => `<tr>${withDate ? `<td>${esc(dateIt(e.date))}</td>` : ''}${noName ? '' : `<td>${memName(e.code, e.name)}</td>`}<td>${esc(e.in)}</td><td>${e.out ? esc(e.out) : '<span class="hint">—</span>'}</td><td>${dur(e)}</td><td class="hint">${esc(ORIG[e.origin] || e.origin)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function vIngressi() {
+  if (T.ing === null) { loadIng().then(render, e => { T.ing = []; toast(e.message); render(); }); return `<p class="sub">Carico gli ingressi…</p>`; }
+  const byDay = {};
+  T.ing.forEach(e => { (byDay[e.date] = byDay[e.date] || {})[e.code] = 1; });
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><h1 class="h1">Ingressi</h1><p class="sub">${T.ing.length} ingressi · ${Object.keys(byDay).length} giorni con presenze</p></div>
+      <div class="row" style="flex-wrap:wrap">
+        <div class="chips" role="group" aria-label="Periodo">${[[1,'Oggi'],[7,'7 giorni'],[30,'30 giorni'],[90,'90 giorni']].map(([d, l]) => `<button type="button" class="${T.ingDays === d ? 'on' : ''}" aria-pressed="${T.ingDays === d}" data-a="ingDays" data-v="${d}">${l}</button>`).join('')}</div>
+        <button type="button" class="btn ghost" data-a="ingCopy">Copia per Excel</button>
+      </div>
+    </header>
+    <section class="card box">${ingTable(T.ing, true)}</section>`;
 }
 function eqSel(d, r, v) {
   const opts = T.equip.slice();
@@ -348,40 +553,140 @@ function vPlan() {
     <p class="hint"><b>Circuiti:</b> righe una dopo l'altra con lo stesso nome nella colonna Circuito formano un circuito; per il circuito la colonna Serie indica i giri e Recupero il riposo tra i giri.
       <b>Serie</b> "2+1" = 2 serie più 1 facoltativa. <b>Recupero</b> in secondi (90) oppure 1:30. <b>Timer</b> = secondi di tenuta (es. plank); spunta Per lato se va fatto a destra e sinistra.</p>`;
 }
+function vProfilo() {
+  const st = T.st, P = T.p, ins = T.inside;
+  const n30 = new Set(T.visits.filter(v => v.date >= addDaysIso(todayLocal(), -29)).map(v => v.date)).size;
+  const f = (k, label, type, extra) => `<label class="fl">${label}<input class="fi" data-in="prof" data-k="${k}" type="${type || 'text'}" value="${esc(P[k] || '')}" ${extra || ''}></label>`;
+  const plans = T.plans.slice(); if (P.plan && !plans.includes(P.plan)) plans.unshift(P.plan);
+  return `<section class="sum3" aria-label="Situazione">
+      <div class="card sum"><span class="l">Abbonamento</span><b>${esc(P.plan || '—')}</b>${stChip(st.plan, 'plan')}</div>
+      <div class="card sum"><span class="l">Certificato medico</span><b>${esc(P.cert || '—')}</b>${stChip(st.cert, 'cert')}</div>
+      <div class="card sum"><span class="l">Presenze</span><b>${n30} negli ultimi 30 giorni</b>
+        ${ins ? `<span class="row" style="gap:8px;flex-wrap:wrap"><span class="st" data-s="in"><span class="dotin" style="width:7px;height:7px"></span>In palestra dalle ${esc(ins.in)}</span><button type="button" class="btn ghost" style="height:30px;padding:0 8px" data-a="deskOut" data-c="${esc(T.m.code)}">Uscita</button></span>`
+          : `<button type="button" class="btn" style="height:32px;align-self:flex-start" data-a="deskIn" data-c="${esc(T.m.code)}" ${T.m.active ? '' : 'disabled'}>${ic('login',15)}Registra ingresso</button>`}</div>
+    </section>
+    ${T.refused && T.refused.code === T.m.code ? `<div class="row card" role="alert" style="gap:10px;flex-wrap:wrap;padding:10px 12px"><span class="st" data-s="expired">${ic('alert',13,2.6)}Rifiutato</span><span style="flex:1;font-size:13px">${esc(T.refused.error)}</span><button type="button" class="btn" data-a="deskForce">Fai entrare comunque</button><button type="button" class="btn ghost" data-a="deskCancel">Annulla</button></div>` : ''}
+    <section class="card box" aria-label="Anagrafica">
+      <header><span class="h2">Anagrafica</span></header>
+      <div class="pform">
+        ${f('name', 'Nome e cognome', 'text', 'required')}
+        ${f('phone', 'Telefono', 'tel', 'autocomplete="off"')}
+        ${f('email', 'Email', 'email', 'autocomplete="off"')}
+        ${f('birth', 'Data di nascita', 'date')}
+        <label class="fl">Stato<select class="fi" data-in="prof" data-k="active"><option value="1" ${P.active ? 'selected' : ''}>Attivo</option><option value="0" ${P.active ? '' : 'selected'}>Sospeso (non entra e l'app non scarica la scheda)</option></select></label>
+      </div>
+      <label class="fl">Note della reception<textarea class="fi" rows="2" data-in="prof" data-k="notes" placeholder="es. paga a fine mese, infortunio alla spalla">${esc(P.notes || '')}</textarea></label>
+    </section>
+    <div class="g2">
+      <section class="card box" aria-label="Abbonamento">
+        <header><span class="h2">Abbonamento</span></header>
+        <label class="fl">Tipo<select class="fi" data-in="prof" data-k="plan"><option value="">—</option>${plans.map(o => `<option ${o === P.plan ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+        <div class="g2" style="gap:10px">${f('planFrom', 'Dal', 'date')}${f('planTo', 'Al (scadenza)', 'date')}</div>
+        <p class="hint">Per un rinnovo usa Pagamenti: registra la quota e sposta la scadenza in un colpo.</p>
+      </section>
+      <section class="card box" aria-label="Certificato medico">
+        <header><span class="h2">Certificato medico</span></header>
+        <label class="fl">Tipo<select class="fi" data-in="prof" data-k="cert">${['', 'Non agonistico', 'Agonistico'].concat(P.cert && !['Non agonistico', 'Agonistico'].includes(P.cert) ? [P.cert] : []).map(o => `<option value="${esc(o)}" ${o === (P.cert || '') ? 'selected' : ''}>${esc(o || '—')}</option>`).join('')}</select></label>
+        ${f('certTo', 'Scadenza', 'date')}
+        <p class="hint">Con il certificato scaduto l'app non fa entrare: lo vede l'iscritto nel profilo e qui nelle scadenze.</p>
+      </section>
+    </div>
+    <div class="row"><button type="button" class="btn pri" data-a="profSave" data-pbtn="1" ${T.pdirty && !T.busy ? '' : 'disabled'}>Salva profilo</button>
+      <span class="hint" data-pmsg="1">${T.pdirty ? 'Modifiche non salvate' : ''}</span></div>`;
+}
+function vPresenze() {
+  const td = todayLocal();
+  const set = {}; T.visits.forEach(v => { set[v.date] = (set[v.date] || 0) + 1; });
+  // calendario: 18 settimane, da lunedì
+  const now = new Date(); const dow = (now.getDay() + 6) % 7;
+  const start = addDaysIso(td, -dow - 17 * 7);
+  let cells = '';
+  for (let i = 0; i < 18 * 7; i++) {
+    const d = addDaysIso(start, i);
+    cells += d > td ? '<i class="fut"></i>' : `<i class="${set[d] ? 'on' : ''}${d === td ? ' td' : ''}" data-tip="${esc(dateIt(d) + (set[d] ? ' · presente' : ''))}"></i>`;
+  }
+  const months = {}; T.visits.forEach(v => { (months[v.date.slice(0, 7)] = months[v.date.slice(0, 7)] || {})[v.date] = 1; });
+  const mk = Object.keys(months).sort().reverse();
+  const weeks = Math.max(1, Math.min(18, Math.ceil((Date.now() - new Date(start).getTime()) / 6048e5)));
+  const nDays = Object.keys(set).filter(d => d >= start).length;
+  return `<section class="card box" aria-label="Calendario delle presenze">
+      <header><span class="h2">Ultime 18 settimane</span><span class="sub">${nDays} giorni · media ${(nDays / weeks).toFixed(1).replace('.', ',')} a settimana</span></header>
+      <div class="row" style="gap:10px;align-items:flex-start;overflow-x:auto">
+        <div style="display:grid;grid-template-rows:repeat(7,14px);gap:3px;font-size:10px;color:var(--dim)">${['L','','M','','V','','D'].map(x => `<span style="line-height:14px">${x}</span>`).join('')}</div>
+        <div class="cal" role="img" aria-label="Presenze: ${nDays} giorni nelle ultime 18 settimane">${cells}</div>
+      </div>
+      <div class="row" style="gap:14px;font-size:12px;color:var(--muted)"><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--red)"></i>Presente</span><span class="row" style="gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:var(--card2)"></i>Assente</span></div>
+    </section>
+    ${mk.length ? `<section class="card box"><header><span class="h2">Per mese</span></header><div class="lst">${mk.map(k => `<div class="lr"><span class="grow">${['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'][+k.slice(5) - 1]} ${k.slice(0, 4)}</span><b>${Object.keys(months[k]).length}</b><span class="t">giorni</span></div>`).join('')}</div></section>` : ''}
+    <section class="card box"><header><span class="h2">Ingressi</span><span class="sub">ultimi 180 giorni</span></header>${ingTable(T.visits, true, true)}</section>`;
+}
+function vPagamenti() {
+  const tot = T.pays.reduce((a, p) => a + p.amount, 0);
+  const st = T.st.plan, td = todayLocal();
+  const plan = T.p.plan || T.plans[0] || 'Mensile';
+  const from = st.to && st.to >= td ? addDaysIso(st.to, 1) : td;
+  const mo = PLAN_MONTHS[String(plan).toLowerCase()];
+  const to = mo ? addDaysIso(addMonthsIso(from, mo), -1) : '';
+  return `${T.payForm ? `<form class="card box" data-form="pay" aria-label="Nuovo pagamento">
+      <header><span class="h2">Nuovo pagamento</span></header>
+      <div class="pform">
+        <label class="fl">Data<input class="fi" type="date" name="date" value="${td}" required></label>
+        <label class="fl">Importo (€)<input class="fi" name="amount" inputmode="decimal" placeholder="es. 45" required autofocus></label>
+        <label class="fl">Metodo<select class="fi" name="method">${['Contanti','Carta','Bonifico','Satispay'].map(o => `<option>${o}</option>`).join('')}</select></label>
+        <label class="fl">Causale<select class="fi" name="what" data-in="payWhat">${T.plans.concat(['Iscrizione annuale','Altro']).map(o => `<option ${o === plan ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+        <label class="fl" style="grid-column:span 2">Note<input class="fi" name="note"></label>
+      </div>
+      <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:10px">
+        <label class="row" style="gap:8px;font-size:14px;font-weight:600"><input type="checkbox" name="renew" class="ck" style="margin:0" ${mo ? 'checked' : ''}>Rinnova l'abbonamento</label>
+        <div class="g2" style="gap:10px"><label class="fl">Dal<input class="fi" type="date" name="from" value="${from}"></label><label class="fl">Al<input class="fi" type="date" name="to" value="${to}"></label></div>
+        <p class="hint">Le date si calcolano dalla causale e partono dal giorno dopo la scadenza attuale, se non è ancora scaduto.</p>
+      </fieldset>
+      <div class="row"><button class="btn pri" ${T.busy ? 'disabled' : ''}>Registra</button><button type="button" class="btn ghost" data-a="payToggle">Annulla</button></div>
+    </form>` : `<div class="row"><button type="button" class="btn pri" data-a="payToggle">${ic('plus',16)}Nuovo pagamento</button>${stChip(st, 'plan')}</div>`}
+    <section class="card box" aria-label="Pagamenti">
+      <header><span class="h2">Storico</span><span class="sub">${T.pays.length} pagamenti · ${euro(tot)}</span></header>
+      ${T.pays.length ? `<div class="tw"><table class="tb"><thead><tr><th>Data</th><th>Causale</th><th>Metodo</th><th style="text-align:right">Importo</th><th>Note</th></tr></thead><tbody>
+        ${T.pays.map(p => `<tr><td>${fd(p.date)}</td><td>${esc(p.what)}</td><td>${esc(p.method)}</td><td style="text-align:right;font-weight:600">${euro(p.amount)}</td><td class="hint">${esc(p.note)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nessun pagamento registrato.</p>'}
+    </section>`;
+}
 function vMember() {
   const m = T.m;
   const nFb = T.fb.length;
+  const TABS = [['profilo','Profilo'],['presenze','Presenze'],['pagamenti','Pagamenti'],['scheda','Scheda'],['feedback','Feedback' + (nFb ? ' · ' + nFb : '')]];
+  const body = { profilo: vProfilo, presenze: vPresenze, pagamenti: vPagamenti,
+    scheda: () => `<section class="g3" style="grid-template-columns:minmax(0,220px) minmax(0,1fr)">
+        <label class="fl">Scheda valida dal<input class="fi" data-in="meta" data-k="since" value="${esc(m.since)}" placeholder="es. 30 novembre 2026"></label>
+        <label class="fl">Messaggio del trainer (compare nella schermata Oggi dell'app)<input class="fi" data-in="meta" data-k="msg" value="${esc(m.msg)}" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento."></label>
+      </section>${vPlan()}`,
+    feedback: () => `<p class="sub">Ultimi ${T.fbDays} giorni.</p>${fbGroups(T.fb, false)}` }[T.tab] || vProfilo;
   return `<header style="display:flex;flex-direction:column;gap:10px">
       <button type="button" class="btn ghost back" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}Iscritti</button>
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
-        <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">${esc(m.name)}</h1>
-          <span class="row" style="gap:8px;flex-wrap:wrap"><span class="code">${esc(m.code)}</span><span class="sub">${m.updated ? 'Aggiornata il ' + esc(m.updated) : ''}</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">${esc(m.name)}${m.active ? '' : ' <span class="st" data-s="none" style="vertical-align:middle;font-style:normal;font-family:Inter,sans-serif;text-transform:none">Sospeso</span>'}</h1>
+          <span class="row" style="gap:8px;flex-wrap:wrap"><span class="code">${esc(m.code)}</span>${m.phone ? `<a class="sub" href="tel:${esc(m.phone.replace(/[^\d+]/g, ''))}">${esc(m.phone)}</a>` : ''}<span class="sub">${m.updated ? 'Aggiornato il ' + esc(m.updated) : ''}</span></span></div>
         <div class="row" style="flex-wrap:wrap">
           <button type="button" class="btn" data-a="copyLink">${ic('link',16)}Copia link per l'iscritto</button>
           <a class="btn" href="${esc(appUrl(m.code))}" target="_blank" rel="noopener">${ic('eye',16)}Anteprima app</a>
         </div>
       </div>
     </header>
-    <section class="g3">
-      <label class="fl">Nome e cognome<input class="fi" data-in="meta" data-k="name" value="${esc(m.name)}"></label>
-      <label class="fl">Scheda valida dal<input class="fi" data-in="meta" data-k="since" value="${esc(m.since)}" placeholder="es. 30 novembre 2026"></label>
-      <label class="fl">Stato<select class="fi" data-in="meta" data-k="active"><option value="1" ${m.active ? 'selected' : ''}>Attivo</option><option value="0" ${m.active ? '' : 'selected'}>Sospeso (l'app non scarica la scheda)</option></select></label>
-    </section>
-    <label class="fl">Messaggio del trainer (compare nella schermata Oggi dell'app)<textarea class="fi" rows="2" data-in="meta" data-k="msg" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento.">${esc(m.msg)}</textarea></label>
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" class="${T.tab === 'scheda' ? 'on' : ''}" aria-selected="${T.tab === 'scheda'}" data-a="tab" data-t="scheda">Scheda</button>
-      <button type="button" role="tab" class="${T.tab === 'feedback' ? 'on' : ''}" aria-selected="${T.tab === 'feedback'}" data-a="tab" data-t="feedback">Feedback${nFb ? ' · ' + nFb : ''}</button>
+      ${TABS.map(([k, l]) => `<button type="button" role="tab" class="${T.tab === k ? 'on' : ''}" aria-selected="${T.tab === k}" data-a="tab" data-t="${k}">${l}</button>`).join('')}
     </div>
-    ${T.tab === 'scheda' ? vPlan() : `<p class="sub">Ultimi ${T.fbDays} giorni.</p>${fbGroups(T.fb, false)}`}`;
+    ${body()}`;
 }
 function render() {
   if (!API) { root.innerHTML = vNoConfig(); return; }
   if (!T.authed) { root.innerHTML = vLogin(); return; }
   const y = window.scrollY;
-  root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2">Gestione schede</span>
-      ${T.busy ? `<span class="sub" role="status">${esc(T.busy)}</span>` : ''}
+  const SECS = [['dash','Cruscotto'],['mem','Iscritti'],['ing','Ingressi'],['fb','Feedback']];
+  const main = T.sel && T.m ? vMember() : T.sec === 'mem' && innerWidth <= 860 ? '' : T.sec === 'ing' ? vIngressi() : T.sec === 'fb' ? vHome() : vDash();
+  root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2" style="flex:none">Gestionale</span>
+      <nav class="secnav" aria-label="Sezioni">${SECS.map(([k, l]) => `<button type="button" class="${k === 'mem' ? 'mob ' : ''}${!T.sel && T.sec === k ? 'on' : ''}" ${!T.sel && T.sec === k ? 'aria-current="page"' : ''} data-a="sec" data-s="${k}">${l}</button>`).join('')}</nav>
+      <span class="sp" style="flex:1"></span>
+      ${T.busy ? `<span class="sub" role="status" style="white-space:nowrap">${esc(T.busy)}</span>` : ''}
       <button type="button" class="btn ghost" data-a="logout">Esci</button></header>
-    <div class="wrap${T.sel ? ' sel' : ''}">${vSide()}<main class="main">${T.sel && T.m ? vMember() : vHome()}</main></div>
+    <div class="wrap${T.sel ? ' sel' : ''}${T.sec === 'mem' ? ' secmem' : ''}">${vSide()}<main class="main">${main}</main></div>
     ${T.dirty ? `<div class="savebar"><div role="region" aria-label="Salvataggio">Modifiche non salvate
       <button type="button" class="btn ghost" data-a="discard" style="color:#55555C">Annulla</button>
       <button type="button" class="btn pri" data-a="save" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva nel foglio'}</button></div></div>` : ''}`;
@@ -396,12 +701,39 @@ function dirty() {
 /* ---------- Azioni ---------- */
 const A = {
   open(el) { openMember(el.dataset.c); },
-  home() { if (T.dirty && !confirm('Ci sono modifiche non salvate. Le perdi?')) return; T.sel = null; T.m = null; T.dirty = false; T.recent = null; render(); },
+  home() { if (!leaveOk()) return; if (innerWidth <= 860) T.sec = 'mem'; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; render(); },
+  sec(el) { if (!leaveOk()) return; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; T.sec = el.dataset.s; if (T.sec === 'dash') T.dash = null; if (T.sec === 'ing') T.ing = null; if (T.sec === 'fb') T.recent = null; render(); window.scrollTo(0, 0); },
+  filter(el) { T.filter = el.dataset.f; render(); },
+  reloadAll() { run('Aggiorno…', async () => { await loadMembers(); if (T.sel) { const j = await api({ a:'member', code: T.sel, days: T.fbDays }); if (!T.dirty && !T.pdirty) { setMemberData(j); T.fb = j.feedback; } } else if (T.sec === 'dash') await loadDash(); else if (T.sec === 'ing') await loadIng(); }); },
+  reloadDash() { run('Aggiorno…', async () => { await Promise.all([loadDash(), loadMembers()]); }); },
+  ingDays(el) { T.ingDays = +el.dataset.v; T.ing = null; render(); },
+  ingCopy() {
+    const rows = [['Giorno','Iscritto','Codice','Entrata','Uscita','Da']].concat(T.ing.map(e => [e.date, e.name, e.code, e.in, e.out, ORIG[e.origin] || e.origin]));
+    navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')).then(() => toast('Copiati: incollali in Excel'), () => toast('Copia non riuscita'));
+  },
+  deskIn(el) { desk(el.dataset.c, false); },
+  deskForce() { if (T.refused) desk(T.refused.code, true); },
+  deskCancel() { T.refused = null; render(); },
+  deskOut(el) {
+    const c = el.dataset.c;
+    run('Registro l\'uscita…', async () => { const j = await api({ a:'checkoutDesk', code: c }); toast(j.none ? 'Non risultava in palestra' : 'Uscita alle ' + j.out); await afterDesk(c); });
+  },
+  profSave() {
+    const p = Object.assign({}, T.p);
+    if (!String(p.name || '').trim()) { toast('Scrivi il nome'); return; }
+    run('Salvo…', async () => {
+      const j = await api({ a:'profile', code: T.m.code, profile: p });
+      T.m = Object.assign(T.m, j.member); T.st = j.status; T.pdirty = false;
+      PKEYS.forEach(k => { T.p[k] = j.member[k]; });
+      toast('Profilo salvato'); await loadMembers();
+    });
+  },
+  payToggle() { T.payForm = !T.payForm; render(); },
   reloadRecent() { T.recent = null; render(); },
-  logout() { sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; render(); },
+  logout() { if (!leaveOk()) return; sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; render(); },
   addOpen() { T.adding = true; render(); },
   addCancel() { T.adding = false; render(); },
-  tab(el) { T.tab = el.dataset.t; render(); },
+  tab(el) { if (T.pdirty && el.dataset.t !== 'profilo' && !confirm('Il profilo ha modifiche non salvate. Le perdi?')) return; if (el.dataset.t !== 'profilo' && T.pdirty) { T.pdirty = false; PKEYS.forEach(k => { T.p[k] = T.m[k]; }); } T.tab = el.dataset.t; render(); },
   rowAdd(el) { T.days[+el.dataset.d].rows.push(newRow()); dirty(); render(); const ins = root.querySelectorAll(`[data-d="${el.dataset.d}"][data-k="name"]`); if (ins.length) ins[ins.length - 1].focus(); },
   rowDel(el) { const rows = T.days[+el.dataset.d].rows; rows.splice(+el.dataset.r, 1); if (!rows.length) rows.push(newRow()); dirty(); render(); },
   rowDup(el) { const rows = T.days[+el.dataset.d].rows, i = +el.dataset.r; rows.splice(i + 1, 0, Object.assign({}, rows[i])); dirty(); render(); },
@@ -437,7 +769,7 @@ const A = {
     const u = appUrl(T.m.code);
     navigator.clipboard.writeText(u).then(() => toast('Link copiato: mandalo all\'iscritto'), () => prompt('Copia il link:', u));
   },
-  discard() { if (confirm('Annullare le modifiche non salvate?')) { T.dirty = false; openMember(T.sel); } },
+  discard() { if (confirm('Annullare le modifiche non salvate?')) { T.dirty = false; T.pdirty = false; openMember(T.sel); } },
   save() {
     const rows = toRows(T.days);
     run('Salvo…', async () => {
@@ -449,6 +781,39 @@ const A = {
   }
 };
 
+function leaveOk() {
+  if (!T.dirty && !T.pdirty) return true;
+  return confirm('Ci sono modifiche non salvate. Le perdi?');
+}
+async function afterDesk(code) {
+  T.refused = null;
+  await loadMembers();
+  if (T.sel === code) { const j = await api({ a:'member', code, days: T.fbDays }); const keep = T.pdirty ? T.p : null; setMemberData(j); if (keep) { T.p = keep; T.pdirty = true; } }
+  if (!T.sel && T.sec === 'dash') await loadDash();
+}
+function desk(code, force) {
+  const m = (T.members || []).find(x => x.code === code);
+  run('Registro l\'ingresso…', async () => {
+    try {
+      const j = await api({ a:'checkinDesk', code, force });
+      toast((m ? m.name : code) + (j.already ? ': era già dentro dalle ' : ': entrato alle ') + j.in + (j.warn && j.warn.length ? ' · ' + j.warn[0] : ''));
+      await afterDesk(code);
+    } catch (e) {
+      if (/scadut|sospes/i.test(e.message)) { T.refused = { code, error: e.message, label: m ? m.name + ' · ' + code : code }; }
+      else throw e;
+    }
+  });
+}
+let tipEl = null;
+document.addEventListener('pointerover', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { if (tipEl) { tipEl.remove(); tipEl = null; } return; }
+  if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl); }
+  tipEl.textContent = t.dataset.tip;
+  const r = t.getBoundingClientRect();
+  tipEl.style.left = Math.max(6, Math.min(innerWidth - tipEl.offsetWidth - 6, r.left + r.width / 2 - tipEl.offsetWidth / 2)) + 'px';
+  tipEl.style.top = Math.max(6, r.top - tipEl.offsetHeight - 8) + 'px';
+});
 root.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (el && A[el.dataset.a] && !el.disabled) A[el.dataset.a](el);
@@ -459,6 +824,24 @@ root.addEventListener('submit', e => {
   if (kind === 'login') {
     T.pw = f.pw.value; T.err = '';
     run('Accesso…', async () => { await loadMembers(); sessionStorage.setItem('fc-trainer-pw', T.pw); });
+  } else if (kind === 'desk') {
+    const v = f.who.value.trim();
+    const mm = v.match(/([A-Z0-9]{6})\s*$/i);
+    const all = T.members || [];
+    const hit = mm ? all.find(x => x.code === mm[1].toUpperCase()) : all.filter(x => x.name.toLowerCase().includes(v.toLowerCase()));
+    const one = Array.isArray(hit) ? (hit.length === 1 ? hit[0] : null) : hit;
+    if (!v) return;
+    if (!one) { toast(Array.isArray(hit) && hit.length > 1 ? 'Più iscritti con questo nome: scegli dall\'elenco' : 'Iscritto non trovato'); return; }
+    desk(one.code, false);
+  } else if (kind === 'pay') {
+    const renew = f.renew.checked && f.to.value ? { plan: f.what.value, from: f.from.value, to: f.to.value } : null;
+    if (renew && T.plans.indexOf(f.what.value) < 0) renew.plan = T.p.plan;
+    run('Registro…', async () => {
+      const j = await api({ a:'pay', code: T.m.code, date: f.date.value, amount: f.amount.value, what: f.what.value, method: f.method.value, note: f.note.value, renew });
+      T.pays = j.payments; T.st = j.status; T.payForm = false;
+      const fresh = await api({ a:'member', code: T.m.code, days: T.fbDays }); const keep = T.pdirty ? T.p : null; setMemberData(fresh); if (keep) { T.p = keep; T.pdirty = true; }
+      toast('Pagamento registrato' + (renew ? ' · abbonamento fino al ' + fd(renew.to) : '')); await loadMembers();
+    });
   } else if (kind === 'add') {
     const name = f.name.value.trim(), copy = f.copy.value;
     if (!name) return;
@@ -475,6 +858,17 @@ root.addEventListener('input', e => {
   if (!k) return;
   if (k === 'q') { T.q = el.value; const pos = el.selectionStart; render(); const i = root.querySelector('[data-in="q"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (k === 'paste') { T.pasteTxt = el.value; return; }
+  if (k === 'prof') {
+    T.p[el.dataset.k] = el.dataset.k === 'active' ? el.value === '1' : el.value;
+    if (!T.pdirty) { T.pdirty = true; const b = root.querySelector('[data-pbtn]'); if (b) b.disabled = !!T.busy; const msg = root.querySelector('[data-pmsg]'); if (msg) msg.textContent = 'Modifiche non salvate'; }
+    return;
+  }
+  if (k === 'payWhat') {
+    const f = el.form, mo = PLAN_MONTHS[el.value.toLowerCase()];
+    f.renew.checked = !!mo;
+    if (mo && f.from.value) f.to.value = addDaysIso(addMonthsIso(f.from.value, mo), -1);
+    return;
+  }
   if (k === 'title') { T.days[+el.dataset.d].title = el.value; }
   else if (k === 'meta') { T.m[el.dataset.k] = el.dataset.k === 'active' ? el.value === '1' : el.value; }
   else if (k === 'cell') {
@@ -491,10 +885,16 @@ function restoreFocus(a, s) {
   const b = sel && root.querySelector(sel);
   if (b) { b.focus(); try { if (s != null) b.setSelectionRange(s, s); } catch (er) {} }
 }
-window.addEventListener('beforeunload', e => { if (T.dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (T.dirty || T.pdirty) { e.preventDefault(); e.returnValue = ''; } });
 
 render();
 if (API && T.pw) run('Accesso…', loadMembers);
+/* il cruscotto si aggiorna da solo ogni minuto, se non stai scrivendo */
+setInterval(() => {
+  const a = document.activeElement;
+  if (!T.authed || T.busy || T.sel || T.sec !== 'dash' || document.hidden || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;
+  Promise.all([loadDash(), loadMembers()]).then(render, () => {});
+}, 60000);
 }
 </script>
 </body>
