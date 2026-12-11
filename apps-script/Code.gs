@@ -14,6 +14,7 @@
  *   Ingressi  – una riga per ogni entrata in palestra (app, reception o tornello)
  *   Pagamenti – quote incassate
  *   Attrezzi  – elenco degli attrezzi per il menu a tendina
+ *   Trainer   – gli allenatori: nome, PIN personale per entrare nel gestionale, ruolo (titolare o allenatore), attivo
  *
  * Le date nuove sono scritte come testo AAAA-MM-GG (si ordinano bene e non cambiano con il formato del foglio).
  * Se scrivi a mano una data come 31/12/2026 viene letta lo stesso.
@@ -22,7 +23,11 @@
 const HEAD = ['Giorno', 'Titolo giorno', 'Circuito', 'Esercizio', 'Serie / giri', 'Ripetizioni', 'Recupero (s)', 'Kg', 'Attrezzo',
   'Timer tenuta (s)', 'Per lato', 'Tempo esecuzione', 'Dettaglio', 'Nota del trainer', 'Muscoli'];
 const T_PIANI = 'Piani', T_ALLEN = 'Allenamenti';
-const H_PIANI = ['ID', 'Iscritto', 'Nome', 'Trainer', 'Dal', 'Fino al', 'Stato', 'Giorni', 'Esercizi', 'Aggiornata', 'Scheda (dati)'];
+const H_PIANI = ['ID', 'Iscritto', 'Nome', 'Trainer', 'Dal', 'Fino al', 'Stato', 'Giorni', 'Esercizi', 'Aggiornata', 'Scheda (dati)', 'Creata da', 'Modificata da'];
+const T_TRAINER = 'Trainer';
+const H_TRAINER = ['Nome', 'PIN', 'Ruolo', 'Attivo', 'Note'];
+const RUOLI = ['allenatore', 'titolare'];
+const PIN_TENTATIVI = 10; // PIN sbagliati (da chiunque) prima di bloccare i PIN per 15 minuti: la password del titolare funziona sempre
 const H_ALLEN = ['ID', 'Iscritto', 'Nome', 'Data', 'Giorno', 'Titolo', 'Scheda dal', 'Minuti', 'Serie', 'Dati'];
 const T_ISCRITTI = 'Iscritti', T_SCHEDE = 'Schede', T_FEEDBACK = 'Feedback', T_ATTREZZI = 'Attrezzi', T_INGRESSI = 'Ingressi', T_PAGAMENTI = 'Pagamenti';
 /* Le prime 7 colonne sono quelle della prima versione: le nuove si aggiungono a destra, così i fogli già in uso restano validi */
@@ -54,7 +59,8 @@ const ATTREZZI = [
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Fitness Center')
     .addItem('1 · Prepara il foglio', 'prepara')
-    .addItem('2 · Imposta la password del trainer', 'impostaPassword')
+    .addItem('2 · Imposta la password del titolare', 'impostaPassword')
+    .addItem('3 · Nuovo allenatore (crea il PIN)', 'nuovoAllenatoreMenu')
     .addSeparator()
     .addItem('Nuovo iscritto', 'nuovoIscrittoMenu')
     .addToUi();
@@ -69,6 +75,7 @@ function prepara() {
   const pag = tab_(T_PAGAMENTI, H_PAGAMENTI);
   ing.getRange(1, 1, ing.getMaxRows(), H_INGRESSI.length).setNumberFormat('@');
   pag.getRange(1, 1, pag.getMaxRows(), H_PAGAMENTI.length).setNumberFormat('@');
+  trainerTab_();
   const att = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']);
   if (att.getLastRow() < 2) att.getRange(2, 1, ATTREZZI.length, 2).setValues(ATTREZZI);
   // Testo semplice: così "6/8" non diventa una data e "2+1" non diventa un numero
@@ -79,17 +86,27 @@ function prepara() {
   sch.getRange(2, eqCol, Math.max(1, sch.getMaxRows() - 1), 1).setDataValidation(rule);
   const ss = SpreadsheetApp.getActive();
   ['Foglio1', 'Sheet1'].forEach(n => { const s = ss.getSheetByName(n); if (s && s.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s); });
-  SpreadsheetApp.getUi().alert('Foglio pronto. Ora imposta la password del trainer dal menu Fitness Center.');
+  SpreadsheetApp.getUi().alert('Foglio pronto. Ora imposta la password del titolare dal menu Fitness Center, poi crea gli allenatori (voce 3).');
 }
 
 function impostaPassword() {
   const ui = SpreadsheetApp.getUi();
-  const r = ui.prompt('Password del trainer', 'Scegli una password (almeno 8 caratteri). Serve per entrare nella pagina di gestione.', ui.ButtonSet.OK_CANCEL);
+  const r = ui.prompt('Password del titolare', 'Scegli una password (almeno 8 caratteri). Serve al titolare per entrare nel gestionale: vede tutto, pagamenti e allenatori compresi.', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
   const pw = r.getResponseText().trim();
   if (pw.length < 8) { ui.alert('Troppo corta: usa almeno 8 caratteri.'); return; }
   PropertiesService.getScriptProperties().setProperty('TRAINER_PW', pw);
   ui.alert('Password salvata.');
+}
+
+function nuovoAllenatoreMenu() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Nuovo allenatore', 'Nome (come vuoi che compaia nelle schede, es. Adriano):', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK || !r.getResponseText().trim()) return;
+  try {
+    const t = saveTrainer_({ name: r.getResponseText(), role: 'allenatore', active: true, newPin: true });
+    ui.alert('PIN di ' + t.name + ': ' + t.pin + '\n\nLo usa per entrare nel gestionale. Lo trovi anche nel foglio Trainer.');
+  } catch (e) { ui.alert(e.message); }
 }
 
 function nuovoIscrittoMenu() {
@@ -124,22 +141,25 @@ function route_(q) {
   if (q.a === 'checkin') return checkin_(q.code, 'app', false);
   if (q.a === 'checkout') return checkout_(q.code);
   if (q.a === 'log') return saveLog_(q.code, q.sessions);
-  // Trainer: serve la password
-  checkPw_(q.pw);
+  // Gestionale: password del titolare oppure PIN dell'allenatore
+  const me = auth_(q.pw);
+  const boss = () => { if (me.role !== 'titolare') throw new Error('Solo il titolare può farlo'); };
   switch (q.a) {
-    case 'login': return { ok: true };
-    case 'members': return members_();
-    case 'member': return member_(q.code, q.days);
-    case 'save': return saveMember_(q);
-    case 'add': return addMember_(q.name, q.copyFrom);
+    case 'login': return { ok: true, me: me };
+    case 'members': return Object.assign(members_(), { me: me });
+    case 'member': return member_(q.code, q.days, me);
+    case 'save': return saveMember_(q, me);
+    case 'add': return addMember_(q.name, q.copyFrom, clean_(q.trainer, 60) || (me.role === 'allenatore' ? me.name : ''), me.name);
+    case 'trainers': boss(); trainerTab_(); return { ok: true, list: trainers_(true) };
+    case 'trainerSave': boss(); saveTrainer_(q); return { ok: true, list: trainers_(true) };
     case 'feedbackAll': return { ok: true, feedback: feedbackList_(null, q.days || 14) };
     case 'profile': return saveProfile_(q);
-    case 'dashboard': return dashboard_();
+    case 'dashboard': { const d = dashboard_(); if (me.role !== 'titolare') d.cashMonth = null; return d; }
     case 'ingressi': return { ok: true, list: ingressi_(null, q.days || 7) };
     case 'checkinDesk': return checkin_(q.code, 'reception', !!q.force);
     case 'checkoutDesk': return checkout_(q.code);
-    case 'pay': return pay_(q);
-    case 'payments': return { ok: true, list: payments_(q.code, q.days || 400) };
+    case 'pay': boss(); return pay_(q);
+    case 'payments': boss(); return { ok: true, list: payments_(q.code, q.days || 400) };
     case 'version': return { ok: true, rows: versionRows_(q.code, q.id) };
     case 'logs': return { ok: true, sessions: logList_(q.code, q.days || 180) };
   }
@@ -277,10 +297,73 @@ function saveFeedback_(code, items) {
 
 /* ---------------- Trainer ---------------- */
 
-function checkPw_(pw) {
+/* Chi sta usando il gestionale: il titolare (password lunga) o un allenatore (PIN dal foglio Trainer) */
+function auth_(pw) {
+  pw = String(pw || '').trim();
   const stored = PropertiesService.getScriptProperties().getProperty('TRAINER_PW');
-  if (!stored) throw new Error('Password del trainer non impostata: nel foglio usa Fitness Center › Imposta la password');
-  if (String(pw || '') !== stored) { Utilities.sleep(800); throw new Error('Password sbagliata'); }
+  if (stored && pw === stored) return { name: 'Titolare', role: 'titolare' };
+  const cache = CacheService.getScriptCache();
+  const fails = +(cache.get('pinFail') || 0);
+  if (/^\d{6}$/.test(pw)) {
+    if (fails >= PIN_TENTATIVI) throw new Error('Troppi PIN sbagliati: riprova tra 15 minuti (la password del titolare funziona sempre)');
+    const t = trainers_(true).filter(x => x.active && x.pin === pw)[0];
+    if (t) return { name: t.name, role: t.role };
+  }
+  if (!stored && !trainers_(true).some(x => x.pin)) throw new Error('Password del titolare non impostata: nel foglio usa Fitness Center › Imposta la password');
+  cache.put('pinFail', String(fails + 1), 900);
+  Utilities.sleep(800);
+  throw new Error('Password o PIN sbagliato');
+}
+
+function trainerTab_() {
+  const sh = tab_(T_TRAINER, H_TRAINER);
+  sh.getRange(1, 1, sh.getMaxRows(), H_TRAINER.length).setNumberFormat('@');
+  // chi è già scritto come trainer negli iscritti entra nell'elenco (senza PIN finché non lo crei)
+  const have = {};
+  readTrainers_(sh).forEach(t => { have[t.name.toLowerCase()] = 1; });
+  const add = [];
+  tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1).forEach(r => {
+    const n = String(r[16] || '').trim();
+    if (n && !have[n.toLowerCase()]) { have[n.toLowerCase()] = 1; add.push([n, '', 'allenatore', 'sì', '']); }
+  });
+  if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, H_TRAINER.length).setValues(add);
+  return sh;
+}
+function readTrainers_(sh) {
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, H_TRAINER.length).getDisplayValues().map((r, i) => ({
+    row: i + 2, name: String(r[0]).trim().replace(/^'/, ''), pin: String(r[1]).replace(/\D/g, ''),
+    role: /titolare/i.test(r[2]) ? 'titolare' : 'allenatore', active: !/^no$/i.test(String(r[3]).trim()), note: String(r[4])
+  })).filter(t => t.name);
+}
+/* Elenco degli allenatori; withPin solo per il controllo dell'accesso e per il titolare */
+function trainers_(withPin) {
+  return readTrainers_(tab_(T_TRAINER, H_TRAINER)).map(t => withPin ? t : { name: t.name, role: t.role, active: t.active });
+}
+/* Crea o modifica un allenatore: { name, role, active, newPin } */
+function saveTrainer_(q) {
+  const name = clean_(q.name, 60).replace(/^'/, '');
+  if (!name) throw new Error('Scrivi il nome dell\'allenatore');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = trainerTab_();
+    const all = readTrainers_(sh);
+    const t = all.filter(x => x.name.toLowerCase() === name.toLowerCase())[0];
+    const role = RUOLI.indexOf(q.role) >= 0 ? q.role : (t ? t.role : 'allenatore');
+    const active = q.active === false ? false : q.active === true ? true : (t ? t.active : true);
+    let pin = t ? t.pin : '';
+    if (q.newPin || (!pin && !t)) {
+      const used = {}; all.forEach(x => { used[x.pin] = 1; });
+      do { pin = String(100000 + Math.floor(Math.random() * 900000)); } while (used[pin]);
+    }
+    const row = [t ? t.name : name, pin, role, active ? 'sì' : 'no', t ? t.note : ''];
+    sh.getRange(t ? t.row : sh.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
+    return { name: row[0], pin: pin, role: role, active: active };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function members_() {
@@ -309,21 +392,24 @@ function members_() {
     return { code: c, name: r[1], since: r[2], active: m.active, updated: r[6], exercises: counts[c] || 0, fb: by[c] || null,
       phone: m.phone, plan: m.plan, trainer: m.trainer, status: status_(m), visits: visits[c] || { last: '', n30: 0 }, inside: inside[c] || '' };
   });
-  const trainers = Object.keys(members.reduce((o, x) => { if (x.trainer) o[x.trainer] = 1; return o; }, {})).sort();
+  const tl = trainers_(false);
+  const trainers = tl.filter(t => t.active).map(t => t.name);
+  members.forEach(x => { if (x.trainer && trainers.indexOf(x.trainer) < 0) trainers.push(x.trainer); });
+  trainers.sort((a, b) => a.localeCompare(b, 'it'));
   const equip = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']).getDataRange().getDisplayValues().slice(1).map(r => r[0]).filter(String);
   return { ok: true, members: members, equip: equip, plans: ABBONAMENTI, trainers: trainers, today: today_() };
 }
 
-function member_(code, days) {
+function member_(code, days, me) {
   const m = findMember_(code);
   if (!m) throw new Error('Iscritto non trovato');
   const visits = ingressi_(m.code, 180);
   return { ok: true, member: m, status: status_(m), rows: planRows_(m.code), feedback: feedbackList_(m.code, days || 60),
-    visits: visits, inside: insideOf_(visits), payments: payments_(m.code, 730), today: today_(),
+    visits: visits, inside: insideOf_(visits), payments: me && me.role !== 'titolare' ? null : payments_(m.code, 730), today: today_(),
     versions: versions_(m.code).map(versionMeta_), log: logList_(m.code, 90) };
 }
 
-function saveMember_(q) {
+function saveMember_(q, me) {
   const m = findMember_(q.code);
   if (!m) throw new Error('Iscritto non trovato');
   const lock = LockService.getScriptLock();
@@ -339,14 +425,14 @@ function saveMember_(q) {
       for (let i = 0; i < HEAD.length; i++) row.push(clean_(r[i], 600).replace(/^'(?=[=+\-@])/, ''));
       return row;
     }).filter(r => r[3]);
-    writeVersion_(m, mine, clean_(q.since, 40), !!q.newVersion);
+    writeVersion_(m, mine, clean_(q.since, 40), !!q.newVersion, me ? me.name : '');
     return { ok: true, saved: mine.length };
   } finally {
     lock.releaseLock();
   }
 }
 
-function addMember_(name, copyFrom) {
+function addMember_(name, copyFrom, trainer, by) {
   name = clean_(name, 80);
   if (!name) throw new Error('Scrivi il nome');
   const lock = LockService.getScriptLock();
@@ -358,12 +444,13 @@ function addMember_(name, copyFrom) {
     const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
     do { code = ''; for (let i = 0; i < 6; i++) code += abc[Math.floor(Math.random() * abc.length)]; } while (used[code]);
-    const row = [code, name, oggi_(), '', '', 'sì', oggi_()].concat(P_FIELDS.map(() => ''));
+    trainer = clean_(trainer, 60);
+    const row = [code, name, oggi_(), '', '', 'sì', oggi_()].concat(P_FIELDS.map(k => k === 'trainer' ? trainer : ''));
     isc.getRange(isc.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
     const src = norm_(copyFrom);
     if (src) {
       const rows = planRows_(src);
-      if (rows.length) writeVersion_({ code: code, name: name, trainer: '' }, rows, oggi_(), true);
+      if (rows.length) writeVersion_({ code: code, name: name, trainer: trainer }, rows, oggi_(), true, by || '');
     }
     return { ok: true, code: code };
   } finally {
@@ -499,10 +586,11 @@ function versions_(code) {
     const r = x.v;
     return { row: x.row, id: String(r[0]), since: String(r[4]), until: String(r[5]), state: String(r[6]), days: +r[7] || 0, n: +r[8] || 0,
       updated: r[9] instanceof Date ? Utilities.formatDate(r[9], TZ_(), 'yyyy-MM-dd') : String(r[9]), trainer: String(r[3]),
+      by: String(r[11] || ''), editBy: String(r[12] || ''),
       rows: () => { try { return JSON.parse(String(r[10] || '[]')); } catch (e) { return []; } } };
   }).sort((a, b) => (b.state === 'attiva') - (a.state === 'attiva') || b.id.localeCompare(a.id));
 }
-const versionMeta_ = v => ({ id: v.id, since: v.since, until: v.until, state: v.state, days: v.days, n: v.n, updated: v.updated, trainer: v.trainer });
+const versionMeta_ = v => ({ id: v.id, since: v.since, until: v.until, state: v.state, days: v.days, n: v.n, updated: v.updated, trainer: v.trainer, by: v.by, editBy: v.editBy });
 
 function planRows_(code) {
   const act = versions_(code).filter(v => v.state === 'attiva')[0];
@@ -523,7 +611,7 @@ function legacyRows_(code) {
 }
 
 /* Salva la scheda: aggiorna la versione attiva, oppure archivia quella e ne crea una nuova (nuova = true) */
-function writeVersion_(m, rows, since, nuova) {
+function writeVersion_(m, rows, since, nuova, by) {
   const sh = tab_(T_PIANI, H_PIANI);
   const vers = versions_(m.code);
   const act = vers.filter(v => v.state === 'attiva')[0];
@@ -531,13 +619,14 @@ function writeVersion_(m, rows, since, nuova) {
   rows.forEach(r => { days[String(r[0]).trim().toUpperCase() || 'A'] = 1; });
   const data = JSON.stringify(rows);
   if (data.length > 45000) throw new Error('Scheda troppo lunga: dividila in meno esercizi');
+  by = clean_(by, 60);
   const meta = [m.name, m.trainer || '', since || (act ? act.since : oggi_()), '', 'attiva', String(Object.keys(days).length), String(rows.length), today_(), data];
   if (act && !nuova) {
-    sh.getRange(act.row, 3, 1, meta.length).setNumberFormat('@').setValues([meta]);
+    sh.getRange(act.row, 3, 1, meta.length + 2).setNumberFormat('@').setValues([meta.concat([act.by || by, by])]);
   } else {
     if (act) sh.getRange(act.row, 6, 1, 2).setValues([[today_(), 'archiviata']]);
     const id = today_().replace(/-/g, '') + '-' + ('00' + (vers.length + 1)).slice(-3);
-    sh.getRange(sh.getLastRow() + 1, 1, 1, H_PIANI.length).setNumberFormat('@').setValues([[id, m.code].concat(meta)]);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, H_PIANI.length).setNumberFormat('@').setValues([[id, m.code].concat(meta, [by, by])]);
   }
   // la scheda è passata al formato nuovo: via le righe vecchie (dal basso, così i numeri di riga restano validi)
   const old = tab_(T_SCHEDE, H_SCHEDE);

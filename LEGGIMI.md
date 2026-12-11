@@ -16,7 +16,7 @@ Se il foglio e lo sportello esistono già:
 
 1. Nel foglio: **Estensioni › Apps Script**, sostituisci tutto con il nuovo `apps-script/Code.gs` e salva.
 2. **Esegui il deployment › Gestisci deployment › matita › Versione: Nuova versione › Esegui il deployment.** L'indirizzo resta lo stesso: `config.js` non cambia.
-3. Torna sul foglio, ricarica e lancia **Fitness Center › 1 · Prepara il foglio**. Aggiunge le schede **Ingressi**, **Pagamenti**, **Piani** e **Allenamenti** e, a destra in Iscritti, le colonne nuove (telefono, abbonamento, certificato…). I dati che ci sono restano.
+3. Torna sul foglio, ricarica e lancia **Fitness Center › 1 · Prepara il foglio**. Aggiunge le schede **Ingressi**, **Pagamenti**, **Piani**, **Allenamenti** e **Trainer** (con i nomi dei trainer già scritti negli iscritti, senza PIN) e, a destra in Iscritti, le colonne nuove (telefono, abbonamento, certificato…). I dati che ci sono restano.
 4. Carica su GitHub i file nuovi della cartella `web` (index.html, gestione.html, manifest.webmanifest, sw.js, assets).
 
 Fai i passi in quest'ordine: se le pagine nuove arrivano prima dello script nuovo, lo swipe d'ingresso risponde "Azione sconosciuta".
@@ -36,9 +36,10 @@ Tempo totale: circa 20 minuti, una volta sola.
 5. **Fitness Center › 1 · Prepara il foglio**. La prima volta Google chiede l'autorizzazione:
    - Scegli l'account della palestra.
    - Se compare "Google non ha verificato questa app": **Avanzate › Vai a … (non sicura)**. È normale, perché lo script l'hai creato tu.
-6. **Fitness Center › 2 · Imposta la password del trainer**: almeno 8 caratteri. Serve per entrare in `gestione.html`.
+6. **Fitness Center › 2 · Imposta la password del titolare**: almeno 8 caratteri. Con questa entri in `gestione.html` e vedi tutto.
+7. **Fitness Center › 3 · Nuovo allenatore**: scrivi il nome e lo script crea il suo **PIN di 6 cifre**. Gli allenatori si possono creare anche dal gestionale, nella sezione **Allenatori**.
 
-Nel foglio compaiono le schede Iscritti, Schede, Feedback, Ingressi, Pagamenti e Attrezzi.
+Nel foglio compaiono le schede Iscritti, Schede, Piani, Allenamenti, Feedback, Ingressi, Pagamenti, Attrezzi e Trainer.
 
 ## 2. Pubblica lo script come web app (3 minuti)
 
@@ -55,7 +56,7 @@ Nel foglio compaiono le schede Iscritti, Schede, Feedback, Ingressi, Pagamenti e
 
 "Chiunque" vuol dire che la pagina può parlare con lo script, non che il foglio è pubblico. Il foglio resta privato:
 - l'iscritto vede solo la sua scheda, e solo se ha il codice giusto;
-- il resto richiede la password del trainer.
+- il resto richiede la password del titolare o il PIN di un allenatore.
 
 **Se in futuro modifichi Code.gs:** Esegui il deployment › Gestisci deployment › matita › Versione: **Nuova versione**. Così l'indirizzo resta lo stesso e non devi cambiare `config.js`.
 
@@ -75,7 +76,7 @@ Nel repository non c'è nessun dato degli iscritti: solo le pagine. Le schede e 
 
 ## 4. Primo iscritto (2 minuti)
 
-1. Apri `gestione.html` ed entra con la password.
+1. Apri `gestione.html` ed entra con la password del titolare (o con il PIN, se sei un allenatore).
 2. **Nuovo iscritto**: scrivi nome e cognome e premi **Crea**. Ricevi un codice di 6 caratteri, per esempio `VQ7K2M`.
 3. Per caricare la scheda che hai già in Excel:
    - premi **Incolla da Excel**;
@@ -113,9 +114,10 @@ Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certif
 - **Piani**: una riga per ogni versione di scheda di ogni iscritto, con gli esercizi dentro una cella. 100 iscritti con 5 schede l'anno sono 500 righe.
 - **Allenamenti**: una riga per ogni allenamento fatto con l'app (serie, kg, ripetizioni, voto).
 - La colonna **Trainer** in Iscritti, e il filtro per trainer nel gestionale.
+- **Trainer**: l'elenco degli allenatori, con PIN, ruolo e stato.
 - Lo script cerca solo le righe dell'iscritto che serve, senza leggere tutto il foglio.
 
-Dividere in più file renderebbe più difficili cruscotto, ingressi e pagamenti, che sono della palestra e non del trainer. Quando ci saranno più trainer servirà un accesso con password per ognuno: è il prossimo passo, non un file in più. Le schede che crescono di più sono Feedback e Ingressi: dopo qualche anno si archiviano le righe vecchie.
+Dividere in più file renderebbe più difficili cruscotto, ingressi e pagamenti, che sono della palestra e non del trainer. Un file separato serve solo per un'altra palestra. Le schede che crescono di più sono Feedback e Ingressi: dopo qualche anno si archiviano le righe vecchie.
 
 La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al primo salvataggio la scheda di quell'iscritto passa in Piani e le sue righe in Schede vengono tolte.
 
@@ -173,10 +175,27 @@ Dalla versione 2.1 l'APK è firmato con la chiave della palestra (`apk/release`,
 
 Dalla versione 2.0 l'APK apre l'app dal sito GitHub Pages, quindi si aggiorna da solo quando aggiorni i file su GitHub. Senza rete usa la copia che ha dentro. Va ricompilato solo se cambia l'indirizzo del sito, oppure per cambiare il widget o l'icona.
 
+## Allenatori e accessi
+
+Ognuno entra nel gestionale con il suo accesso:
+
+| Chi | Come entra | Cosa vede |
+|---|---|---|
+| Titolare | password del titolare (menu 2), oppure un PIN con ruolo "titolare" | tutto, compresi pagamenti, incassi e la sezione Allenatori |
+| Allenatore | il suo PIN di 6 cifre | cruscotto (senza incassi), ingressi, feedback, tutti gli iscritti, schede. Non vede pagamenti e allenatori |
+
+- L'allenatore parte dai **suoi** iscritti (filtro già impostato) ma può scegliere "Tutti i trainer".
+- Il trainer dell'iscritto si sceglie da un **menu a tendina** con i nomi del foglio Trainer: niente doppioni come "Marco" e "marco R.".
+- Un iscritto creato da un allenatore gli viene assegnato in automatico.
+- Ogni scheda ricorda **chi l'ha fatta** e **chi l'ha modificata per ultimo** (colonne "Creata da" e "Modificata da" in Piani, e nello storico della tab Scheda).
+- Nella sezione **Allenatori** il titolare crea gli allenatori, mostra il PIN, ne genera uno nuovo (il vecchio smette subito di funzionare), cambia il ruolo e disattiva chi se ne va. Chi è disattivato non entra più, ma i suoi iscritti e le sue schede restano.
+- Dopo 10 PIN sbagliati, da chiunque, i PIN si bloccano per 15 minuti. La password del titolare funziona sempre.
+- I PIN sono scritti nel foglio Trainer: il foglio lo apre solo il titolare. Gli allenatori usano il gestionale, non il foglio.
+
 ## Limiti di questo primo approccio
 
 - L'ingresso con lo swipe si fida del telefono: chi ha il codice di un altro potrebbe registrarne l'ingresso. Per una prova va bene; con il tornello il controllo vero lo farà il tornello.
-- La pagina del trainer è protetta da una sola password condivisa. Va bene per un trainer o due; per più palestre servirà un accesso vero per ogni utente.
+- Il PIN è comodo ma corto: se un allenatore se ne va o il PIN gira, generane uno nuovo o disattivalo. Per più palestre servirà un accesso con account vero.
 - Le risposte di Google arrivano in 1–2 secondi. L'app tiene sempre la scheda sul telefono, quindi in palestra funziona anche senza rete.
 - I feedback possono contenere informazioni sulla salute ("spalla che tira"). Tieni il foglio nell'account della palestra e non condividerlo, e informa gli iscritti che le note arrivano al trainer.
 - Gli attrezzi che l'app riconosce sono quelli della scheda Attrezzi. Se ne aggiungi uno nuovo, anche l'app va aggiornata (mappa e posizione).
