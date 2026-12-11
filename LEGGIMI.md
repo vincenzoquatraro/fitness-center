@@ -125,7 +125,7 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
 
 - **Prima schermata**: niente menu. In alto **Apri l'app** entra senza registrare l'ingresso; in basso si **scorre verso destra per entrare in palestra**. L'app controlla abbonamento e certificato, registra l'ingresso nel foglio e mostra l'animazione. Se qualcosa è scaduto spiega cosa fare.
 - Per uscire: **Profilo › Esci dalla palestra**. Senza uscita registrata, dopo 4 ore l'ingresso si chiude da solo.
-- Menu in basso: **Oggi · Scheda · Progressi · Strumenti · Profilo**. Strumenti ha la **Mappa** e il **Timer**, tutti e due con il tasto indietro in alto. Il calendario degli allenamenti è in **Progressi › Calendario**.
+- Menu in basso: **Oggi · Scheda · Progressi · Strumenti · Profilo**. Strumenti ha la **Mappa** e il **Timer**, tutti e due con il tasto indietro in alto. Il calendario degli allenamenti è in **Progressi › Calendario**: si passa dall'uno all'altro con le schede in alto o scorrendo di lato.
 - **Progressi**:
   - periodo (4 settimane, 3 mesi, scheda attuale) e tre numeri in alto: allenamenti, serie andate bene, carico;
   - come ti senti settimana per settimana, con la linea della nuova scheda;
@@ -136,12 +136,12 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - Prima del primo allenamento si può premere **Vedi con dati di esempio**.
 - **Durante l'allenamento**:
   - dietro le serie si vede, sfumato, il video dell'esercizio. **Scorrendo verso sinistra** (o con il tasto "Come si esegue") si apre il video intero con le istruzioni;
-  - sui **kg** tieni premuto: trascinando **in su** copi il peso della serie sopra (per la prima serie, quello dell'ultima volta); trascinando **in giù** si apre un selettore che scorri a destra o a sinistra. Quando lasci il dito il peso è scritto;
+  - sui **kg** tieni premuto: trascinando **in su** copi il peso della serie sopra (per la prima serie, quello dell'ultima volta); trascinando **in giù** si apre un righello dei pesi (da 0 a 300 kg): più veloce muovi il dito, più pesi scorrono. Lasciato il dito il righello resta aperto, lo puoi scorrere ancora e confermi con **Fatto**;
   - sotto ogni serie c'è la sua **nota**; in fondo c'è la **nota sull'esercizio**. Le note delle serie arrivano al trainer insieme alle faccine.
 - **Oggi**: in alto i widget veloci (recupero, ultimo timer, ultimo allenamento, settimana, record, abbonamento, presenze, mappa). Si scelgono in **Profilo › Opzioni**.
-- **Scheda**: gli esercizi sono in tabella (serie, ripetizioni, recupero) con le note sotto ogni esercizio. I superset stanno in un riquadro unico. Scorrendo, la scritta "La tua scheda" sparisce e il titolo del giorno sale accanto alla lettera.
+- **Scheda**: la matita accanto a "La tua scheda" permette di cambiare i testi, anche il titolo del giorno. Gli esercizi sono in tabella (serie, ripetizioni, recupero) con le note sotto ogni esercizio. I superset stanno in un riquadro unico, con serie e ripetizioni nelle stesse colonne degli altri esercizi, anche nella vista Interattiva. Scorrendo, la scritta "La tua scheda" sparisce e il titolo del giorno sale accanto alla lettera.
 - **Animazioni degli esercizi**: in cima all'esercizio. Tirando giù un poco parte l'animazione, tirando di più si apre a schermo intero (si chiude tirando giù di nuovo). Si cercano in quest'ordine:
-  - GIF in `assets/anim/`, video in `assets/video/`;
+  - prima il video in `assets/video/`, poi la GIF in `assets/anim/`;
   - nome dell'esercizio in minuscolo con i trattini: "Panca piana" → `panca-piana.gif` o `panca-piana.mp4`, "Curl su panca 60°" → `curl-su-panca-60.gif`;
   - le GIF con lo sfondo bianco vengono scurite da sole per stare sul tema scuro;
   - usa solo animazioni di cui hai i diritti. Finché il file manca l'app mostra un segnaposto.
