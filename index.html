@@ -471,6 +471,7 @@ input.cell.kg.hold{border-color:var(--redt);box-shadow:0 0 0 3px var(--redA28)}
 .kgpop .c{height:46px;width:84px;border-radius:12px;background:var(--red);color:#fff;font-family:var(--cond);font-style:italic;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
 .kgsl{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end}
 .kgsl .kgbg{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:kgFade .3s ease}
+.kgsl{pointer-events:none}
 .kgsl .kgsh{position:relative;background:rgba(30,30,33,.92);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:24px 24px 0 0;padding:10px 0 calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:kgUp .42s cubic-bezier(.32,.72,0,1)}
 .kgsl.out .kgsh{animation:kgDown .3s cubic-bezier(.32,.72,0,1) forwards}
 .kgsl.out .kgbg{animation:kgFade .3s ease reverse forwards}
@@ -489,9 +490,6 @@ input.cell.kg.hold{border-color:var(--redt);box-shadow:0 0 0 3px var(--redA28)}
 .kgr .tk.b::before{height:34px;background:#A5A5AD}
 .kgr .tk i{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .kgsl .kgc{position:absolute;left:50%;bottom:4px;width:4px;height:50px;margin-left:-2px;border-radius:2px;background:var(--red);pointer-events:none;box-shadow:0 0 12px rgba(227,6,19,.5)}
-.kgsl .kgb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 16px 0}
-.kgsl .kgb button{height:50px;border-radius:14px;background:#2C2C30;font-size:16px;font-weight:700}
-.kgsl .kgb button.ok{background:var(--red);color:#fff}
 @keyframes kgUp{from{transform:translateY(100%)}to{transform:none}}
 @keyframes kgDown{to{transform:translateY(100%)}}
 @keyframes kgFade{from{opacity:0}to{opacity:1}}
@@ -3345,24 +3343,16 @@ function kgStart(el, x0, y0) {
 function kgSlider(x) {
   const k = KG, sl = document.createElement('div'), j0 = kgNear(k.cur);
   sl.className = 'kgsl';
-  sl.innerHTML = `<div class="kgbg" data-kg="no"></div><div class="kgsh" role="dialog" aria-label="Scegli il peso della serie ${k.i + 1}">
+  sl.innerHTML = `<div class="kgbg"></div><div class="kgsh" role="dialog" aria-label="Scegli il peso della serie ${k.i + 1}">
     <span class="grab" aria-hidden="true"></span>
-    <span class="eyebrow">Serie ${k.i + 1} · trascina il righello</span>
+    <span class="eyebrow">Serie ${k.i + 1} · scorri e lascia il dito sul peso</span>
     <span class="v"><span data-kv>${kgTxt(KG_VALS[j0])}</span><small> kg</small></span>
     <div class="kgw"><div class="kgr drag"><span class="sp"></span>${KG_VALS.map((v, j) => `<span class="tk${v % 10 === 0 ? ' b' : v % 5 === 0 ? ' m' : ''}" data-j="${j}">${v % 10 === 0 ? `<i>${v}</i>` : ''}</span>`).join('')}<span class="sp"></span></div><span class="kgc" aria-hidden="true"></span></div>
-    <div class="kgb"><button type="button" data-kg="no">Annulla</button><button type="button" class="ok" data-kg="ok">Fatto</button></div>
   </div>`;
   app.appendChild(sl);
   const r = sl.querySelector('.kgr');
   r.scrollLeft = j0 * KG_TK;
   k.sl = sl; k.r = r; k.pos = j0 * KG_TK; k.lx = x; k.lt = performance.now(); k.val = KG_VALS[j0];
-  r.addEventListener('scroll', () => kgShow(Math.round(r.scrollLeft / KG_TK)), { passive: true });
-  sl.addEventListener('click', e => {
-    const tk = e.target.closest('.tk');
-    if (tk && KG && KG.mode === 'sheet') { r.scrollTo({ left: +tk.dataset.j * KG_TK, behavior: 'smooth' }); return; }
-    const b = e.target.closest('[data-kg]');
-    if (b && KG && KG.mode === 'sheet') { e.stopPropagation(); kgEnd(b.dataset.kg === 'ok'); }
-  });
 }
 function kgShow(j) {
   const k = KG; if (!k || !k.sl) return;
@@ -3372,13 +3362,6 @@ function kgShow(j) {
   k.sl.querySelector('[data-kv]').textContent = kgTxt(v);
   try { navigator.vibrate && navigator.vibrate(3); } catch (er) {}
 }
-/* lasciato il dito, il righello resta aperto: si scorre con l'inerzia e si conferma con Fatto */
-function kgSheet() {
-  const k = KG; if (!k || !k.r) return;
-  k.mode = 'sheet';
-  k.r.classList.remove('drag');
-  k.r.scrollTo({ left: Math.round(k.r.scrollLeft / KG_TK) * KG_TK, behavior: 'smooth' });
-}
 function kgEnd(apply) {
   const k = KG; KG = null;
   if (!k) return;
@@ -3387,7 +3370,7 @@ function kgEnd(apply) {
   if (k.sl) { const sl = k.sl; sl.classList.add('out'); setTimeout(() => sl.remove(), 300); }
   let v = null;
   if (apply && k.mode === 'up' && k.up != null) v = k.up;
-  if (apply && (k.mode === 'slide' || k.mode === 'sheet')) v = k.val;
+  if (apply && k.mode === 'slide') v = k.val;
   setTimeout(() => { S.eatClick = false; }, 400);
   if (v == null) return;
   const s0 = wData(S.w.step).sets[k.i];
@@ -3405,7 +3388,7 @@ app.addEventListener('pointerdown', e => {
 });
 document.addEventListener('pointermove', e => {
   if (kgTimer && kgDown && Math.hypot(e.clientX - kgDown[0], e.clientY - kgDown[1]) > 10) { clearTimeout(kgTimer); kgTimer = null; }
-  const k = KG; if (!k || k.mode === 'sheet') return;
+  const k = KG; if (!k) return;
   e.preventDefault();
   const dx = e.clientX - k.x0, dy = e.clientY - k.y0;
   if (k.mode !== 'slide') {
@@ -3422,8 +3405,9 @@ document.addEventListener('pointermove', e => {
   k.r.scrollLeft = k.pos;
   kgShow(Math.round(k.pos / KG_TK));
 }, { passive: false });
-document.addEventListener('pointerup', () => { clearTimeout(kgTimer); kgTimer = null; if (!KG) return; if (KG.mode === 'slide') kgSheet(); else if (KG.mode !== 'sheet') kgEnd(true); });
-document.addEventListener('pointercancel', () => { clearTimeout(kgTimer); kgTimer = null; if (!KG) return; if (KG.mode === 'slide') kgSheet(); else if (KG.mode !== 'sheet') kgEnd(false); });
+/* lasciato il dito, il peso sotto la riga rossa è scritto nella serie */
+document.addEventListener('pointerup', () => { clearTimeout(kgTimer); kgTimer = null; if (KG) kgEnd(true); });
+document.addEventListener('pointercancel', () => { clearTimeout(kgTimer); kgTimer = null; if (KG) kgEnd(KG.mode === 'slide'); });
 
 /* Allenamento: swipe orizzontale tra le serie e "come si esegue" */
 let SWP = null;
