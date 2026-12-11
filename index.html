@@ -442,7 +442,18 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .empty{background:var(--card);border-radius:18px;padding:22px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 [data-tip]{cursor:pointer}
 /* Allenamento: sfondo video e swipe */
-.wwrap{position:absolute;top:112px;left:0;right:0;bottom:0;overflow:hidden}
+.wwrap{position:absolute;top:var(--wtop,90px);left:0;right:0;bottom:0;overflow:hidden}
+.wwrap > .wpane{width:100%}
+.mhero.top.wk{height:calc(220px + var(--pull,0px));-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);animation:wkIn .5s cubic-bezier(.32,.72,0,1)}
+.mhero.wk:not(.has){display:none}
+@keyframes wkIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.howto{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.howto h3{margin:6px 0 0;font-size:15px;font-weight:700}
+.how-ol{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45;color:var(--soft)}
+.how-ol li::marker{color:var(--redt);font-weight:700}
+.how-tip{margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--amber)}
+.how-tip svg{flex:none;margin-top:2px}
+.how-none{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
 .wtrack{position:absolute;inset:0;display:flex;width:200%;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .wtrack.drag{transition:none}
 .wpane{position:relative;width:50%;height:100%;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch}
@@ -1077,10 +1088,7 @@ function vEsercizio([d, b, i]) {
           <a href="#mappa" data-a="mapSel" data-id="${e.id}" style="font-size:13px;font-weight:600;min-height:36px;display:flex;align-items:center">Apri la mappa</a>
         </div>
       </section>`)}
-      ${blk('es.info', `<section class="card" style="border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
-        <span style="color:var(--muted);margin-top:1px">${ic('list',18,2)}</span>
-        <p style="margin:0;font-size:13px;line-height:1.5;color:var(--muted)">${t('es.infoText', 'Istruzioni passo passo in arrivo dal database esercizi, con le animazioni prodotte dalla palestra.', true)}</p>
-      </section>`)}
+      ${blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`)}
       ${history3(x)}
     </div>
   </div>`;
@@ -1177,6 +1185,45 @@ function lastSets(name) {
   return null;
 }
 const timerPct = tm => Math.max(0, Math.min(100, Math.round(tm.left / (tm.phases[tm.idx][1] || 1) * 100)));
+/* Come si esegue: indicazioni generali, il trainer può aggiungere le sue note */
+const HOW = {
+  'stacco-con-q-bar': ['Entra nella Q-bar con i piedi alla larghezza delle anche, al centro.', 'Scendi piegando anche e ginocchia, afferra le maniglie, petto in fuori e schiena neutra.', 'Spingi il pavimento con i piedi e sali fino in piedi, anche e ginocchia insieme.', 'Riscendi controllando, senza arrotondare la schiena.', 'Il bilanciere resta vicino al corpo: non tirare con le braccia.'],
+  'trazioni': ['Afferra la sbarra poco più larga delle spalle, braccia distese.', 'Abbassa le spalle e porta il petto verso la sbarra tirando con i gomiti.', 'Sali finché il mento supera la sbarra.', 'Scendi lento fino a braccia distese.', 'Niente slanci con le gambe: se serve usa l\'elastico.'],
+  'rematore-t-bar': ['Piedi ai lati della barra, ginocchia morbide, busto inclinato in avanti con la schiena dritta.', 'Tira la barra verso l\'ombelico portando i gomiti indietro.', 'Stringi le scapole un attimo in alto.', 'Riscendi controllando senza alzare il busto.', 'Il busto resta fermo: se ti alzi, il peso è troppo.'],
+  'dips': ['Mani sulle parallele, braccia distese, spalle basse.', 'Scendi piegando i gomiti, busto leggermente in avanti.', 'Fermati quando le braccia sono circa a 90°.', 'Spingi fino a distendere le braccia.', 'Se senti fastidio alle spalle non scendere troppo.'],
+  'overhead-extension-al-cavo-basso': ['Cavo in basso, corda in mano, girati di spalle e porta le mani dietro la testa.', 'Gomiti in alto e fermi, vicini alla testa.', 'Distendi le braccia verso l\'alto e in avanti.', 'Torna giù lento sentendo l\'allungamento del tricipite.', 'Si muovono solo gli avambracci.'],
+  'pushdown-a-un-braccio': ['Cavo in alto, maniglia in una mano, gomito accanto al fianco.', 'Spingi in basso fino a distendere il braccio.', 'Risali lento fino a circa 90°.', 'Finite le ripetizioni cambia braccio.', 'Il gomito non si sposta in avanti.'],
+  'calf-in-piedi': ['Avampiedi sul rialzo, talloni liberi, spalle sotto i cuscinetti.', 'Scendi con i talloni fino a sentire l\'allungamento.', 'Sali sulle punte il più in alto possibile e fermati un attimo.', 'Scendi lento.', 'Ginocchia distese ma non bloccate.'],
+  'leg-raises': ['Sdraiato o appeso, gambe distese e schiena ferma.', 'Solleva le gambe fino a 90° usando gli addominali.', 'Riscendi lento senza toccare terra.', 'La zona lombare resta attaccata (da sdraiato).', 'Non dare slancio.'],
+  'side-plank-dinamico': ['Su un fianco, avambraccio sotto la spalla, piedi uno sull\'altro.', 'Solleva il bacino fino a fare una linea dritta.', 'Abbassa il bacino verso terra e risali.', 'Finite le ripetizioni cambia lato.', 'Il bacino non va indietro.'],
+  'panca-piana': ['Sdraiato sulla panca, occhi sotto il bilanciere, piedi a terra.', 'Scapole strette e basse, presa poco più larga delle spalle.', 'Scendi controllando fino a sfiorare il petto, gomiti a circa 45° dal corpo.', 'Spingi in alto fino a braccia distese.', 'Glutei e spalle restano sulla panca.'],
+  'chest-press': ['Regola il sedile: le maniglie all\'altezza del petto.', 'Schiena appoggiata, scapole strette.', 'Spingi in avanti fino a braccia quasi distese.', 'Torna indietro lento fino a sentire il petto che si allunga.', 'Non staccare la schiena dallo schienale.'],
+  'croci-ai-cavi-pec-fly': ['Cavi all\'altezza delle spalle, un passo avanti, braccia aperte e gomiti un po\' piegati.', 'Chiudi le braccia davanti al petto come in un abbraccio.', 'Stringi il petto un attimo.', 'Riapri lento fino a sentire l\'allungamento.', 'I gomiti restano sempre un po\' piegati.'],
+  'curl-con-bilanciere': ['In piedi, presa alla larghezza delle spalle, palmi in avanti.', 'Gomiti fermi accanto ai fianchi.', 'Piega le braccia portando il bilanciere alle spalle.', 'Scendi lento fino a braccia distese.', 'Niente slanci con la schiena.'],
+  'curl-su-panca-60': ['Panca a 60°, schiena appoggiata, manubri con le braccia distese verso terra.', 'Piega le braccia tenendo i gomiti fermi.', 'Sali fino in alto e stringi il bicipite.', 'Scendi lento fino a braccia distese.', 'Le spalle restano appoggiate.'],
+  'bayesian-curl': ['Cavo in basso, girati di spalle e fai un passo avanti: il braccio resta dietro al corpo.', 'Piega il braccio tenendo il gomito fermo.', 'Sali fino in alto e stringi.', 'Scendi lento fino a braccio disteso, sentendo l\'allungamento.', 'Finite le ripetizioni cambia braccio.'],
+  'crunch-alla-macchina': ['Regola il sedile e afferra le maniglie.', 'Arrotola il busto in avanti usando gli addominali.', 'Fermati un attimo in basso.', 'Torna su lento senza mollare la tensione.', 'Non tirare con le braccia.'],
+  'crunch-machine': ['Regola il sedile e afferra le maniglie.', 'Arrotola il busto in avanti usando gli addominali.', 'Fermati un attimo in basso.', 'Torna su lento senza mollare la tensione.', 'Non tirare con le braccia.'],
+  'lombari-con-peso': ['Sulla panca lombari, bacino appoggiato, disco al petto.', 'Scendi col busto piegandoti alle anche.', 'Risali fino ad avere il corpo in linea.', 'Non andare oltre la linea del corpo.', 'Movimento lento, senza slanci.'],
+  'leg-extension': ['Regola lo schienale: le ginocchia in linea con il perno della macchina.', 'Cuscinetto sopra le caviglie.', 'Distendi le gambe fino in alto e stringi un attimo.', 'Scendi lento.', 'Il bacino resta seduto.'],
+  'belt-squat': ['Aggancia la cintura in vita, piedi sulla pedana alla larghezza delle spalle.', 'Scendi piegando anche e ginocchia, busto dritto.', 'Arriva almeno con le cosce parallele a terra.', 'Spingi coi talloni e risali.', 'Le ginocchia seguono la punta dei piedi.'],
+  'hip-thrust': ['Schiena alta sulla panca, bilanciere sulle anche con il cuscinetto, piedi a terra.', 'Spingi coi talloni e solleva il bacino.', 'In alto il corpo è dritto dalle spalle alle ginocchia: stringi i glutei.', 'Scendi controllando.', 'Mento verso il petto, non inarcare la schiena.'],
+  'leg-curl': ['Regola la macchina: ginocchia in linea con il perno.', 'Cuscinetto sopra i talloni.', 'Piega le gambe fino in fondo e stringi.', 'Torna lento a gambe distese.', 'Il bacino resta fermo sul sedile.'],
+  'distensioni-60-con-manubri': ['Panca a 60°, manubri all\'altezza delle spalle, palmi in avanti.', 'Spingi in alto fino a braccia quasi distese.', 'Scendi lento fino all\'altezza delle orecchie.', 'Schiena appoggiata alla panca.', 'Non battere i manubri in alto.'],
+  'alzate-laterali-con-manubri': ['In piedi, manubri ai fianchi, gomiti appena piegati.', 'Solleva le braccia di lato fino all\'altezza delle spalle.', 'Scendi lento.', 'Le spalle restano basse, lontane dalle orecchie.', 'Meglio poco peso e movimento pulito.'],
+  'rear-delt': ['Alla macchina (o ai cavi) braccia davanti, all\'altezza delle spalle.', 'Apri le braccia all\'indietro tenendole quasi distese.', 'Stringi la parte dietro delle spalle.', 'Torna lento.', 'Non stringere le scapole: lavorano le spalle.'],
+  'dead-bug-con-fitball': ['Sdraiato, fitball tra mani e ginocchia, braccia e cosce verticali.', 'Schiaccia la zona lombare a terra.', 'Distendi un braccio e la gamba opposta senza far cadere la palla.', 'Torna e cambia lato.', 'La schiena non si stacca da terra.'],
+  'plank-con-peso': ['Avambracci a terra, gomiti sotto le spalle, disco sulla schiena (se serve aiuto).', 'Corpo dritto dalla testa ai talloni.', 'Stringi addominali e glutei per tutto il tempo.', 'Respira normalmente.', 'Il bacino non scende e non sale.'],
+  'hack-squat': ['Schiena e spalle contro la macchina, piedi a metà pedana.', 'Sblocca e scendi piegando le ginocchia.', 'Arriva almeno a 90°.', 'Spingi coi piedi e risali senza bloccare le ginocchia.', 'Le ginocchia seguono la punta dei piedi.'],
+  'adduttori': ['Siediti alla macchina, gambe aperte contro i cuscinetti.', 'Chiudi le gambe stringendo l\'interno coscia.', 'Fermati un attimo.', 'Riapri lento.', 'La schiena resta appoggiata.'],
+  'curl-machine': ['Regola il sedile: gomiti in linea con il perno.', 'Afferra le maniglie a braccia distese.', 'Piega le braccia fino in alto e stringi.', 'Scendi lento.', 'Le braccia restano sul cuscino.']
+};
+function howSteps(x) {
+  const h = HOW[slugOf(x.name)];
+  if (!h) return `<p class="how-none">${t('es.infoText', 'Istruzioni passo passo in arrivo dal database esercizi, con le animazioni prodotte dalla palestra.', true)}</p>`;
+  const tip = h[h.length - 1];
+  return `<ol class="how-ol">${h.slice(0, -1).map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="how-tip">${ic('warn', 14, 2.4)}<span>${esc(tip)}</span></p>`;
+}
 function howHtml(x, d, b, i, inC) {
   return `<div style="display:flex;flex-direction:column;gap:12px">
     ${mhero(x, 'how', true, true)}
@@ -1279,10 +1326,7 @@ function vAllenamento() {
       </div>
       <div aria-hidden="true" style="height:8px;background:${tm.kind === 'hold' ? 'rgba(0,0,0,.25)' : '#26262A'};border-radius:4px;overflow:hidden"><div data-live="tbar" style="height:8px;border-radius:4px;background:${tm.kind === 'hold' ? '#fff' : 'var(--red)'};width:${timerPct(tm)}%;transition:width 1s linear"></div></div>
     </section>` : '';
-  const pane = W.pane ? 1 : 0, padB = tm ? 270 : 110;
-  const how = blk0.circuit
-    ? blk0.items.map((x, i) => howHtml(x, W.day, b, i, true)).join('<hr style="border:0;border-top:1px solid var(--line);width:100%;margin:8px 0">')
-    : howHtml(blk0, W.day, b, 0, false);
+  const padB = tm ? 270 : 110;
 
   return `
   <header style="position:absolute;top:0;left:0;right:0;padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px;background:var(--bg);z-index:3">
@@ -1295,23 +1339,13 @@ function vAllenamento() {
       <a href="#progressi" data-a="finishWorkout" style="height:44px;padding:0 14px;display:flex;align-items:center;border-radius:22px;background:var(--card);color:var(--redt);font-weight:700;font-size:14px;text-decoration:none">Fine</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(${blocks.length},minmax(0,1fr));gap:5px;padding:0 4px">${segs}</div>
-    <div class="wdots" role="group" aria-label="Vista">
-      <button type="button" data-a="wPane" data-v="0" aria-pressed="${!pane}">${ic('list', 14)}Serie</button>
-      <button type="button" data-a="wPane" data-v="1" aria-pressed="${!!pane}">${ic('play', 12)}Come si esegue</button>
-    </div>
   </header>
-  <div class="wwrap" style="top:146px">
-    <div class="wtrack" style="transform:translateX(${pane ? -50 : 0}%)">
-      <div class="wpane scroll pullhost" aria-hidden="${!!pane}">
-        ${mhero(mainX, 'wbg')}
-        <div class="wbody pullbody" style="padding-bottom:${padB}px">${body}${isLast ? fbGeneral(W.day) : ''}</div>
-      </div>
-      <div class="wpane" aria-hidden="${!pane}" aria-label="Come si esegue">
-        <div class="wbody" style="padding:8px 16px ${padB}px">
-          <div class="between" style="align-items:center"><span class="eyebrow red">Come si esegue</span><button type="button" class="btn-ghost" data-a="wPane" data-v="0" style="height:34px">${ic('back', 14)} Serie</button></div>
-          ${how}
-        </div>
-      </div>
+  <div class="wwrap">
+    <div class="wpane scroll pullhost">
+      ${mhero(mainX, 'top wk', false, true)}
+      <div class="wbody" style="padding-bottom:${padB}px">${body}
+        <section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${blk0.circuit ? blk0.items.map(x => `<h3>${esc(x.name)}</h3>${howSteps(x)}`).join('') : howSteps(blk0)}</section>
+        ${isLast ? fbGeneral(W.day) : ''}</div>
     </div>
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 12px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(to bottom,rgba(11,11,12,0),var(--bg) 28px);z-index:3">
@@ -3247,7 +3281,7 @@ function plStart(t, y, x) {
   const host = t.closest('.pullhost');
   if (!host || KG || S.picker || t.closest('input,textarea,select,button')) return;
   const hero = host.querySelector('.mhero');
-  if (!hero || host.scrollTop > 1) return;
+  if (!hero || !hero.offsetHeight || host.scrollTop > 1) return;
   PL = { host, hero, y0: y, x0: x, dy: 0, on: false, st: '', was: hero.classList.contains('play') };
 }
 function plMove(y, x, e) {

@@ -135,7 +135,7 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - **Storico delle schede**: le schede precedenti e cosa è cambiato.
   - Prima del primo allenamento si può premere **Vedi con dati di esempio**.
 - **Durante l'allenamento**:
-  - dietro le serie si vede, sfumato, il video dell'esercizio. **Scorrendo verso sinistra** (o con il tasto "Come si esegue") si apre il video intero con le istruzioni;
+  - in alto c'è il video dell'esercizio: tirando giù si ingrandisce e parte, tirando di più va a schermo intero. Sotto le serie c'è **Come si esegue**, con i passaggi e un consiglio (le stesse istruzioni sono nella pagina dell'esercizio);
   - sui **kg** tieni premuto: trascinando **in su** copi il peso della serie sopra (per la prima serie, quello dell'ultima volta); trascinando **in giù** si apre un righello dei pesi (da 0 a 300 kg): più veloce muovi il dito, più pesi scorrono. Quando lasci il dito, il peso sotto la riga rossa è scritto nella serie;
   - sotto ogni serie c'è la sua **nota**; in fondo c'è la **nota sull'esercizio**. Le note delle serie arrivano al trainer insieme alle faccine.
 - **Oggi**: in alto i widget veloci (recupero, ultimo timer, ultimo allenamento, settimana, record, abbonamento, presenze, mappa). Si scelgono in **Profilo › Opzioni**.
