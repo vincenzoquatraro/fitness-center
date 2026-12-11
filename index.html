@@ -129,6 +129,61 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid #2A2A2E;ba
 .swipe.busy .swipe-lbl{animation:none;-webkit-text-fill-color:var(--soft)}
 .swipe.no{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* prenotazioni nella porta */
+.porta{gap:14px}
+.porta-mid{flex:none;gap:10px;padding-top:4px}
+.porta-hi{font-size:54px}
+.bk{position:relative;z-index:2;background:var(--card);border-radius:22px;padding:12px 14px 4px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:0 1 auto;overflow-y:auto;scrollbar-width:none;animation:bkIn .5s cubic-bezier(.32,.72,0,1) both}
+.bk::-webkit-scrollbar,.bk-sl::-webkit-scrollbar{display:none}
+.bk-top{display:flex;justify-content:space-between;align-items:center;min-height:34px}
+.bk-top .eyebrow{color:var(--text)}
+.bk-more{height:34px;padding:0 2px 0 12px;color:var(--redt);font-weight:700;font-size:13px;display:flex;align-items:center;gap:2px}
+.bk-grp{display:flex;flex-direction:column;gap:6px}
+.bk-h{font-size:13px;font-weight:600;color:var(--soft)}
+.bk-sl{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 6px;scroll-snap-type:x proximity;scroll-padding:0 14px}
+.bk-chip{flex:none;width:84px;height:58px;border-radius:14px;border:1px solid var(--line2);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:start;transition:background .25s,border-color .25s,transform .15s}
+.bk-chip:active{transform:scale(.95)}
+.bk-chip b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.bk-chip span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.bk-chip.few span{color:var(--amber)}
+.bk-chip.on{background:var(--red);border-color:var(--red)}
+.bk-chip.on span{color:#fff}
+.bk-chip.wt{border-color:var(--amber);border-style:dashed}
+.bk-chip.wt span{color:var(--amber)}
+.bk-row{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:54px;border-top:1px solid var(--line)}
+.bk-t{font-family:var(--cond);font-style:italic;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.bk-row.on .bk-t,.bk-row.on small{color:#3DD68C}
+.bk-row.wt small{color:var(--amber)}
+.bk-n{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bk-n b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-n small{font-size:12px;color:var(--muted)}
+.bk-n small.few{color:var(--amber)}
+.bk-b{height:36px;min-width:88px;padding:0 12px;border-radius:18px;font-weight:700;font-size:13px;background:var(--text);color:var(--bg);border:1px solid var(--text);transition:background .2s,color .2s,transform .15s}
+.bk-b:active{transform:scale(.95)}
+.bk-b.off{background:transparent;color:var(--soft);border-color:var(--line3)}
+.bk-b.wl{background:transparent;color:var(--amber);border-color:var(--amber)}
+.bk-none{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.porta .swipe,.porta .inbar{margin-top:auto}
+.bk-ov{position:absolute;inset:0;z-index:60}
+.bk-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:fade .3s ease-out both}
+.bk-sheet{position:absolute;left:0;right:0;bottom:0;top:64px;background:var(--card);border-radius:24px 24px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:bkUp .45s cubic-bezier(.32,.72,0,1) both}
+.bk-ov.out .bk-sheet{transition:transform .26s cubic-bezier(.32,.72,0,1);transform:translateY(100%)}
+.bk-ov.out .bk-scrim{transition:opacity .26s;opacity:0}
+.bk-grab{width:36px;height:5px;border-radius:3px;background:var(--line3);align-self:center}
+.bk-st{display:flex;justify-content:space-between;align-items:center}
+.bk-st h2{margin:0;font-family:var(--cond);font-style:italic;font-weight:800;font-size:28px;text-transform:uppercase}
+.bk-done{height:40px;padding:0 16px;border-radius:20px;background:#2C2C30;font-weight:700;font-size:13px}
+.bk-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:0 0 6px;position:static}
+.bk-body .bk-sl{margin:0 -16px;padding:0 16px 6px}
+.bk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:2px;border-radius:14px;background:rgba(118,118,128,.24)}
+.bk-days button{position:relative;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--soft);transition:background .25s}
+.bk-days button b{font-size:16px;color:var(--text)}
+.bk-days button.off{color:var(--faint)}.bk-days button.off b{color:var(--faint)}
+.bk-days button.on{background:#636366}
+.bk-days button.mk::after{content:'';position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+@keyframes bkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bkUp{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.bk,.bk-sheet,.bk-scrim{animation:none}}
 .porta-err{margin:0;font-size:14px;line-height:1.45;color:#FF8A8F;text-align:center;position:relative;z-index:2}
 .gate{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;pointer-events:none}
 .gate-bg{position:absolute;inset:0;background:var(--red);clip-path:circle(0 at var(--gx,50%) var(--gy,90%));animation:gateOpen .55s cubic-bezier(.6,0,.3,1) forwards}
@@ -392,6 +447,40 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .gapr::before,.gapr::after{content:'';flex:1;height:1px;background:var(--line)}
 .gapb{height:30px;padding:0 10px;border-radius:15px;font-size:12px;font-weight:600;color:var(--dim);display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
 .gapb.run{background:var(--red);color:#fff;font-weight:700}
+/* Interattiva: linea del tempo a sinistra */
+.tlb{position:relative;padding-left:46px}
+.tlb::before,.gapr.tlg::before{content:'';position:absolute;left:20px;width:2px;height:auto;flex:none;border-radius:1px;background:var(--line2);transform-origin:top;transition:background .4s}
+.tlb::before{top:44px;bottom:-2px}
+.tlb.dn::before,.gapr.tlg.dn::before{background:var(--red)}
+.sx-live > .tlb:last-of-type::before{display:none}
+.tl-node{position:absolute;left:6px;top:11px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-style:italic;font-weight:900;font-size:16px;color:var(--muted);background:radial-gradient(circle,var(--bg) 0 12.5px,transparent 13px),conic-gradient(var(--red) calc(var(--p) * 360deg),var(--line3) 0);transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s;z-index:1}
+.blk.focus .tl-node{background:radial-gradient(circle,var(--card) 0 12.5px,transparent 13px),conic-gradient(var(--red) calc(var(--p) * 360deg),var(--line3) 0)}
+.tlb.pt .tl-node{color:var(--redt)}
+.tlb.dn .tl-node{background:var(--red);color:#fff}
+.tlb.ss .tl-node{top:6px}
+.tlb.ss::before{top:40px}
+.tlb:not(.ss) .exr{grid-template-columns:minmax(0,1fr) 34px 58px}
+.tlb:not(.ss) .exr .exn{display:none}
+.tlb:not(.ss) .track,.tlb:not(.ss) .xit > .row{padding-left:0!important}
+.tlb:not(.ss) .exnote{margin-left:0}
+.tlb.dn .exname{color:var(--muted)}
+.gapr.tlg{position:relative;padding:4px 10px 4px 46px;justify-content:flex-start}
+.gapr.tlg::after{display:none}
+/* entrata: la linea si disegna, i pallini spuntano, serie e recuperi scendono al loro posto */
+.sx-live.anim .tlb::before,.sx-live.anim .gapr.tlg::before{animation:tlDraw .5s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i) * 60ms + 120ms)}
+.sx-live.anim .tl-node{animation:tlPop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 60ms)}
+.sx-live.anim .tlb .exr{animation:tlShift .5s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i) * 60ms)}
+.sx-live.anim .tlb .xit > .row,.sx-live.anim .gapb,.sx-live.anim .tlb .eyebrow,.sx-live.anim .trest,.sx-live.anim .tline{animation:tlIn .45s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i) * 60ms + 200ms)}
+.sx-live.anim .tset{animation:tlPop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 60ms + 160ms)}
+.sx-live.out .tlb .track,.sx-live.out .tlb .xit > .row,.sx-live.out .gapb,.sx-live.out .tlb .eyebrow{transition:opacity .18s,transform .2s;opacity:0;transform:translateY(-6px)}
+.sx-live.out .tl-node{transform:scale(.3);opacity:0}
+.sx-live.out .tlb::before,.sx-live.out .gapr.tlg::before{transition:transform .2s;transform:scaleY(0)}
+.sx-list.anim .lblk{animation:tlIn .35s cubic-bezier(.32,.72,0,1) both}
+@keyframes tlDraw{from{transform:scaleY(0)}to{transform:none}}
+@keyframes tlPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes tlShift{from{transform:translateX(-30px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes tlIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sx-live.anim *,.sx-list.anim *{animation:none!important}}
 
 /* --- Feedback: faccine + note --- */
 .face{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dim);background:var(--card2)}
@@ -958,6 +1047,7 @@ function vScheda() {
   const live = CFG.view === 'live';
   const fk = live && S.focus && fbDay(S.focus) === d ? S.focus : null;
   const da = S.dayAnim ? ' sx-in-' + S.dayAnim : ''; S.dayAnim = null;
+  const va = S.viewAnim ? ' anim' : ''; S.viewAnim = false;
   let num = 0;
   const blocks = day.blocks.map((b, bi) => {
     num++;
@@ -986,11 +1076,16 @@ function vScheda() {
     const head = b.circuit ? `<div class="ss-h"><span class="ssb">${ic('loop', 12, 2.6)}Superset</span>${b.label ? `<b>${esc(b.label)}</b>` : ''}<span class="ssm">${b.circuit} giri · rec. ${restLabel(b.rest)}</span></div>` : '';
     if (!live) return `<li class="lblk${b.circuit ? ' ss' : ''}">${head}${items}</li>`;
     const me = P + bi, cls = fk ? (fk === me ? ' focus' : ' dim') : '';
+    /* linea del tempo: il pallino si riempie con le serie (o i giri) fatte */
+    const tot = Math.max(1, b.circuit ? +b.circuit : +b.sets || 1), pre = b.circuit ? P + bi + ':c' : P + bi + ':';
+    let dn = 0; for (let i = 0; i < tot; i++) if (S.done[pre + 'n' + i]) dn++;
+    const tst = dn >= tot ? ' dn' : dn ? ' pt' : '', gcl = `gapr tlg${tst === ' dn' ? ' dn' : ''}" style="--i:${bi}`;
+    const node = `<span class="tl-node" aria-hidden="true" style="--p:${(dn / tot).toFixed(3)}">${dn >= tot ? ic('check', 15, 3.2) : num}</span>`;
     const gk = P + 'g' + bi, gon = S.run && S.run.key === gk, gs = gapOf(b);
     const gap = bi < day.blocks.length - 1
-      ? (hid('scheda.gaps') ? '<li class="gapr" aria-hidden="true"></li>' : `<li class="gapr"><button type="button" class="gapb lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}">${ic('timer',13,2.4)}${gon ? 'Riposo ' + runSpan() : 'Riposo ' + restLabel(gs)}</button></li>`)
+      ? (hid('scheda.gaps') ? `<li class="${gcl}" aria-hidden="true"></li>` : `<li class="${gcl}"><button type="button" class="gapb lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}">${ic('timer',13,2.4)}${gon ? 'Riposo ' + runSpan() : 'Riposo ' + restLabel(gs)}</button></li>`)
       : '';
-    return `<li class="blk${b.circuit ? ' ss' : ''}${cls}" data-fk="${me}">${head}${items}
+    return `<li class="blk tlb${b.circuit ? ' ss' : ''}${cls}${tst}" style="--i:${bi}" data-fk="${me}">${node}${head}${items}
       ${b.circuit ? `<div style="display:flex;flex-direction:column;gap:6px;padding-top:4px"><span class="eyebrow" style="padding-left:36px;font-size:10px">Giri</span>${trackHtml(P + bi + ':c', b.circuit, 0, +b.rest || 0, 'Giro', d, bi)}</div>` : ''}
     </li>${gap}`;
   }).join('');
@@ -1017,7 +1112,7 @@ function vScheda() {
         </div>
       </div>
     </div>
-    ${day.blocks.length ? `<div class="${da.trim()}" style="display:flex;flex-direction:column">${live ? '' : '<div class="trow th" aria-hidden="true"><span></span><span>Esercizio</span><span class="c">Serie</span><span class="c">Rip.</span><span class="c">Rec.</span></div>'}<ol class="${live ? 'sx-live' : 'sx-list'}">${blocks}</ol>${live ? fbGeneral(d) : ''}</div>` : '<p class="sub" style="text-align:center;padding:30px 0">Nessun esercizio in questo giorno.</p>'}
+    ${day.blocks.length ? `<div class="${da.trim()}" style="display:flex;flex-direction:column">${live ? '' : '<div class="trow th" aria-hidden="true"><span></span><span>Esercizio</span><span class="c">Serie</span><span class="c">Rip.</span><span class="c">Rec.</span></div>'}<ol class="${live ? 'sx-live' : 'sx-list'}${va}">${blocks}</ol>${live ? fbGeneral(d) : ''}</div>` : '<p class="sub" style="text-align:center;padding:30px 0">Nessun esercizio in questo giorno.</p>'}
     <div style="height:64px;flex:none"></div>
   </div>
   ${hid('scheda.play') || !day.blocks.length ? '' : `<a href="#allenamento" class="play-fab" data-a="startWorkout" data-d="${d}" data-force="1" aria-label="${resume ? 'Riprendi' : 'Avvia'} l'allenamento del giorno ${day.letter}">${ic('play',22)}${resume ? 'Riprendi' : 'Avvia'}</a>`}`;
@@ -2509,6 +2604,95 @@ function stTxt(x, what) {
 const stIcon = st => st === 'ok' ? 'check' : st === 'expiring' ? 'timer' : 'warn';
 const pst = (x, what) => `<span class="pst" data-s="${x ? x.state : 'none'}"><i>${ic(stIcon(x ? x.state : 'none'), 15, 2.6)}</i>${esc(stTxt(x, what))}</span>`;
 
+/* ---------- Prenotazioni: fasce della sala attrezzi e corsi ----------
+   Collegata al foglio: orario e posti arrivano dalla scheda "Lezioni". Senza collegamento: orario d'esempio, prenotazioni salvate nel telefono */
+const BK_KEY = 'fc-bk-v1';
+const BK_DEMO = [['07:00','08:30','Sala attrezzi','sala',33], ['08:30','10:00','Sala attrezzi','sala',27], ['10:30','12:00','Sala attrezzi','sala',30], ['12:30','14:00','Sala attrezzi','sala',31], ['14:30','16:00','Sala attrezzi','sala',27], ['16:30','18:00','Sala attrezzi','sala',19],
+  ['09:00','10:00','Pilates mattina','corso',9], ['15:00','16:00','Functional training','corso',10], ['18:00','19:00','Wal & Core','corso',14]];
+const BK = { days: null, at: 0, busy: false, err: '', sheet: 0, mine: {} };
+try { BK.mine = JSON.parse(localStorage.getItem(BK_KEY)) || {}; } catch (e) {}
+const bkMin = t => { const m = String(t || '').match(/(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : 0; };
+const bkKey = (date, s) => date + '|' + s.start + '|' + s.name;
+function bkDemo() {
+  const td = todayIso(), now = hhmmNow(), days = [];
+  for (let n = 0; n < 7; n++) {
+    const date = isoAdd(td, n), wd = new Date(date + 'T12:00').getDay();
+    days.push({ date, slots: wd === 0 || wd === 6 ? [] : BK_DEMO.filter(r => n > 0 || r[0] > now).map(r => {
+      const k = date + '|' + r[0] + '|' + r[2], h = Math.abs([...k].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)), mine = BK.mine[k] || '';
+      return { start: r[0], end: r[1], name: r[2], kind: r[3], cap: r[4], booked: h % Math.min(8, r[4]) + (mine === 'ok' ? 1 : 0), wait: 0, mine };
+    }) });
+  }
+  return days;
+}
+/* i giorni prenotabili; quelle di oggi già iniziate spariscono anche senza ricaricare */
+function bkDays() {
+  const days = API ? BK.days : bkDemo();
+  if (!days) return null;
+  const td = todayIso(), now = hhmmNow();
+  return days.filter(x => x.date >= td).map(x => x.date === td ? Object.assign({}, x, { slots: x.slots.filter(s => s.start > now) }) : x);
+}
+async function bkLoad(force) {
+  if (!API || !SY.code || BK.busy || (!force && BK.days && Date.now() - BK.at < 60000)) return;
+  BK.busy = true;
+  try { const j = await api({ a:'lezioni', code: SY.code }); BK.days = j.days || []; BK.err = ''; }
+  catch (e) { BK.err = 'Prenotazioni non disponibili: riprova tra poco'; }
+  BK.busy = false; BK.at = Date.now();
+  if (route().name === 'porta' || route().name === 'entra') bkRender();
+}
+/* ridisegna tenendo la posizione delle fasce orarie */
+function bkRender() {
+  const sl = [...app.querySelectorAll('.bk-sl')].map(x => x.scrollLeft), sc = app.querySelector('.bk-sheet .bk-body'), st = sc ? sc.scrollTop : 0;
+  softRender();
+  app.querySelectorAll('.bk-sl').forEach((x, i) => { x.scrollLeft = sl[i] || 0; });
+  const sc2 = app.querySelector('.bk-sheet .bk-body'); if (sc2) sc2.scrollTop = st;
+}
+const bkDayName = (iso, n) => n === 0 ? 'oggi' : n === 1 ? 'domani' : new Date(iso + 'T12:00').toLocaleDateString('it-IT', { weekday:'long', day:'numeric' });
+/* fasce della sala (chip che scorrono) + corsi (righe con un solo tasto) */
+function bkList(day) {
+  const data = s => `data-a="bkTap" data-date="${day.date}" data-start="${esc(s.start)}" data-name="${esc(s.name)}"`;
+  const left = s => Math.max(0, s.cap - s.booked), full = s => s.cap > 0 && left(s) === 0;
+  const sala = day.slots.filter(s => s.kind === 'sala'), corsi = day.slots.filter(s => s.kind !== 'sala');
+  const dur = sala[0] && sala[0].end ? (mm => mm >= 60 ? Math.floor(mm / 60) + ' h' + (mm % 60 ? ' ' + mm % 60 : '') : mm + ' min')(bkMin(sala[0].end) - bkMin(sala[0].start)) : '';
+  const chip = s => { const on = s.mine === 'ok', w = s.mine === 'attesa', l = left(s);
+    const sub = on ? 'Prenotato' : w ? 'In attesa' : full(s) ? 'Pieno' : l + ' posti';
+    return `<button type="button" class="bk-chip${on ? ' on' : w ? ' wt' : ''}${!on && !w && l <= 5 ? ' few' : ''}" ${data(s)} aria-pressed="${on || w}" aria-label="Sala attrezzi ${esc(s.start)}–${esc(s.end)}: ${on ? 'prenotato, tocca per disdire' : w ? 'in lista d\'attesa, tocca per uscire' : full(s) ? 'pieno, tocca per la lista d\'attesa' : l + ' posti liberi, tocca per prenotare'}"><b>${esc(s.start)}</b><span>${sub}</span></button>`; };
+  const row = s => { const on = s.mine === 'ok', w = s.mine === 'attesa', l = left(s);
+    const meta = on ? 'Prenotato · ' + esc(s.start) + ' – ' + esc(s.end) : w ? 'In lista d\'attesa · ' + esc(s.start) + ' – ' + esc(s.end)
+      : esc(s.start) + ' – ' + esc(s.end) + ' · ' + (full(s) ? 'pieno' : l + (l === 1 ? ' posto' : ' posti'));
+    return `<div class="bk-row${on ? ' on' : w ? ' wt' : ''}"><span class="bk-t">${esc(s.start)}</span><span class="bk-n"><b>${esc(s.name)}</b><small class="${!on && !w && l <= 5 ? 'few' : ''}">${meta}${s.coach ? ' · ' + esc(s.coach) : ''}</small></span>
+      <button type="button" class="bk-b${on || w ? ' off' : full(s) ? ' wl' : ''}" ${data(s)}>${on ? 'Disdici' : w ? 'Esci' : full(s) ? 'In attesa' : 'Prenota'}</button></div>`; };
+  if (!sala.length && !corsi.length) return `<p class="bk-none">Nessuna fascia prenotabile.</p>`;
+  return `${sala.length ? `<div class="bk-grp"><span class="bk-h">Sala attrezzi${dur ? ' · ' + dur : ''}</span><div class="bk-sl">${sala.map(chip).join('')}</div></div>` : ''}
+    ${corsi.length ? `<div class="bk-grp"><span class="bk-h">Corsi</span>${corsi.map(row).join('')}</div>` : ''}`;
+}
+function bkCard() {
+  if (hid('porta.prenota') || (API && !SY.code)) return '';
+  bkLoad();
+  const days = bkDays();
+  let body, title = 'Prenota oggi';
+  if (!days) body = `<p class="bk-none">${BK.err ? esc(BK.err) : 'Carico gli orari…'}</p>`;
+  else {
+    /* oggi è finito? si mostra il primo giorno con posti */
+    const n = days.findIndex(x => x.slots.length);
+    if (n < 0) body = `<p class="bk-none">Niente da prenotare nei prossimi giorni.</p>`;
+    else { title = 'Prenota ' + bkDayName(days[n].date, n); body = bkList(days[n]); }
+  }
+  return `<section class="bk" aria-label="${esc(title)}"><div class="bk-top"><span class="eyebrow">${esc(title)}</span>
+    <button type="button" class="bk-more" data-a="bkOpen">Altri giorni${ic('chev', 16, 2.4)}</button></div>${body}</section>`;
+}
+function bkSheet() {
+  const days = bkDays() || [], i = Math.min(BK.sheet, days.length - 1), day = days[i];
+  if (!day) return '';
+  const nm = bkDayName(day.date, i);
+  return `<div class="bk-ov"><button type="button" class="bk-scrim" data-a="bkClose" aria-label="Chiudi"></button>
+    <div class="bk-sheet" role="dialog" aria-label="Prenota altri giorni"><span class="bk-grab" aria-hidden="true"></span>
+      <div class="bk-st"><h2>${esc(nm.charAt(0).toUpperCase() + nm.slice(1))}</h2><button type="button" class="bk-done" data-a="bkClose">Fatto</button></div>
+      <div class="bk-body scroll">${day.slots.length ? bkList(day) : `<p class="bk-none">Palestra chiusa o nessuna fascia prenotabile.</p>`}</div>
+      <div class="bk-days" role="tablist" aria-label="Giorno">${days.map((x, j) => { const dt = new Date(x.date + 'T12:00');
+        return `<button type="button" role="tab" aria-selected="${j === i}" class="${j === i ? 'on' : ''}${x.slots.length ? '' : ' off'}${x.slots.some(s => s.mine) ? ' mk' : ''}" data-a="bkDay" data-i="${j}" aria-label="${esc(dt.toLocaleDateString('it-IT', { weekday:'long', day:'numeric' }))}">${'DLMMGVS'[dt.getDay()]}<b>${dt.getDate()}</b></button>`; }).join('')}</div>
+    </div></div>`;
+}
+
 function vPorta() {
   const td = TD(), d = PLAN[td], M = memb(), st = M.status, ins = insideNow();
   const dateLbl = new Date().toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
@@ -2525,6 +2709,7 @@ function vPorta() {
       ${d && (!API || SY.hash) ? `<p class="porta-day" style="margin:0">Oggi: <b>Giorno ${d.letter} · ${esc(d.title)}</b><br>${blockCount(td)}</p>` : ''}
       ${chips && !hid('porta.status') ? `<div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">${chips}</div>` : ''}
     </div>
+    ${bkCard()}
     ${S.portaErr ? `<p class="porta-err" role="alert">${esc(S.portaErr)}</p>` : ''}
     ${ins ? `<div class="inbar"><span class="dot" aria-hidden="true"></span><span style="flex:1">Sei in palestra dalle <b>${esc(ins.in)}</b></span></div>
       <a href="#oggi" class="btn-primary" style="position:relative;z-index:2;height:64px;border-radius:32px">Vai all'allenamento${ic('arrow',22,2.4)}</a>`
@@ -2533,6 +2718,7 @@ function vPorta() {
       <span class="swipe-lbl" aria-hidden="true">${S.entering ? 'Un attimo…' : 'Scorri per entrare'}</span>
       <button type="button" class="swipe-knob" aria-label="Entra in palestra: trascina verso destra, oppure premi Invio">${ic('arrow',28,2.6)}</button>
     </div>`}
+    ${S.bkOpen ? bkSheet() : ''}
   </div>`;
 }
 async function doEnter() {
@@ -2905,6 +3091,42 @@ const A = {
     syncPlan(true); sendFeedback(); sendLog();
   },
   portaOpen() { S.portaErr = ''; },
+  bkOpen() { S.bkOpen = true; S.bkAnim = true; BK.sheet = 0; bkLoad(); render(); },
+  bkClose() {
+    const sh = app.querySelector('.bk-ov');
+    if (sh && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sh.classList.add('out'); setTimeout(() => { S.bkOpen = false; render(); }, 260); }
+    else { S.bkOpen = false; render(); }
+  },
+  bkDay(el) { BK.sheet = +el.dataset.i || 0; render(); },
+  async bkTap(el) {
+    const date = el.dataset.date, start = el.dataset.start, name = el.dataset.name;
+    const day = (bkDays() || []).find(x => x.date === date), s = day && day.slots.find(x => x.start === start && x.name === name);
+    if (!s || s.pend) return;
+    const was = s.mine, full = s.cap > 0 && s.booked >= s.cap, k = bkKey(date, s);
+    try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+    if (!API) {
+      if (was) delete BK.mine[k]; else BK.mine[k] = full ? 'attesa' : 'ok';
+      try { localStorage.setItem(BK_KEY, JSON.stringify(BK.mine)); } catch (e) {}
+      bkRender(); toast(was ? 'Prenotazione annullata' : full ? 'Sei in lista d\'attesa: ti avvisiamo se si libera un posto' : 'Prenotato: ' + name + ' alle ' + start);
+      return;
+    }
+    /* subito sullo schermo, poi conferma dal foglio */
+    const orig = BK.days.find(x => x.date === date), o = orig && orig.slots.find(x => x.start === start && x.name === name);
+    if (!o) return;
+    o.pend = true; o.mine = was ? '' : full ? 'attesa' : 'ok'; if (was === 'ok') o.booked--; if (!was && !full) o.booked++;
+    bkRender();
+    try {
+      const j = await api({ a: was ? 'disdici' : 'prenota', code: SY.code, date, start, name });
+      BK.days = j.days || BK.days; BK.at = Date.now();
+      const n2 = BK.days.find(x => x.date === date), m2 = n2 && n2.slots.find(x => x.start === start && x.name === name);
+      toast(was ? 'Prenotazione annullata' : m2 && m2.mine === 'attesa' ? 'Sei in lista d\'attesa: ti avvisiamo se si libera un posto' : 'Prenotato: ' + name + ' alle ' + start);
+    } catch (e) {
+      o.pend = false; o.mine = was; BK.at = 0;
+      toast(e && e.message && !/fetch|network|json|load/i.test(e.message) ? e.message : 'Nessuna connessione: riprova');
+      bkLoad(true);
+    }
+    bkRender();
+  },
   leave() { doLeave(); },
   install() {
     if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(() => { installEvt = null; render(); }, () => {}); return; }
@@ -2914,7 +3136,14 @@ const A = {
   widgetHelp() { S.widgetHelp = !S.widgetHelp; render(); },
   apkDl() { S.apkHelp = true; setTimeout(render, 50); },
   syncUnlink() { SY.code = ''; SY.hash = ''; SY.at = 0; SY.err = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); render(); toast('Scollegato: la scheda resta sul telefono'); },
-  setView(el) { CFG.view = el.dataset.v === 'live' ? 'live' : 'list'; save(); render(); },
+  setView(el) {
+    const v = el.dataset.v === 'live' ? 'live' : 'list';
+    if (v === CFG.view) return;
+    const go = () => { CFG.view = v; save(); S.viewAnim = true; render(); };
+    const ol = app.querySelector('.sx-live');
+    /* tornando alla lista, prima si richiudono pallini e recuperi */
+    if (v === 'list' && ol && !matchMedia('(prefers-reduced-motion: reduce)').matches) { ol.classList.add('out'); setTimeout(go, 220); } else go();
+  },
   focusOff() { S.focus = null; render(); },
   fb(el) {
     const k = el.dataset.k, v = +el.dataset.v, tg = fbTarget(k, true);

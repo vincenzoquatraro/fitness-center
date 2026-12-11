@@ -37,6 +37,11 @@ const P_FIELDS = ['phone', 'email', 'birth', 'plan', 'planFrom', 'planTo', 'cert
 const P_DATES = { birth: 1, planFrom: 1, planTo: 1, certTo: 1 };
 const H_INGRESSI = ['Data', 'Iscritto', 'Nome', 'Entrata', 'Uscita', 'Origine'];
 const H_PAGAMENTI = ['Data', 'Iscritto', 'Nome', 'Importo', 'Causale', 'Metodo', 'Note', 'Registrato'];
+const T_LEZIONI = 'Lezioni', T_PRENOT = 'Prenotazioni';
+/* Orario settimanale: una riga per ogni fascia della sala o corso. Giorni: "Lun-Ven", "Lun, Mer, Ven", "Sab" o "Tutti" */
+const H_LEZIONI = ['Giorni', 'Inizio', 'Fine', 'Nome', 'Tipo', 'Posti', 'Sala', 'Istruttore', 'Attiva'];
+const H_PRENOT = ['Data', 'Inizio', 'Lezione', 'Iscritto', 'Nome', 'Stato', 'Creata'];
+const PRENOTA_GIORNI = 7; // quanti giorni avanti si può prenotare
 const ABBONAMENTI = ['Mensile', 'Trimestrale', 'Semestrale', 'Annuale', 'Ingresso singolo', '10 ingressi', 'Prova'];
 const DENTRO_MAX_MIN = 240; // senza uscita registrata, dopo 4 ore l'iscritto non risulta più in palestra
 const AVVISO_GIORNI = 14;   // scadenze mostrate in anticipo
@@ -141,6 +146,9 @@ function route_(q) {
   if (q.a === 'checkin') return checkin_(q.code, 'app', false);
   if (q.a === 'checkout') return checkout_(q.code);
   if (q.a === 'log') return saveLog_(q.code, q.sessions);
+  if (q.a === 'lezioni') return lezioni_(q.code);
+  if (q.a === 'prenota') return prenota_(q.code, q.date, q.start, q.name);
+  if (q.a === 'disdici') return disdici_(q.code, q.date, q.start, q.name);
   // Gestionale: password del titolare oppure PIN dell'allenatore
   const me = auth_(q.pw);
   const boss = () => { if (me.role !== 'titolare') throw new Error('Solo il titolare può farlo'); };
@@ -671,6 +679,128 @@ function logList_(code, days) {
     try { sets = JSON.parse(String(r[9] || '[]')); } catch (e) {}
     return { id: String(r[0]).split('|').slice(1).join('|'), date: isoDate_(r[3]), letter: String(r[4]), title: String(r[5]), since: String(r[6]), min: +r[7] || 0, sets: sets };
   }).filter(x => x.date && x.date >= from).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/* ---------------- Prenotazioni ---------------- */
+
+const GG_ = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+/* "Lun-Ven", "lun, mer, ven", "Tutti" -> [1,2,3,4,5] (0 = domenica) */
+function giorni_(v) {
+  const s = String(v || '').toLowerCase().replace(/ì/g, 'i');
+  if (!s.trim() || /tutt/.test(s)) return [0, 1, 2, 3, 4, 5, 6];
+  const out = [];
+  s.split(/[,;/ ]+/).filter(Boolean).forEach(p => {
+    const r = p.split('-').map(x => GG_.indexOf(x.trim().slice(0, 3)));
+    if (r.length === 2 && r[0] >= 0 && r[1] >= 0) { for (let i = r[0]; ; i = (i + 1) % 7) { out.push(i); if (i === r[1]) break; } }
+    else if (r[0] >= 0) out.push(r[0]);
+  });
+  return out;
+}
+
+function lezioniTab_() {
+  const sh = tab_(T_LEZIONI, H_LEZIONI);
+  if (sh.getLastRow() < 2) {
+    // primo avvio: l'orario attuale della palestra, da correggere nel foglio
+    const sala = [['07:00', '08:30', 33], ['08:30', '10:00', 27], ['10:30', '12:00', 30], ['12:30', '14:00', 31], ['14:30', '16:00', 27], ['16:30', '18:00', 19]]
+      .map(r => ['Lun-Ven', r[0], r[1], 'Sala attrezzi', 'Sala', r[2], 'Sala pesi', '', 'Sì']);
+    const corsi = [['09:00', '10:00', 'Pilates mattina', 9], ['15:00', '16:00', 'Functional training', 10], ['18:00', '19:00', 'Wal & Core', 14]]
+      .map(r => ['Lun-Ven', r[0], r[1], r[2], 'Corso', r[3], '', '', 'Sì']);
+    const rows = sala.concat(corsi);
+    sh.getRange(2, 1, rows.length, H_LEZIONI.length).setNumberFormat('@').setValues(rows.map(r => r.map(String)));
+  }
+  return sh;
+}
+
+function orario_() {
+  const v = lezioniTab_().getDataRange().getDisplayValues();
+  const out = [];
+  for (let i = 1; i < v.length; i++) {
+    const r = v[i], name = String(r[3]).trim(), start = hhmm_(r[1]);
+    if (!name || !start || /^no$/i.test(String(r[8]).trim())) continue;
+    out.push({ days: giorni_(r[0]), start: start, end: hhmm_(r[2]), name: name, kind: /sala/i.test(r[4]) ? 'sala' : 'corso',
+      cap: Math.max(0, parseInt(r[5], 10) || 0), room: String(r[6]), coach: String(r[7]) });
+  }
+  return out.sort((a, b) => mins_(a.start) - mins_(b.start));
+}
+
+/* Prenotazioni attive da oggi in avanti: { 'data|inizio|nome': [{code, state, row}] } */
+function prenotMap_(from) {
+  const sh = tab_(T_PRENOT, H_PRENOT), last = sh.getLastRow(), map = {};
+  if (last < 2) return map;
+  sh.getRange(2, 1, last - 1, 6).getDisplayValues().forEach((r, i) => {
+    const date = isoDate_(r[0]);
+    if (!date || date < from || /disdett/i.test(r[5])) return;
+    const k = date + '|' + hhmm_(r[1]) + '|' + String(r[2]).trim().toLowerCase();
+    (map[k] = map[k] || []).push({ code: norm_(r[3]), state: /attesa/i.test(r[5]) ? 'attesa' : 'ok', row: i + 2 });
+  });
+  return map;
+}
+
+function lezioni_(code) {
+  const m = findMember_(code);
+  if (!m || !m.active) throw new Error('Codice non valido: chiedi al trainer');
+  const t = now_(), plan = orario_(), map = prenotMap_(t.date), days = [];
+  for (let n = 0; n < PRENOTA_GIORNI; n++) {
+    const date = addDays_(t.date, n), wd = new Date(date + 'T12:00:00Z').getUTCDay();
+    const slots = plan.filter(l => l.days.indexOf(wd) >= 0 && (n > 0 || mins_(l.start) > mins_(t.time))).map(l => {
+      const list = map[date + '|' + l.start + '|' + l.name.toLowerCase()] || [];
+      const mine = list.filter(x => x.code === m.code)[0];
+      return { start: l.start, end: l.end, name: l.name, kind: l.kind, cap: l.cap, room: l.room, coach: l.coach,
+        booked: list.filter(x => x.state === 'ok').length, wait: list.filter(x => x.state === 'attesa').length, mine: mine ? mine.state : '' };
+    });
+    days.push({ date: date, slots: slots });
+  }
+  return { ok: true, today: t.date, now: t.time, days: days };
+}
+
+function prenota_(code, date, start, name) {
+  const m = findMember_(code);
+  if (!m || !m.active) throw new Error('Codice non valido: chiedi al trainer');
+  const st = status_(m);
+  if (st.plan.state === 'expired') return { ok: false, error: 'Abbonamento scaduto: rinnovalo in reception' };
+  date = isoDate_(date); start = hhmm_(start); name = clean_(name, 80);
+  const t = now_();
+  if (!date || date < t.date || diffDays_(t.date, date) >= PRENOTA_GIORNI) return { ok: false, error: 'Data non prenotabile' };
+  const wd = new Date(date + 'T12:00:00Z').getUTCDay();
+  const l = orario_().filter(x => x.start === start && x.name.toLowerCase() === name.toLowerCase() && x.days.indexOf(wd) >= 0)[0];
+  if (!l) return { ok: false, error: 'Questa lezione non c\'è più: aggiorna' };
+  if (date === t.date && mins_(start) <= mins_(t.time)) return { ok: false, error: 'È già iniziata' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const list = prenotMap_(date)[date + '|' + start + '|' + l.name.toLowerCase()] || [];
+    if (!list.some(x => x.code === m.code)) {
+      const full = l.cap > 0 && list.filter(x => x.state === 'ok').length >= l.cap;
+      const sh = tab_(T_PRENOT, H_PRENOT);
+      sh.getRange(sh.getLastRow() + 1, 1, 1, H_PRENOT.length).setNumberFormat('@')
+        .setValues([[date, start, l.name, m.code, m.name, full ? 'In attesa' : 'Prenotato', t.date + ' ' + t.time]]);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return lezioni_(code);
+}
+
+function disdici_(code, date, start, name) {
+  const m = findMember_(code);
+  if (!m) throw new Error('Codice non valido');
+  date = isoDate_(date); start = hhmm_(start); name = clean_(name, 80).toLowerCase();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const list = prenotMap_(date)[date + '|' + start + '|' + name] || [];
+    const mine = list.filter(x => x.code === m.code)[0];
+    if (mine) {
+      const sh = tab_(T_PRENOT, H_PRENOT);
+      sh.getRange(mine.row, 6).setValue('Disdetto');
+      // il primo in lista d'attesa prende il posto
+      const next = mine.state === 'ok' && list.filter(x => x.state === 'attesa')[0];
+      if (next) sh.getRange(next.row, 6).setValue('Prenotato');
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return lezioni_(code);
 }
 
 /* ---------------- Utilità ---------------- */

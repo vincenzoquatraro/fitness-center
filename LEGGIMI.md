@@ -124,6 +124,11 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
 ## L'app dell'iscritto
 
 - **Prima schermata**: niente menu. In alto **Apri l'app** entra senza registrare l'ingresso; in basso si **scorre verso destra per entrare in palestra**. L'app controlla abbonamento e certificato, registra l'ingresso nel foglio e mostra l'animazione. Se qualcosa è scaduto spiega cosa fare.
+- **Prenotazioni**, sempre nella prima schermata, tra il saluto e lo swipe:
+  - le fasce della **Sala attrezzi** scorrono di lato: si tocca l'orario per prenotare (diventa rosso) e lo si tocca di nuovo per disdire. I **corsi** hanno un solo tasto, Prenota o Disdici. I posti in arancione stanno finendo;
+  - si vedono solo le fasce che non sono ancora iniziate. Quando per oggi è tutto finito, la scheda mostra il primo giorno con posti (es. "Prenota lunedì 14");
+  - **Altri giorni** apre i prossimi 7 giorni, da scegliere in basso. Il pallino rosso indica i giorni in cui hai già prenotato;
+  - se è pieno si entra in **lista d'attesa**: quando qualcuno disdice, il primo in attesa prende il posto da solo.
 - Per uscire: **Profilo › Esci dalla palestra**. Senza uscita registrata, dopo 4 ore l'ingresso si chiude da solo.
 - Menu in basso: **Oggi · Scheda · Progressi · Strumenti · Profilo**. Strumenti ha la **Mappa** e il **Timer**, tutti e due con il tasto indietro in alto. Il calendario degli allenamenti è in **Progressi › Calendario**: si passa dall'uno all'altro con le schede in alto o scorrendo di lato.
 - **Progressi**:
@@ -139,7 +144,7 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - sui **kg** tieni premuto: trascinando **in su** copi il peso della serie sopra (per la prima serie, quello dell'ultima volta); trascinando **in giù** si apre un righello dei pesi (da 0 a 300 kg): più veloce muovi il dito, più pesi scorrono. Quando lasci il dito, il peso sotto la riga rossa è scritto nella serie;
   - sotto ogni serie c'è la sua **nota**; in fondo c'è la **nota sull'esercizio**. Le note delle serie arrivano al trainer insieme alle faccine.
 - **Oggi**: in alto i widget veloci (recupero, ultimo timer, ultimo allenamento, settimana, record, abbonamento, presenze, mappa). Si scelgono in **Profilo › Opzioni**.
-- **Scheda**: la matita accanto a "La tua scheda" permette di cambiare i testi, anche il titolo del giorno. Gli esercizi sono in tabella (serie, ripetizioni, recupero) con le note sotto ogni esercizio. I superset stanno in un riquadro unico, con serie e ripetizioni nelle stesse colonne degli altri esercizi, anche nella vista Interattiva. Scorrendo, la scritta "La tua scheda" sparisce e il titolo del giorno sale accanto alla lettera.
+- **Scheda**: la matita accanto a "La tua scheda" permette di cambiare i testi, anche il titolo del giorno. Gli esercizi sono in tabella (serie, ripetizioni, recupero) con le note sotto ogni esercizio. I superset stanno in un riquadro unico, con serie e ripetizioni nelle stesse colonne degli altri esercizi, anche nella vista Interattiva. La vista **Interattiva** ha una linea del tempo a sinistra: un pallino per esercizio che si riempie man mano che segni le serie, poi diventa una spunta e la linea diventa rossa fino al prossimo esercizio. Passando da Lista a Interattiva la linea si disegna dall'alto e serie e recuperi compaiono uno dopo l'altro. Scorrendo, la scritta "La tua scheda" sparisce e il titolo del giorno sale accanto alla lettera.
 - **Animazioni degli esercizi**: in cima all'esercizio. Tirando giù un poco parte l'animazione, tirando di più si apre a schermo intero (si chiude tirando giù di nuovo). Si cercano in quest'ordine:
   - prima il video in `assets/video/`, poi la GIF in `assets/anim/`;
   - nome dell'esercizio in minuscolo con i trattini: "Panca piana" → `panca-piana.gif` o `panca-piana.mp4`, "Curl su panca 60°" → `curl-su-panca-60.gif`;
@@ -161,6 +166,16 @@ Funziona solo dall'indirizzo https di GitHub Pages, non aprendo il file dal comp
 ### Widget sul telefono
 
 Chrome non crea widget veri: i widget arrivano con l'**APK Android**. Dopo averlo installato tieni premuto sulla schermata Home › **Widget** › **Fitness Center**. Il widget mostra l'allenamento di oggi, se sei in palestra e gli avvisi di scadenza, con i tasti **Entra** e **Scheda**. Si aggiorna ogni volta che apri l'app.
+
+## Prenotazioni (schede Lezioni e Prenotazioni)
+
+- **Lezioni** è l'orario della settimana, una riga per ogni fascia della sala o corso. Lo script la crea da solo la prima volta con l'orario attuale (sala attrezzi 7:00–18:00 a fasce di 1 h 30, Pilates mattina, Functional training, Wal & Core, dal lunedì al venerdì): **controllalo e correggilo**.
+  - **Giorni**: `Lun-Ven`, `Lun, Mer, Ven`, `Sab` oppure `Tutti`;
+  - **Tipo**: `Sala` per le fasce della sala attrezzi (in app diventano i riquadri che scorrono), `Corso` per i corsi;
+  - **Posti**: quanti possono prenotare; **Istruttore** compare accanto all'orario; **Attiva** = `No` nasconde la riga senza cancellarla.
+- **Prenotazioni** ha una riga per ogni prenotazione: data, ora, lezione, iscritto, stato (`Prenotato`, `In attesa`, `Disdetto`). Puoi correggere lo stato a mano.
+- Si prenota fino a 7 giorni avanti. Con l'abbonamento scaduto l'app non fa prenotare.
+- Dopo aver aggiornato lo script non serve fare altro: le due schede compaiono alla prima prenotazione aperta dall'app.
 
 ## Il tornello
 
