@@ -2230,10 +2230,17 @@ function vProfilo() {
       <h2 class="h2">App</h2>
       <div class="card" style="border-radius:14px;overflow:hidden">
         ${NATIVE ? '' : installRow}
+        ${!NATIVE && /android/i.test(navigator.userAgent || '') ? `<a class="prow2" href="download/FitnessCenter.apk" download="FitnessCenter.apk" data-a="apkDl"><span class="l"><span>${ic('install',20)}</span><span style="display:flex;flex-direction:column;gap:2px">Scarica l'app Android<small style="font-size:12px;color:var(--muted)">con il widget per la schermata Home</small></span></span>${ic('chev',18)}</a>` : ''}
         <button type="button" class="prow2" data-a="widgetHelp"><span class="l"><span>${ic('widget',20)}</span>Widget sulla schermata Home</span>${ic('chev',18)}</button>
         <button type="button" class="prow2" data-a="panelOpen"><span class="l"><span>${ic('sliders',20)}</span>Personalizza l'app</span>${ic('chev',18)}</button>
         ${ins ? `<button type="button" class="prow2" data-a="leave"><span class="l"><span>${ic('logout',20)}</span>Esci dalla palestra</span><span class="sub">dalle ${esc(ins.in)}</span></button>` : `<a class="prow2" href="#porta"><span class="l"><span>${ic('door',20)}</span>Entra in palestra</span>${ic('chev',18)}</a>`}
       </div>
+      ${S.apkHelp ? `<div class="card" role="status" style="padding:14px;border-radius:14px;font-size:13px;line-height:1.5;color:var(--soft);display:flex;flex-direction:column;gap:6px">
+        <b style="color:var(--text)">Come installarla</b>
+        <span>1. Apri il file scaricato (dalla notifica o da Download). Chrome può avvisare che il file potrebbe essere dannoso: scegli <b>Scarica comunque</b>.</span>
+        <span>2. La prima volta Android chiede di permettere a Chrome di <b>installare app sconosciute</b>: attivalo e torna indietro.</span>
+        <span>3. Se compare Play Protect, tocca <b>Installa comunque</b>. È l'app della palestra, non viene dal Play Store.</span>
+      </div>` : ''}
       ${S.widgetHelp ? `<div class="card" style="padding:14px;border-radius:14px;font-size:13px;line-height:1.5;color:var(--soft);display:flex;flex-direction:column;gap:6px">
         ${NATIVE ? `<b style="color:var(--text)">Aggiungi il widget</b><span>Tieni premuto su uno spazio vuoto della schermata Home › <b>Widget</b> › <b>Fitness Center</b>. Il widget mostra l'allenamento di oggi e ha i tasti Entra e Scheda.</span>`
           : `<b style="color:var(--text)">Con l'app Android</b><span>Installa l'APK della palestra: poi tieni premuto sulla schermata Home › <b>Widget</b> › <b>Fitness Center</b>.</span>
@@ -2436,6 +2443,7 @@ const A = {
     toast(ios ? 'In Safari: tasto Condividi › Aggiungi alla schermata Home' : 'In Chrome: menu ⋮ › Installa app (o Aggiungi a schermata Home)');
   },
   widgetHelp() { S.widgetHelp = !S.widgetHelp; render(); },
+  apkDl() { S.apkHelp = true; setTimeout(render, 50); },
   syncUnlink() { SY.code = ''; SY.hash = ''; SY.at = 0; SY.err = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); render(); toast('Scollegato: la scheda resta sul telefono'); },
   setView(el) { CFG.view = el.dataset.v === 'live' ? 'live' : 'list'; save(); render(); },
   focusOff() { S.focus = null; render(); },

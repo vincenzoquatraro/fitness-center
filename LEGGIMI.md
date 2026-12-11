@@ -167,6 +167,10 @@ Per ora l'ingresso lo registrano l'app (swipe) o la reception. Ogni ingresso è 
 
 ## L'APK Android
 
+Gli iscritti la scaricano dall'app web: **Profilo › Scarica l'app Android** (compare solo sui telefoni Android). Il file è `download/FitnessCenter.apk` sul sito; l'app spiega come installarlo (permesso "app sconosciute", Play Protect › Installa comunque).
+
+Dalla versione 2.1 l'APK è firmato con la chiave della palestra (`apk/release`, sul computer, **mai su GitHub**). Conservane una copia: senza quella chiave non si possono pubblicare aggiornamenti installabili sopra l'app che gli iscritti hanno già.
+
 Dalla versione 2.0 l'APK apre l'app dal sito GitHub Pages, quindi si aggiorna da solo quando aggiorni i file su GitHub. Senza rete usa la copia che ha dentro. Va ricompilato solo se cambia l'indirizzo del sito, oppure per cambiare il widget o l'icona.
 
 ## Limiti di questo primo approccio

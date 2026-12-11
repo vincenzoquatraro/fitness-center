@@ -18,6 +18,7 @@ self.addEventListener('fetch', e => {
   const fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!same && !fonts) return;
   if (same && /gestione\.html$/.test(url.pathname)) return; // la pagina della palestra non va in cache
+  if (same && /\/download\/|\.(apk|mp4)$/.test(url.pathname)) return; // APK e video: direttamente dalla rete
   e.respondWith(
     fetch(req).then(res => {
       if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
