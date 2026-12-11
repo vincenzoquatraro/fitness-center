@@ -1407,6 +1407,21 @@ async function sendFeedback() {
   } catch (e) { /* riprova al prossimo feedback, all'avvio o quando torna la rete */ }
 }
 const syncWhen = () => SY.at ? new Date(SY.at).toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'mai';
+function vWelcome() {
+  const busy = S.sync === 'busy';
+  return `<div class="scroll" style="bottom:0;justify-content:center;gap:20px;padding:32px 24px">
+    <img src="${esc(logoSrc())}" alt="Fitness Center" width="96" height="96" style="align-self:center;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.45)">
+    <div style="display:flex;flex-direction:column;gap:8px;text-align:center">
+      <h1 class="h1">Benvenuto</h1>
+      <p class="sub" style="font-size:14px;line-height:1.5">Inserisci il codice personale che ti ha dato il trainer, oppure apri il link che ti ha mandato: qui comparirà la tua scheda.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <input class="fi" data-code="1" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="Es. VQ7K2M" value="${esc(SY.code)}" aria-label="Codice iscritto" style="height:52px;text-align:center;font-size:20px;text-transform:uppercase;letter-spacing:.15em">
+      <button type="button" class="btn-primary" data-a="syncLink" ${busy ? 'disabled' : ''}>${busy ? 'Collegamento…' : 'Collega la mia scheda'}</button>
+      ${SY.err && !busy ? `<p role="alert" style="margin:0;text-align:center;font-size:13px;color:#FF8A8F">${esc(SY.err)}</p>` : ''}
+    </div>
+  </div>`;
+}
 function linkCard(inPanel) {
   if (!API) return inPanel ? `<p>Non attivo: scrivi l'indirizzo della web app di Google in <b>config.js</b>.</p>` : '';
   if (SY.code && !inPanel) return '';
@@ -1433,7 +1448,9 @@ function render() {
   const top = sc && key === lastKey ? sc.scrollTop : 0;
   const ptop = ps ? ps.scrollTop : 0;
   let html = '', nav = r.name;
-  switch (r.name) {
+  /* Collegata al foglio ma senza una scheda scaricata: niente scheda di esempio, solo il collegamento */
+  if (API && !SY.hash) { html = vWelcome(); nav = null; }
+  else switch (r.name) {
     case 'scheda': html = vScheda(); break;
     case 'esercizio': html = vEsercizio(r.args); nav = 'scheda'; break;
     case 'allenamento': html = vAllenamento(); nav = null; break;
