@@ -5,7 +5,7 @@ Ci sono tre pezzi:
 | File | Chi lo usa | Cosa fa |
 |---|---|---|
 | `index.html` | Iscritto | La sua app: entra in palestra con lo swipe, scarica la scheda, manda i feedback, mostra abbonamento, certificato e presenze. Si installa da Chrome |
-| `gestione.html` | Palestra e trainer | Il gestionale: cruscotto, iscritti, ingressi, abbonamenti, certificati, pagamenti, schede, feedback |
+| `gestione.html` | Palestra e trainer | Il gestionale: Home, iscritti, ingressi e tentativi di ingresso, allenatori, abbonamenti, certificati, pagamenti, schede |
 | `apps-script/Code.gs` | Google | Lo "sportello" tra le pagine e il foglio |
 
 Altri file: `manifest.webmanifest` e `sw.js` servono per installare l'app da Chrome e aprirla anche senza rete; `assets/icon-*.png` sono le icone.
@@ -37,7 +37,7 @@ Tempo totale: circa 20 minuti, una volta sola.
    - Scegli l'account della palestra.
    - Se compare "Google non ha verificato questa app": **Avanzate › Vai a … (non sicura)**. È normale, perché lo script l'hai creato tu.
 6. **Fitness Center › 2 · Imposta la password del titolare**: almeno 8 caratteri. Con questa entri in `gestione.html` e vedi tutto.
-7. **Fitness Center › 3 · Nuovo allenatore**: scrivi il nome e lo script crea il suo **PIN di 6 cifre**. Gli allenatori si possono creare anche dal gestionale, nella sezione **Allenatori**.
+7. **Fitness Center › 3 · Nuovo allenatore**: scrivi il nome e lo script crea il suo **PIN di 6 cifre**. Gli allenatori si possono creare anche dal gestionale, in **Allenatori › Accessi e PIN**.
 
 Nel foglio compaiono le schede Iscritti, Schede, Piani, Allenamenti, Feedback, Ingressi, Pagamenti, Attrezzi e Trainer.
 
@@ -88,24 +88,30 @@ Per gli iscritti successivi usa "Parti dalla scheda di…" per copiare una sched
 
 ## Il gestionale (`gestione.html`)
 
-In alto ci sono tre sezioni, a sinistra l'elenco degli iscritti (sul telefono è la sezione **Iscritti**).
+In alto ci sono quattro sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** (per un allenatore si chiama **I miei iscritti**).
 
-- **Cruscotto**:
+- **Home**: le cose più importanti in riquadri. Con **Personalizza** sposti i riquadri con le frecce, scegli metà o intera larghezza e nascondi quelli che non usi (**Ripristina** torna com'era). Ognuno ha la sua Home sul suo computer. I riquadri:
+  - numeri di oggi: in palestra adesso, ingressi, iscritti attivi, incassi del mese (solo titolare);
+  - **Tentativi di ingresso**: chi ha provato a entrare dall'app ed è stato fermato (abbonamento o certificato scaduto, iscrizione sospesa, codice sbagliato). Premi **Fai entrare** per registrare l'ingresso lo stesso, oppure **Annulla**. L'app dice all'iscritto che la reception è stata avvisata. Il gestionale controlla da solo ogni 30 secondi e mostra un avviso quando arriva un tentativo nuovo; il numero rosso su **Ingressi** dice quanti ce ne sono da gestire;
+  - **Fai entrare**: scrivi nome o codice e premi **Entra** accanto all'iscritto giusto (Invio se ce n'è uno solo). Se qualcosa è scaduto l'ingresso viene fermato, ma puoi premere **Fai entrare comunque**;
   - chi è in palestra adesso, con il tasto Uscita;
-  - ingressi di oggi, iscritti attivi, incassi del mese;
+  - **Prenotazioni di oggi**: lezioni e fasce della sala con posti occupati, lista d'attesa e barra di riempimento;
   - grafici delle presenze degli ultimi 28 giorni e degli orari più affollati;
-  - **Scadenze**: abbonamenti e certificati scaduti o in scadenza nei prossimi 14 giorni, e certificati mancanti;
-  - chi non si vede da più di 14 giorni;
-  - **Ingresso dalla reception**: per chi non ha l'app con sé. Se l'abbonamento o il certificato sono scaduti l'ingresso viene rifiutato, ma puoi premere **Fai entrare comunque**.
-  - Si aggiorna da solo ogni minuto.
-- **Ingressi**: elenco di oggi, 7, 30 o 90 giorni, con **Copia per Excel**.
-- **Feedback**: le faccine e le note degli ultimi 14 giorni.
-- **Scheda di un iscritto**, con cinque schede:
+  - **Scadenze**, chi non si vede da più di 14 giorni, ingressi di oggi.
+- **Iscritti**: la tabella di tutti gli iscritti con ricerca, filtri (Tutti, In palestra, Da sistemare, Sospesi, trainer), abbonamento, certificato, presenze e ultime faccine. **Nuovo iscritto** è qui. Toccando un nome si apre la sua pagina; a sinistra resta l'elenco per passare da uno all'altro, in alto il tasto per tornare da dove eri.
+- **Ingressi**: tentativi di ingresso e **Fai entrare** in alto, poi l'elenco di oggi, 7, 30 o 90 giorni, con **Copia per Excel**.
+- **Allenatori** (per l'allenatore: **I miei iscritti**, solo i suoi):
+  - in alto il titolare sceglie l'allenatore o **Tutti**, e il periodo (4, 8 o 12 settimane);
+  - numeri e grafici cumulativi: iscritti seguiti, allenamenti registrati, allenamenti a settimana per iscritto, percentuale di serie andate bene;
+  - con **Tutti**, la tabella **Per allenatore** per confrontarli (toccando una riga si vede quell'allenatore);
+  - la tabella degli iscritti seguiti: scheda attiva (da quando, quanti esercizi, **da rinnovare** dopo 8 settimane), allenamenti settimana per settimana, ultimo allenamento, faccine e note. Toccando un nome si aprono i suoi grafici, i feedback degli ultimi allenamenti e i tasti per aprire la scheda, tutti i feedback e le presenze;
+  - **Accessi e PIN** (solo titolare): creare gli allenatori, i PIN e i ruoli.
+- **Pagina di un iscritto**, con cinque schede:
   - **Profilo**: anagrafica, stato (attivo o sospeso), abbonamento (tipo, dal, al), certificato medico (tipo, scadenza), note della reception;
   - **Presenze**: calendario delle ultime 18 settimane, giorni per mese, elenco degli ingressi;
   - **Pagamenti**: registra una quota e, con la spunta **Rinnova l'abbonamento**, sposta la scadenza (le date si calcolano dalla causale: mensile, trimestrale…);
   - **Scheda**: in alto le versioni della scheda. **Salva nel foglio** corregge la scheda attiva; **Salva come nuova scheda** archivia quella attuale e ne inizia una nuova. Le schede archiviate si possono vedere e usare come base;
-  - **Feedback**: come prima.
+  - **Feedback**: faccine e note dell'iscritto.
 
 Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certificato mancante), Sospesi, e il menu dei **trainer** (il trainer si sceglie nel Profilo dell'iscritto). In Presenze c'è anche la tabella degli **allenamenti** registrati dall'app. Il pallino verde vuol dire "in palestra adesso", il triangolo vuol dire "da sistemare".
 
@@ -117,7 +123,7 @@ Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certif
 - **Trainer**: l'elenco degli allenatori, con PIN, ruolo e stato.
 - Lo script cerca solo le righe dell'iscritto che serve, senza leggere tutto il foglio.
 
-Dividere in più file renderebbe più difficili cruscotto, ingressi e pagamenti, che sono della palestra e non del trainer. Un file separato serve solo per un'altra palestra. Le schede che crescono di più sono Feedback e Ingressi: dopo qualche anno si archiviano le righe vecchie.
+Dividere in più file renderebbe più difficili Home, ingressi e pagamenti, che sono della palestra e non del trainer. Un file separato serve solo per un'altra palestra. Le schede che crescono di più sono Feedback e Ingressi: dopo qualche anno si archiviano le righe vecchie.
 
 La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al primo salvataggio la scheda di quell'iscritto passa in Piani e le sue righe in Schede vengono tolte.
 
@@ -181,14 +187,14 @@ Chrome non crea widget veri: i widget arrivano con l'**APK Android**. Dopo averl
 
 ## Il tornello
 
-Per ora l'ingresso lo registrano l'app (swipe) o la reception. Ogni ingresso è una riga nella scheda **Ingressi**, con la colonna Origine (app, reception). Quando collegheremo il tornello scriverà nella stessa scheda con Origine "tornello": cruscotto e presenze funzioneranno senza modifiche.
+Per ora l'ingresso lo registrano l'app (swipe) o la reception. Quando l'app rifiuta un ingresso, lo scrive nella scheda **Tentativi** del foglio (data, ora, iscritto, motivo, stato: Da gestire, Fatto entrare, Annullato, Entrato, chi l'ha gestito e quando): la reception lo vede nel gestionale. Se poi l'iscritto entra in un altro modo, il tentativo si chiude da solo. Ogni ingresso è una riga nella scheda **Ingressi**, con la colonna Origine (app, reception). Quando collegheremo il tornello scriverà nella stessa scheda con Origine "tornello": cruscotto e presenze funzioneranno senza modifiche.
 
 ## Come funziona ogni giorno
 
 - **Il trainer cambia la scheda** in `gestione.html`. L'app dell'iscritto la scarica quando viene aperta. Le note personali dell'iscritto restano.
 - **L'iscritto si allena**: le faccine e le note arrivano nella scheda Feedback del foglio pochi secondi dopo, serie, kg e ripetizioni nella scheda Allenamenti. Senza rete restano sul telefono e partono appena torna la connessione.
 - **Il trainer legge**:
-  - in `gestione.html` apri **Feedback recenti** per vedere tutti gli iscritti, oppure la scheda Feedback di un iscritto;
+  - in `gestione.html` apri **Allenatori** (o **I miei iscritti**): ogni iscritto con faccine, note e grafici; oppure la scheda Feedback di un iscritto;
   - il pallino rosso nell'elenco indica quanti feedback sono arrivati negli ultimi 14 giorni.
 - **Sospendere un iscritto**: Profilo › Stato › Sospeso. Non può più entrare e l'app non scarica la scheda (tiene quella già salvata).
 
@@ -206,14 +212,14 @@ Ognuno entra nel gestionale con il suo accesso:
 
 | Chi | Come entra | Cosa vede |
 |---|---|---|
-| Titolare | password del titolare (menu 2), oppure un PIN con ruolo "titolare" | tutto, compresi pagamenti, incassi e la sezione Allenatori |
-| Allenatore | il suo PIN di 6 cifre | cruscotto (senza incassi), ingressi, feedback, tutti gli iscritti, schede. Non vede pagamenti e allenatori |
+| Titolare | password del titolare (menu 2), oppure un PIN con ruolo "titolare" | tutto, compresi pagamenti, incassi, tutti gli allenatori e Accessi e PIN |
+| Allenatore | il suo PIN di 6 cifre | Home (senza incassi), ingressi, tutti gli iscritti e le schede, **I miei iscritti** con i suoi. Non vede pagamenti, gli altri allenatori e i PIN |
 
 - L'allenatore parte dai **suoi** iscritti (filtro già impostato) ma può scegliere "Tutti i trainer".
 - Il trainer dell'iscritto si sceglie da un **menu a tendina** con i nomi del foglio Trainer: niente doppioni come "Marco" e "marco R.".
 - Un iscritto creato da un allenatore gli viene assegnato in automatico.
 - Ogni scheda ricorda **chi l'ha fatta** e **chi l'ha modificata per ultimo** (colonne "Creata da" e "Modificata da" in Piani, e nello storico della tab Scheda).
-- Nella sezione **Allenatori** il titolare crea gli allenatori, mostra il PIN, ne genera uno nuovo (il vecchio smette subito di funzionare), cambia il ruolo e disattiva chi se ne va. Chi è disattivato non entra più, ma i suoi iscritti e le sue schede restano.
+- In **Allenatori › Accessi e PIN** il titolare crea gli allenatori, mostra il PIN, ne genera uno nuovo (il vecchio smette subito di funzionare), cambia il ruolo e disattiva chi se ne va. Chi è disattivato non entra più, ma i suoi iscritti e le sue schede restano.
 - Dopo 10 PIN sbagliati, da chiunque, i PIN si bloccano per 15 minuti. La password del titolare funziona sempre.
 - I PIN sono scritti nel foglio Trainer: il foglio lo apre solo il titolare. Gli allenatori usano il gestionale, non il foglio.
 

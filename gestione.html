@@ -160,6 +160,41 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .tb td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tb tr:last-child td{border-bottom:0}
 .mob{display:none}
+.wrap.nosel{grid-template-columns:minmax(0,1fr)}
+/* Home personalizzabile */
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.hgrid > .full{grid-column:1/-1}
+.hc{position:relative;min-width:0;display:flex;flex-direction:column}
+.hedit .hc{outline:2px dashed var(--line3);outline-offset:5px;border-radius:14px;margin-top:10px}
+.hbar{position:absolute;top:-16px;right:10px;z-index:2;display:flex;gap:2px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:3px;box-shadow:0 6px 18px var(--shadow)}
+.hbar button{height:30px;min-width:30px;padding:0 8px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:var(--soft)}
+.hbar button:hover{background:var(--card2)}
+.hbar button:disabled{opacity:.35;cursor:default}
+.hhid{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 14px}
+.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* tentativi di ingresso */
+.att{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.att:first-child{border-top:0}
+.att > .t{font-variant-numeric:tabular-nums;font-weight:700;display:flex;flex-direction:column;font-size:14px}
+.att > .t small{font-weight:500;color:var(--dim);font-size:11px}
+.att .why{font-size:12px;color:var(--sad);display:inline-flex;gap:4px;align-items:center}
+.att.done{opacity:.6}
+.att .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.att .btn{height:34px}
+.secnav .badge{margin-left:6px;height:18px;min-width:18px;font-size:10px}
+.meter{width:64px;height:6px;border-radius:3px;background:var(--card3);overflow:hidden;flex:none}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--red)}
+.lr.past{opacity:.5}
+/* elenco iscritti e allenatori */
+.mtb td{white-space:nowrap;vertical-align:middle}
+.mtb tr.clk{cursor:pointer}
+.mtb tr.clk:hover td{background:var(--card2)}
+.mtb tr.det > td{white-space:normal;background:var(--card2);padding:14px}
+.spark{display:block}
+.fbmini{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.fbmini span{display:inline-flex;gap:2px;align-items:center}
+@media (max-width:1100px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.att{grid-template-columns:44px minmax(0,1fr)}.att .acts{grid-column:2;justify-content:flex-start}.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
   .wrap{grid-template-columns:minmax(0,1fr)}
@@ -177,8 +212,6 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
   .top img{display:none}
   .top > .btn.ghost{padding:0 6px}
   .mob{display:inline-flex}
-  .wrap:not(.secmem):not(.sel) .side{display:none}
-  .wrap.secmem:not(.sel) .main{display:none}
   .pform,.sum3{grid-template-columns:minmax(0,1fr)}
   .side{top:auto}
 }
@@ -275,7 +308,8 @@ const T = {
   paste:false, pasteTxt:'', adding:false, recent:null, fbDays:60,
   trainers:[], trainerF:'', versions:[], log:[], preview:null, me:null, trF0:false, tl:null, trAdding:false, showPin:{},
   sec:'dash', dash:null, ing:null, ingDays:1, filter:'all', plans:[],
-  st:null, visits:[], inside:null, pays:[], p:null, pdirty:false, payForm:false, refused:null
+  st:null, visits:[], inside:null, pays:[], p:null, pdirty:false, payForm:false, refused:null,
+  hEdit:false, att:null, deskQ:'', coach:null, coachT:'', coachW:8, coachOpen:{}, from:'mem'
 };
 const root = document.getElementById('root');
 
@@ -378,7 +412,8 @@ const loadTrainers = () => api({ a:'trainers' }).then(j => { T.tl = j.list; });
 const trSelect = (attrs, cur) => { const l = T.trainers.slice(); if (cur && !l.includes(cur)) l.unshift(cur);
   return `<select class="fi" ${attrs}><option value="">— nessuno —</option>${l.map(x => `<option ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`; };
 const loadDash = () => api({ a:'dashboard' }).then(j => { T.dash = j; });
-const loadIng = () => api({ a:'ingressi', days: T.ingDays }).then(j => { T.ing = j.list; });
+const loadIng = () => Promise.all([api({ a:'ingressi', days: T.ingDays }), api({ a:'tentativi', days: T.ingDays })]).then(([j, t]) => { T.ing = j.list; T.att = t.list; });
+const loadCoach = () => api({ a:'coach', trainer: T.coachT, weeks: T.coachW }).then(j => { T.coach = j; });
 const PKEYS = ['name','phone','email','birth','plan','planFrom','planTo','cert','certTo','notes','active','trainer'];
 function setMemberData(j) {
   T.versions = j.versions || []; T.log = j.log || []; T.preview = null;
@@ -386,12 +421,13 @@ function setMemberData(j) {
   if (T.tab === 'pagamenti' && !boss()) T.tab = 'profilo';
   T.p = {}; PKEYS.forEach(k => { T.p[k] = j.member[k]; }); T.pdirty = false;
 }
-const loadRecent = () => api({ a:'feedbackAll', days: 14 }).then(j => { T.recent = j.feedback; });
-async function openMember(code) {
+async function openMember(code, tab) {
   if (!leaveOk()) return;
+  if (!T.sel) T.from = T.sec;
   await run('Carico…', async () => {
     const j = await api({ a:'member', code, days: T.fbDays });
     if (T.sel !== code) { T.tab = 'profilo'; T.payForm = false; T.refused = null; }
+    if (tab) T.tab = tab;
     T.sel = code; setMemberData(j); T.days = toDays(j.rows); T.fb = j.feedback; T.dirty = false; T.paste = false;
     if (!T.days.length) T.days = [{ key:'A', title:'', rows:[newRow()] }];
   });
@@ -414,35 +450,62 @@ function vNoConfig() {
   return `<div class="card login"><h1 class="h1">Manca il collegamento</h1>
     <p class="sub">Apri <b>config.js</b> e incolla l'indirizzo della web app di Google Apps Script (finisce con <span class="code">/exec</span>). Le istruzioni sono in LEGGIMI.md.</p></div>`;
 }
-function vSide() {
+function memFilter() {
   const q = T.q.trim().toLowerCase();
   const F = { all: () => true, inside: m => m.inside, due: m => m.active && worst(m.status) !== 'ok', off: m => !m.active };
   const all = T.members || [];
   const list = all.filter(m => (!q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)) && F[T.filter](m) && (!T.trainerF || (T.trainerF === '-' ? !m.trainer : m.trainer === T.trainerF)))
     .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it'));
-  const nIn = all.filter(F.inside).length, nDue = all.filter(F.due).length, nOff = all.filter(F.off).length;
-  return `<aside class="side" aria-label="Iscritti">
-    <div class="row" style="justify-content:space-between"><span class="eyebrow">Iscritti · ${all.length}</span>
-      <button type="button" class="ib" data-a="reloadAll" aria-label="Aggiorna" title="Aggiorna">${ic('reload',16)}</button></div>
-    <input class="fi" data-in="q" placeholder="Cerca nome o codice" value="${esc(T.q)}" aria-label="Cerca iscritto">
-    <div class="chips" role="group" aria-label="Filtra">
+  return { all, list, nIn: all.filter(F.inside).length, nDue: all.filter(F.due).length, nOff: all.filter(F.off).length };
+}
+const memChips = (nIn, nDue, nOff) => `<div class="chips" role="group" aria-label="Filtra">
       ${[['all','Tutti'],['inside','In palestra · ' + nIn],['due','Da sistemare · ' + nDue],['off','Sospesi · ' + nOff]].map(([k, l]) =>
         `<button type="button" class="${T.filter === k ? 'on' : ''}" aria-pressed="${T.filter === k}" data-a="filter" data-f="${k}">${l}</button>`).join('')}
-    </div>
-    ${T.trainers.length ? `<select class="fi" data-in="trainerF" aria-label="Filtra per trainer" style="height:36px;font-size:13px"><option value="">Tutti i trainer</option>${T.trainers.map(x => `<option ${T.trainerF === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}<option value="-" ${T.trainerF === '-' ? 'selected' : ''}>Senza trainer</option></select>` : ''}
-    ${T.adding ? `<form class="card" data-form="add" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+    </div>`;
+const trFilter = st => T.trainers.length ? `<select class="fi" data-in="trainerF" aria-label="Filtra per trainer" style="height:36px;font-size:13px;${st || ''}"><option value="">Tutti i trainer</option>${T.trainers.map(x => `<option ${T.trainerF === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}<option value="-" ${T.trainerF === '-' ? 'selected' : ''}>Senza trainer</option></select>` : '';
+const addForm = () => `<form class="card" data-form="add" style="padding:12px;display:flex;flex-direction:column;gap:8px;max-width:560px">
         <label class="fl">Nome e cognome<input class="fi" name="name" required autofocus></label>
         <label class="fl">Trainer${trSelect('name="trainer"', T.trainerF && T.trainerF !== '-' ? T.trainerF : (T.me && T.me.role !== 'titolare' ? T.me.name : ''))}</label>
         <label class="fl">Parti dalla scheda di<select class="fi" name="copy"><option value="">Scheda vuota</option>${(T.members || []).map(m => `<option value="${esc(m.code)}">${esc(m.name)}</option>`).join('')}</select></label>
         <div class="row"><button class="btn pri" ${T.busy ? 'disabled' : ''}>Crea</button><button type="button" class="btn ghost" data-a="addCancel">Annulla</button></div>
-      </form>` : `<button type="button" class="btn" data-a="addOpen" style="justify-content:center">${ic('plus',16)}Nuovo iscritto</button>`}
+      </form>`;
+const fbMini = m => `${m.fb && m.fb.lastVote != null && m.fb.lastVote >= 0 ? face(m.fb.lastVote, 20) : ''}${m.fb && m.fb.count14 ? `<span class="badge" title="Feedback negli ultimi 14 giorni">${m.fb.count14}</span>` : ''}`;
+/* Iscritti: pagina a sé, con la tabella completa */
+function vMembers() {
+  const { all, list, nIn, nDue, nOff } = memFilter();
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><h1 class="h1">Iscritti</h1><p class="sub">${all.filter(m => m.active).length} attivi su ${all.length} · ${list.length} in elenco</p></div>
+      <div class="row">${T.adding ? '' : `<button type="button" class="btn pri" data-a="addOpen">${ic('plus',16)}Nuovo iscritto</button>`}<button type="button" class="btn" data-a="reloadAll">${ic('reload',16)}Aggiorna</button></div>
+    </header>
+    ${T.adding ? addForm() : ''}
+    <div class="row" style="flex-wrap:wrap;gap:8px;align-items:center">
+      <input class="fi" data-in="q" placeholder="Cerca nome o codice" value="${esc(T.q)}" aria-label="Cerca iscritto" style="max-width:260px">
+      ${memChips(nIn, nDue, nOff)}${trFilter('max-width:200px')}
+    </div>
+    <section class="card box" style="padding:6px 10px">${list.length ? `<div class="tw"><table class="tb mtb"><thead><tr><th>Iscritto</th><th>Trainer</th><th>Abbonamento</th><th>Certificato</th><th>Presenze 30 gg</th><th>Ultima volta</th><th>Feedback</th></tr></thead><tbody>
+      ${list.map(m => `<tr class="clk" data-a="open" data-c="${esc(m.code)}"${m.active ? '' : ' style="opacity:.55"'}>
+        <td><span class="row" style="gap:8px">${m.inside ? `<span class="dotin" title="In palestra dalle ${esc(m.inside)}"></span>` : ''}<span style="display:flex;flex-direction:column;gap:1px"><button type="button" class="lnk" data-a="open" data-c="${esc(m.code)}">${esc(m.name)}</button><small class="hint">${esc(m.code)}${m.active ? '' : ' · sospeso'}</small></span></span></td>
+        <td>${m.trainer ? esc(m.trainer) : '<span class="hint">—</span>'}</td>
+        <td>${stChip(m.status.plan, 'plan')}</td><td>${stChip(m.status.cert, 'cert')}</td>
+        <td>${m.visits && m.visits.n30 || 0}</td><td>${m.visits && m.visits.last ? fdShort(m.visits.last) : '<span class="hint">—</span>'}</td>
+        <td><span class="row" style="gap:6px">${fbMini(m) || '<span class="hint">—</span>'}</span></td></tr>`).join('')}
+      </tbody></table></div>` : `<p class="empty">${all.length ? 'Nessun iscritto con questi filtri.' : 'Nessun iscritto: crea il primo.'}</p>`}</section>`;
+}
+/* colonna a sinistra nella pagina di un iscritto: per passare da uno all'altro */
+function vSide() {
+  const { all, list, nIn, nDue, nOff } = memFilter();
+  return `<aside class="side" aria-label="Iscritti">
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">Iscritti · ${all.length}</span>
+      <button type="button" class="ib" data-a="reloadAll" aria-label="Aggiorna" title="Aggiorna">${ic('reload',16)}</button></div>
+    <input class="fi" data-in="q" placeholder="Cerca nome o codice" value="${esc(T.q)}" aria-label="Cerca iscritto">
+    ${memChips(nIn, nDue, nOff)}
+    ${trFilter()}
     <nav style="display:flex;flex-direction:column;gap:2px">
       ${list.map(m => `<button type="button" class="mem${m.code === T.sel ? ' on' : ''}${m.active ? '' : ' off'}" data-a="open" data-c="${esc(m.code)}">
         ${m.inside ? `<span class="dotin" title="In palestra dalle ${esc(m.inside)}"></span>` : ''}
         <span class="n"><b>${esc(m.name)}</b><small>${esc(m.code)}${m.trainer ? ' · ' + esc(m.trainer) : ''} · ${m.visits && m.visits.n30 ? m.visits.n30 + ' presenze in 30 gg' : 'nessuna presenza in 30 gg'}</small></span>
         ${m.active && worst(m.status) !== 'ok' ? `<span class="st" data-s="${worst(m.status)}" title="${esc([m.status.plan.state !== 'ok' ? 'Abbonamento' : '', m.status.cert.state !== 'ok' ? 'Certificato' : ''].filter(Boolean).join(' e ') + ' da sistemare')}">${ic('alert',13,2.6)}</span>` : ''}
-        ${m.fb && m.fb.lastVote != null && m.fb.lastVote >= 0 ? face(m.fb.lastVote, 20) : ''}
-        ${m.fb && m.fb.count14 ? `<span class="badge" title="Feedback negli ultimi 14 giorni">${m.fb.count14}</span>` : ''}
+        ${fbMini(m)}
       </button>`).join('') || `<p class="hint" style="padding:10px">${all.length ? 'Nessun risultato.' : 'Nessun iscritto: crea il primo.'}</p>`}
     </nav>
   </aside>`;
@@ -472,78 +535,125 @@ function fbGroups(list, withName) {
     </section>`;
   }).join('');
 }
-function vHome() {
-  if (T.recent === null) { loadRecent().then(render, () => { T.recent = []; render(); }); return `<p class="sub">Carico i feedback…</p>`; }
-  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap">
-      <div><h1 class="h1">Feedback recenti</h1><p class="sub">Ultimi 14 giorni, da tutti gli iscritti.</p></div>
-      <button type="button" class="btn" data-a="reloadRecent">${ic('reload',16)}Aggiorna</button>
-    </header>${fbGroups(T.recent, true)}`;
-}
 const memName = (code, name) => `<button type="button" class="lnk grow" data-a="open" data-c="${esc(code)}">${esc(name)}</button>`;
-function checkinBox() {
-  const act = (T.members || []).filter(m => m.active && !m.inside).sort((a, b) => a.name.localeCompare(b.name, 'it'));
-  const rf = T.refused;
-  return `<form class="card box" data-form="desk">
-      <header><span class="h2">Ingresso dalla reception</span></header>
-      <p class="hint">Per chi non ha l'app con sé. Quando collegheremo il tornello, gli ingressi arriveranno da soli.</p>
-      <div class="row" style="gap:8px">
-        <input class="fi" name="who" list="dl-mem" placeholder="Nome o codice" aria-label="Iscritto che entra" autocomplete="off" value="${rf ? esc(rf.label) : ''}">
-        <datalist id="dl-mem">${act.map(m => `<option value="${esc(m.name)} · ${esc(m.code)}"></option>`).join('')}</datalist>
-        <button class="btn pri" ${T.busy ? 'disabled' : ''}>${ic('login',16)}Entra</button>
-      </div>
-      ${rf ? `<div role="alert" style="display:flex;flex-direction:column;gap:8px;background:var(--card2);border-radius:10px;padding:10px 12px">
-          <span class="row" style="gap:8px;align-items:flex-start"><span class="st" data-s="expired" style="flex:none">${ic('alert',13,2.6)}Rifiutato</span><span style="font-size:13px;line-height:1.45">${esc(rf.error)}</span></span>
-          <span class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-a="deskForce">Fai entrare comunque</button><button type="button" class="btn ghost" data-a="deskCancel">Annulla</button></span></div>` : ''}
-    </form>`;
+/* Fai entrare: si cerca l'iscritto e si registra l'ingresso dalla reception */
+function deskHits() {
+  const q = T.deskQ.trim().toLowerCase();
+  if (!q) return [];
+  return (T.members || []).filter(m => m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q))
+    .sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it')).slice(0, 6);
 }
+function checkinBox() {
+  const hits = deskHits(), rf = T.refused;
+  const why = m => { const w = worst(m.status); return !m.active ? '<span class="st" data-s="expired">' + ic('alert',13,2.6) + 'sospeso</span>' : w === 'expired' ? '<span class="st" data-s="expired">' + ic('alert',13,2.6) + 'scaduto</span>' : w === 'expiring' ? '<span class="st" data-s="expiring">' + ic('clock',13,2.6) + 'in scadenza</span>' : ''; };
+  return `<section class="card box" aria-label="Fai entrare">
+      <header><span class="h2">Fai entrare</span></header>
+      <p class="hint">Cerca per nome o codice: per chi non ha l'app con sé o non riesce a entrare. Quando collegheremo il tornello, gli ingressi arriveranno da soli.</p>
+      <input class="fi" data-in="deskQ" placeholder="Nome o codice" value="${esc(T.deskQ)}" aria-label="Cerca l'iscritto da far entrare" autocomplete="off">
+      ${hits.length ? `<div class="lst">${hits.map(m => `<div class="lr"><span class="grow" style="display:flex;flex-direction:column;gap:1px"><b>${esc(m.name)}</b><small class="hint">${esc(m.code)}${m.trainer ? ' · ' + esc(m.trainer) : ''}</small></span>
+          ${m.inside ? `<span class="st" data-s="in">dentro dalle ${esc(m.inside)}</span>` : `${why(m)}<button type="button" class="btn pri" style="height:34px" data-a="deskIn" data-c="${esc(m.code)}" ${T.busy ? 'disabled' : ''}>${ic('login',15)}Entra</button>`}</div>`).join('')}</div>`
+        : T.deskQ.trim() ? '<p class="hint">Nessun iscritto trovato.</p>' : ''}
+      ${rf ? `<div role="alert" style="display:flex;flex-direction:column;gap:8px;background:var(--card2);border-radius:10px;padding:10px 12px">
+          <span class="row" style="gap:8px;align-items:flex-start"><span class="st" data-s="expired" style="flex:none">${ic('alert',13,2.6)}Fermato</span><span style="font-size:13px;line-height:1.45"><b>${esc(rf.label)}</b>: ${esc(rf.error)}</span></span>
+          <span class="row" style="flex-wrap:wrap"><button type="button" class="btn pri" data-a="deskForce">Fai entrare comunque</button><button type="button" class="btn ghost" data-a="deskCancel">Annulla</button></span></div>` : ''}
+    </section>`;
+}
+const TENT_OPEN = 'Da gestire';
+/* Tentativi di ingresso non riusciti: si fa entrare o si annulla */
+function attCard(list, days) {
+  const known = c => (T.members || []).some(m => m.code === c);
+  const pend = list.filter(a => a.state === TENT_OPEN).length, td = todayLocal();
+  return `<section class="card box" aria-label="Tentativi di ingresso">
+      <header><span class="h2">Tentativi di ingresso</span>${pend ? `<span class="badge" title="Da gestire">${pend}</span>` : '<span class="sub">tutto gestito</span>'}</header>
+      <p class="hint">Chi ha provato a entrare dall'app ed è stato fermato. Fallo entrare lo stesso oppure annulla: l'app gli ha già detto di passare in reception.</p>
+      <div class="lst">${list.map(a => { const open = a.state === TENT_OPEN;
+        return `<div class="att${open ? '' : ' done'}"><span class="t">${esc(a.time)}${a.date !== td ? `<small>${fdShort(a.date)}</small>` : ''}</span>
+          <span style="min-width:0;display:flex;flex-direction:column;gap:2px">${a.name ? memName(a.code, a.name) : `<b>Codice ${esc(a.code)}</b>`}
+            <span class="why">${ic('alert',12,2.6)}${esc(a.reason)}</span>
+            ${open ? '' : `<span class="hint">${esc(a.state)}${a.by ? ' da ' + esc(a.by) : ''}${a.at ? ' alle ' + esc(a.at) : ''}</span>`}</span>
+          ${open ? `<span class="acts">${known(a.code) ? `<button type="button" class="btn pri" data-a="attOk" data-r="${a.row}" data-c="${esc(a.code)}" ${T.busy ? 'disabled' : ''}>${ic('login',15)}Fai entrare</button>` : ''}<button type="button" class="btn ghost" data-a="attNo" data-r="${a.row}" data-c="${esc(a.code)}" ${T.busy ? 'disabled' : ''}>Annulla</button></span>` : '<span></span>'}</div>`; }).join('')
+        || `<p class="hint">Nessun tentativo ${days > 1 ? 'in questo periodo' : 'oggi'}.</p>`}</div>
+    </section>`;
+}
+/* ---------- Home: le informazioni più importanti, in riquadri che si spostano e si ridimensionano ---------- */
+const HCARDS = [['kpi','Numeri di oggi','full'], ['tent','Tentativi di ingresso','half'], ['desk','Fai entrare','half'], ['inside','In palestra ora','half'], ['pren','Prenotazioni di oggi','half'],
+  ['pres','Presenze','half'], ['orari','Orari','half'], ['due','Scadenze','half'], ['away',"Non si vedono da un po'",'half'], ['today','Ingressi di oggi','full']];
+const hKey = () => 'fc-g-home:' + (T.me ? T.me.name : '');
+function hLoad() {
+  let o = null; try { o = JSON.parse(localStorage.getItem(hKey())); } catch (e) {}
+  o = o || {}; const ids = HCARDS.map(c => c[0]);
+  const order = Array.isArray(o.order) ? o.order.filter(k => ids.includes(k)) : [];
+  ids.forEach(k => { if (!order.includes(k)) order.push(k); });
+  return { order, size: o.size || {}, hidden: o.hidden || {} };
+}
+const hSave = L => { try { localStorage.setItem(hKey(), JSON.stringify(L)); } catch (e) {} };
+const hSize = (L, k) => L.size[k] || HCARDS.find(c => c[0] === k)[2];
 function vDash() {
   const D = T.dash;
-  if (!D) { loadDash().then(render, e => { toast(e.message); }); return `<p class="sub">Carico il cruscotto…</p>`; }
+  if (!D) { loadDash().then(render, e => { toast(e.message); }); return `<p class="sub">Carico la Home…</p>`; }
+  const L = hLoad();
   const days = D.days.map((d, i) => ({ v: d.n, tip: fdShort(d.date) + ': ' + d.n + (d.n === 1 ? ' iscritto' : ' iscritti'), lbl: i % 7 === 6 ? fdShort(d.date) : '' }));
   const hrs = []; for (let h = 6; h <= 22; h++) hrs.push({ v: D.hours[h] || 0, tip: h + ':00–' + (h + 1) + ':00 · ' + (D.hours[h] || 0) + ' ingressi', lbl: h % 2 ? '' : String(h) });
   const dueTxt = x => x.what === 'Certificato' && !x.to ? 'mancante' : x.days < 0 ? 'scaduto il ' + fd(x.to) : x.days === 0 ? 'scade oggi' : 'scade il ' + fd(x.to);
-  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap">
-      <div><h1 class="h1">Cruscotto</h1><p class="sub">${esc(dateIt(D.today))} · aggiornato alle ${esc(D.now)}</p></div>
-      <button type="button" class="btn" data-a="reloadDash">${ic('reload',16)}Aggiorna</button>
-    </header>
-    <section class="kpis${D.cashMonth == null ? ' k3' : ''}" aria-label="Numeri di oggi">
-      <div class="card kpi"><b>${D.inside.length}</b><span>in palestra ora</span></div>
-      <div class="card kpi"><b>${D.entries.length}</b><span>ingressi oggi</span></div>
-      <div class="card kpi"><b>${D.counts.active}</b><span>iscritti attivi su ${D.counts.members}</span></div>
-      ${D.cashMonth == null ? '' : `<div class="card kpi"><b style="font-size:30px">${euro(D.cashMonth)}</b><span>incassato questo mese</span></div>`}
-    </section>
-    <div class="g2">
-      <section class="card box" aria-label="In palestra ora">
+  const les = D.lessons || [], booked = les.reduce((a, l) => a + l.booked, 0);
+  const C = {
+    kpi: sz => `<section class="kpis${sz === 'half' ? ' k2' : D.cashMonth == null ? ' k3' : ''}" aria-label="Numeri di oggi">
+        <div class="card kpi"><b>${D.inside.length}</b><span>in palestra ora</span></div>
+        <div class="card kpi"><b>${D.entries.length}</b><span>ingressi oggi</span></div>
+        <div class="card kpi"><b>${D.counts.active}</b><span>iscritti attivi su ${D.counts.members}</span></div>
+        ${D.cashMonth == null ? '' : `<div class="card kpi"><b style="font-size:30px">${euro(D.cashMonth)}</b><span>incassato questo mese</span></div>`}
+      </section>`,
+    tent: () => attCard(D.attempts || [], 1),
+    desk: () => checkinBox(),
+    inside: () => `<section class="card box" aria-label="In palestra ora">
         <header><span class="h2">In palestra ora</span><span class="sub">${D.inside.length}</span></header>
         <div class="lst">${D.inside.map(x => `<div class="lr"><span class="dotin"></span>${memName(x.code, x.name)}<span class="t">dalle ${esc(x.in)}</span>
           <button type="button" class="btn ghost" style="height:32px" data-a="deskOut" data-c="${esc(x.code)}">${ic('logout',15)}Uscita</button></div>`).join('') || '<p class="hint">Nessuno in questo momento.</p>'}</div>
-      </section>
-      ${checkinBox()}
-    </div>
-    <div class="g2">
-      <section class="card box" aria-label="Presenze degli ultimi 28 giorni">
+      </section>`,
+    pren: () => `<section class="card box" aria-label="Prenotazioni di oggi">
+        <header><span class="h2">Prenotazioni di oggi</span><span class="sub">${booked} ${booked === 1 ? 'prenotato' : 'prenotati'}</span></header>
+        <div class="lst">${les.map(l => { const pc = l.cap ? Math.min(100, Math.round(l.booked / l.cap * 100)) : 0;
+          return `<div class="lr${l.past ? ' past' : ''}"><span class="t" style="width:42px">${esc(l.start)}</span><span class="grow">${esc(l.name)}</span>
+            <span class="t">${l.booked}/${l.cap || '—'}${l.wait ? ' · ' + l.wait + ' in attesa' : ''}</span><span class="meter" role="img" aria-label="${pc}% dei posti"><i style="width:${pc}%"></i></span></div>`; }).join('')
+          || '<p class="hint">Nessuna lezione oggi. L\'orario è nella scheda Lezioni del foglio.</p>'}</div>
+      </section>`,
+    pres: () => `<section class="card box" aria-label="Presenze degli ultimi 28 giorni">
         <header><span class="h2">Presenze</span><span class="sub">iscritti al giorno · ultimi 28 giorni</span></header>
         ${bars(days, { label: 'Iscritti entrati ogni giorno negli ultimi 28 giorni, massimo ' + Math.max(...D.days.map(d => d.n)) })}
-      </section>
-      <section class="card box" aria-label="Orari di ingresso">
+      </section>`,
+    orari: () => `<section class="card box" aria-label="Orari di ingresso">
         <header><span class="h2">Orari</span><span class="sub">ingressi per fascia · ultimi 28 giorni</span></header>
         ${bars(hrs, { label: 'Ingressi per ora del giorno negli ultimi 28 giorni' })}
-      </section>
-    </div>
-    <div class="g2">
-      <section class="card box" aria-label="Scadenze">
+      </section>`,
+    due: () => `<section class="card box" aria-label="Scadenze">
         <header><span class="h2">Scadenze</span><span class="sub">scaduti e prossimi 14 giorni</span></header>
         <div class="lst">${D.due.map(x => `<div class="lr">${memName(x.code, x.name)}<span class="st" data-s="${!x.to ? 'none' : x.days < 0 ? 'expired' : 'expiring'}">${ic(x.days != null && x.days >= 0 ? 'clock' : 'alert', 13, 2.6)}${esc(x.what)} ${dueTxt(x)}</span></div>`).join('') || '<p class="hint">Tutto in regola.</p>'}</div>
-      </section>
-      <section class="card box" aria-label="Iscritti che non vengono da più di 14 giorni">
+      </section>`,
+    away: () => `<section class="card box" aria-label="Iscritti che non vengono da più di 14 giorni">
         <header><span class="h2">Non si vedono da un po'</span><span class="sub">più di 14 giorni</span></header>
         <div class="lst">${D.away.map(x => `<div class="lr">${memName(x.code, x.name)}<span class="t">${x.last ? 'ultima volta ' + fd(x.last) : 'mai entrato'}</span></div>`).join('') || '<p class="hint">Tutti gli attivi sono passati nelle ultime due settimane.</p>'}</div>
-      </section>
-    </div>
-    <section class="card box" aria-label="Ingressi di oggi">
-      <header><span class="h2">Ingressi di oggi</span><button type="button" class="btn ghost" data-a="sec" data-s="ing" style="height:32px">Tutti gli ingressi</button></header>
-      ${ingTable(D.entries.map(e => Object.assign({ date: D.today }, e)), false)}
-    </section>`;
+      </section>`,
+    today: () => `<section class="card box" aria-label="Ingressi di oggi">
+        <header><span class="h2">Ingressi di oggi</span><button type="button" class="btn ghost" data-a="sec" data-s="ing" style="height:32px">Tutti gli ingressi</button></header>
+        ${ingTable(D.entries.map(e => Object.assign({ date: D.today }, e)), false)}
+      </section>`
+  };
+  const shown = L.order.filter(k => !L.hidden[k]), hidden = L.order.filter(k => L.hidden[k]);
+  const name = k => HCARDS.find(c => c[0] === k)[1];
+  const bar = (k, i) => { const sz = hSize(L, k);
+    return `<div class="hbar" role="group" aria-label="Riquadro ${esc(name(k))}">
+      <button type="button" data-a="hMove" data-k="${k}" data-v="-1" ${i === 0 ? 'disabled' : ''} aria-label="Sposta prima" title="Sposta prima">${ic('up',16)}</button>
+      <button type="button" data-a="hMove" data-k="${k}" data-v="1" ${i === shown.length - 1 ? 'disabled' : ''} aria-label="Sposta dopo" title="Sposta dopo">${ic('down',16)}</button>
+      <button type="button" data-a="hSize" data-k="${k}" title="Cambia larghezza">${sz === 'full' ? 'Metà' : 'Intera'}</button>
+      <button type="button" data-a="hHide" data-k="${k}" aria-label="Nascondi ${esc(name(k))}" title="Nascondi">${ic('x',16)}</button></div>`; };
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><h1 class="h1">Home</h1><p class="sub">${esc(dateIt(D.today))} · aggiornata alle ${esc(D.now)}</p></div>
+      <div class="row">${T.hEdit ? `<button type="button" class="btn ghost" data-a="hReset">Ripristina</button><button type="button" class="btn pri" data-a="hEdit">${ic('check',16)}Fatto</button>`
+        : `<button type="button" class="btn" data-a="hEdit">Personalizza</button><button type="button" class="btn" data-a="reloadDash">${ic('reload',16)}Aggiorna</button>`}</div>
+    </header>
+    ${T.hEdit ? `<div class="card hhid"><span class="hint" style="margin-right:4px">Sposta i riquadri con le frecce, scegli metà o intera larghezza, nascondi quelli che non usi.${hidden.length ? ' Nascosti:' : ''}</span>
+      ${hidden.map(k => `<button type="button" class="btn" style="height:32px" data-a="hShow" data-k="${k}">${ic('plus',15)}${esc(name(k))}</button>`).join('')}</div>` : ''}
+    <div class="hgrid${T.hEdit ? ' hedit' : ''}">${shown.map((k, i) => `<div class="hc ${hSize(L, k)}">${T.hEdit ? bar(k, i) : ''}${C[k](hSize(L, k))}</div>`).join('')}</div>`;
 }
 const ORIG = { app:'App', reception:'Reception', tornello:'Tornello' };
 function ingTable(list, withDate, noName) {
@@ -564,6 +674,7 @@ function vIngressi() {
         <button type="button" class="btn ghost" data-a="ingCopy">Copia per Excel</button>
       </div>
     </header>
+    <div class="g2">${attCard(T.att || [], T.ingDays)}${checkinBox()}</div>
     <section class="card box">${ingTable(T.ing, true)}</section>`;
 }
 function eqSel(d, r, v) {
@@ -723,12 +834,98 @@ function vVersions() {
         <div class="row"><button type="button" class="btn" data-a="verRestore">Usa questa come base</button><span class="hint">La copia nell'editor qui sotto: poi salvi tu.</span></div></div>` : ''}
     </section>`;
 }
+/* ---------- Allenatori: chi segue ognuno, schede, allenamenti, feedback ---------- */
+const dDiff = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+/* giorni dall'inizio della scheda attiva (l'ID comincia con la data AAAAMMGG) */
+const planAge = (m, td) => { if (!m.plan) return null; const id = String(m.plan.id).match(/^(\d{4})(\d{2})(\d{2})/); const d = id ? id[1] + '-' + id[2] + '-' + id[3] : m.plan.updated; return /^\d{4}-\d{2}-\d{2}/.test(d || '') ? dDiff(d, td) : null; };
+function coachStats(m, C) {
+  const W = C.weeks, n = Array(W).fill(0), good = Array(W).fill(0), tot = Array(W).fill(0), faces = [0, 0, 0];
+  m.sessions.forEach(x => { const w = Math.floor(dDiff(C.from, x.date) / 7); if (w < 0 || w >= W) return; n[w]++; good[w] += x.f[2]; tot[w] += x.f[0] + x.f[1] + x.f[2]; x.f.forEach((c, v) => { faces[v] += c; }); });
+  const notes = m.feedback.filter(f => f.note).length;
+  return { n, good, tot, faces, notes, count: n.reduce((a, b) => a + b, 0), last: m.sessions.length ? m.sessions[m.sessions.length - 1].date : '' };
+}
+/* barrette per settimana dentro la tabella */
+function spark(arr, label) {
+  const max = Math.max(1, ...arr), bw = 6, g = 2, H = 22;
+  return `<svg class="spark" width="${arr.length * (bw + g)}" height="${H}" role="img" aria-label="${esc(label)}">${arr.map((v, i) => { const h = v ? Math.max(3, v / max * (H - 2)) : 2;
+    return `<rect x="${i * (bw + g)}" y="${H - h}" width="${bw}" height="${h}" rx="2" fill="${v ? 'var(--red)' : 'var(--line3)'}"><title>${v}</title></rect>`; }).join('')}</svg>`;
+}
+const pct = (g, t) => t ? Math.round(g / t * 100) : null;
+function vCoach() {
+  const C = T.coach, me = T.me || {}, B = boss();
+  const title = B ? 'Allenatori' : 'I miei iscritti';
+  if (!C) { loadCoach().then(render, e => { toast(e.message); T.coach = { members: [], weeks: T.coachW, from: todayLocal(), today: todayLocal(), trainers: [], trainer: T.coachT }; render(); }); return `<p class="sub">Carico…</p>`; }
+  const W = C.weeks, st = C.members.map(m => Object.assign({ m }, coachStats(m, C)));
+  const wN = Array(W).fill(0), wG = Array(W).fill(0), wT = Array(W).fill(0);
+  st.forEach(x => x.n.forEach((v, i) => { wN[i] += v; wG[i] += x.good[i]; wT[i] += x.tot[i]; }));
+  const sum = a => a.reduce((x, y) => x + y, 0), total = sum(wN), gPct = pct(sum(wG), sum(wT));
+  const old = st.filter(x => { const a = planAge(x.m, C.today); return a == null || a > 56; });
+  const wl = i => fdShort(addDaysIso(C.from, i * 7));
+  const trOpts = Array.from(new Set((C.trainers || []).concat(T.trainers || []))).sort((a, b) => a.localeCompare(b, 'it'));
+  const who = C.trainer || (B ? 'tutti gli allenatori' : me.name);
+  // confronto tra allenatori (solo il titolare, con "Tutti")
+  let perTr = '';
+  if (B && !T.coachT && st.length) {
+    const g = {}; st.forEach(x => { const k = x.m.trainer || '— senza trainer —'; const o = g[k] || (g[k] = { n: 0, s: 0, good: 0, tot: 0, old: 0 }); o.n++; o.s += x.count; o.good += sum(x.good); o.tot += sum(x.tot); const a = planAge(x.m, C.today); if (a == null || a > 56) o.old++; });
+    perTr = `<section class="card box" aria-label="Confronto tra allenatori"><header><span class="h2">Per allenatore</span><span class="sub">ultime ${W} settimane · tocca per vedere i suoi iscritti</span></header>
+      <div class="tw"><table class="tb mtb"><thead><tr><th>Allenatore</th><th>Iscritti</th><th>Allenamenti</th><th>A settimana per iscritto</th><th>Serie andate bene</th><th>Schede da rinnovare</th></tr></thead><tbody>
+      ${Object.keys(g).sort((a, b) => a.localeCompare(b, 'it')).map(k => { const o = g[k], real = !k.startsWith('—');
+        return `<tr${real ? ` class="clk" data-a="coachT" data-v="${esc(k)}"` : ''}><td><b>${esc(k)}</b></td><td>${o.n}</td><td>${o.s}</td><td>${(o.s / o.n / W).toFixed(1).replace('.', ',')}</td><td>${o.tot ? Math.round(o.good / o.tot * 100) + '%' : '—'}</td><td>${o.old || '—'}</td></tr>`; }).join('')}
+      </tbody></table></div></section>`;
+  }
+  const rows = st.map(x => { const m = x.m, a = planAge(m, C.today), open = !!T.coachOpen[m.code], p = pct(sum(x.good), sum(x.tot));
+    const plan = m.plan ? `dal ${esc(m.plan.since || '—')} · ${m.plan.n} esercizi${a != null ? ' · ' + Math.floor(a / 7) + ' sett.' : ''}` : 'nessuna scheda';
+    const det = open ? (() => {
+      const dates = Array.from(new Set(m.feedback.map(f => f.date))).sort().reverse().slice(0, 4);
+      return `<tr class="det"><td colspan="7"><div style="display:flex;flex-direction:column;gap:12px">
+        <div class="g2">
+          <section class="card box"><header><span class="h2" style="font-size:17px">Allenamenti a settimana</span><span class="sub">${x.count} in ${W} settimane</span></header>${bars(x.n.map((v, i) => ({ v, tip: 'Settimana del ' + wl(i) + ': ' + v + (v === 1 ? ' allenamento' : ' allenamenti'), lbl: i % 2 ? '' : wl(i) })), { label: 'Allenamenti a settimana di ' + m.name })}</section>
+          <section class="card box"><header><span class="h2" style="font-size:17px">Serie andate bene</span><span class="sub">% delle serie votate</span></header>${bars(x.tot.map((t, i) => ({ v: pct(x.good[i], t) || 0, tip: 'Settimana del ' + wl(i) + ': ' + (t ? pct(x.good[i], t) + '% di ' + t + ' serie' : 'nessuna serie votata'), lbl: i % 2 ? '' : wl(i) })), { label: 'Percentuale di serie andate bene a settimana di ' + m.name })}</section>
+        </div>
+        <div class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-a="coachGo" data-c="${esc(m.code)}" data-t="scheda">Apri la scheda</button><button type="button" class="btn ghost" data-a="coachGo" data-c="${esc(m.code)}" data-t="feedback">Tutti i feedback</button><button type="button" class="btn ghost" data-a="coachGo" data-c="${esc(m.code)}" data-t="presenze">Presenze</button></div>
+        ${dates.length ? fbGroups(m.feedback.filter(f => dates.includes(f.date)), false) : '<p class="hint">Nessun feedback nelle ultime ' + W + ' settimane.</p>'}
+      </div></td></tr>`; })() : '';
+    return `<tr class="clk" data-a="coachOpen" data-c="${esc(m.code)}">
+        <td><span style="display:flex;flex-direction:column;gap:1px"><button type="button" class="lnk" data-a="coachOpen" data-c="${esc(m.code)}" aria-expanded="${open}">${esc(m.name)}</button><small class="hint">${B && !T.coachT ? esc(m.trainer || 'senza trainer') : esc(m.code)}</small></span></td>
+        <td><span style="display:flex;flex-direction:column;gap:3px"><span>${plan}</span>${a == null || a > 56 ? `<span class="st" data-s="expiring" style="align-self:flex-start">${ic('clock',12,2.6)}da rinnovare</span>` : ''}</span></td>
+        <td>${spark(x.n, x.count + ' allenamenti in ' + W + ' settimane')}</td><td>${x.count}</td>
+        <td>${x.last ? fdShort(x.last) : '<span class="hint">mai</span>'}</td>
+        <td>${sum(x.faces) ? `<span class="fbmini">${x.faces.map((c, v) => c ? `<span>${face(v, 16)}${c}</span>` : '').join('')}</span>` : '<span class="hint">—</span>'}${p != null ? `<small class="hint" style="display:block">${p}% bene</small>` : ''}</td>
+        <td>${x.notes ? `<span class="badge" title="Note scritte dall'iscritto">${x.notes}</span>` : '<span class="hint">—</span>'}</td></tr>${det}`; }).join('');
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><h1 class="h1">${title}</h1><p class="sub">Iscritti seguiti da ${esc(who)} · ultime ${W} settimane</p></div>
+      <div class="row" style="flex-wrap:wrap">
+        ${B ? `<select class="fi" data-in="coachT" aria-label="Allenatore" style="height:38px;width:auto"><option value="">Tutti gli allenatori</option>${trOpts.map(t => `<option ${t === T.coachT ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
+        <div class="chips" role="group" aria-label="Periodo">${[4, 8, 12].map(w => `<button type="button" class="${W === w ? 'on' : ''}" aria-pressed="${W === w}" data-a="coachW" data-v="${w}">${w} sett.</button>`).join('')}</div>
+        ${B ? `<button type="button" class="btn ghost" data-a="sec" data-s="tr">Accessi e PIN</button>` : ''}
+        <button type="button" class="btn" data-a="coachReload">${ic('reload',16)}Aggiorna</button>
+      </div>
+    </header>
+    <section class="kpis" aria-label="Riepilogo">
+      <div class="card kpi"><b>${st.length}</b><span>iscritti seguiti</span></div>
+      <div class="card kpi"><b>${total}</b><span>allenamenti registrati</span></div>
+      <div class="card kpi"><b>${st.length ? (total / st.length / W).toFixed(1).replace('.', ',') : '—'}</b><span>a settimana per iscritto</span></div>
+      <div class="card kpi"><b>${gPct == null ? '—' : gPct + '%'}</b><span>serie andate bene</span></div>
+    </section>
+    <div class="g2">
+      <section class="card box" aria-label="Allenamenti a settimana"><header><span class="h2">Allenamenti a settimana</span><span class="sub">tutti gli iscritti seguiti</span></header>
+        ${bars(wN.map((v, i) => ({ v, tip: 'Settimana del ' + wl(i) + ': ' + v + ' allenamenti', lbl: i % 2 ? '' : wl(i) })), { label: 'Allenamenti registrati ogni settimana dagli iscritti seguiti' })}</section>
+      <section class="card box" aria-label="Serie andate bene a settimana"><header><span class="h2">Serie andate bene</span><span class="sub">% delle serie votate con la faccina felice</span></header>
+        ${bars(wT.map((t, i) => ({ v: pct(wG[i], t) || 0, tip: 'Settimana del ' + wl(i) + ': ' + (t ? pct(wG[i], t) + '% di ' + t + ' serie' : 'nessuna serie votata'), lbl: i % 2 ? '' : wl(i) })), { label: 'Percentuale di serie andate bene ogni settimana' })}</section>
+    </div>
+    ${perTr}
+    <section class="card box" aria-label="Iscritti seguiti" style="padding:6px 10px">
+      <header style="padding:8px 6px 0"><span class="h2">Iscritti</span><span class="sub">${old.length ? old.length + ' schede da rinnovare (più di 8 settimane) · ' : ''}tocca un nome per i dettagli</span></header>
+      ${st.length ? `<div class="tw"><table class="tb mtb"><thead><tr><th>Iscritto</th><th>Scheda</th><th>Allenamenti a settimana</th><th>Totale</th><th>Ultimo</th><th>Faccine</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : `<p class="empty">${B && T.coachT ? esc(T.coachT) + ' non ha iscritti assegnati.' : 'Nessun iscritto assegnato: il trainer si sceglie nel profilo dell\'iscritto.'}</p>`}
+    </section>`;
+}
 function vTrainers() {
   if (T.tl === null) { loadTrainers().then(render, e => { toast(e.message); T.tl = []; render(); }); return `<p class="sub">Carico gli allenatori…</p>`; }
   const count = {}; (T.members || []).forEach(m => { if (m.trainer) count[m.trainer] = (count[m.trainer] || 0) + 1; });
   const list = T.tl.slice().sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name, 'it'));
   return `<header class="row" style="justify-content:space-between;flex-wrap:wrap">
-      <div><h1 class="h1">Allenatori</h1><p class="sub">Ognuno entra nel gestionale con il suo PIN. Le schede salvate ricordano chi le ha fatte.</p></div>
+      <div><button type="button" class="btn ghost" data-a="sec" data-s="coach" style="padding:0 4px;margin-bottom:6px">${ic('back',16)}Allenatori</button><h1 class="h1">Accessi e PIN</h1><p class="sub">Ognuno entra nel gestionale con il suo PIN. Le schede salvate ricordano chi le ha fatte.</p></div>
       ${T.trAdding ? '' : `<button type="button" class="btn pri" data-a="trAdd">${ic('plus',16)}Nuovo allenatore</button>`}
     </header>
     ${T.trAdding ? `<form class="card box" data-form="tr" aria-label="Nuovo allenatore">
@@ -761,7 +958,7 @@ function vMember() {
       </section>${vPlan()}`,
     feedback: () => `<p class="sub">Ultimi ${T.fbDays} giorni.</p>${fbGroups(T.fb, false)}` }[T.tab] || vProfilo;
   return `<header style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" class="btn ghost back" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}Iscritti</button>
+      <button type="button" class="btn ghost" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}${({ dash:'Home', ing:'Ingressi', coach: boss() ? 'Allenatori' : 'I miei iscritti' })[T.from] || 'Iscritti'}</button>
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">${esc(m.name)}${m.active ? '' : ' <span class="st" data-s="none" style="vertical-align:middle;font-style:normal;font-family:Inter,sans-serif;text-transform:none">Sospeso</span>'}</h1>
           <span class="row" style="gap:8px;flex-wrap:wrap"><span class="code">${esc(m.code)}</span>${m.phone ? `<a class="sub" href="tel:${esc(m.phone.replace(/[^\d+]/g, ''))}">${esc(m.phone)}</a>` : ''}<span class="sub">${m.updated ? 'Aggiornato il ' + esc(m.updated) : ''}</span></span></div>
@@ -776,19 +973,26 @@ function vMember() {
     </div>
     ${body()}`;
 }
+/* tentativi ancora da gestire, per il numero rosso su Ingressi */
+function pendN() {
+  const l = T.sec === 'ing' && T.att ? T.att.filter(a => a.date === todayLocal()) : T.dash && T.dash.attempts ? T.dash.attempts : T.att || [];
+  return l.filter(a => a.state === TENT_OPEN).length;
+}
 function render() {
   if (!API) { root.innerHTML = vNoConfig(); return; }
   if (!T.authed) { root.innerHTML = vLogin(); return; }
   const y = window.scrollY;
-  const SECS = [['dash','Cruscotto'],['mem','Iscritti'],['ing','Ingressi'],['fb','Feedback']].concat(boss() ? [['tr','Allenatori']] : []);
-  const main = T.sel && T.m ? vMember() : T.sec === 'mem' && innerWidth <= 860 ? '' : T.sec === 'ing' ? vIngressi() : T.sec === 'fb' ? vHome() : T.sec === 'tr' && boss() ? vTrainers() : vDash();
+  const pend = pendN();
+  const SECS = [['dash','Home'],['mem','Iscritti'],['ing','Ingressi', pend],['coach', boss() ? 'Allenatori' : 'I miei iscritti']];
+  const cur = T.sec === 'tr' ? 'coach' : T.sec;
+  const main = T.sel && T.m ? vMember() : T.sec === 'mem' ? vMembers() : T.sec === 'ing' ? vIngressi() : T.sec === 'coach' ? vCoach() : T.sec === 'tr' && boss() ? vTrainers() : vDash();
   root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2" style="flex:none">Gestionale</span>
-      <nav class="secnav" aria-label="Sezioni">${SECS.map(([k, l]) => `<button type="button" class="${k === 'mem' ? 'mob ' : ''}${!T.sel && T.sec === k ? 'on' : ''}" ${!T.sel && T.sec === k ? 'aria-current="page"' : ''} data-a="sec" data-s="${k}">${l}</button>`).join('')}</nav>
+      <nav class="secnav" aria-label="Sezioni">${SECS.map(([k, l, n]) => `<button type="button" class="${!T.sel && cur === k ? 'on' : ''}" ${!T.sel && cur === k ? 'aria-current="page"' : ''} data-a="sec" data-s="${k}">${l}${n ? `<span class="badge" aria-label="${n} tentativi da gestire">${n}</span>` : ''}</button>`).join('')}</nav>
       <span class="sp" style="flex:1"></span>
       ${T.busy ? `<span class="sub" role="status" style="white-space:nowrap">${esc(T.busy)}</span>` : ''}
       ${T.me ? `<span class="me" title="${T.me.role === 'titolare' ? 'Titolare: vede tutto' : 'Allenatore'}">${esc(T.me.name)}</span>` : ''}
       ${thBtn()}<button type="button" class="btn ghost" data-a="logout">Esci</button></header>
-    <div class="wrap${T.sel ? ' sel' : ''}${T.sec === 'mem' ? ' secmem' : ''}">${vSide()}<main class="main">${main}</main></div>
+    <div class="wrap${T.sel ? ' sel' : ' nosel'}">${T.sel ? vSide() : ''}<main class="main">${main}</main></div>
     ${T.dirty ? `<div class="savebar"><div role="region" aria-label="Salvataggio">Modifiche non salvate
       <button type="button" class="btn ghost" data-a="discard" style="color:var(--mid)">Annulla</button>
       ${T.tab === 'scheda' ? `<button type="button" class="btn" data-a="save" data-new="1" style="color:var(--bg);border-color:var(--strong)" ${T.busy ? 'disabled' : ''}>Salva come nuova scheda</button>` : ''}
@@ -805,8 +1009,30 @@ function dirty() {
 const A = {
   theme() { const o = ['auto', 'light', 'dark'], n = o[(o.indexOf(thGet()) + 1) % 3]; try { localStorage.setItem(TH_KEY, n); } catch (e) {} applyMode(); render(); toast(THL[n]); },
   open(el) { openMember(el.dataset.c); },
-  home() { if (!leaveOk()) return; if (innerWidth <= 860) T.sec = 'mem'; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; render(); },
-  sec(el) { if (!leaveOk()) return; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; T.sec = el.dataset.s; if (T.sec === 'dash') T.dash = null; if (T.sec === 'ing') T.ing = null; if (T.sec === 'fb') T.recent = null; if (T.sec === 'tr') { T.tl = null; T.showPin = {}; } render(); window.scrollTo(0, 0); },
+  home() { if (!leaveOk()) return; T.sec = T.from || 'mem'; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; render(); },
+  sec(el) { if (!leaveOk()) return; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; T.hEdit = false; T.sec = el.dataset.s; if (T.sec === 'dash') T.dash = null; if (T.sec === 'ing') { T.ing = null; T.att = null; } if (T.sec === 'coach') T.coach = null; if (T.sec === 'tr') { T.tl = null; T.showPin = {}; } render(); window.scrollTo(0, 0); },
+  hEdit() { T.hEdit = !T.hEdit; render(); },
+  hMove(el) {
+    const L = hLoad(), shown = L.order.filter(k => !L.hidden[k]), k = el.dataset.k, i = shown.indexOf(k), j = i + (+el.dataset.v);
+    if (j < 0 || j >= shown.length) return;
+    const a = L.order.indexOf(k), b = L.order.indexOf(shown[j]); [L.order[a], L.order[b]] = [L.order[b], L.order[a]]; hSave(L); render();
+  },
+  hSize(el) { const L = hLoad(), k = el.dataset.k; L.size[k] = hSize(L, k) === 'full' ? 'half' : 'full'; hSave(L); render(); },
+  hHide(el) { const L = hLoad(); L.hidden[el.dataset.k] = 1; hSave(L); render(); },
+  hShow(el) { const L = hLoad(); delete L.hidden[el.dataset.k]; hSave(L); render(); },
+  hReset() { if (!confirm('Rimettere la Home come all\'inizio?')) return; try { localStorage.removeItem(hKey()); } catch (e) {} render(); },
+  attOk(el) {
+    const code = el.dataset.c, m = (T.members || []).find(x => x.code === code);
+    run('Faccio entrare…', async () => { const j = await api({ a:'tentOk', row: +el.dataset.r, code }); toast((m ? m.name : code) + ': entrato alle ' + j.in); setAtt(j.list); await afterDesk(code); if (T.sec === 'ing') await loadIng(); });
+  },
+  attNo(el) {
+    run('Annullo…', async () => { const j = await api({ a:'tentNo', row: +el.dataset.r, code: el.dataset.c }); setAtt(j.list); toast('Tentativo annullato'); });
+  },
+  coachW(el) { T.coachW = +el.dataset.v; T.coach = null; render(); },
+  coachT(el) { T.coachT = el.dataset.v || ''; T.coach = null; T.coachOpen = {}; render(); window.scrollTo(0, 0); },
+  coachOpen(el) { const c = el.dataset.c; T.coachOpen[c] = !T.coachOpen[c]; render(); },
+  coachGo(el) { openMember(el.dataset.c, el.dataset.t); },
+  coachReload() { T.coach = null; render(); },
   filter(el) { T.filter = el.dataset.f; render(); },
   reloadAll() { run('Aggiorno…', async () => { await loadMembers(); if (T.sel) { const j = await api({ a:'member', code: T.sel, days: T.fbDays }); if (!T.dirty && !T.pdirty) { setMemberData(j); T.fb = j.feedback; } } else if (T.sec === 'dash') await loadDash(); else if (T.sec === 'ing') await loadIng(); }); },
   reloadDash() { run('Aggiorno…', async () => { await Promise.all([loadDash(), loadMembers()]); }); },
@@ -833,8 +1059,7 @@ const A = {
     });
   },
   payToggle() { T.payForm = !T.payForm; render(); },
-  reloadRecent() { T.recent = null; render(); },
-  logout() { if (!leaveOk()) return; sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; T.me = null; T.trF0 = false; T.trainerF = ''; T.tl = null; T.showPin = {}; T.sec = 'dash'; render(); },
+  logout() { if (!leaveOk()) return; sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; T.me = null; T.trF0 = false; T.trainerF = ''; T.tl = null; T.showPin = {}; T.sec = 'dash'; T.dash = null; T.coach = null; T.coachT = ''; T.att = null; T.hEdit = false; render(); },
   addOpen() { T.adding = true; render(); },
   addCancel() { T.adding = false; render(); },
   tab(el) { if (T.pdirty && el.dataset.t !== 'profilo' && !confirm('Il profilo ha modifiche non salvate. Le perdi?')) return; if (el.dataset.t !== 'profilo' && T.pdirty) { T.pdirty = false; PKEYS.forEach(k => { T.p[k] = T.m[k]; }); } T.tab = el.dataset.t; render(); },
@@ -909,6 +1134,11 @@ function leaveOk() {
   if (!T.dirty && !T.pdirty) return true;
   return confirm('Ci sono modifiche non salvate. Le perdi?');
 }
+/* aggiorna i tentativi mostrati (nella Home solo quelli di oggi) */
+function setAtt(list) {
+  if (T.dash) T.dash.attempts = list.filter(a => a.date === (T.dash.today || todayLocal()));
+  if (T.att) { const keep = T.att.filter(a => !list.some(b => b.row === a.row)); T.att = list.concat(keep).sort((a, b) => (b.state === TENT_OPEN) - (a.state === TENT_OPEN) || (b.date + b.time).localeCompare(a.date + a.time)); }
+}
 async function afterDesk(code) {
   T.refused = null;
   await loadMembers();
@@ -921,7 +1151,9 @@ function desk(code, force) {
     try {
       const j = await api({ a:'checkinDesk', code, force });
       toast((m ? m.name : code) + (j.already ? ': era già dentro dalle ' : ': entrato alle ') + j.in + (j.warn && j.warn.length ? ' · ' + j.warn[0] : ''));
+      T.deskQ = '';
       await afterDesk(code);
+      if (T.sec === 'ing' && !T.sel) await loadIng();
     } catch (e) {
       if (/scadut|sospes/i.test(e.message)) { T.refused = { code, error: e.message, label: m ? m.name + ' · ' + code : code }; }
       else throw e;
@@ -985,7 +1217,8 @@ root.addEventListener('submit', e => {
 root.addEventListener('input', e => {
   const el = e.target, k = el.dataset.in;
   if (!k) return;
-  if (k === 'q') { T.q = el.value; const pos = el.selectionStart; render(); const i = root.querySelector('[data-in="q"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
+  if (k === 'q' || k === 'deskQ') { T[k] = el.value; if (k === 'deskQ') T.refused = null; const pos = el.selectionStart; render(); const i = root.querySelector(`[data-in="${k}"]`); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
+  if (k === 'coachT') { T.coachT = el.value; T.coach = null; T.coachOpen = {}; render(); return; }
   if (k === 'paste') { T.pasteTxt = el.value; return; }
   if (k === 'trainerF') { T.trainerF = el.value; render(); return; }
   if (k === 'trRole') {
@@ -1015,6 +1248,24 @@ root.addEventListener('input', e => {
   }
   if (!T.dirty) { T.dirty = true; const a = document.activeElement, s = a && a.selectionStart; render(); restoreFocus(a, s); }
 });
+root.addEventListener('keydown', e => {
+  const el = e.target;
+  if (e.key === 'Enter' && el.dataset && el.dataset.in === 'deskQ') { e.preventDefault(); const h = deskHits().filter(m => !m.inside); if (h.length === 1) desk(h[0].code, false); else if (h.length) toast('Più iscritti: premi Entra su quello giusto'); }
+});
+/* ogni 30 secondi controlla se qualcuno ha provato a entrare (solo in Home e Ingressi) */
+setInterval(async () => {
+  if (!API || !T.authed || T.busy || T.sel || document.hidden || !['dash', 'ing'].includes(T.sec) || (T.sec === 'dash' && !T.dash) || (T.sec === 'ing' && !T.att)) return;
+  try {
+    const j = await api({ a:'tentativi', days: T.sec === 'ing' ? T.ingDays : 1 });
+    if (T.busy || T.sel) return;
+    const cur = (T.sec === 'dash' ? T.dash && T.dash.attempts : T.att) || [], seen = new Set(cur.filter(a => a.state === TENT_OPEN).map(a => a.row + '@' + a.time));
+    const fresh = j.list.filter(a => a.state === TENT_OPEN && !seen.has(a.row + '@' + a.time));
+    if (T.sec === 'dash' && T.dash) T.dash.attempts = j.list.filter(a => a.date === (T.dash.today || todayLocal())); else if (T.sec === 'ing') T.att = j.list;
+    if (fresh.length) toast('Tentativo di ingresso: ' + (fresh[0].name || 'codice ' + fresh[0].code) + ' · ' + fresh[0].reason);
+    const a = document.activeElement;
+    if (!(a && root.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) render();
+  } catch (e) {}
+}, 30000);
 root.addEventListener('change', e => { const el = e.target; if (el.tagName === 'SELECT' || el.type === 'checkbox') el.dispatchEvent(new Event('input', { bubbles: true })); });
 function restoreFocus(a, s) {
   if (!a || !a.dataset) return;

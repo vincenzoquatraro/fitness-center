@@ -38,6 +38,10 @@ const P_DATES = { birth: 1, planFrom: 1, planTo: 1, certTo: 1 };
 const H_INGRESSI = ['Data', 'Iscritto', 'Nome', 'Entrata', 'Uscita', 'Origine'];
 const H_PAGAMENTI = ['Data', 'Iscritto', 'Nome', 'Importo', 'Causale', 'Metodo', 'Note', 'Registrato'];
 const T_LEZIONI = 'Lezioni', T_PRENOT = 'Prenotazioni';
+/* Tentativi di ingresso non riusciti (dall'app o dal tornello): la reception li fa entrare o li annulla */
+const T_TENT = 'Tentativi';
+const H_TENT = ['Data', 'Ora', 'Iscritto', 'Nome', 'Motivo', 'Origine', 'Stato', 'Gestito da', 'Ora gestione'];
+const TENT_APERTO = 'Da gestire';
 /* Orario settimanale: una riga per ogni fascia della sala o corso. Giorni: "Lun-Ven", "Lun, Mer, Ven", "Sab" o "Tutti" */
 const H_LEZIONI = ['Giorni', 'Inizio', 'Fine', 'Nome', 'Tipo', 'Posti', 'Sala', 'Istruttore', 'Attiva'];
 const H_PRENOT = ['Data', 'Inizio', 'Lezione', 'Iscritto', 'Nome', 'Stato', 'Creata'];
@@ -164,7 +168,11 @@ function route_(q) {
     case 'profile': return saveProfile_(q);
     case 'dashboard': { const d = dashboard_(); if (me.role !== 'titolare') d.cashMonth = null; return d; }
     case 'ingressi': return { ok: true, list: ingressi_(null, q.days || 7) };
-    case 'checkinDesk': return checkin_(q.code, 'reception', !!q.force);
+    case 'checkinDesk': return checkin_(q.code, 'reception', !!q.force, me.name);
+    case 'tentativi': return { ok: true, list: tentativi_(q.days || 1) };
+    case 'tentOk': return tentOk_(q.row, q.code, me.name);
+    case 'tentNo': return tentNo_(q.row, q.code, me.name);
+    case 'coach': return coach_(me.role === 'titolare' ? clean_(q.trainer, 60) : me.name, q.weeks);
     case 'checkoutDesk': return checkout_(q.code);
     case 'pay': boss(); return pay_(q);
     case 'payments': boss(); return { ok: true, list: payments_(q.code, q.days || 400) };
@@ -190,15 +198,25 @@ function plan_(code) {
 /* ---------------- Ingressi ---------------- */
 
 /* Entrata: dall'app (swipe), dalla reception o, domani, dal tornello. Controlla iscrizione, abbonamento e certificato. */
-function checkin_(code, origin, force) {
+function checkin_(code, origin, force, by) {
   const m = findMember_(code);
-  if (!m) throw new Error('Codice non valido: chiedi in reception');
+  const log = origin !== 'reception';
+  if (!m) {
+    if (log && norm_(code)) tentativo_({ code: norm_(code), name: '' }, 'Codice non riconosciuto', origin);
+    throw new Error('Codice non valido: chiedi in reception');
+  }
   const st = status_(m);
   if (!force) {
-    if (!m.active) return { ok: false, refused: 'sospeso', error: 'Iscrizione sospesa: passa in reception' };
-    if (st.plan.state === 'expired') return { ok: false, refused: 'abbonamento', error: 'Abbonamento scaduto il ' + itDate_(st.plan.to) + ': rinnovalo in reception', status: st };
-    if (st.cert.state === 'expired') return { ok: false, refused: 'certificato', error: 'Certificato medico scaduto il ' + itDate_(st.cert.to) + ': portane uno nuovo in reception', status: st };
+    let no = null;
+    if (!m.active) no = { ok: false, refused: 'sospeso', error: 'Iscrizione sospesa: passa in reception' };
+    else if (st.plan.state === 'expired') no = { ok: false, refused: 'abbonamento', error: 'Abbonamento scaduto il ' + itDate_(st.plan.to) + ': rinnovalo in reception', status: st };
+    else if (st.cert.state === 'expired') no = { ok: false, refused: 'certificato', error: 'Certificato medico scaduto il ' + itDate_(st.cert.to) + ': portane uno nuovo in reception', status: st };
+    if (no) {
+      if (log) { tentativo_(m, no.error.split(':')[0], origin); no.notified = true; no.error += '. La reception è stata avvisata.'; }
+      return no;
+    }
   }
+  chiudiTentativi_(m.code, origin === 'reception' ? 'Fatto entrare' : 'Entrato', by || (origin === 'reception' ? 'Reception' : ''));
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -572,6 +590,7 @@ function dashboard_() {
   const month = td.slice(0, 7);
   const cash = payments_(null, 62).filter(p => p.date.slice(0, 7) === month).reduce((s, p) => s + p.amount, 0);
   return { ok: true, today: td, now: now_().time, inside: inside, entries: today, days: days, hours: hours, due: due, away: away,
+    attempts: tentativi_(1), lessons: prenotOggi_(),
     counts: { members: all.length, active: all.filter(m => m.active).length, planOk: all.filter(m => m.active && status_(m).plan.state !== 'expired' && m.planTo).length },
     cashMonth: Math.round(cash * 100) / 100 };
 }
@@ -679,6 +698,105 @@ function logList_(code, days) {
     try { sets = JSON.parse(String(r[9] || '[]')); } catch (e) {}
     return { id: String(r[0]).split('|').slice(1).join('|'), date: isoDate_(r[3]), letter: String(r[4]), title: String(r[5]), since: String(r[6]), min: +r[7] || 0, sets: sets };
   }).filter(x => x.date && x.date >= from).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/* ---------------- Tentativi di ingresso ---------------- */
+
+/* Un rifiuto dall'app: una riga per iscritto al giorno (se riprova si aggiorna ora e motivo) */
+function tentativo_(m, motivo, origin) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = tab_(T_TENT, H_TENT), t = now_();
+    const open = tentList_(sh, 1).filter(x => x.code === m.code && x.state === TENT_APERTO)[0];
+    if (open) { sh.getRange(open.row, 2).setNumberFormat('@').setValue(t.time); sh.getRange(open.row, 5).setValue(clean_(motivo, 200)); return; }
+    sh.getRange(sh.getLastRow() + 1, 1, 1, H_TENT.length).setNumberFormat('@')
+      .setValues([[t.date, t.time, m.code, m.name || '', clean_(motivo, 200), origin || 'app', TENT_APERTO, '', '']]);
+  } finally {
+    lock.releaseLock();
+  }
+}
+function tentList_(sh, days) {
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const from = addDays_(today_(), -(days || 1) + 1);
+  return sh.getRange(2, 1, last - 1, H_TENT.length).getDisplayValues().map((r, i) => ({ row: i + 2, date: isoDate_(r[0]), time: hhmm_(r[1]), code: norm_(r[2]), name: String(r[3]),
+    reason: String(r[4]), origin: String(r[5]), state: String(r[6]) || TENT_APERTO, by: String(r[7]), at: String(r[8]) })).filter(x => x.date && x.date >= from);
+}
+/* aperti per primi, poi dal più recente */
+function tentativi_(days) {
+  return tentList_(tab_(T_TENT, H_TENT), days).sort((a, b) => (b.state === TENT_APERTO) - (a.state === TENT_APERTO) || (b.date + b.time).localeCompare(a.date + a.time)).slice(0, 200);
+}
+function chiudiTentativi_(code, state, by) {
+  const sh = tab_(T_TENT, H_TENT), t = now_();
+  tentList_(sh, 1).filter(x => x.code === code && x.state === TENT_APERTO).forEach(x => sh.getRange(x.row, 7, 1, 3).setNumberFormat('@').setValues([[state, by || '', t.time]]));
+}
+function tentFind_(row, code) {
+  const sh = tab_(T_TENT, H_TENT);
+  row = +row;
+  if (!(row >= 2) || row > sh.getLastRow()) throw new Error('Tentativo non trovato: aggiorna la pagina');
+  const r = sh.getRange(row, 1, 1, H_TENT.length).getDisplayValues()[0];
+  if (norm_(r[2]) !== norm_(code)) throw new Error('Tentativo non trovato: aggiorna la pagina');
+  return { sh: sh, row: row, state: String(r[6]) };
+}
+/* Fai entrare: registra l'ingresso (anche se scaduto) e chiude il tentativo */
+function tentOk_(row, code, by) {
+  const x = tentFind_(row, code);
+  if (!findMember_(code)) throw new Error('Codice non riconosciuto: cerca l\'iscritto per nome e fallo entrare da lì');
+  const r = checkin_(code, 'reception', true, by);
+  x.sh.getRange(x.row, 7, 1, 3).setNumberFormat('@').setValues([['Fatto entrare', by, now_().time]]);
+  return Object.assign(r, { list: tentativi_(1) });
+}
+function tentNo_(row, code, by) {
+  const x = tentFind_(row, code);
+  x.sh.getRange(x.row, 7, 1, 3).setNumberFormat('@').setValues([['Annullato', by, now_().time]]);
+  return { ok: true, list: tentativi_(1) };
+}
+
+/* ---------------- Allenatore: chi segue, schede, allenamenti, feedback ---------------- */
+
+function coach_(trainer, weeks) {
+  weeks = Math.max(4, Math.min(26, +weeks || 8));
+  const td = today_(), from = addDays_(td, -weeks * 7 + 1);
+  const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1);
+  const mem = v.map((r, i) => rowToMember_(r, i + 2)).filter(m => m.code && m.active && (!trainer || m.trainer === trainer));
+  const codes = {}; mem.forEach(m => { codes[m.code] = 1; });
+  // schede attive
+  const plans = {}, pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow();
+  if (pl > 1) pi.getRange(2, 1, pl - 1, 13).getDisplayValues().forEach(r => { const c = norm_(r[1]);
+    if (codes[c] && r[6] === 'attiva') plans[c] = { id: r[0], since: r[4], days: +r[7] || 0, n: +r[8] || 0, updated: isoDate_(r[9]) || String(r[9]), by: r[11] || '', editBy: r[12] || '' }; });
+  // allenamenti registrati dall'app
+  const ses = {}, al = tab_(T_ALLEN, H_ALLEN), alast = al.getLastRow();
+  if (alast > 1) al.getRange(2, 1, alast - 1, 10).getValues().forEach(r => { const c = norm_(r[1]), d = isoDate_(r[3]);
+    if (!codes[c] || !d || d < from) return;
+    let sets = []; try { sets = JSON.parse(String(r[9] || '[]')); } catch (e) {}
+    const f = [0, 0, 0]; sets.forEach(x => { if (x.v === 0 || x.v === 1 || x.v === 2) f[x.v]++; });
+    (ses[c] = ses[c] || []).push({ date: d, letter: String(r[4]), min: +r[7] || 0, sets: sets.length, f: f }); });
+  // feedback (faccine e note)
+  const fb = {};
+  feedbackList_(null, weeks * 7).forEach(x => { if (codes[x.code]) (fb[x.code] = fb[x.code] || []).push(x); });
+  // presenze
+  const vis = {};
+  ingressi_(null, weeks * 7).forEach(e => { if (!codes[e.code]) return; const o = vis[e.code] || (vis[e.code] = { last: '', days: {} }); o.days[e.date] = 1; if (e.date > o.last) o.last = e.date; });
+  const out = mem.map(m => {
+    const st = status_(m), vi = vis[m.code] || { last: '', days: {} };
+    return { code: m.code, name: m.name, trainer: m.trainer, plan: plans[m.code] || null, planState: st.plan.state, certState: st.cert.state,
+      sessions: (ses[m.code] || []).sort((a, b) => a.date.localeCompare(b.date)), visits: Object.keys(vi.days).sort(), lastVisit: vi.last,
+      feedback: (fb[m.code] || []).slice(0, 120) };
+  }).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+  return { ok: true, trainer: trainer || '', today: td, from: from, weeks: weeks, members: out, trainers: trainers_(false).filter(t => t.active).map(t => t.name) };
+}
+
+/* Prenotazioni di oggi per la Home del gestionale */
+function prenotOggi_() {
+  const t = now_(), wd = new Date(t.date + 'T12:00:00Z').getUTCDay();
+  if (tab_(T_LEZIONI, H_LEZIONI).getLastRow() < 2) return [];
+  const map = prenotMap_(t.date);
+  return orario_().filter(l => l.days.indexOf(wd) >= 0).map(l => {
+    const list = map[t.date + '|' + l.start + '|' + l.name.toLowerCase()] || [];
+    return { start: l.start, end: l.end, name: l.name, kind: l.kind, cap: l.cap, booked: list.filter(x => x.state === 'ok').length, wait: list.filter(x => x.state === 'attesa').length,
+      past: mins_(l.end || l.start) <= mins_(t.time) };
+  });
 }
 
 /* ---------------- Prenotazioni ---------------- */
