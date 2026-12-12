@@ -86,6 +86,8 @@ Nel repository non c'è nessun dato degli iscritti: solo le pagine. Le schede e 
 
 Per gli iscritti successivi usa "Parti dalla scheda di…" per copiare una scheda simile e poi modificarla.
 
+**Account demo**: nel foglio, menu **Fitness Center › Crea account demo** crea l'iscritto **Demo Prova** con ogni campo pieno: anagrafica, abbonamento annuale, certificato, due schede (una archiviata), 10 settimane di allenamenti con i pesi che cambiano, faccine e note, ingressi, due pagamenti e una prenotazione. Il messaggio finale mostra il codice e il link dell'app. Rifarlo sostituisce il demo precedente; **Elimina account demo** toglie tutte le sue righe da ogni scheda del foglio. Finché c'è, compare nel gestionale come un iscritto qualsiasi.
+
 ## Il gestionale (`gestione.html`)
 
 In alto ci sono quattro sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** (per un allenatore si chiama **I miei iscritti**).
