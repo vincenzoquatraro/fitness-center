@@ -361,8 +361,18 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hsx-top .sx-pill{width:40px;height:36px;font-size:20px;position:relative}
 .hsx-top .sx-pill.td:not(.on)::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--redt)}
 .hsx-all{flex:none;font-size:13px;font-weight:600;color:var(--muted);min-height:40px;display:flex;align-items:center;text-decoration:none}
+.wsrow{position:relative}
+.wpeek{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;padding:10px 12px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line3);box-shadow:0 14px 34px var(--shadow);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(10px) scale(.96);transform-origin:20% 100%;transition:opacity .22s ease,transform .32s cubic-bezier(.32,.72,0,1);pointer-events:none}
+.wpeek.in{opacity:1;transform:none;pointer-events:auto}
+.wpk-s{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wpk-s::-webkit-scrollbar{display:none}
+.wpk{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:8px 10px;border-radius:12px;background:var(--card)}
+.wpk small{font-size:11px;color:var(--muted);white-space:nowrap}.wpk b{font-family:var(--cond);font-weight:800;font-size:19px;white-space:nowrap}.wpk b i{font-style:normal;font-size:12px;color:var(--dim);margin:0 2px}
+.wpane.xopen .wxp{max-height:none;opacity:1;transform:none;animation:xopen .35s ease}
+.wpane.xopen .wbody > section:not(.whead){display:none!important}
+@keyframes xopen{from{opacity:.6}to{opacity:1}}
 .hsx-t .eyebrow.tdy{color:var(--redt)}
-.wctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wctl{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
 .wctl .wc{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none}
 .wctl .wc.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .wctl .wc.stop{color:var(--redt)}
@@ -1348,14 +1358,11 @@ function listBlocks(d, notes) {
     return `<li class="lblk${b.circuit ? ' ss' : ''}">${b.circuit ? ssHead(b) : ''}${its.map((x, ii) => listRow(x, b.circuit ? num + String.fromCharCode(97 + ii) : num, b, d, bi, ii, notes)).join('')}</li>`;
   }).join('');
 }
-function vScheda() {
-  const d = Math.min(S.day, PLAN.length - 1), day = PLAN[d], P = d + ':';
-  const live = CFG.view === 'live';
-  const fk = live && S.focus && fbDay(S.focus) === d ? S.focus : null;
-  const da = S.dayAnim ? ' sx-in-' + S.dayAnim : ''; S.dayAnim = null;
-  const va = S.viewAnim ? ' anim' : ''; S.viewAnim = false;
+/* vista Interattiva: linea del tempo, serie da segnare e recuperi (Scheda e Allenamento) */
+function liveBlocks(d, fk) {
+  const day = PLAN[d], P = d + ':';
   let num = 0;
-  const blocks = !live ? listBlocks(d, true) : day.blocks.map((b, bi) => {
+  return day.blocks.map((b, bi) => {
     num++;
     const its = b.circuit ? b.items : [b];
     const items = its.map((x, ii) => {
@@ -1390,6 +1397,15 @@ function vScheda() {
       ${b.circuit ? `<div style="display:flex;flex-direction:column;gap:6px;padding-top:4px"><span class="eyebrow" style="padding-left:36px;font-size:10px">Giri</span>${trackHtml(P + bi + ':c', b.circuit, 0, +b.rest || 0, 'Giro', d, bi)}</div>` : ''}
     </li>${gap}`;
   }).join('');
+}
+function vScheda() {
+  const d = Math.min(S.day, PLAN.length - 1), day = PLAN[d], P = d + ':';
+  const live = CFG.view === 'live';
+  const fk = live && S.focus && fbDay(S.focus) === d ? S.focus : null;
+  const da = S.dayAnim ? ' sx-in-' + S.dayAnim : ''; S.dayAnim = null;
+  const va = S.viewAnim ? ' anim' : ''; S.viewAnim = false;
+  let num = 0;
+  const blocks = !live ? listBlocks(d, true) : liveBlocks(d, fk);
   const resume = S.w.active && S.w.day === d;
   return `<div class="scroll tight sxs" style="gap:12px">
     <header class="sx-head">
@@ -1687,11 +1703,12 @@ function vAllHub() {
         <a href="#scheda" class="hsx-all">Scheda completa</a>
       </div>
       ${dayHead(hd, td)}
-      ${hp.blocks.length ? `<button type="button" class="btn-primary" data-a="wStart" data-d="${hd}">Inizia allenamento ${hp.letter}${ic('arrow',22,2.4)}</button>` : ''}
       ${cwBar(hd)}
-      ${hp.blocks.length ? `<div>${listHead()}<ol class="sx-list">${listBlocks(hd, false)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
+      ${hp.blocks.length ? `<ol class="sx-live">${liveBlocks(hd, S.focus && fbDay(S.focus) === hd ? S.focus : null)}</ol>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     </section>
-  </div>`;
+    <div style="height:64px;flex:none"></div>
+  </div>
+  ${hp.blocks.length ? `<button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>` : ''}`;
 }
 function vAllenamento() {
   const W = S.w;
@@ -1754,13 +1771,13 @@ function vAllenamento() {
         <div style="${G}" class="eyebrow wsth"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span style="display:flex;justify-content:center">${kgBtn(blk0.name)}</span></div>${kgPanel(blk0.name)}
         ${data.sets.map((s, i) => { const fk = W.day + ':' + b + ':n' + i, p = ls && ls.sets[i];
           const prevTxt = p ? (kgNum(p.kg) ? kgTxt(kgNum(p.kg)) + ' × ' : '') + esc(p.reps) : blk0.kg == null || blk0.kg === '' ? '—' : kgTxt(blk0.kg) + ' × ' + (parseInt(blk0.reps, 10) || 10);
-          return `<div style="${G};align-items:center;padding:6px 8px;border-radius:12px;background:${s.done ? 'var(--redA10)' : i === firstTodo ? 'var(--card)' : 'var(--rowbg)'}">
+          return `<div class="wsrow" style="${G};align-items:center;padding:6px 8px;border-radius:12px;background:${s.done ? 'var(--redA10)' : i === firstTodo ? 'var(--card)' : 'var(--rowbg)'}">
           <span class="num" style="font-size:20px;display:flex;align-items:center;gap:3px;color:${s.done ? 'var(--redt)' : s.opt ? 'var(--dim)' : 'var(--text)'}">${i + 1}</span>
           <span class="wprev${S.wPrev === fk ? ' on' : ''}" data-k="${fk}" title="Tieni premuto: le volte precedenti di questa serie">${prevTxt}</span>
           <input class="cell kg lp" inputmode="decimal" aria-label="Chili serie ${i + 1}. Tieni premuto: su copia la serie sopra, giù apre il selettore" value="${esc(s.kg)}" data-in="kg" data-i="${i}">
           <input class="cell" inputmode="numeric" aria-label="Ripetizioni serie ${i + 1}" value="${esc(s.reps)}" data-in="reps" data-i="${i}">
           <button type="button" data-a="wSet" data-i="${i}" aria-pressed="${s.done}" aria-label="${s.done ? 'Serie ' + (i + 1) + ' completata' : 'Completa serie ' + (i + 1)}" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;${s.done ? 'background:var(--red);color:#fff' : 'border:2px solid var(--line3);color:var(--mid)'}">${ic('check',20,3)}</button>
-        </div>${S.wPrev === fk ? wPrevPanel(blk0.name, i) : ''}${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : noteRow(fk, 'Serie ' + (i + 1))}`; }).join('')}
+        </div>${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : noteRow(fk, 'Serie ' + (i + 1))}`; }).join('')}
         <div class="wsetb"><button type="button" class="btn-dash" data-a="wAddSet">+ Aggiungi serie</button>${data.sets.some(z => z.added) ? `<button type="button" class="btn-dash" data-a="wDelSet">− Togli serie</button>` : ''}</div>
         <p style="margin:2px 0 0;font-size:11px;color:var(--dim);text-align:center">Tieni premuto sui kg: ↑ copia la serie sopra · ↓ scegli scorrendo · su «${ls ? 'Ultima volta' : 'Prec.'}»: le volte precedenti</p>
       </section>
@@ -1768,7 +1785,8 @@ function vAllenamento() {
   }
   /* la scheda dell'esercizio si costruisce sotto al nome mentre tiri giù l'animazione */
   const xs = blk0.circuit ? blk0.items : [blk0];
-  const reveal = `<div class="wxp" aria-hidden="true" inert>${xs.map(esHow).join('')}<div class="wxp2">${esWhere(xs[0])}${history3(xs[0])}</div></div>`;
+  const howOn = W.how === b;
+  const reveal = `<div class="wxp"${howOn ? '' : ' aria-hidden="true" inert'}>${xs.map(esHow).join('')}${howOn ? `<button type="button" class="btn-ghost" data-a="wHowClose" style="align-self:center">${ic('up', 16, 2.4)}Torna alle serie</button>` : ''}</div>`;
   body = body.replace('<!--wxp-->', reveal);
 
   const tm = W.timer, fade = tm && !tm.shown;
@@ -1801,7 +1819,7 @@ function vAllenamento() {
   </header>
   <div class="wwrap">
     <div class="wstick" aria-hidden="true">${blk0.circuit ? '' : `<span class="wpin">${ic('pin',16,2.2)}</span>`}<span class="n">${esc(blk0.circuit ? 'Circuito × ' + blk0.circuit : blk0.name)}</span></div>
-    <div class="wpane scroll pullhost">
+    <div class="wpane scroll pullhost${W.how === W.step ? ' xopen' : ''}">
       ${mhero(mainX, 'top wk', true, true)}
       <div class="wbody" style="padding-bottom:${padB}px">${body}
         ${isLast ? fbGeneral(W.day) : ''}</div>
@@ -1815,9 +1833,9 @@ function vAllenamento() {
           <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="eyebrow">Prossimo</span><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nextName)}</span>${cwNext && cwNext.lv ? `<span class="cwt l${cwNext.lv}" style="font-size:12px;font-weight:600">${esc(cwNext.eq)}: ${CW_TXT[cwNext.lv].toLowerCase()}</span>` : ''}</span>
           <span style="color:var(--redt)">${ic('arrow',22,2.4)}</span></button>`}
     <div class="wctl" role="group" aria-label="Comandi dell'allenamento">
-      <a href="#oggi" class="wc" aria-label="Riduci: l'allenamento continua in basso">${ic('down', 20, 2.4)}<span>Riduci</span></a>
-      <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}">${ic(W.paused ? 'play' : 'pause', 20, 2.4)}<span>${W.paused ? 'Riprendi' : 'Pausa'}</span></button>
+      <a href="#oggi" class="wc" aria-label="Riduci: l'allenamento continua in basso" title="Riduci">${ic('down', 22, 2.4)}</a>
       <button type="button" class="wc stop" data-a="wStop">${ic('stop', 18, 2.4)}<span>Ferma</span></button>
+      <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}" aria-label="${W.paused ? 'Riprendi' : 'Pausa'}" title="${W.paused ? 'Riprendi' : 'Pausa'}">${ic(W.paused ? 'play' : 'pause', 22, 2.4)}</button>
     </div>
   </div>`;
 }
@@ -3367,6 +3385,7 @@ function vProfilo() {
         <div class="seg" role="group" aria-label="Carattere" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'sport', 'soft'].indexOf(CFG.font || 'auto')}"></i>${[['auto', 'Col tema'], ['sport', 'Sportivo'], ['soft', 'Morbido']].map(([v, l]) => `<button type="button" data-a="setFont" data-v="${v}" class="${(CFG.font || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.font || 'auto') === v}">${l}</button>`).join('')}</div>
         <span class="grp" style="display:block;margin:10px 0 2px">Widget nella schermata Oggi</span>
         ${WGS.map(([id, l, dsc]) => `<label class="chk"><span>${l}<small>${dsc}</small></span><input type="checkbox" data-in="wgToggle" data-k="${id}" ${(CFG.widgets || []).includes(id) ? 'checked' : ''}></label>`).join('')}
+        <label class="chk"><span>Questa settimana<small>I giorni della settimana con gli allenamenti fatti, in fondo a Oggi</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.week" ${hid('oggi.week') ? '' : 'checked'}></label>
         <span class="grp" style="display:block;margin:14px 0 2px">Allenamento</span>
         <label class="chk"><span>Le volte precedenti in fondo<small>Sotto le serie, le ultime 3 volte dell'esercizio. Anche senza, tieni premuto su «Ultima volta» di una serie.</small></span><input type="checkbox" data-in="optToggle" data-k="wHist" ${CFG.wHist ? 'checked' : ''}></label>
       </div>
@@ -3722,6 +3741,7 @@ const A = {
   finishWorkout() { logBuild(S.w.day); sendLog(); S.w.active = false; S.w.timer = null; S.w.pane = 0; setTimeout(() => toast('Allenamento salvato nei progressi'), 50); },
   crowdRefresh() { crowdLoad(true); },
   wStart(el) { const d = Math.min(+el.dataset.d || 0, PLAN.length - 1); S.w = { active:true, day:d, step:0, elapsed:0, data:{}, timer:null, noteOpen:false, paused:false }; S.fadeIn = true; if (location.hash !== '#allenamento') location.hash = '#allenamento'; else render(); },
+  wHowClose() { S.w.how = null; render(); },
   wPause() { S.w.paused = !S.w.paused; render(); },
   wStop() { if (!confirm('Fermare l\'allenamento? Le serie fatte restano salvate nei progressi.')) return; A.finishWorkout(); location.hash = '#progressi'; },
   wDelSet() { const d = wData(S.w.step); for (let i = d.sets.length - 1; i >= 0; i--) if (d.sets[i].added) { d.sets.splice(i, 1); break; } render(); },
@@ -3765,7 +3785,7 @@ const A = {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], s = wData(S.w.step).sets[i];
     s.done = !s.done;
     const fk = S.w.day + ':' + S.w.step + ':n' + i;
-    S.fbAsk = s.done ? fk : (S.fbAsk === fk ? null : S.fbAsk);
+    if (!s.done && S.fbAsk === fk) S.fbAsk = null;
     if (s.done && blk0.rest) S.w.timer = { kind:'rest', phases:[['Recupero', blk0.rest]], idx:0, left:blk0.rest, done:false };
     logBuild(S.w.day); render();
   },
@@ -3773,7 +3793,7 @@ const A = {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], d = wData(S.w.step);
     d.rounds[i] = !d.rounds[i];
     const fk = S.w.day + ':' + S.w.step + ':cn' + i;
-    S.fbAsk = d.rounds[i] ? fk : (S.fbAsk === fk ? null : S.fbAsk);
+    if (!d.rounds[i] && S.fbAsk === fk) S.fbAsk = null;
     if (d.rounds[i] && i < d.rounds.length - 1 && blk0.rest) S.w.timer = { kind:'rest', phases:[['Recupero tra i giri', blk0.rest]], idx:0, left:blk0.rest, done:false };
     logBuild(S.w.day); render();
   },
@@ -3973,6 +3993,8 @@ app.addEventListener('change', e => {
     const rd = new FileReader();
     rd.onload = () => { S.sheetTxt = String(rd.result || ''); A.sheetApply(); };
     rd.readAsText(f);
+  } else if (k === 'hidToggle') {
+    if (el.checked) delete CFG.hidden[el.dataset.k]; else CFG.hidden[el.dataset.k] = true; save();
   } else if (k === 'optToggle') {
     CFG[el.dataset.k] = el.checked; save();
   } else if (k === 'wgToggle') {
@@ -4061,8 +4083,25 @@ let WPL = null;
 app.addEventListener('pointerdown', e => {
   const c = e.target.closest && e.target.closest('.wprev'); if (!c) return;
   const k = c.dataset.k;
-  WPL = { x: e.clientX, y: e.clientY, t: setTimeout(() => { WPL = null; S.wPrev = S.wPrev === k ? null : k; vib(10); render(); }, 420) };
+  WPL = { x: e.clientX, y: e.clientY, t: setTimeout(() => { WPL = null; vib(10); wPeek(c); }, 380) };
 });
+app.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wprev')) e.preventDefault(); });
+let WPK = null;
+function wPeek(cell) {
+  wPeekClose();
+  const i = +String(cell.dataset.k).split(':n')[1], blk = PLAN[S.w.day] && PLAN[S.w.day].blocks[S.w.step], row = cell.closest('.wsrow');
+  if (!blk || !row) return;
+  const h = exHistory(blk.name).filter(r => r.date < todayIso()).slice(-8).reverse();
+  const el = document.createElement('div');
+  el.className = 'wpeek'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Serie ' + (i + 1) + ': le volte precedenti');
+  el.innerHTML = `<span class="eyebrow">Serie ${i + 1} · le volte precedenti</span><div class="wpk-s">${h.map(r => { const z = r.sets[i];
+    return `<span class="wpk"><small>${fdIt(r.date).split(' ').slice(0, 2).join(' ')}</small><b>${z ? (kgNum(z.kg) != null ? kgTxt(kgNum(z.kg)) + '<i>×</i>' : '') + esc(z.reps) : '—'}</b>${faceMini(z && z.v)}</span>`; }).join('') || '<span class="sub" style="font-size:13px">Nessuna volta precedente</span>'}</div>`;
+  row.appendChild(el); WPK = el;
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+}
+function wPeekClose() { const el = WPK; if (!el) return; WPK = null; el.classList.remove('in'); setTimeout(() => el.remove(), 260); }
+document.addEventListener('pointerdown', e => { if (WPK && !(e.target.closest && e.target.closest('.wpeek'))) wPeekClose(); }, true);
+document.addEventListener('scroll', () => { if (WPK) wPeekClose(); }, true);
 ['pointerup', 'pointercancel'].forEach(ev => app.addEventListener(ev, () => { if (WPL) { clearTimeout(WPL.t); WPL = null; } }));
 app.addEventListener('pointermove', e => { if (WPL && Math.hypot(e.clientX - WPL.x, e.clientY - WPL.y) > 10) { clearTimeout(WPL.t); WPL = null; } });
 /* Animazione dell'esercizio: tira giù = parte, tira ancora = schermo intero; sullo schermo intero tira giù = chiudi */
@@ -4120,11 +4159,9 @@ function plEnd() {
   if (h.classList.contains('wpane')) {
     h.classList.remove('pulling');
     if (p.st) {
-      /* lasciato: compaiono gli ultimi pezzi, le serie se ne vanno e si passa alla pagina dell'esercizio */
-      vib(10); S.esPlay = p.hero.dataset.slug;
-      h.classList.add('xfull'); h.scrollTo({ top: 0, behavior: 'smooth' });
-      const to = '#esercizio-' + S.w.day + '-' + S.w.step + '-0';
-      setTimeout(() => { S.fadeIn = true; location.hash = to; }, 700);
+      /* lasciato: restano animazione, note e come si esegue; le serie tornano con "Torna alle serie" o tirando di nuovo */
+      vib(10); S.w.how = S.w.how === S.w.step ? null : S.w.step;
+      h.style.setProperty('--xp', '0px'); h.style.setProperty('--xk', '0'); render();
     } else { h.style.setProperty('--xp', '0px'); h.style.setProperty('--xk', '0'); }
     return;
   }
