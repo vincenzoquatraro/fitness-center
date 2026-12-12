@@ -147,7 +147,7 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - Prima del primo allenamento si può premere **Vedi con dati di esempio**.
 - **Durante l'allenamento**:
   - l'animazione dell'esercizio compare sfumata sotto la barra del tempo e svanisce dietro al nome. A sinistra del nome c'è l'icona della posizione (apre la mappa sull'attrezzo). Sotto al nome ci sono la nota del trainer e la tua nota, scritta direttamente senza riquadro (la vedi anche nella Scheda);
-  - tirando giù l'animazione si ingrandisce seguendo il dito e parte; quando lasci si apre la pagina dell'esercizio (note, **Come si esegue**, dove si trova, ultime volte). Con la freccia indietro torni all'allenamento;
+  - l'animazione parte da sola appena apri l'esercizio. Tirandola giù, dal basso sale la pagina dell'esercizio seguendo il dito (note, **Come si esegue**, dove si trova, ultime volte): se lasci dopo averla tirata abbastanza resta aperta, altrimenti torna giù. Con la freccia indietro torni all'allenamento;
   - scorrendo, il nome dell'esercizio resta fisso in alto e sotto di lui l'intestazione delle serie (Serie, Prec., Kg, Rip);
   - sotto le serie ci sono **Le volte precedenti**: le ultime 3 sedute con quell'esercizio, serie per serie;
   - la freccia in alto a sinistra **riduce** l'allenamento senza fermarlo: sopra il menu resta la barra **Allenamento in corso**, con l'esercizio, il tempo (o il recupero che scorre). Toccandola si torna all'allenamento. Per finire si usa **Fine**;

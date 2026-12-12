@@ -577,6 +577,9 @@ html.light .mhint{background:rgba(255,255,255,.78);color:#3A3530}
 .mhero.wk:not(.has){display:none}
 .mhero.wk.has + .wbody{margin-top:-96px}
 .whead{position:relative;display:flex;flex-direction:column;gap:8px}
+/* tirando giù l'animazione sale la pagina dell'esercizio, seguendo il dito */
+.wsheet{position:absolute;inset:0;z-index:30;background:var(--bg);transform:translateY(100%);visibility:hidden;pointer-events:none;box-shadow:0 -18px 40px var(--shadow);border-radius:22px 22px 0 0;overflow:hidden}
+.wsheet > .scroll{bottom:0}
 /* scorrendo: il nome resta in alto e sotto l'intestazione delle serie */
 .wstick{position:absolute;left:0;right:0;top:0;z-index:4;height:48px;padding:0 16px;display:flex;align-items:center;gap:10px;background:var(--bg);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.32,.72,0,1)}
 .wstick .wpin{width:30px;height:30px}
@@ -1247,9 +1250,10 @@ function vEsercizio([d, b, i]) {
           ${x.tempo ? `<span class="chip out">${ic('pause',12,2.4)} ${esc(x.tempo)}</span>` : ''}
         </div>
       </header>
-      ${x.note ? blk('es.note', `<section style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow red">Nota del trainer</span><p style="margin:0;font-size:15px;line-height:1.5;color:var(--soft)">${esc(x.note)}</p></section>`) : ''}
-      <label style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Le mie note</span>
-        <textarea class="fi" rows="2" data-in="myNote" data-d="${d}" data-b="${b}" data-i="${i}" placeholder="Aggiungi una nota: carico, regolazioni, sensazioni… La vedrai nella scheda.">${esc(x.myNote || '')}</textarea></label>
+      <div class="wnotes" style="margin-top:-8px">
+        ${x.note ? blk('es.note', `<p class="wtn"><b>Trainer</b>${esc(x.note)}</p>`) : ''}
+        <label class="wmyw"><span aria-hidden="true">${ic('note',14,2.2)}</span><textarea class="wmy" rows="1" data-in="myNote" data-d="${d}" data-b="${b}" data-i="${i}" aria-label="La tua nota sull'esercizio, la vedi anche nella Scheda" placeholder="Aggiungi una nota: regolazioni, sensazioni…">${esc(x.myNote || '')}</textarea></label>
+      </div>
       ${blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`)}
       ${blk('es.where', `<section aria-label="Dove si trova" class="card" style="border-radius:14px;padding:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center">
         ${miniMap(x.eq)}
@@ -1543,11 +1547,12 @@ function vAllenamento() {
   <div class="wwrap">
     <div class="wstick" aria-hidden="true">${blk0.circuit ? '' : `<span class="wpin">${ic('pin',16,2.2)}</span>`}<span class="n">${esc(blk0.circuit ? 'Circuito × ' + blk0.circuit : blk0.name)}</span></div>
     <div class="wpane scroll pullhost">
-      ${mhero(mainX, 'top wk', false, true)}
+      ${mhero(mainX, 'top wk', true, true)}
       <div class="wbody" style="padding-bottom:${padB}px">${body}
         ${isLast ? fbGeneral(W.day) : ''}</div>
     </div>
   </div>
+  <div class="wsheet" aria-hidden="true" inert>${vEsercizio([W.day, b, 0]).replace('class="scroll pullhost"', 'class="scroll"')}</div>
   <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 12px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(to bottom,transparent,var(--bg) 28px);z-index:3">
     ${timerHtml}
     ${isLast
@@ -3060,6 +3065,7 @@ function render() {
   if (lastRoute !== null && r.name !== lastRoute) { const a = DEPTH[r.name] || 0, b = DEPTH[lastRoute] || 0; anim = a > b ? 'pg-push' : a < b ? 'pg-pop' : 'pg-fade';
     if (r.name === 'diario' && lastRoute === 'progressi') anim = 'seg-r';
     if (r.name === 'progressi' && lastRoute === 'diario') anim = 'seg-l'; }
+  if (S.noAnim) { anim = ''; S.noAnim = false; }
   lastRoute = r.name;
   app.classList.toggle('editing', S.edit);
   app.classList.toggle('hasnav', !!nav);
@@ -3660,9 +3666,10 @@ function plMove(y, x, e) {
   /* nell'allenamento l'animazione segue il dito; altrove fa un po' di resistenza */
   const eased = wk ? (pull < 360 ? pull : 360 + (pull - 360) * .35) : 240 * (1 - Math.exp(-pull / 240));
   p.dy = pull;
+  if (wk) { const sh = app.querySelector('.wsheet'); if (sh) { const k = Math.min(1, pull / 320); sh.style.transition = 'none'; sh.style.transform = `translateY(${((1 - k) * 100).toFixed(2)}%)`; sh.style.visibility = 'visible'; const hh = sh.querySelector('.mhero'); if (hh && !hh.classList.contains('play')) heroPlay(hh, true); } }
   p.host.style.setProperty('--pull', eased.toFixed(1) + 'px');
   p.host.style.setProperty('--pk', Math.min(1, pull / 70).toFixed(3));
-  const st = wk ? (pull > 120 ? 'go' : '') : pull > 190 ? 'full' : pull > 46 ? 'peek' : '';
+  const st = wk ? (pull > 110 ? 'go' : '') : pull > 190 ? 'full' : pull > 46 ? 'peek' : '';
   if (st !== p.st) {
     p.st = st; p.host.dataset.pull = st;
     const hint = p.hero.querySelector('.mhint span'); if (hint) hint.textContent = st === 'go' ? 'Lascia per vedere come si esegue' : st === 'full' ? 'Lascia per lo schermo intero' : wk ? 'Tira giù per come si esegue' : 'Tira giù per vederla';
@@ -3684,7 +3691,14 @@ function plEnd() {
   if (hint) hint.textContent = h.classList.contains('wpane') ? 'Tira giù per come si esegue' : 'Tira giù per vederla';
   setTimeout(() => h.classList.remove('pull-rel'), 480);
   /* allenamento: lasciando dopo aver tirato abbastanza si apre la pagina dell'esercizio */
-  if (h.classList.contains('wpane')) { if (p.st) { vib(10); S.esPlay = p.hero.dataset.slug; location.hash = '#esercizio-' + S.w.day + '-' + S.w.step + '-0'; } else heroPlay(p.hero, p.was); return; }
+  if (h.classList.contains('wpane')) {
+    const sh = app.querySelector('.wsheet'), go = !!p.st;
+    if (sh) { sh.style.transition = 'transform .38s cubic-bezier(.32,.72,0,1)'; sh.style.transform = go ? 'translateY(0)' : 'translateY(100%)'; }
+    if (go) { vib(10); S.esPlay = p.hero.dataset.slug; const to = '#esercizio-' + S.w.day + '-' + S.w.step + '-0';
+      setTimeout(() => { S.noAnim = true; location.hash = to; }, sh ? 380 : 0); }
+    else if (sh) setTimeout(() => { sh.style.visibility = ''; }, 400);
+    return;
+  }
   if (p.st === 'full') mfullOpen(p.hero);
   heroPlay(p.hero, p.hero.dataset.keep ? (p.was || !!p.st) : false);
 }
