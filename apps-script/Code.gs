@@ -77,6 +77,7 @@ function onOpen() {
     .addItem('Nuovo iscritto', 'nuovoIscrittoMenu')
     .addSeparator()
     .addItem('Crea account demo', 'creaDemoMenu')
+    .addItem('Riempi la palestra adesso (demo)', 'demoAdessoMenu')
     .addItem('Elimina account demo', 'eliminaDemoMenu')
     .addToUi();
 }
@@ -159,6 +160,7 @@ function route_(q) {
   if (q.a === 'lezioni') return lezioni_(q.code);
   if (q.a === 'prenota') return prenota_(q.code, q.date, q.start, q.name);
   if (q.a === 'disdici') return disdici_(q.code, q.date, q.start, q.name);
+  if (q.a === 'crowd') return crowd_(q.code);
   // Gestionale: password del titolare oppure PIN dell'allenatore
   const me = auth_(q.pw);
   const boss = () => { if (me.role !== 'titolare') throw new Error('Solo il titolare può farlo'); };
@@ -1001,6 +1003,120 @@ function mapUse_() {
   return use;
 }
 
+/* ---------------- Affollamento degli attrezzi ---------------- */
+/* Chi potrebbe usare i tuoi attrezzi: chi è in sala adesso e chi di solito arriva a quest'ora.
+   Per ognuno si stima il giorno della scheda (dalla rotazione A→B→C degli allenamenti segnati; se ha già iniziato oggi, quello)
+   e, esercizio per esercizio, quando sarà su ogni attrezzo. All'app arrivano solo fasce anonime: attrezzo, da, a, probabilità. */
+const CROWD_WARM = 5, CROWD_CHANGE = 1.5;
+
+function crowd_(code) {
+  const me = findMember_(code);
+  if (!me || !me.active) throw new Error('Codice non valido');
+  const t = now_(), now = mins_(t.time), td = t.date;
+  const byCode = {};
+  ingressi_('', 29).forEach(v => { if (v.code && v.code !== me.code) (byCode[v.code] = byCode[v.code] || []).push(v); });
+  const who = [];
+  Object.keys(byCode).forEach(c => {
+    const l = byCode[c], open = insideOf_(l);
+    if (open) { who.push({ code: c, from: mins_(open.in), p: 1, here: true }); return; }
+    if (l.some(v => v.date === td)) return; // è già venuto ed è uscito
+    const inWin = v => { const m = mins_(v.in); return m >= now - 20 && m <= now + 60; };
+    const past = l.filter(v => v.date < td && inWin(v));
+    if (!past.length) return;
+    const week = past.filter(v => diffDays_(v.date, td) % 7 === 0).length; // stesso giorno della settimana, ultime 4 settimane
+    const days = {}; past.forEach(v => { if (diffDays_(v.date, td) <= 14) days[v.date] = 1; });
+    const p = Math.min(0.85, Math.max(week / 4, Object.keys(days).length / 8));
+    if (p < 0.2) return;
+    const ts = past.map(v => mins_(v.in)).sort((a, b) => a - b);
+    who.push({ code: c, from: Math.max(now, ts[Math.floor(ts.length / 2)]), p: p });
+  });
+  const out = { ok: true, now: now, date: td, here: who.filter(w => w.here).length, coming: Math.round(who.filter(w => !w.here).reduce((a, w) => a + w.p, 0) * 10) / 10, seg: [] };
+  if (!who.length) return out;
+  const need = {}; who.forEach(w => { need[w.code] = 1; });
+  const plans = {}, pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow();
+  if (pl > 1) pi.getRange(2, 2, pl - 1, 10).getValues().forEach(r => {
+    const c = norm_(r[0]); if (!need[c] || String(r[5]) !== 'attiva') return;
+    try { plans[c] = JSON.parse(String(r[9] || '[]')); } catch (e) {}
+  });
+  const logs = {}, al = tab_(T_ALLEN, H_ALLEN), ll = al.getLastRow(), from = addDays_(td, -60);
+  if (ll > 1) al.getRange(2, 2, ll - 1, 4).getDisplayValues().forEach(r => {
+    const c = norm_(r[0]), d = isoDate_(r[2]);
+    if (need[c] && d && d >= from) (logs[c] = logs[c] || []).push({ date: d, letter: String(r[3]).trim().toUpperCase() });
+  });
+  who.forEach(w => {
+    const rows = plans[w.code] || legacyRows_(w.code);
+    if (!rows.length) return;
+    const g = crowdDays_(rows, logs[w.code], td);
+    g.L.forEach((l, i) => {
+      const q = w.p * (g.dist[l] || 0);
+      if (q < 0.08) return;
+      crowdLine_(rows, g.keys[i], w.from).forEach(s => { if (s.b > now) out.seg.push({ e: s.e, a: Math.round(s.a * 10) / 10, b: Math.round(s.b * 10) / 10, p: Math.round(q * 100) / 100 }); });
+    });
+  });
+  out.seg = out.seg.slice(0, 1500);
+  return out;
+}
+
+/* probabilità di ogni giorno della scheda per oggi */
+function crowdDays_(rows, lg, td) {
+  const keys = [];
+  rows.forEach(r => { const k = String(r[0] || '').trim().toUpperCase() || 'A'; if (String(r[3] || '').trim() && keys.indexOf(k) < 0) keys.push(k); });
+  keys.splice(6);
+  const L = keys.map((k, i) => String.fromCharCode(65 + i)), n = L.length, dist = {};
+  if (!n) return { keys: keys, L: L, dist: dist };
+  const seq = (lg || []).filter(x => L.indexOf(x.letter) >= 0).sort((a, b) => a.date.localeCompare(b.date));
+  const tdy = seq.filter(x => x.date === td).pop();
+  if (tdy) { dist[tdy.letter] = 1; return { keys: keys, L: L, dist: dist }; } // ha già iniziato: si sa
+  if (!seq.length) { L.forEach(l => { dist[l] = 1 / n; }); return { keys: keys, L: L, dist: dist }; }
+  const idx = x => L.indexOf(x.letter);
+  let ok = 0, pairs = 0;
+  for (let i = 1; i < seq.length; i++) { pairs++; if (idx(seq[i]) === (idx(seq[i - 1]) + 1) % n) ok++; }
+  const c = pairs >= 2 ? Math.max(0.35, ok / pairs) : 0.6;
+  L.forEach(l => { dist[l] = (1 - c) / n; });
+  dist[L[(idx(seq[seq.length - 1]) + 1) % n]] += c;
+  return { keys: keys, L: L, dist: dist };
+}
+
+/* quando la persona sarà su ogni attrezzo, in minuti dalla mezzanotte (stessi conti dell'app) */
+function crowdLine_(rows, key, start) {
+  const day = rows.filter(r => (String(r[0] || '').trim().toUpperCase() || 'A') === key && String(r[3] || '').trim());
+  const sets = r => { const m = String(r[4] || '').match(/\d+/); return m ? Math.max(1, Math.min(10, +m[0])) : 3; };
+  const out = [];
+  let t = start + CROWD_WARM, i = 0;
+  while (i < day.length) {
+    const c = String(day[i][2] || '').trim(), grp = [day[i++]];
+    if (c) while (i < day.length && String(day[i][2] || '').trim() === c) grp.push(day[i++]);
+    const rs = secs_(grp[0][6]), rest = rs == null ? (c ? 60 : 90) : rs;
+    const dur = (c ? sets(grp[0]) * (grp.reduce((a, r) => a + work_(r), 0) + 20 * (grp.length - 1) + rest) : sets(grp[0]) * (work_(grp[0]) + rest)) - rest;
+    const end = t + Math.max(1, dur / 60) + CROWD_CHANGE;
+    grp.forEach(r => { const e = String(r[8] || '').trim().toLowerCase(); if (e) out.push({ e: e, a: t, b: end }); });
+    t = end;
+  }
+  return out;
+}
+/* secondi di lavoro di una serie: tenuta, minuti ("20'"), secondi ("45\""), o ripetizioni × 3,5 s */
+function work_(r) {
+  const h = secs_(r[9]);
+  if (h) return h * (/^(s[iì]|x|1|y|yes|vero|true)$/i.test(String(r[10] || '').trim()) ? 2 : 1);
+  const s = String(r[5] || '');
+  let m = s.match(/(\d+(?:[.,]\d+)?)\s*(?:'|min)/i);
+  if (m) return parseFloat(m[1].replace(',', '.')) * 60;
+  m = s.match(/(\d+)\s*(?:"|s\b|sec)/i);
+  if (m) return +m[1];
+  m = s.match(/\d+/);
+  return Math.max(20, Math.min(120, (m ? +m[0] : 12) * 3.5)) * (/\d\s*\+\s*\d/.test(s) ? 2 : 1);
+}
+function secs_(v) {
+  v = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!v) return null;
+  let m = v.match(/^(\d+):(\d{1,2})$/);
+  if (m) return +m[1] * 60 + +m[2];
+  m = v.match(/^(\d+(?:\.\d+)?)\s*'\s*(\d+)?/);
+  if (m) return Math.round(+m[1] * 60 + (+m[2] || 0));
+  const n = parseFloat(v);
+  return isNaN(n) ? null : Math.max(0, Math.min(600, Math.round(n)));
+}
+
 /* ---------------- Account demo ---------------- */
 /* Un iscritto di prova con ogni campo pieno: anagrafica, abbonamento, certificato, due schede (una archiviata),
    10 settimane di allenamenti con i pesi che cambiano, faccine e note, ingressi, pagamenti e una prenotazione.
@@ -1012,7 +1128,9 @@ function creaDemoMenu() {
   const ui = SpreadsheetApp.getUi();
   const out = creaDemo_();
   ui.alert('Account demo pronto: ' + DEMO_NOME + '\n\nCodice: ' + out.code + '\nApp: ' + APP_URL + '?c=' + out.code +
-    '\n\nCompare anche nel gestionale, tra gli iscritti. Per toglierlo: Fitness Center › Elimina account demo.');
+    '\n\nCi sono anche altri ' + out.team.length + ' iscritti demo (Demo Luca, Demo Sara…): 5 sono in sala adesso e 3 arrivano a breve, ' +
+    'così in Oggi vedi quanta gente potrebbe esserci sui tuoi attrezzi. Più tardi: Fitness Center › Riempi la palestra adesso (demo).' +
+    '\n\nCompaiono anche nel gestionale. Per toglierli tutti: Fitness Center › Elimina account demo.');
 }
 
 function eliminaDemoMenu() {
@@ -1023,15 +1141,17 @@ function eliminaDemoMenu() {
 /* toglie tutte le righe del codice demo, dal basso così i numeri di riga restano validi */
 function eliminaDemo_() {
   const props = PropertiesService.getScriptProperties();
-  const code = norm_(props.getProperty('DEMO_CODE'));
-  if (!code) return 0;
+  let team = [];
+  try { team = JSON.parse(props.getProperty('DEMO_TEAM') || '[]'); } catch (e) {}
+  const codes = [norm_(props.getProperty('DEMO_CODE'))].concat(team.map(norm_)).filter(String);
+  if (!codes.length) return 0;
   let n = 0;
-  [[T_ISCRITTI, H_ISCRITTI, 1], [T_PIANI, H_PIANI, 2], [T_ALLEN, H_ALLEN, 2], [T_FEEDBACK, H_FEEDBACK, 2], [T_INGRESSI, H_INGRESSI, 2],
+  codes.forEach(code => [[T_ISCRITTI, H_ISCRITTI, 1], [T_PIANI, H_PIANI, 2], [T_ALLEN, H_ALLEN, 2], [T_FEEDBACK, H_FEEDBACK, 2], [T_INGRESSI, H_INGRESSI, 2],
     [T_PAGAMENTI, H_PAGAMENTI, 2], [T_PRENOT, H_PRENOT, 4], [T_TENT, H_TENT, 3]].forEach(t => {
     const sh = tab_(t[0], t[1]);
     rowsFor_(sh, t[2], code, 1).map(x => x.row).sort((a, b) => b - a).forEach(r => { sh.deleteRow(r); n++; });
-  });
-  if (props.deleteProperty) props.deleteProperty('DEMO_CODE'); else props.setProperty('DEMO_CODE', '');
+  }));
+  ['DEMO_CODE', 'DEMO_TEAM'].forEach(k => { if (props.deleteProperty) props.deleteProperty(k); else props.setProperty(k, ''); });
   return n;
 }
 
@@ -1086,7 +1206,89 @@ function creaDemo_() {
     const slot = [].concat.apply([], lezioni_(code).days.slice(1).map(d => d.slots.filter(x => x.kind === 'corso').map(x => ({ date: d.date, x: x }))))[0];
     if (slot) prenota_(code, slot.date, slot.x.start, slot.x.name);
   } catch (e) {}
-  return { code: code };
+  const team = creaTeamDemo_(trainer);
+  return { code: code, team: team };
+}
+
+/* Altri 10 iscritti demo per provare l'affollamento: schede diverse sugli stessi attrezzi,
+   allenamenti a rotazione, orari abituali. Cinque sono in sala adesso, tre arrivano di solito a quest'ora,
+   uno viene la mattina e una è già venuta ed è uscita. */
+const DEMO_GIORNI = {
+  push: ['Petto · Spalle', [['Panca piana', 'Panca piana 3', 4, '6/8', 120], ['Chest press', 'Chest press', 3, '10', 90], ['Croci ai cavi / pec fly', 'Stazione cavi 1', 3, '12', 60], ['Alzate laterali con manubri', 'Rastrelliera manubri', 3, '12', 60], ['Pushdown al cavo', 'Stazione cavi 2', 3, '12', 60]]],
+  pull: ['Dorso · Bicipiti', [['Trazioni', 'Sbarra trazioni', 4, '6/8', 120], ['Rematore T-bar', 'T-bar row', 3, '8/10', 90], ['Lat pulldown al cavo', 'Stazione cavi 2', 3, '10', 90], ['Curl con bilanciere', 'Pedana bilancieri e Q-bar', 3, '10', 60], ['Bayesian curl', 'Stazione cavi 1', 3, '12', 60]]],
+  legs: ['Gambe', [['Belt squat', 'Belt squat', 4, '8/10', 120], ['Leg extension', 'Leg extension', 3, '12', 60], ['Leg curl', 'Leg curl', 3, '12', 60], ['Hip thrust', 'Panca piana 3', 3, '10', 90], ['Calf in piedi', 'Calf in piedi', 3, '15', 60]]],
+  full: ['Total body', [['Squat al multipower', 'Multipower', 4, '8', 120], ['Panca piana', 'Panca piana 3', 3, '10', 90], ['Pec fly', 'Pec fly', 3, '12', 60], ['Rematore T-bar', 'T-bar row', 3, '10', 90], ['Crunch alla macchina', 'Crunch machine', 3, '15', 60]]],
+  cardio: ['Cardio · Addome', [['Tapis roulant', 'Tapis roulant 1', 1, "20'", 0], ['Cyclette', 'Bicicletta 1', 1, "15'", 0], ['Crunch alla macchina', 'Crunch machine', 3, '15', 60], ['Plank', 'Area tappetini', 3, '40"', 45]]],
+  arms: ['Spalle · Braccia', [['Distensioni 60° con manubri', 'Panca regolabile 2', 3, '8/10', 90], ['Curl su panca 60°', 'Panca regolabile 1', 3, '10', 60], ['Overhead extension al cavo basso', 'Stazione cavi 1', 3, '12', 60], ['Rear delt', 'Stazione cavi 1', 3, '15', 60], ['Dips', 'Parallele dip', 3, 'MAX', 90]]]
+};
+// nome, giorni della scheda, stato di oggi, minuti rispetto ad adesso (entrata o arrivo abituale), ultimo giorno fatto
+const DEMO_TEAM = [
+  ['Demo Luca', ['push', 'pull', 'legs'], 'here', -50, 2],
+  ['Demo Sara', ['full', 'cardio'], 'here', -35, 1],
+  ['Demo Marco', ['pull', 'push', 'legs'], 'here', -20, 0],
+  ['Demo Giulia', ['legs', 'arms', 'cardio'], 'here', -10, 2],
+  ['Demo Paolo', ['push', 'pull'], 'here', -3, 1],
+  ['Demo Elena', ['full', 'arms'], 'coming', 10, 1],
+  ['Demo Andrea', ['push', 'legs', 'pull'], 'coming', 20, 2],
+  ['Demo Chiara', ['cardio', 'full'], 'coming', 35, 1],
+  ['Demo Davide', ['pull', 'legs', 'push'], 'morning', -420, 0],
+  ['Demo Marta', ['arms', 'legs'], 'left', -150, 0]
+];
+const DEMO_VISITE = [2, 4, 7, 9, 11, 14, 16, 18, 21, 23, 25, 28]; // tre volte a settimana, sempre anche lo stesso giorno della settimana
+
+function demoRows_(days) {
+  const rows = [];
+  days.forEach((k, i) => DEMO_GIORNI[k][1].forEach(x => rows.push([String.fromCharCode(65 + i), DEMO_GIORNI[k][0], '', x[0], String(x[2]), x[3], String(x[4]), '', x[1], '', '', '', '', '', ''])));
+  return rows;
+}
+const hm_ = m => { m = Math.max(0, Math.min(1439, Math.round(m))); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
+
+function creaTeamDemo_(trainer) {
+  const td = today_(), ago = n => addDays_(td, -n), codes = [], allen = [], pi = [];
+  DEMO_TEAM.forEach((p, k) => {
+    const code = addMember_(p[0], '', trainer, 'Demo').code;
+    codes.push(code);
+    saveProfile_({ code: code, profile: { plan: 'Mensile', planFrom: ago(20), planTo: addDays_(td, 10), cert: 'Non agonistico', certTo: addDays_(td, 200),
+      notes: 'Iscritto di prova per l\'affollamento: si elimina dal menu Fitness Center › Elimina account demo.', trainer: trainer } });
+    const rows = demoRows_(p[1]), n = p[1].length, since = itDate_(ago(30));
+    pi.push([td.replace(/-/g, '') + '-' + ('00' + (k + 1)).slice(-3), code, p[0], trainer, since, '', 'attiva', String(n), String(rows.length), td, JSON.stringify(rows), 'Demo', 'Demo']);
+    // allenamenti a rotazione: il più recente è il giorno p[4], così oggi tocca al successivo
+    DEMO_VISITE.forEach((dd, j) => {
+      const d = ((p[4] - j) % n + n) % n, date = ago(dd), L = String.fromCharCode(65 + d);
+      const sets = rows.filter(r => r[0] === L).slice(0, 3).map((r, bi) => ({ k: bi + ':n0', ex: r[3], mus: '', kg: '', reps: (String(r[5]).match(/\d+/) || [''])[0], v: 1 + (j + bi) % 2, t: r[5] }));
+      allen.push([code + '|' + date + ':' + d, code, p[0], date, L, DEMO_GIORNI[p[1][d]][0], since, String(50 + (j * 7) % 20), String(sets.length), JSON.stringify(sets)]);
+    });
+  });
+  const put = (t, h, rows) => { if (rows.length) tab_(t, h).getRange(tab_(t, h).getLastRow() + 1, 1, rows.length, rows[0].length).setNumberFormat('@').setValues(rows); };
+  put(T_PIANI, H_PIANI, pi);
+  put(T_ALLEN, H_ALLEN, allen);
+  PropertiesService.getScriptProperties().setProperty('DEMO_TEAM', JSON.stringify(codes));
+  demoAdesso_();
+  return codes;
+}
+
+/* rifà gli ingressi dei 10 iscritti demo intorno all'ora attuale (per riprovare l'affollamento più tardi) */
+function demoAdesso_() {
+  let codes = [];
+  try { codes = JSON.parse(PropertiesService.getScriptProperties().getProperty('DEMO_TEAM') || '[]'); } catch (e) {}
+  if (!codes.length) return 0;
+  const sh = tab_(T_INGRESSI, H_INGRESSI), td = today_(), now = mins_(now_().time), ago = n => addDays_(td, -n), rows = [];
+  codes.forEach(c => rowsFor_(sh, 2, c, 1).map(x => x.row).sort((a, b) => b - a).forEach(r => sh.deleteRow(r)));
+  codes.forEach((code, k) => {
+    const p = DEMO_TEAM[k]; if (!p) return;
+    const at = now + p[3];
+    DEMO_VISITE.forEach((dd, j) => { const a = at + (j * 7) % 11 - 5; rows.push([ago(dd), code, p[0], hm_(a), hm_(a + 60 + (j * 13) % 25), j % 4 ? 'app' : 'reception']); });
+    if (p[2] === 'here') rows.push([td, code, p[0], hm_(at), '', 'app']);
+    if (p[2] === 'left') rows.push([td, code, p[0], hm_(at), hm_(at + 70), 'app']);
+  });
+  rows.sort((a, b) => (a[0] + a[3]).localeCompare(b[0] + b[3]));
+  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, H_INGRESSI.length).setNumberFormat('@').setValues(rows);
+  return codes.length;
+}
+
+function demoAdessoMenu() {
+  const n = demoAdesso_();
+  SpreadsheetApp.getUi().alert(n ? 'Palestra demo riempita adesso: 5 in sala, 3 in arrivo.' : 'Prima crea gli account demo (Fitness Center › Crea account demo).');
 }
 
 /* ---------------- Utilità ---------------- */

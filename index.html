@@ -361,6 +361,33 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hsx-top .sx-pill{width:40px;height:36px;font-size:20px;position:relative}
 .hsx-top .sx-pill.td:not(.on)::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--redt)}
 .hsx-all{flex:none;font-size:13px;font-weight:600;color:var(--muted);min-height:40px;display:flex;align-items:center;text-decoration:none}
+.cwb{display:inline-flex;align-items:center;gap:2px;margin-left:6px;height:18px;padding:0 5px;border-radius:9px;font-family:var(--sans);font-size:11px;font-weight:700;font-style:normal;vertical-align:2px;line-height:1}
+.cwb.l0{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.cwb.l1{color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,transparent)}
+.cwb.l2{color:var(--redt);background:var(--redA14)}
+.cwt.l0{color:var(--good)}.cwt.l1{color:var(--amber)}.cwt.l2{color:var(--redt)}
+.cwbar{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--soft);text-decoration:none;font-size:13px}
+.cwbar>svg:first-child{flex:none;color:var(--muted)}
+.cwbar .cwn{white-space:nowrap}.cwbar b{color:var(--text);font-weight:700}
+.cwbar .cwt{flex:1;min-width:0;text-align:right;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cw-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.cw-stats b{font-size:28px;line-height:1}.cw-stats span{font-size:12px;color:var(--muted);line-height:1.25}
+.cw-tip{margin:0;display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--redA10);color:var(--text);font-size:14px;line-height:1.4}
+.cw-tip svg{flex:none;margin-top:1px;color:var(--redt)}
+.cw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cw-row{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.cw-row.dn{opacity:.45}
+.cw-t{font-family:var(--cond);font-weight:800;font-size:18px;display:flex;flex-direction:column;gap:2px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cw-t small{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--dim)}
+.cw-exs{display:flex;flex-direction:column;gap:10px}
+.cw-ex{display:flex;align-items:center;gap:8px}
+.cw-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cw-nm b{font-size:15px;font-weight:600}.cw-nm small{font-size:12px;color:var(--muted)}
+.cw-bar{height:4px;border-radius:2px;background:var(--barbg);overflow:hidden;margin-top:4px}
+.cw-bar i{display:block;height:100%;border-radius:2px}
+.cw-bar i.l0{background:var(--good)}.cw-bar i.l1{background:var(--amber)}.cw-bar i.l2{background:var(--red)}
+.cw-note{margin:0;font-size:12px;color:var(--dim);line-height:1.45}
 .hsx-t{display:flex;flex-direction:column;gap:4px;padding:0 4px}
 .hsx-t .sx-big{font-size:30px}
 .hsx .lrow{padding:1px 6px}
@@ -820,6 +847,7 @@ const ICON = {
   meh:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 15h7"/>',
   happy:'<circle cx="12" cy="12" r="9"/><path d="M9 9.5h.01M15 9.5h.01M8.5 14c1 1.5 2.2 2.3 3.5 2.3s2.5-.8 3.5-2.3"/>',
   sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.6 3.5 5.7"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
@@ -1138,6 +1166,7 @@ function vOggi() {
         <a href="#scheda" class="hsx-all">${t('oggi.link', 'Scheda completa')}</a>
       </div>
       <div class="hsx-t"><h2 class="sx-big">${esc(dayTitle(hd))}</h2><span class="sub">${hd === td ? 'Oggi · ' : ''}${blockCount(hd)}</span></div>
+      ${hid('oggi.crowd') ? '' : cwBar(hd)}
       ${hp.blocks.length ? `<div>${listHead()}<ol class="sx-list">${listBlocks(hd, false)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
       ${hp.blocks.length ? `<a href="#allenamento" class="btn-primary" data-a="startWorkout" data-d="${hd}">${S.w.active ? 'Riprendi allenamento' + (S.w.day !== hd && PLAN[S.w.day] ? ' ' + PLAN[S.w.day].letter : '') : t('oggi.cta', 'Inizia allenamento') + ' ' + hp.letter}${ic('arrow',22,2.4)}</a>` : ''}
     </section>`)}
@@ -1290,10 +1319,11 @@ const ssHead = b => `<div class="ss-h"><span class="ssb">${ic('loop', 12, 2.6)}S
 const listHead = () => '<div class="trw th" aria-hidden="true"><div class="trow th"><span></span><span>Esercizio</span><span class="c">Serie</span><span class="c">Rip.</span><span class="c">Kg</span></div><span class="kgsp"></span></div>';
 function listRow(x, n, b, d, bi, ii, notes) {
   const sets = b.circuit ? b.circuit : (x.opt ? x.sets + '–' + (x.sets + x.opt) : x.sets), kg = kgCell(x);
-  return `<div class="lrow"><div class="trw"><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exn">${n}</span><span class="exname">${esc(x.name)}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${kgBtn(x.name)}</div>${kgPanel(x.name)}${notes ? exNotes(x) : ''}</div>`;
+  return `<div class="lrow"><div class="trw"><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exn">${n}</span><span class="exname">${esc(x.name)}${LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : ''}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${kgBtn(x.name)}</div>${kgPanel(x.name)}${notes ? exNotes(x) : ''}</div>`;
 }
+let LCW = null;
 function listBlocks(d, notes) {
-  let num = 0;
+  let num = 0; LCW = crowdOf(d);
   return PLAN[d].blocks.map((b, bi) => {
     num++;
     const its = b.circuit ? b.items : [b];
@@ -1631,6 +1661,7 @@ function vAllenamento() {
   const isLast = b === blocks.length - 1;
   const next = isLast ? null : blocks[b + 1];
   const nextName = next ? (next.circuit ? 'Circuito · ' + next.items.map(x => x.name).join(' + ') : next.name) : '';
+  const cwc = next ? crowdOf(W.day) : null, cwNext = cwc && cwc[b + 1] ? cwc[b + 1].items.filter(Boolean).sort((p, q) => q.P - p.P)[0] : null;
   const segs = blocks.map((_, i) => `<button type="button" data-a="goStep" data-i="${i}" aria-label="Vai al blocco ${i + 1}" style="height:14px;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;transform:skewX(-20deg);background:${i < b ? 'var(--red)' : i === b ? 'var(--text)' : 'var(--line2)'}"></span></button>`).join('');
   const noteIn = (k, label) => `<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fbGet(k).note || '')}" placeholder="Nota ${esc(label.toLowerCase())}" aria-label="Nota ${esc(label.toLowerCase())}">`;
   /* sotto ogni serie: a sinistra la faccina (apre il feedback), accanto la nota */
@@ -1740,7 +1771,7 @@ function vAllenamento() {
     ${isLast
       ? `<a href="#progressi" data-a="finishWorkout" class="btn-primary" style="height:60px;border-radius:14px">Termina allenamento${ic('check',22,2.6)}</a>`
       : `<button type="button" data-a="nextStep" style="height:60px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;padding:0 16px;text-align:left">
-          <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="eyebrow">Prossimo</span><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nextName)}</span></span>
+          <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="eyebrow">Prossimo</span><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nextName)}</span>${cwNext && cwNext.lv ? `<span class="cwt l${cwNext.lv}" style="font-size:12px;font-weight:600">${esc(cwNext.eq)}: ${CW_TXT[cwNext.lv].toLowerCase()}</span>` : ''}</span>
           <span style="color:var(--redt)">${ic('arrow',22,2.4)}</span></button>`}
   </div>`;
 }
@@ -2852,7 +2883,108 @@ async function syncPlan(manual) {
     if (manual) setTimeout(() => toast(SY.err), 60);
   }
   sySave(); softRender();
+  crowdLoad(true);
 }
+/* ---------- Affollamento: chi potrebbe essere sui tuoi attrezzi ---------- */
+/* Lo script manda fasce anonime (attrezzo, da, a, probabilità) di chi è in sala e di chi di solito arriva a quest'ora,
+   con il giorno di scheda che probabilmente farà. Qui si mette accanto la tua scheda, se inizi adesso. */
+let CROWD = null, crowdTry = 0;
+const minsNow = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+async function crowdLoad(force) {
+  if (!API || !SY.code || !SY.linked || (!force && Date.now() - crowdTry < 120000)) return;
+  crowdTry = Date.now();
+  try { const j = await api({ a:'crowd', code: SY.code }); CROWD = { at: Date.now(), off: (+j.now || 0) - minsNow(), here: j.here || 0, coming: j.coming || 0, seg: Array.isArray(j.seg) ? j.seg : [] }; }
+  catch (e) { if (force) toast('Affollamento non disponibile: controlla la connessione'); }
+  softRender();
+}
+/* secondi di lavoro di una serie: stessi conti dello script */
+function crowdWork(x) {
+  if (x.holdSec) return x.holdSec * (x.holdSides ? 2 : 1);
+  const s = String(x.reps || '');
+  let m = s.match(/(\d+(?:[.,]\d+)?)\s*(?:'|min)/i);
+  if (m) return parseFloat(m[1].replace(',', '.')) * 60;
+  m = s.match(/(\d+)\s*(?:"|s\b|sec)/i);
+  if (m) return +m[1];
+  m = s.match(/\d+/);
+  return Math.max(20, Math.min(120, (m ? +m[0] : 12) * 3.5)) * (/\d\s*\+\s*\d/.test(s) ? 2 : 1);
+}
+const crowdKey = e => { const miss = []; const id = findEq(e, miss); return miss.length ? 'x:' + e : id; };
+/* per ogni blocco del giorno d: quando ci sarai e, per ogni attrezzo, probabilità che sia occupato (P) e persone previste (n) */
+function crowdOf(d) {
+  if (!CROWD || Date.now() - CROWD.at > 30 * 60000 || !PLAN[d]) return null;
+  const now = minsNow() + CROWD.off, live = S.w.active && S.w.day === d;
+  const ids = CROWD.ids || (CROWD.ids = CROWD.seg.map(s => crowdKey(s.e)));
+  let t = now + (live ? 0 : 3);
+  return PLAN[d].blocks.map((b, bi) => {
+    if (live && bi < S.w.step) return null;
+    const its = b.circuit ? b.items : [b], sets = b.circuit || b.sets || 3, rest = b.rest == null ? 90 : b.rest;
+    const dur = Math.max(1, (sets * (its.reduce((a, x) => a + crowdWork(x), 0) + 20 * (its.length - 1) + rest) - rest) / 60) + 1.5;
+    const a = t, z = t + dur; t = z;
+    return { a, b: z, items: its.map(x => {
+      const E = EQ[x.eq];
+      if (!E || E.kind === 'area' || x.eq === 'tappeti') return null;
+      const cap = /rastrelliera|manubri/i.test(E.name) ? 3 : 1;
+      let free = 1, n = 0;
+      CROWD.seg.forEach((s, k) => {
+        if (ids[k] !== x.eq) return;
+        const ov = Math.min(z, s.b) - Math.max(a, s.a);
+        if (ov <= 0) return;
+        free *= 1 - Math.min(1, s.p * Math.min(1, ov / dur)) / cap; n += s.p;
+      });
+      const P = 1 - free;
+      return { eq: E.name, P, n, lv: P < 0.3 ? 0 : P < 0.6 ? 1 : 2 };
+    }) };
+  });
+}
+const CW_TXT = ['Libero', 'Forse occupato', 'Probabilmente occupato'];
+const cwPeople = n => n < 0.5 ? 'nessuno previsto' : '~' + Math.max(1, Math.round(n)) + (Math.round(n) > 1 ? ' persone' : ' persona');
+const cwBadge = it => !it ? '' : `<span class="cwb l${it.lv}" title="${esc(it.eq + ': ' + CW_TXT[it.lv].toLowerCase() + ', ' + cwPeople(it.n))}">${ic('users', 12, 2.4)}${it.n >= 0.5 ? Math.max(1, Math.round(it.n)) : ''}</span>`;
+const cwHm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const cwName = b => b.circuit ? (b.label || 'Circuito') : b.name;
+/* consiglio: il primo esercizio è affollato e uno dopo è libero */
+function cwTip(d, c) {
+  const f = c.findIndex(Boolean); if (f < 0) return '';
+  const lv = bl => Math.max(-1, ...bl.items.map(it => it ? it.lv : -1));
+  if (lv(c[f]) < 2) return '';
+  const j = c.findIndex((bl, i) => i > f && bl && lv(bl) <= 0);
+  const busy = c[f].items.find(it => it && it.lv === 2);
+  return j < 0 ? `Su ${esc(busy.eq)} probabilmente c'è già qualcuno: preparati ad alternarti o a usare un attrezzo simile.`
+    : `Su ${esc(busy.eq)} probabilmente c'è già qualcuno: inizia da <b>${esc(cwName(PLAN[d].blocks[j]))}</b> e torna dopo.`;
+}
+function cwBar(d) {
+  const c = crowdOf(d); if (!c) return '';
+  const its = [].concat(...c.filter(Boolean).map(bl => bl.items)).filter(Boolean);
+  const busy = [...new Set(its.filter(it => it.lv === 2).map(it => it.eq))], maybe = [...new Set(its.filter(it => it.lv === 1).map(it => it.eq))];
+  const right = busy.length ? `<span class="cwt l2">Occupati: ${esc(busy.slice(0, 2).join(', '))}${busy.length > 2 ? ' +' + (busy.length - 2) : ''}</span>`
+    : maybe.length ? `<span class="cwt l1">Forse: ${esc(maybe.slice(0, 2).join(', '))}${maybe.length > 2 ? ' +' + (maybe.length - 2) : ''}</span>` : '<span class="cwt l0">I tuoi attrezzi sono liberi</span>';
+  return `<a href="#affollamento" class="cwbar" aria-label="Affollamento: ${CROWD.here} in sala, circa ${CROWD.coming} in arrivo. Apri il dettaglio">${ic('users', 18, 2.2)}<span class="cwn"><b>${CROWD.here}</b> in sala · <b>~${String(CROWD.coming).replace('.', ',')}</b> in arrivo</span>${right}${ic('chev', 16)}</a>`;
+}
+function vCrowd() {
+  const d = Math.min(S.day, PLAN.length - 1), c = crowdOf(d);
+  const pills = `<div role="tablist" aria-label="Giorni della scheda" class="sx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === d ? ' on' : ''}" aria-selected="${i === d}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>`;
+  let body;
+  if (!API || !SY.code) body = '<p class="sub">Collega l\'app alla palestra per vedere l\'affollamento.</p>';
+  else if (!c) body = '<p class="sub">Calcolo chi c\'è in sala…</p>';
+  else {
+    const its = [].concat(...c.filter(Boolean).map(bl => bl.items)).filter(Boolean);
+    const tip = cwTip(d, c);
+    let num = 0;
+    body = `<div class="cw-stats"><div><b class="num">${CROWD.here}</b><span>in sala ora</span></div><div><b class="num">~${String(CROWD.coming).replace('.', ',')}</b><span>in arrivo</span></div><div><b class="num">${new Set(its.filter(it => it.lv === 2).map(it => it.eq)).size}</b><span>tuoi attrezzi affollati</span></div></div>
+      ${tip ? `<p class="cw-tip">${ic('warn', 16, 2.4)}<span>${tip}</span></p>` : ''}
+      <ol class="cw-list">${PLAN[d].blocks.map((b, bi) => { num++; const bl = c[bi];
+        const rows = (b.circuit ? b.items : [b]).map((x, ii) => { const it = bl && bl.items[ii];
+          return `<div class="cw-ex"><span class="cw-nm"><b>${esc(x.name)}</b><small>${esc((EQ[x.eq] || {}).name || '')}${it ? ' · ' + CW_TXT[it.lv].toLowerCase() + ', ' + cwPeople(it.n) : bl ? ' · area libera' : ''}</small>${it ? `<span class="cw-bar"><i class="l${it.lv}" style="width:${Math.max(4, Math.round(it.P * 100))}%"></i></span>` : ''}</span>${cwBadge(it)}</div>`; }).join('');
+        return `<li class="cw-row${bl ? '' : ' dn'}"><span class="cw-t">${bl ? cwHm(bl.a) : 'fatto'}<small>${num}</small></span><div class="cw-exs">${rows}</div></li>`; }).join('')}</ol>`;
+  }
+  return `<div class="scroll">
+    ${topBack('Affollamento', '#oggi')}
+    <div class="between" style="gap:12px;align-items:center"><p class="sub" style="margin:0;line-height:1.45">${S.w.active && S.w.day === d ? 'Dal punto dell\'allenamento in cui sei' : 'Se inizi adesso'} il giorno ${PLAN[d].letter}: chi potrebbe essere sui tuoi attrezzi.</p>${pills}</div>
+    ${body}
+    <p class="cw-note">Stima da chi è in sala, da chi di solito arriva a quest'ora e dalla scheda che probabilmente farà oggi. Nessun nome viene mostrato.${CROWD ? ' Aggiornata alle ' + new Date(CROWD.at).toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' }) + '.' : ''}</p>
+    ${API && SY.code ? `<button type="button" class="btn-ghost" data-a="crowdRefresh" style="align-self:center">${ic('loop', 16)}Aggiorna</button>` : ''}
+  </div>`;
+}
+
 let fbTimer = null;
 const fbQueue = () => { clearTimeout(fbTimer); fbTimer = setTimeout(sendFeedback, 2500); };
 async function sendFeedback() {
@@ -3236,7 +3368,7 @@ function pushWidget() {
 /* ---------- Render ---------- */
 let lastKey = '', lastRoute = null;
 let toastTimer = null;
-const DEPTH = { scheda:1, esercizio:2, mappa:1, timer:1, progex:1, storico:1, allenamento:1 };
+const DEPTH = { affollamento:1, scheda:1, esercizio:2, mappa:1, timer:1, progex:1, storico:1, allenamento:1 };
 const SEGP = {};
 /* tema: automatico (segue il telefono), chiaro o scuro; carattere sportivo o morbido */
 const MQL = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -3269,6 +3401,7 @@ function render() {
     case 'profilo': html = vProfilo(); break;
     case 'strumenti': html = vStrumenti(); break;
     case 'mappa': html = vMappa(); nav = 'strumenti'; break;
+    case 'affollamento': html = vCrowd(); nav = 'oggi'; break;
     case 'timer': html = vTimer(); nav = 'strumenti'; break;
     case 'diario': html = vDiario(); nav = 'progressi'; break;
     case 'progex': html = vProgEx(r.args); nav = 'progressi'; break;
@@ -3291,6 +3424,7 @@ function render() {
   const mini = nav && !S.edit && S.w.active && PLAN[S.w.day] && PLAN[S.w.day].blocks.length ? wMini() : '';
   app.classList.toggle('hasmini', !!mini);
   app.dataset.view = r.name;
+  if (['oggi', 'affollamento', 'allenamento'].includes(r.name)) crowdLoad();
   S.dirty = false;
   app.innerHTML = `<div class="view ${anim}">${html}</div>` + mini + (nav ? navHtml(nav) : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (toast ? toast.outerHTML : '');
   if (mfull) app.appendChild(mfull);
@@ -3534,6 +3668,7 @@ const A = {
     try { navigator.clipboard.writeText(S.sheetOut).then(() => toast('Scheda copiata: incollala in Excel'), () => {}); } catch (e) {}
   },
   finishWorkout() { logBuild(S.w.day); sendLog(); S.w.active = false; S.w.timer = null; S.w.pane = 0; setTimeout(() => toast('Allenamento salvato nei progressi'), 50); },
+  crowdRefresh() { crowdLoad(true); },
   pickDay(el) {
     const nd = +el.dataset.d, sc = app.querySelector('.sxs');
     if (nd === S.day && sc && sc.scrollTop > 10) { sc.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
