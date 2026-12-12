@@ -524,6 +524,15 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .face.on[data-f="1"]{background:rgba(255,176,32,.15)}
 .face.on[data-f="2"]{background:rgba(74,222,149,.15)}
 .fm{display:inline-flex}
+.pmini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;padding:4px 2px 6px}
+.pm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pm b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:24px;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+html.f-soft .pm b{font-style:normal;font-size:21px}
+.pm b.ok{color:var(--good)}.pm b.warn{color:var(--amber)}.pm b.bad{color:var(--bad)}
+.pm:first-child b.ok{color:var(--text)}
+.pm b .dt{display:block;font-size:17px;line-height:1.2;white-space:nowrap}
+.pm b .dt i{font-size:12px;color:var(--muted);font-style:normal;font-family:var(--sans);font-weight:600;text-transform:none;margin-right:3px}
+.pm small{font-size:12px;color:var(--muted);line-height:1.35}
 .nrow{display:flex;align-items:center;gap:6px;padding:0 8px 6px 48px}
 .nrow.flat{padding:0}
 .nface{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--faint)}
@@ -2594,7 +2603,7 @@ async function syncPlan(manual) {
   try {
     const j = await api({ a:'plan', code: SY.code });
     /* abbonamento, certificato e ingressi: cambiano ogni giorno, si salvano sempre */
-    SY.status = j.status || null; SY.visits = (j.visits || []).slice(0, 150); SY.today = j.today || '';
+    SY.status = j.status || null; SY.pay = j.pay || null; SY.visits = (j.visits || []).slice(0, 150); SY.today = j.today || '';
     SY.inside = j.inside ? { date: j.inside.date, in: j.inside.in } : null;
     SY.linked = true;
     SY.history = (j.history || []).slice(0, 20); SY.prevRows = (j.prevRows || []).slice(0, 200);
@@ -2707,10 +2716,10 @@ function demoData() {
   const td = todayIso(), st = (from, to, type) => { const days = isoDiff(td, to); return { type, from, to, days, state: days < 0 ? 'expired' : days <= 14 ? 'expiring' : 'ok' }; };
   const visits = [];
   for (let i = 1; i < 70; i++) if ([1, 3, 5].includes(new Date(isoAdd(td, -i) + 'T12:00').getDay())) visits.push({ date: isoAdd(td, -i), in: '18:' + String(10 + (i % 4) * 9).padStart(2, '0'), out: '19:' + String(15 + (i % 3) * 11).padStart(2, '0') });
-  DEMO = { status: { active: true, plan: st(isoAdd(td, -200), isoAdd(td, 165), 'Annuale'), cert: st(isoAdd(td, -325), isoAdd(td, 40), 'Non agonistico') }, visits };
+  DEMO = { status: { active: true, plan: st(isoAdd(td, -200), isoAdd(td, 165), 'Annuale'), cert: st(isoAdd(td, -325), isoAdd(td, 40), 'Non agonistico') }, pay: { date: isoAdd(td, -200), amount: 450, what: 'Annuale' }, visits };
   return DEMO;
 }
-const memb = () => API ? { status: SY.status || null, visits: SY.visits || [] } : demoData();
+const memb = () => API ? { status: SY.status || null, pay: SY.pay || null, visits: SY.visits || [] } : demoData();
 function insideNow() {
   const x = SY.inside;
   if (!x || x.date !== todayIso()) return null;
@@ -2916,27 +2925,27 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 window.addEventListener('appinstalled', () => { installEvt = null; toast('App installata: la trovi nella schermata Home'); });
 const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 const NATIVE = window.FCNative || null;
+/* Profilo: 4 dati in griglia 2×2, senza riquadri */
+function pMini(M) {
+  const st = M.status, pl = st && st.plan, ce = st && st.cert, pay = M.pay;
+  const has = x => x && x.state && x.state !== 'none';
+  const tone = s => s === 'ok' ? 'ok' : s === 'expiring' ? 'warn' : 'bad';
+  const cell = (label, val, sub, t) => `<div class="pm"><span class="eyebrow">${label}</span><b class="${t || ''}">${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const plState = has(pl) ? pl.state : 'none';
+  return cell('Abbonamento', has(pl) ? esc(pl.type || 'Abbonamento') : '—',
+      has(pl) ? (pl.state === 'ok' ? 'Attivo' : pl.state === 'expiring' ? 'In scadenza' : 'Scaduto') : (API ? 'Chiedi in reception' : 'Non registrato'), has(pl) ? tone(pl.state) : 'bad')
+    + cell('Inizio e fine', has(pl) && pl.from ? `<span class="dt"><i>dal</i> ${fdIt(pl.from)}</span><span class="dt"><i>al</i> ${fdIt(pl.to)}</span>` : has(pl) ? `<span class="dt"><i>al</i> ${fdIt(pl.to)}</span>` : '—',
+      has(pl) ? (pl.days < 0 ? 'scaduto da ' + -pl.days + (pl.days === -1 ? ' giorno' : ' giorni') : pl.days === 0 ? 'scade oggi' : pl.days + (pl.days === 1 ? ' giorno rimasto' : ' giorni rimasti')) : '')
+    + cell('Certificato medico', has(ce) ? (ce.state === 'expired' ? 'Scaduto' : 'Ok') : 'Manca',
+      has(ce) ? (ce.state === 'expired' ? 'portalo in reception' : 'scade il ' + fdIt(ce.to)) : 'senza non puoi entrare', has(ce) ? tone(ce.state) : 'bad')
+    + cell('Pagamenti', plState === 'expired' ? 'Da rinnovare' : plState === 'none' ? '—' : 'Ok',
+      pay ? 'ultimo ' + fdIt(pay.date).split(' ').slice(0, 2).join(' ') + (pay.amount ? ' · ' + String(pay.amount).replace('.', ',') + ' €' : '') : plState === 'expired' ? 'in reception' : '',
+      plState === 'expired' ? 'bad' : plState === 'none' ? '' : 'ok');
+}
 function vProfilo() {
   const M = memb(), st = M.status, ins = insideNow(), td = todayIso();
   const full = (API && SY.name) || CFG.fullName || CFG.name;
   const initials = String(full).trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-  const pl = st && st.plan, ce = st && st.cert;
-  let pct = 0;
-  if (pl && pl.from && pl.to) { const tot = Math.max(1, isoDiff(pl.from, pl.to)); pct = Math.max(0, Math.min(100, Math.round(isoDiff(pl.from, td) / tot * 100))); }
-  // presenze: giorni distinti per settimana, ultime 8 settimane (da lunedì)
-  const days = {}; (M.visits || []).forEach(v => { days[v.date] = 1; });
-  const dow = (new Date().getDay() + 6) % 7, mon0 = isoAdd(td, -dow);
-  const weeks = []; for (let w = 7; w >= 0; w--) { const st0 = isoAdd(mon0, -7 * w); let n = 0; for (let i = 0; i < 7; i++) if (days[isoAdd(st0, i)]) n++; weeks.push({ st0, n }); }
-  const mx = Math.max(3, ...weeks.map(w => w.n));
-  const month = td.slice(0, 7), nMonth = Object.keys(days).filter(d => d.slice(0, 7) === month).length;
-  const last = (M.visits || []).slice(0, 5);
-  const bw = 30, gap = 8, H = 70;
-  const svg = `<svg viewBox="0 0 ${weeks.length * (bw + gap) - gap} ${H + 16}" style="display:block;width:100%;height:auto" role="img" aria-label="Giorni in palestra per settimana, ultime 8 settimane: ${weeks.map(w => w.n).join(', ')}">
-    <line x1="0" x2="${weeks.length * (bw + gap)}" y1="${H + .5}" y2="${H + .5}" stroke="var(--line3)"/>
-    ${weeks.map((w, i) => { const h = w.n ? Math.max(4, w.n / mx * (H - 14)) : 0, x = i * (bw + gap), y = H - h, r = 4;
-      return (h ? `<path d="M${x},${H} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${H} Z" style="fill:${i === weeks.length - 1 ? 'var(--red)' : 'var(--mid)'}"><title>Settimana del ${fdIt(w.st0)}: ${w.n} ${w.n === 1 ? 'giorno' : 'giorni'}</title></path><text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" style="fill:var(--soft);font-size:11px;font-weight:700">${w.n}</text>` : '')
-        + (i % 2 === 1 || i === weeks.length - 1 ? `<text x="${x + bw / 2}" y="${H + 13}" text-anchor="middle" style="fill:var(--dim);font-size:10px">${i === weeks.length - 1 ? 'questa' : fdIt(w.st0).split(' ').slice(0, 2).join(' ')}</text>` : ''); }).join('')}
-  </svg>`;
   const installRow = standalone() ? `<div class="prow2"><span class="l"><span>${ic('check',20)}</span>App installata</span></div>`
     : `<button type="button" class="prow2" data-a="install"><span class="l"><span>${ic('install',20)}</span>Installa l'app sul telefono</span>${ic('chev',18)}</button>`;
   return `<div class="scroll">
@@ -2948,28 +2957,7 @@ function vProfilo() {
       </div>
     </header>
 
-    <section class="card" aria-label="Abbonamento" style="padding:16px;display:flex;flex-direction:column;gap:12px;border-radius:18px">
-      <div class="between" style="align-items:center"><span class="eyebrow">Abbonamento</span>${pl && pl.state !== 'none' ? `<span class="pst" data-s="${pl.state}"><i>${ic(stIcon(pl.state), 15, 2.6)}</i>${pl.state === 'ok' ? 'Attivo' : pl.state === 'expiring' ? 'In scadenza' : 'Scaduto'}</span>` : ''}</div>
-      ${pl && pl.state !== 'none' ? `
-        <div class="between"><span style="font-family:var(--cond);font-style:italic;font-weight:900;font-size:34px;line-height:1;text-transform:uppercase">${esc(pl.type || 'Abbonamento')}</span>
-          <span style="text-align:right;display:flex;flex-direction:column;gap:2px"><span class="num" style="font-size:26px;line-height:1;${pl.state === 'ok' ? '' : 'color:' + (pl.state === 'expired' ? 'var(--bad)' : 'var(--amber)')}">${pl.days < 0 ? 0 : pl.days}</span><span style="font-size:11px;color:var(--dim)">giorni rimasti</span></span></div>
-        ${pl.from ? `<div class="pbar" role="img" aria-label="Trascorso il ${pct}% dell'abbonamento"><span style="width:${pct}%"></span></div>
-        <div class="between" style="font-size:12px;color:var(--muted)"><span>dal ${fdIt(pl.from)}</span><span>al ${fdIt(pl.to)}</span></div>` : ''}
-        ${pl.state !== 'ok' ? `<p class="sub" style="line-height:1.45">${pl.state === 'expired' ? 'Rinnovalo in reception per entrare.' : 'Ricordati di rinnovarlo in reception.'}</p>` : ''}`
-      : `<p class="sub" style="line-height:1.45">${API ? 'Non risulta ancora registrato: chiedi in reception.' : 'Non registrato.'}</p>`}
-    </section>
-
-    <section class="card" aria-label="Certificato medico" style="padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:18px">
-      <span class="eyebrow">Certificato medico</span>
-      ${ce && ce.state !== 'none' ? `<div class="between" style="align-items:center"><b style="font-size:16px">${esc(ce.type || 'Certificato')}</b><span style="font-size:13px;color:var(--muted)">scade il ${fdIt(ce.to)}</span></div>${pst(ce, 'cert')}`
-        : `${pst(ce || { state:'none' }, 'cert')}<p class="sub" style="line-height:1.45">Senza certificato valido non puoi entrare: portalo in reception.</p>`}
-    </section>
-
-    <section class="card" aria-label="Presenze" style="padding:16px;display:flex;flex-direction:column;gap:12px;border-radius:18px">
-      <div class="between" style="align-items:baseline"><span class="eyebrow">Presenze</span><span style="font-size:13px;color:var(--muted)"><b class="num" style="font-size:22px;color:var(--text)">${nMonth}</b> questo mese</span></div>
-      ${svg}
-      ${last.length ? `<div>${last.map(v => `<div class="between" style="align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px"><span>${esc(new Date(v.date + 'T12:00').toLocaleDateString('it-IT', { weekday:'short', day:'numeric', month:'short' }))}</span><span style="color:var(--muted);font-variant-numeric:tabular-nums">${esc(v.in)}${v.out ? '–' + esc(v.out) : v.date === td && ins ? ' · ora' : ''}</span></div>`).join('')}</div>` : '<p class="sub">Ancora nessun ingresso registrato.</p>'}
-    </section>
+    <section class="pmini" aria-label="Abbonamento, certificato e pagamenti">${pMini(M)}</section>
 
     <section aria-label="Opzioni" style="display:flex;flex-direction:column;gap:8px">
       <h2 class="h2">Opzioni</h2>

@@ -191,7 +191,7 @@ function plan_(code) {
   const vers = versions_(m.code);
   const prev = vers.filter(x => x.state !== 'attiva')[0];
   return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, trainer: m.trainer, rows: planRows_(m.code),
-    status: status_(m), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_(),
+    status: status_(m), pay: lastPay_(m.code), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_(),
     history: vers.map(versionMeta_), prevRows: prev ? prev.rows() : [], log: logList_(m.code, 200) };
 }
 
@@ -539,6 +539,12 @@ function pay_(q) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ultimo pagamento dell'iscritto, per il suo profilo nell'app */
+function lastPay_(code) {
+  const p = payments_(code, 730)[0];
+  return p ? { date: p.date, amount: p.amount, what: p.what } : null;
 }
 
 function payments_(code, days) {

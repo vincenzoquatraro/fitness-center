@@ -164,7 +164,7 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
 - La matita "Personalizza" non c'è più: per modificare l'app si usa **Profilo › Personalizza l'app**, oppure si tiene premuto il logo.
 - **Tema chiaro o scuro**: Profilo › Opzioni › **Aspetto** (Automatico segue il telefono, Chiaro, Scuro) e **Carattere** (Col tema, Sportivo, Morbido). Il tema chiaro usa colori caldi e morbidi e il carattere arrotondato: SF Pro Rounded su iPhone e Mac, Nunito sugli altri telefoni. Nel gestionale si cambia con il tasto sole/luna in alto, accanto a Esci.
 - Il titolo del giorno cambiato in Scheda (matita) compare uguale in Oggi, nella prima schermata, durante l'allenamento e nel widget.
-- **Profilo**: in alto abbonamento (giorni rimasti e barra), poi certificato medico, presenze per settimana e ultimi ingressi.
+- **Profilo**: sotto il nome 4 dati in griglia 2×2, senza riquadri: **Abbonamento** (tipo e stato), **Inizio e fine** (date e giorni rimasti), **Certificato medico** (Ok, Scaduto o Manca, con la scadenza), **Pagamenti** (Ok o Da rinnovare, con l'ultimo pagamento registrato nel foglio). Subito sotto ci sono le Opzioni. Le presenze sono in Progressi e nel Calendario.
 - Un iscritto senza scheda può comunque entrare e vedere il profilo: in Scheda legge "Non è ancora pronta".
 
 ### Installare l'app da Chrome
