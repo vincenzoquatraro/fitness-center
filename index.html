@@ -524,6 +524,10 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .face.on[data-f="1"]{background:rgba(255,176,32,.15)}
 .face.on[data-f="2"]{background:rgba(74,222,149,.15)}
 .fm{display:inline-flex}
+.nrow{display:flex;align-items:center;gap:6px;padding:0 8px 6px 48px}
+.nrow.flat{padding:0}
+.nface{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.nface.on[data-f="0"]{color:var(--bad)}.nface.on[data-f="1"]{color:var(--amber)}.nface.on[data-f="2"]{color:var(--good)}
 .fm.badge{position:absolute;right:-6px;bottom:-6px;width:18px;height:18px;border-radius:50%;background:var(--bg);align-items:center;justify-content:center}
 .fb{margin-top:8px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--card2)}
 .blk.focus .fb{background:var(--card3)}
@@ -566,13 +570,20 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wwrap{position:absolute;top:var(--wtop,90px);left:0;right:0;bottom:0;overflow:hidden}
 .wwrap > .wpane{width:100%}
 /* l'animazione nasce sfumata sotto la barra del tempo e svanisce sotto al nome */
-.mhero.top.wk{height:calc(240px + var(--pull,0px));background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 50%,transparent 100%);animation:wkIn .5s cubic-bezier(.32,.72,0,1);transition:height .45s cubic-bezier(.32,.72,0,1)}
-.wpane.howopen .mhero.top.wk{height:calc(380px + var(--pull,0px));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 68%,transparent 100%)}
+.mhero.top.wk{height:calc(240px + var(--pull,0px));background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 50%,transparent 100%);animation:wkIn .5s cubic-bezier(.32,.72,0,1);}
 .mhero.wk .mhint{bottom:auto;top:16px}
+.wpane[data-pull="go"] .mhint{opacity:1!important}
 html.light .mhint{background:rgba(255,255,255,.78);color:#3A3530}
 .mhero.wk:not(.has){display:none}
 .mhero.wk.has + .wbody{margin-top:-96px}
 .whead{position:relative;display:flex;flex-direction:column;gap:8px}
+/* scorrendo: il nome resta in alto e sotto l'intestazione delle serie */
+.wstick{position:absolute;left:0;right:0;top:0;z-index:4;height:48px;padding:0 16px;display:flex;align-items:center;gap:10px;background:var(--bg);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.32,.72,0,1)}
+.wstick .wpin{width:30px;height:30px}
+.wstick .n{min-width:0;font-family:var(--cond);font-style:italic;font-weight:800;font-size:22px;line-height:1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.f-soft .wstick .n{font-style:normal}
+.wwrap.stk .wstick{opacity:1;transform:none}
+.wsth{position:sticky;top:48px;z-index:3;margin:0 -16px;padding:8px 24px 6px;background:var(--bg)}
 .wname{display:flex;align-items:center;gap:10px}
 .wname .h1{font-size:32px;min-width:0;text-shadow:0 1px 18px var(--bg)}
 .wpin{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--redt);background:var(--hi);text-decoration:none}
@@ -585,12 +596,6 @@ html.light .mhint{background:rgba(255,255,255,.78);color:#3A3530}
 .wmy{flex:1;min-width:0;border:0;background:transparent;padding:0 0 3px;font-size:14px;line-height:1.45;color:var(--text);resize:none;field-sizing:content;min-height:24px;border-bottom:1px dashed transparent;border-radius:0}
 .wmy::placeholder{color:var(--faint)}
 .wmy:focus{outline:none;border-bottom-color:var(--redt)}
-.whow{max-height:calc(var(--pk,0) * 140px);opacity:var(--pk,0);overflow:hidden;transition:max-height .5s cubic-bezier(.32,.72,0,1),opacity .35s;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
-.wpane[data-pull="peek"] .whow,.wpane[data-pull="full"] .whow{transition:none}
-.whow-in{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
-.wpane.howopen .whow{max-height:1200px;opacity:1;-webkit-mask-image:none;mask-image:none}
-.whow h3{margin:6px 0 0;font-size:15px;font-weight:700}
-.whow-x{display:flex;align-items:center;gap:4px;height:32px;padding:0 4px;font-size:13px;font-weight:600;color:var(--muted)}
 .whist{display:flex;flex-direction:column;gap:2px;margin-top:6px}
 .whist .eyebrow{margin-bottom:4px}
 .whr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:38px;border-top:1px solid var(--line)}
@@ -830,7 +835,6 @@ const BLOCKS = {
   'scheda.play':['Scheda','Pulsante Avvia'],
   'scheda.feedback':['Scheda','Feedback con le faccine'],
   'es.anim':['Esercizio','Animazione'],
-  'es.stats':['Esercizio','Serie, ripetizioni, recupero'],
   'es.note':['Esercizio','Nota del trainer'],
   'es.where':['Esercizio','Dove si trova'],
   'es.info':['Esercizio','Istruzioni'],
@@ -1227,11 +1231,8 @@ function vEsercizio([d, b, i]) {
   const blk0 = PLAN[d] && PLAN[d].blocks[b];
   if (!blk0 || (blk0.circuit && !blk0.items[i])) { setTimeout(() => { location.hash = '#scheda'; }, 0); return '<div class="scroll"></div>'; }
   const x = itemOf(d, b, i), e = EQ[x.eq] || EQUIP[0], inC = !!blk0.circuit;
-  const stats = inC
-    ? [['Giri', blk0.circuit], [x.repsLabel === 'tempo' ? 'Tempo' : 'Rip.', x.reps], ['Rec. giro', restLabel(blk0.rest)]]
-    : [['Serie', x.opt ? x.sets + '–' + (x.sets + x.opt) : x.sets], ['Rip.', x.reps], ['Recupero', restLabel(x.rest)]];
   const backBtn = (extra) => `<button type="button" class="icon-btn" data-a="back" aria-label="Indietro" style="${extra}">${ic('back',22)}</button>`;
-  const anim = hid('es.anim') && !S.edit ? '' : blk('es.anim', mhero(x, 'top', false, true));
+  const anim = hid('es.anim') && !S.edit ? '' : blk('es.anim', mhero(x, 'top', S.esPlay === slugOf(x.name), true));
   return `<div class="scroll pullhost" style="padding:0;gap:0">
     <div style="position:relative;flex:none">
       ${anim}
@@ -1243,15 +1244,13 @@ function vEsercizio([d, b, i]) {
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           ${(x.mus || []).map((m, k) => `<span class="chip ${k ? '' : 'main'}">${esc(m)}</span>`).join('')}
           ${x.extra ? `<span class="chip out">${esc(x.extra)}</span>` : ''}
+          ${x.tempo ? `<span class="chip out">${ic('pause',12,2.4)} ${esc(x.tempo)}</span>` : ''}
         </div>
       </header>
-      ${blk('es.stats', `<section aria-label="Obiettivo" class="card" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px">
-        ${stats.map((s, k) => `<div style="padding:14px;display:flex;flex-direction:column;gap:2px;${k ? 'border-left:1px solid var(--line)' : ''}"><span class="eyebrow">${s[0]}</span><span class="num" style="font-size:26px">${esc(s[1])}</span></div>`).join('')}
-      </section>`)}
-      ${x.tempo ? `<div class="pill" style="align-self:flex-start;border:1px dashed var(--mid);color:var(--soft)">${ic('pause',15,2.4)}${esc(x.tempo)}</div>` : ''}
-      <label style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Le mie note</span>
-        <textarea class="fi" rows="3" data-in="myNote" data-d="${d}" data-b="${b}" data-i="${i}" placeholder="Aggiungi una nota: carico, regolazioni, sensazioni… La vedrai nella scheda.">${esc(x.myNote || '')}</textarea></label>
       ${x.note ? blk('es.note', `<section style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow red">Nota del trainer</span><p style="margin:0;font-size:15px;line-height:1.5;color:var(--soft)">${esc(x.note)}</p></section>`) : ''}
+      <label style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Le mie note</span>
+        <textarea class="fi" rows="2" data-in="myNote" data-d="${d}" data-b="${b}" data-i="${i}" placeholder="Aggiungi una nota: carico, regolazioni, sensazioni… La vedrai nella scheda.">${esc(x.myNote || '')}</textarea></label>
+      ${blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`)}
       ${blk('es.where', `<section aria-label="Dove si trova" class="card" style="border-radius:14px;padding:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center">
         ${miniMap(x.eq)}
         <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
@@ -1262,7 +1261,6 @@ function vEsercizio([d, b, i]) {
           <a href="#mappa" data-a="mapSel" data-id="${e.id}" style="font-size:13px;font-weight:600;min-height:36px;display:flex;align-items:center">Apri la mappa</a>
         </div>
       </section>`)}
-      ${blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`)}
       ${history3(x)}
     </div>
   </div>`;
@@ -1314,7 +1312,7 @@ const mhero = (x, cls, play, keep) => {
   const sl = slugOf(x.name);
   if (!(sl in MEDIA_TRY)) mediaProbe(sl);
   const m = MEDIA[sl];
-  return `<div class="mhero ${cls}${play ? ' play' : ''}${m === null ? ' none' : m ? ' has' : ''}" data-slug="${sl}"${keep ? ' data-keep="1"' : ''}${play ? ' data-on="1"' : ''} role="img" aria-label="Animazione: ${esc(x.name)}" data-name="${esc(x.name)}"><div class="mm">${mediaInner(sl)}</div><span class="mhint">${ic('down', 13, 2.6)}<span>Tira giù per vederla</span></span></div>`;
+  return `<div class="mhero ${cls}${play ? ' play' : ''}${m === null ? ' none' : m ? ' has' : ''}" data-slug="${sl}"${keep ? ' data-keep="1"' : ''}${play ? ' data-on="1"' : ''} role="img" aria-label="Animazione: ${esc(x.name)}" data-name="${esc(x.name)}"><div class="mm">${mediaInner(sl)}</div><span class="mhint">${ic('down', 13, 2.6)}<span>${/\bwk\b/.test(cls) ? 'Tira giù per come si esegue' : 'Tira giù per vederla'}</span></span></div>`;
 };
 /* primo fotogramma della GIF come immagine ferma; se lo sfondo è chiaro, i colori si invertono per il tema scuro */
 function mediaReady(h) {
@@ -1419,13 +1417,6 @@ function wNotes(blk0) {
     <label class="wmyw"><span aria-hidden="true">${ic('note',14,2.2)}</span><textarea class="wmy" data-in="note" rows="1" aria-label="La tua nota sull'esercizio, la vedi anche nella Scheda" placeholder="Aggiungi una nota: regolazioni, sensazioni…">${esc(blk0.myNote || '')}</textarea></label>
   </div>`;
 }
-/* Come si esegue: compare quando tiri giù l'animazione */
-function wHowBox(items) {
-  return `<section class="whow" aria-label="Come si esegue"${S.w.howOpen ? '' : ' aria-hidden="true"'}><div class="whow-in">
-    <div class="between" style="align-items:center"><span class="eyebrow red">Come si esegue</span><button type="button" class="whow-x" data-a="wHowClose" ${S.w.howOpen ? '' : 'tabindex="-1"'}>Nascondi${ic('up',14,2.6)}</button></div>
-    ${items.map(x => (items.length > 1 ? `<h3>${esc(x.name)}</h3>` : '') + howSteps(x)).join('')}
-  </div></section>`;
-}
 /* Storico: le ultime sedute con questo esercizio, prima di oggi */
 function wHist(name) {
   const h = exHistory(name).filter(r => r.date < todayIso()).slice(-3).reverse(), idx = exNames().indexOf(name);
@@ -1459,6 +1450,9 @@ function vAllenamento() {
   const nextName = next ? (next.circuit ? 'Circuito · ' + next.items.map(x => x.name).join(' + ') : next.name) : '';
   const segs = blocks.map((_, i) => `<button type="button" data-a="goStep" data-i="${i}" aria-label="Vai al blocco ${i + 1}" style="height:14px;display:flex;align-items:center"><span style="display:block;width:100%;height:6px;transform:skewX(-20deg);background:${i < b ? 'var(--red)' : i === b ? 'var(--text)' : 'var(--line2)'}"></span></button>`).join('');
   const noteIn = (k, label) => `<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fbGet(k).note || '')}" placeholder="Nota ${esc(label.toLowerCase())}" aria-label="Nota ${esc(label.toLowerCase())}">`;
+  /* sotto ogni serie: a sinistra la faccina (apre il feedback), accanto la nota */
+  const noteRow = (k, label, flat) => { const v = fbGet(k).v, has = v != null && FACES[v];
+    return `<div class="nrow${flat ? ' flat' : ''}">${hid('scheda.feedback') ? '' : `<button type="button" class="nface${has ? ' on' : ''}" data-a="fbAsk" data-k="${k}" aria-label="${esc(label)}: com'è andata?${has ? ' ' + FACES[v][1] : ''}"${has ? ` data-f="${v}"` : ''}>${ic(has ? FACES[v][0] : 'meh', 20, 2.2)}</button>`}${noteIn(k, label)}</div>`; };
   const mainX = blk0.circuit ? blk0.items[0] : blk0;
 
   let body;
@@ -1468,7 +1462,7 @@ function vAllenamento() {
         <p class="sub" style="margin:0">Esegui gli esercizi uno dopo l'altro, poi recupera ${restLabel(blk0.rest)}.</p>
         ${wNotes(blk0)}
       </section>
-      ${wHowBox(blk0.items)}
+
       ${blk0.items.map((x, i) => `<div class="card" style="border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--glass2)">
         <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center">
           <span style="display:flex;flex-direction:column;gap:3px">
@@ -1482,7 +1476,7 @@ function vAllenamento() {
         <span class="eyebrow">Giri completati</span>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${data.rounds.map((r, i) => `<button type="button" data-a="wRound" data-i="${i}" aria-pressed="${r}" aria-label="Giro ${i + 1}${r ? ', fatto' : ''}" style="flex:1;min-width:84px;height:52px;border-radius:12px;font-family:var(--cond);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;gap:6px;${r ? 'background:var(--red);color:#fff' : 'border:2px solid var(--line3);color:var(--soft)'}">${r ? ic('check',18,3) : ''}Giro ${i + 1}${faceMini(fbGet(W.day + ':' + b + ':cn' + i).v)}</button>`).join('')}</div>
         ${S.fbAsk && S.fbAsk.startsWith(W.day + ':' + b + ':cn') ? fbRow(S.fbAsk, 'Giro ' + (+S.fbAsk.split(':cn')[1] + 1)) : ''}
-        ${data.rounds.map((r, i) => { const k = W.day + ':' + b + ':cn' + i; return r && S.fbAsk !== k ? noteIn(k, 'Giro ' + (i + 1)) : ''; }).join('')}
+        ${data.rounds.map((r, i) => { const k = W.day + ':' + b + ':cn' + i; return r && S.fbAsk !== k ? noteRow(k, 'Giro ' + (i + 1), true) : ''; }).join('')}
       </section>`;
   } else {
     const e = EQ[blk0.eq] || EQUIP[0];
@@ -1498,18 +1492,18 @@ function vAllenamento() {
         ${pills ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${pills}</div>` : ''}
         ${e.broken ? `<p style="margin:0;font-size:13px;font-weight:600;color:var(--amber);display:flex;gap:6px;align-items:center">${ic('warn',15,2.4)}${e.name} fuori servizio: usa ${EQ[e.alt].name}</p>` : ''}
       </section>
-      ${wHowBox([blk0])}
+
       <section aria-label="Serie" style="display:flex;flex-direction:column;gap:4px">
-        <div style="${G};padding:0 8px" class="eyebrow"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span></span></div>
+        <div style="${G}" class="eyebrow wsth"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span></span></div>
         ${data.sets.map((s, i) => { const fk = W.day + ':' + b + ':n' + i, p = ls && ls.sets[i];
           const prevTxt = p ? (kgNum(p.kg) ? kgTxt(kgNum(p.kg)) + ' × ' : '') + esc(p.reps) : blk0.kg == null || blk0.kg === '' ? '—' : kgTxt(blk0.kg) + ' × ' + (parseInt(blk0.reps, 10) || 10);
           return `<div style="${G};align-items:center;padding:6px 8px;border-radius:12px;background:${s.done ? 'var(--redA10)' : i === firstTodo ? 'var(--card)' : 'var(--rowbg)'}">
-          <span class="num" style="font-size:20px;display:flex;align-items:center;gap:3px;color:${s.done ? 'var(--redt)' : s.opt ? 'var(--dim)' : 'var(--text)'}">${i + 1}${faceMini(fbGet(fk).v)}</span>
+          <span class="num" style="font-size:20px;display:flex;align-items:center;gap:3px;color:${s.done ? 'var(--redt)' : s.opt ? 'var(--dim)' : 'var(--text)'}">${i + 1}</span>
           <span style="font-size:13px;color:var(--muted)">${prevTxt}</span>
           <input class="cell kg lp" inputmode="decimal" aria-label="Chili serie ${i + 1}. Tieni premuto: su copia la serie sopra, giù apre il selettore" value="${esc(s.kg)}" data-in="kg" data-i="${i}">
           <input class="cell" inputmode="numeric" aria-label="Ripetizioni serie ${i + 1}" value="${esc(s.reps)}" data-in="reps" data-i="${i}">
           <button type="button" data-a="wSet" data-i="${i}" aria-pressed="${s.done}" aria-label="${s.done ? 'Serie ' + (i + 1) + ' completata' : 'Completa serie ' + (i + 1)}" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;${s.done ? 'background:var(--red);color:#fff' : 'border:2px solid var(--line3);color:var(--mid)'}">${ic('check',20,3)}</button>
-        </div>${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : `<div style="padding:0 8px 6px 56px">${noteIn(fk, 'Serie ' + (i + 1))}</div>`}`; }).join('')}
+        </div>${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : noteRow(fk, 'Serie ' + (i + 1))}`; }).join('')}
         <button type="button" class="btn-dash" data-a="wAddSet" style="margin-top:6px">+ Aggiungi serie</button>
         <p style="margin:2px 0 0;font-size:11px;color:var(--dim);text-align:center">Tieni premuto sui kg: ↑ copia la serie sopra · ↓ scegli scorrendo</p>
       </section>
@@ -1547,8 +1541,9 @@ function vAllenamento() {
     <div style="display:grid;grid-template-columns:repeat(${blocks.length},minmax(0,1fr));gap:5px;padding:0 4px">${segs}</div>
   </header>
   <div class="wwrap">
-    <div class="wpane scroll pullhost${W.howOpen ? ' howopen' : ''}">
-      ${mhero(mainX, 'top wk', !!W.howOpen, true)}
+    <div class="wstick" aria-hidden="true">${blk0.circuit ? '' : `<span class="wpin">${ic('pin',16,2.2)}</span>`}<span class="n">${esc(blk0.circuit ? 'Circuito × ' + blk0.circuit : blk0.name)}</span></div>
+    <div class="wpane scroll pullhost">
+      ${mhero(mainX, 'top wk', false, true)}
       <div class="wbody" style="padding-bottom:${padB}px">${body}
         ${isLast ? fbGeneral(W.day) : ''}</div>
     </div>
@@ -3086,6 +3081,7 @@ function render() {
   app.querySelectorAll('.mhero').forEach(mediaReady);
   const sc2 = app.querySelector('.scroll');
   if (sc2) sc2.scrollTop = top;
+  if (sc2 && sc2.classList.contains('wpane')) wStick(sc2);
   const ps2 = app.querySelector('.panel-scroll');
   if (ps2) ps2.scrollTop = ptop;
   lastKey = key;
@@ -3280,6 +3276,7 @@ const A = {
     fbSave(); if (k[0] !== 'G') logBuild(fbDay(k)); render();
   },
   fbClose() { S.fbAsk = null; render(); },
+  fbAsk(el) { S.fbAsk = S.fbAsk === el.dataset.k ? null : el.dataset.k; render(); },
   titleEdit(el) {
     if (Date.now() - S.titleDone < 500) return;
     const d = +el.dataset.d;
@@ -3341,9 +3338,8 @@ const A = {
   exAll() { S.exAll = !S.exAll; render(); },
   demo() { S.demo = !S.demo; DERIVED = null; lastKey = ''; render(); if (S.demo) toast('Dati di esempio: non sono i tuoi allenamenti'); },
   wPane(el) { S.w.pane = +el.dataset.v ? 1 : 0; render(); },
-  goStep(el) { S.w.step = +el.dataset.i; S.w.noteOpen = false; S.w.howOpen = false; S.fbAsk = null; lastKey = ''; render(); },
-  nextStep() { S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.w.howOpen = false; S.fbAsk = null; lastKey = ''; render(); },
-  wHowClose() { wHowSet(app.querySelector('.wpane.pullhost'), false); },
+  goStep(el) { S.w.step = +el.dataset.i; S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
+  nextStep() { S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
   wSet(el) {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], s = wData(S.w.step).sets[i];
     s.done = !s.done;
@@ -3630,7 +3626,13 @@ app.addEventListener('error', e => {
   VIDBAD[box.dataset.slug] = 1; box.classList.add('novid');
 }, true);
 /* Scheda: il titolo sale accanto alla lettera mentre scorri */
-app.addEventListener('scroll', e => { const sc = e.target; if (sc.classList && sc.classList.contains('sxs')) sxScroll(sc); }, true);
+app.addEventListener('scroll', e => { const sc = e.target; if (sc.classList && sc.classList.contains('sxs')) sxScroll(sc); if (sc.classList && sc.classList.contains('wpane')) wStick(sc); }, true);
+/* Allenamento: quando il nome passa sotto la barra in alto compare la versione fissa */
+function wStick(sc) {
+  const n = sc.querySelector('.wname'), w = sc.parentNode;
+  if (!n || !w) return;
+  w.classList.toggle('stk', n.getBoundingClientRect().bottom < sc.getBoundingClientRect().top + 30);
+}
 /* Animazione dell'esercizio: tira giù = parte, tira ancora = schermo intero; sullo schermo intero tira giù = chiudi */
 let PL = null;
 function plStart(t, y, x) {
@@ -3654,15 +3656,17 @@ function plMove(y, x, e) {
     p.on = true; S.eatClick = true;
   }
   if (e && e.cancelable) e.preventDefault();
-  const pull = Math.max(0, dy), eased = (p.host.classList.contains('howopen') ? 120 : 240) * (1 - Math.exp(-pull / 240));
+  const wk = p.host.classList.contains('wpane'), pull = Math.max(0, dy);
+  /* nell'allenamento l'animazione segue il dito; altrove fa un po' di resistenza */
+  const eased = wk ? (pull < 360 ? pull : 360 + (pull - 360) * .35) : 240 * (1 - Math.exp(-pull / 240));
   p.dy = pull;
   p.host.style.setProperty('--pull', eased.toFixed(1) + 'px');
   p.host.style.setProperty('--pk', Math.min(1, pull / 70).toFixed(3));
-  const st = pull > 190 ? 'full' : pull > 46 ? 'peek' : '';
+  const st = wk ? (pull > 120 ? 'go' : '') : pull > 190 ? 'full' : pull > 46 ? 'peek' : '';
   if (st !== p.st) {
     p.st = st; p.host.dataset.pull = st;
-    const hint = p.hero.querySelector('.mhint span'); if (hint) hint.textContent = st === 'full' ? 'Lascia per lo schermo intero' : 'Tira giù per vederla';
-    heroPlay(p.hero, !!st || p.was);
+    const hint = p.hero.querySelector('.mhint span'); if (hint) hint.textContent = st === 'go' ? 'Lascia per vedere come si esegue' : st === 'full' ? 'Lascia per lo schermo intero' : wk ? 'Tira giù per come si esegue' : 'Tira giù per vederla';
+    heroPlay(p.hero, !!st || p.was || wk);
     if (st) vib(st === 'full' ? 14 : 8);
   }
 }
@@ -3677,21 +3681,12 @@ function plEnd() {
   setTimeout(() => { S.eatClick = false; }, 300);
   const h = p.host, hint = p.hero.querySelector('.mhint span');
   h.classList.add('pull-rel'); h.style.setProperty('--pull', '0px'); h.style.setProperty('--pk', '0'); h.dataset.pull = '';
-  if (hint) hint.textContent = 'Tira giù per vederla';
+  if (hint) hint.textContent = h.classList.contains('wpane') ? 'Tira giù per come si esegue' : 'Tira giù per vederla';
   setTimeout(() => h.classList.remove('pull-rel'), 480);
-  if (h.classList.contains('wpane') && p.st) { wHowSet(h, true); if (p.st === 'full' && MEDIA[p.hero.dataset.slug]) mfullOpen(p.hero); return; }
+  /* allenamento: lasciando dopo aver tirato abbastanza si apre la pagina dell'esercizio */
+  if (h.classList.contains('wpane')) { if (p.st) { vib(10); S.esPlay = p.hero.dataset.slug; location.hash = '#esercizio-' + S.w.day + '-' + S.w.step + '-0'; } else heroPlay(p.hero, p.was); return; }
   if (p.st === 'full') mfullOpen(p.hero);
   heroPlay(p.hero, p.hero.dataset.keep ? (p.was || !!p.st) : false);
-}
-/* Allenamento: tirando giù l'animazione resta grande e compare "Come si esegue" */
-function wHowSet(host, on) {
-  S.w.howOpen = on;
-  if (!host) return;
-  host.classList.toggle('howopen', on);
-  const hero = host.querySelector('.mhero'), box = host.querySelector('.whow');
-  if (hero) heroPlay(hero, on);
-  if (box) { box.setAttribute('aria-hidden', String(!on)); const x = box.querySelector('.whow-x'); if (x) x.tabIndex = on ? 0 : -1; }
-  if (!on) host.scrollTo({ top: 0, behavior: 'smooth' });
 }
 app.addEventListener('touchstart', e => { const t = e.touches[0]; if (t && e.touches.length === 1) plStart(e.target, t.clientY, t.clientX); }, { passive: true });
 /* Progressi e Calendario: si passa dall'una all'altra anche scorrendo di lato */
