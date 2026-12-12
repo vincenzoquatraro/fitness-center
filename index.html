@@ -577,9 +577,15 @@ html.light .mhint{background:rgba(255,255,255,.78);color:#3A3530}
 .mhero.wk:not(.has){display:none}
 .mhero.wk.has + .wbody{margin-top:-96px}
 .whead{position:relative;display:flex;flex-direction:column;gap:8px}
-/* tirando giù l'animazione sale la pagina dell'esercizio, seguendo il dito */
-.wsheet{position:absolute;inset:0;z-index:30;background:var(--bg);transform:translateY(100%);visibility:hidden;pointer-events:none;box-shadow:0 -18px 40px var(--shadow);border-radius:22px 22px 0 0;overflow:hidden}
-.wsheet > .scroll{bottom:0}
+/* tirando giù: sotto al nome si costruisce la scheda dell'esercizio (come si esegue), lasciando arriva il resto */
+.wxp{max-height:var(--xp,0px);opacity:var(--xk,0);overflow:hidden;display:flex;flex-direction:column;gap:20px;transform:translateY(calc((1 - var(--xk,0)) * -14px));transition:max-height .45s cubic-bezier(.32,.72,0,1),opacity .3s,transform .45s cubic-bezier(.32,.72,0,1)}
+.wpane.pulling .wxp{transition:none}
+.wxp2{display:flex;flex-direction:column;gap:20px;opacity:0;transform:translateY(18px)}
+.wpane.xfull .wxp{max-height:1600px;opacity:1;transform:none}
+.wpane.xfull .wxp2{opacity:1;transform:none;transition:opacity .35s .15s,transform .45s .15s cubic-bezier(.32,.72,0,1)}
+.wpane.xfull .wbody > section:not(.whead),.wpane.xfull .wbody > .fbg{opacity:0;transform:translateY(24px);transition:opacity .25s,transform .35s}
+.wpane.xfull .wbody > .wxp ~ section{opacity:0}
+.wwrap:has(.wpane.xfull) ~ div{opacity:0;transition:opacity .25s}
 /* scorrendo: il nome resta in alto e sotto l'intestazione delle serie */
 .wstick{position:absolute;left:0;right:0;top:0;z-index:4;height:48px;padding:0 16px;display:flex;align-items:center;gap:10px;background:var(--bg);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.32,.72,0,1)}
 .wstick .wpin{width:30px;height:30px}
@@ -1229,6 +1235,20 @@ function history3(x) {
       : `<p class="sub">Ancora nessuna seduta: spunta le serie durante l'allenamento e compariranno qui.</p>`}
   </section>`);
 }
+const esHow = x => blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`);
+function esWhere(x) {
+  const e = EQ[x.eq] || EQUIP[0];
+  return blk('es.where', `<section aria-label="Dove si trova" class="card" style="border-radius:14px;padding:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center">
+        ${miniMap(x.eq)}
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+          <span class="eyebrow">Dove si trova</span>
+          <span style="font-size:15px;font-weight:600">${e.name}</span>
+          <span style="font-size:13px;color:var(--muted)">${e.zone}</span>
+          ${e.broken ? `<span style="font-size:12px;font-weight:700;color:var(--amber);display:flex;gap:5px;align-items:center">${ic('warn',13,2.4)}Fuori servizio: usa ${EQ[e.alt].name}</span>` : ''}
+          <a href="#mappa" data-a="mapSel" data-id="${e.id}" style="font-size:13px;font-weight:600;min-height:36px;display:flex;align-items:center">Apri la mappa</a>
+        </div>
+      </section>`);
+}
 function vEsercizio([d, b, i]) {
   d = +d; b = +b; i = +i || 0;
   const blk0 = PLAN[d] && PLAN[d].blocks[b];
@@ -1254,17 +1274,8 @@ function vEsercizio([d, b, i]) {
         ${x.note ? blk('es.note', `<p class="wtn"><b>Trainer</b>${esc(x.note)}</p>`) : ''}
         <label class="wmyw"><span aria-hidden="true">${ic('note',14,2.2)}</span><textarea class="wmy" rows="1" data-in="myNote" data-d="${d}" data-b="${b}" data-i="${i}" aria-label="La tua nota sull'esercizio, la vedi anche nella Scheda" placeholder="Aggiungi una nota: regolazioni, sensazioni…">${esc(x.myNote || '')}</textarea></label>
       </div>
-      ${blk('es.info', `<section class="card howto" aria-label="Come si esegue"><span class="eyebrow red">Come si esegue</span>${howSteps(x)}</section>`)}
-      ${blk('es.where', `<section aria-label="Dove si trova" class="card" style="border-radius:14px;padding:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center">
-        ${miniMap(x.eq)}
-        <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
-          <span class="eyebrow">Dove si trova</span>
-          <span style="font-size:15px;font-weight:600">${e.name}</span>
-          <span style="font-size:13px;color:var(--muted)">${e.zone}</span>
-          ${e.broken ? `<span style="font-size:12px;font-weight:700;color:var(--amber);display:flex;gap:5px;align-items:center">${ic('warn',13,2.4)}Fuori servizio: usa ${EQ[e.alt].name}</span>` : ''}
-          <a href="#mappa" data-a="mapSel" data-id="${e.id}" style="font-size:13px;font-weight:600;min-height:36px;display:flex;align-items:center">Apri la mappa</a>
-        </div>
-      </section>`)}
+      ${esHow(x)}
+      ${esWhere(x)}
       ${history3(x)}
     </div>
   </div>`;
@@ -1465,7 +1476,7 @@ function vAllenamento() {
         <div class="wname"><h1 class="h1">Circuito × ${blk0.circuit}</h1></div>
         <p class="sub" style="margin:0">Esegui gli esercizi uno dopo l'altro, poi recupera ${restLabel(blk0.rest)}.</p>
         ${wNotes(blk0)}
-      </section>
+      </section><!--wxp-->
 
       ${blk0.items.map((x, i) => `<div class="card" style="border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--glass2)">
         <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center">
@@ -1495,7 +1506,7 @@ function vAllenamento() {
         ${wNotes(blk0)}
         ${pills ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${pills}</div>` : ''}
         ${e.broken ? `<p style="margin:0;font-size:13px;font-weight:600;color:var(--amber);display:flex;gap:6px;align-items:center">${ic('warn',15,2.4)}${e.name} fuori servizio: usa ${EQ[e.alt].name}</p>` : ''}
-      </section>
+      </section><!--wxp-->
 
       <section aria-label="Serie" style="display:flex;flex-direction:column;gap:4px">
         <div style="${G}" class="eyebrow wsth"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span></span></div>
@@ -1513,6 +1524,10 @@ function vAllenamento() {
       </section>
       ${wHist(blk0.name)}`;
   }
+  /* la scheda dell'esercizio si costruisce sotto al nome mentre tiri giù l'animazione */
+  const xs = blk0.circuit ? blk0.items : [blk0];
+  const reveal = `<div class="wxp" aria-hidden="true" inert>${xs.map(esHow).join('')}<div class="wxp2">${esWhere(xs[0])}${history3(xs[0])}</div></div>`;
+  body = body.replace('<!--wxp-->', reveal);
 
   const tm = W.timer, fade = tm && !tm.shown;
   if (tm) tm.shown = true;
@@ -1552,7 +1567,6 @@ function vAllenamento() {
         ${isLast ? fbGeneral(W.day) : ''}</div>
     </div>
   </div>
-  <div class="wsheet" aria-hidden="true" inert>${vEsercizio([W.day, b, 0]).replace('class="scroll pullhost"', 'class="scroll"')}</div>
   <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 12px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(to bottom,transparent,var(--bg) 28px);z-index:3">
     ${timerHtml}
     ${isLast
@@ -3065,7 +3079,7 @@ function render() {
   if (lastRoute !== null && r.name !== lastRoute) { const a = DEPTH[r.name] || 0, b = DEPTH[lastRoute] || 0; anim = a > b ? 'pg-push' : a < b ? 'pg-pop' : 'pg-fade';
     if (r.name === 'diario' && lastRoute === 'progressi') anim = 'seg-r';
     if (r.name === 'progressi' && lastRoute === 'diario') anim = 'seg-l'; }
-  if (S.noAnim) { anim = ''; S.noAnim = false; }
+  if (S.fadeIn) { anim = 'pg-fade'; S.fadeIn = false; }
   lastRoute = r.name;
   app.classList.toggle('editing', S.edit);
   app.classList.toggle('hasnav', !!nav);
@@ -3664,9 +3678,9 @@ function plMove(y, x, e) {
   if (e && e.cancelable) e.preventDefault();
   const wk = p.host.classList.contains('wpane'), pull = Math.max(0, dy);
   /* nell'allenamento l'animazione segue il dito; altrove fa un po' di resistenza */
-  const eased = wk ? (pull < 360 ? pull : 360 + (pull - 360) * .35) : 240 * (1 - Math.exp(-pull / 240));
+  const eased = wk ? pull * .15 : 240 * (1 - Math.exp(-pull / 240));
   p.dy = pull;
-  if (wk) { const sh = app.querySelector('.wsheet'); if (sh) { const k = Math.min(1, pull / 320); sh.style.transition = 'none'; sh.style.transform = `translateY(${((1 - k) * 100).toFixed(2)}%)`; sh.style.visibility = 'visible'; const hh = sh.querySelector('.mhero'); if (hh && !hh.classList.contains('play')) heroPlay(hh, true); } }
+  if (wk) { p.host.classList.add('pulling'); p.host.style.setProperty('--xp', (pull * .9).toFixed(1) + 'px'); p.host.style.setProperty('--xk', Math.min(1, pull / 140).toFixed(3)); }
   p.host.style.setProperty('--pull', eased.toFixed(1) + 'px');
   p.host.style.setProperty('--pk', Math.min(1, pull / 70).toFixed(3));
   const st = wk ? (pull > 110 ? 'go' : '') : pull > 190 ? 'full' : pull > 46 ? 'peek' : '';
@@ -3692,11 +3706,14 @@ function plEnd() {
   setTimeout(() => h.classList.remove('pull-rel'), 480);
   /* allenamento: lasciando dopo aver tirato abbastanza si apre la pagina dell'esercizio */
   if (h.classList.contains('wpane')) {
-    const sh = app.querySelector('.wsheet'), go = !!p.st;
-    if (sh) { sh.style.transition = 'transform .38s cubic-bezier(.32,.72,0,1)'; sh.style.transform = go ? 'translateY(0)' : 'translateY(100%)'; }
-    if (go) { vib(10); S.esPlay = p.hero.dataset.slug; const to = '#esercizio-' + S.w.day + '-' + S.w.step + '-0';
-      setTimeout(() => { S.noAnim = true; location.hash = to; }, sh ? 380 : 0); }
-    else if (sh) setTimeout(() => { sh.style.visibility = ''; }, 400);
+    h.classList.remove('pulling');
+    if (p.st) {
+      /* lasciato: compaiono gli ultimi pezzi, le serie se ne vanno e si passa alla pagina dell'esercizio */
+      vib(10); S.esPlay = p.hero.dataset.slug;
+      h.classList.add('xfull'); h.scrollTo({ top: 0, behavior: 'smooth' });
+      const to = '#esercizio-' + S.w.day + '-' + S.w.step + '-0';
+      setTimeout(() => { S.fadeIn = true; location.hash = to; }, 700);
+    } else { h.style.setProperty('--xp', '0px'); h.style.setProperty('--xk', '0'); }
     return;
   }
   if (p.st === 'full') mfullOpen(p.hero);
