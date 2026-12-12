@@ -215,6 +215,76 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
   .pform,.sum3{grid-template-columns:minmax(0,1fr)}
   .side{top:auto}
 }
+/* --- Mappa: editor --- */
+html{--m3floor:#202024; --m3grid:#2A2A2F; --m3wa:#55555D; --m3wb:#323238; --m3wt:#8A8A92; --m3bt:#6A6A73; --m3bs:#45454D; --m3bs2:#38383F; --m3zone:#34343A; --m3lbl:#9A9AA2}
+html.light{--m3floor:#FFFFFF; --m3grid:#EEE9E2; --m3wa:#D6CFC5; --m3wb:#E9E4DD; --m3wt:#BEB7AD; --m3bt:#DDD6CC; --m3bs:#C9C1B6; --m3bs2:#BBB3A8; --m3zone:#E4DED6; --m3lbl:#7A746B}
+.mped{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.mec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mes{display:flex;flex-direction:column;gap:12px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.metools{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;align-self:flex-start}
+.metools button{height:34px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.metools button.on{background:var(--text);color:var(--bg)}
+.me-canvas{position:relative;height:calc(100vh - 240px);min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.me-svg{display:block;width:100%;height:100%}
+.me-svg[data-tool="wall"],.me-svg[data-tool="door"],.me-svg[data-tool="area"],.me-svg[data-tool="pil"],.me-svg[data-tool="zone"]{cursor:crosshair}
+.me-floor{fill:var(--field2);stroke:var(--line3);stroke-width:1;stroke-dasharray:4 4}
+html.light .me-floor{fill:#FBF9F6}
+.me-wall{stroke:var(--strong);stroke-width:6;stroke-linecap:round;pointer-events:none}
+.me-wall.on{stroke:var(--red)}
+.me-door{stroke:var(--red);stroke-width:5;stroke-dasharray:8 6;pointer-events:none}
+.me-door.on{stroke-width:8}
+.me-hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.me-eq{cursor:grab}
+.me-eq rect{fill:var(--card3);stroke:var(--mid);stroke-width:1.2}
+html.light .me-eq rect{fill:#E9E4DD}
+.me-eq text,.me-area text{fill:var(--soft);text-anchor:middle;dominant-baseline:central;font-weight:600;pointer-events:none}
+.me-eq.on rect{fill:var(--redA25);stroke:var(--red);stroke-width:2}
+.me-area{cursor:grab}
+.me-area rect{fill:url(#meh);stroke:var(--green);stroke-width:1.5;stroke-dasharray:6 4}
+.me-area.on rect{stroke:var(--red);stroke-width:2.5}
+.me-area text{fill:var(--green);font-weight:700}
+.me-pil{fill:var(--strong);cursor:grab}
+.me-pil.on{fill:var(--red)}
+.me-zone{font-family:var(--cond);font-style:italic;font-weight:900;font-size:26px;text-transform:uppercase;fill:var(--line3);text-anchor:middle;dominant-baseline:central;cursor:grab}
+.me-zone.on{fill:var(--redt)}
+.me-selbox{fill:none;stroke:var(--red);stroke-width:1.2;stroke-dasharray:4 3;pointer-events:none}
+.me-h{fill:var(--red);stroke:var(--bg);stroke-width:2;cursor:nwse-resize}
+.me-h.rot{fill:var(--bg);stroke:var(--red);cursor:grab}
+.me-v{fill:var(--text);stroke:var(--bg);stroke-width:2;cursor:move}
+.me-v.on{fill:var(--red)}
+.me-mid circle{fill:var(--card);stroke:var(--mid);stroke-width:1.5;cursor:copy}
+.me-mid text{fill:var(--soft);text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:700}
+.me-draft{fill:var(--redA10);stroke:var(--red);stroke-width:3;stroke-dasharray:6 4;pointer-events:none}
+.me-dim{font-size:12px;font-weight:700;fill:var(--text);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+.mezoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px}
+.mezoom button{width:36px;height:36px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.mep .g2s,.g2s{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mel{gap:6px}
+.mer{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.mer .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.mer .grow b{font-size:13px;font-weight:600}
+.mer .grow small{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mer.on .grow b{color:var(--redt)}
+/* anteprima 3D (stessa grafica dell'app) */
+.me-canvas.d3{background:radial-gradient(120% 90% at 50% 35%,var(--card2),var(--bg) 75%)}
+.m3{position:absolute;inset:0;perspective:1800px;perspective-origin:50% 30%;--z:.6;cursor:grab}
+.m3-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:scale(var(--z)) rotateX(var(--tilt)) rotateZ(var(--rot))}
+.m3-floor{position:absolute;left:0;top:0;overflow:visible}
+.m3-wall{position:absolute;left:0;top:0;height:30px;transform-origin:0 0;background:linear-gradient(to bottom,var(--m3wa),var(--m3wb));border-top:3px solid var(--m3wt)}
+.m3-zone{position:absolute;transform:translate(-50%,-50%);font-family:var(--cond);font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;color:var(--m3zone);white-space:nowrap}
+.m3-lbl{position:absolute;transform:translate(-50%,0);font-size:15px;font-weight:700;color:var(--m3lbl);white-space:nowrap}
+.m3-box{position:absolute;transform-style:preserve-3d;--bt:var(--m3bt);--bs:var(--m3bs);--bs2:var(--m3bs2)}
+.m3-box i{position:absolute;display:block;transform-origin:0 0}
+.m3-box .t{left:0;top:0;width:100%;height:100%;border-radius:3px;transform:translateZ(var(--h));background:var(--bt)}
+.m3-box .n,.m3-box .s{left:0;width:100%;height:var(--h);transform:rotateX(90deg);background:var(--bs)}
+.m3-box .n{top:0}.m3-box .s{top:100%}
+.m3-box .w,.m3-box .e{top:0;width:var(--h);height:100%;transform:rotateY(-90deg);background:var(--bs2)}
+.m3-box .w{left:0}.m3-box .e{left:100%}
+.m3-box.pil{--bt:var(--m3wt);--bs:var(--m3wa);--bs2:var(--m3wb)}
+.m3-area{position:absolute;border-radius:6px;border:2px dashed var(--m3wt);background:repeating-linear-gradient(45deg,transparent 0 8px,var(--m3grid) 8px 10px);display:flex;align-items:center;justify-content:center}
+.m3-area span{font-size:15px;font-weight:700;color:var(--m3lbl);white-space:nowrap}
+.m3-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--dim)}
+@media (max-width:1000px){.mped{grid-template-columns:minmax(0,1fr)}.mes{position:static;max-height:none}.me-canvas{height:62vh;min-height:360px}}
 </style>
 </head>
 <body>
@@ -245,7 +315,8 @@ const ICON = {
   logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M9 12h12M17 8l4 4-4 4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-  auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>'
+  auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',
+  undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', redo:'<path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/>', fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
 };
 /* tema: automatico (segue il computer), chiaro o scuro */
 const TH_KEY = 'fc-g-theme', THL = { auto: 'Tema automatico', light: 'Tema chiaro', dark: 'Tema scuro' };
@@ -983,9 +1054,9 @@ function render() {
   if (!T.authed) { root.innerHTML = vLogin(); return; }
   const y = window.scrollY;
   const pend = pendN();
-  const SECS = [['dash','Home'],['mem','Iscritti'],['ing','Ingressi', pend],['coach', boss() ? 'Allenatori' : 'I miei iscritti']];
+  const SECS = [['dash','Home'],['mem','Iscritti'],['ing','Ingressi', pend],['coach', boss() ? 'Allenatori' : 'I miei iscritti'],['map','Mappa']];
   const cur = T.sec === 'tr' ? 'coach' : T.sec;
-  const main = T.sel && T.m ? vMember() : T.sec === 'mem' ? vMembers() : T.sec === 'ing' ? vIngressi() : T.sec === 'coach' ? vCoach() : T.sec === 'tr' && boss() ? vTrainers() : vDash();
+  const main = T.sel && T.m ? vMember() : T.sec === 'mem' ? vMembers() : T.sec === 'ing' ? vIngressi() : T.sec === 'coach' ? vCoach() : T.sec === 'tr' && boss() ? vTrainers() : T.sec === 'map' ? vMapEd() : vDash();
   root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2" style="flex:none">Gestionale</span>
       <nav class="secnav" aria-label="Sezioni">${SECS.map(([k, l, n]) => `<button type="button" class="${!T.sel && cur === k ? 'on' : ''}" ${!T.sel && cur === k ? 'aria-current="page"' : ''} data-a="sec" data-s="${k}">${l}${n ? `<span class="badge" aria-label="${n} tentativi da gestire">${n}</span>` : ''}</button>`).join('')}</nav>
       <span class="sp" style="flex:1"></span>
@@ -998,6 +1069,7 @@ function render() {
       ${T.tab === 'scheda' ? `<button type="button" class="btn" data-a="save" data-new="1" style="color:var(--bg);border-color:var(--strong)" ${T.busy ? 'disabled' : ''}>Salva come nuova scheda</button>` : ''}
       <button type="button" class="btn pri" data-a="save" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva nel foglio'}</button></div></div>` : ''}`;
   window.scrollTo(0, y);
+  if (T.sec === 'map' && !T.sel) { if (!M.L && !T.busy) run('Carico la mappa…', loadMap); else m3fit(); }
 }
 function dirty() {
   if (T.dirty) return;
@@ -1130,9 +1202,402 @@ const A = {
   verRestore() { if (!T.preview) return; T.days = toDays(T.preview.rows); T.preview = null; T.dirty = true; render(); toast('Scheda copiata nell\'editor: controlla e salva'); }
 };
 
+/* ---------- Mappa: editor della pianta della palestra ---------- */
+/* Unità del disegno: quelle della pianta di partenza; L.m dice quanti metri vale un'unità (si imposta misurando un muro).
+   La pianta si salva nella scheda Mappa del foglio e l'app degli iscritti la scarica con la scheda. */
+const MAP_DEFAULT = {"v":1,"m":0.05,"floor":[[35,15],[155,15],[155,155],[325,155],[325,305],[515,305],[515,720],[350,720],[350,590],[35,590]],"walls":[[35,15,155,15],[155,15,155,155],[155,155,325,155],[325,155,325,305],[325,305,515,305],[515,305,515,720],[515,720,482,720],[382,720,350,720],[350,720,350,590],[350,590,35,590],[35,590,35,15],[35,298,165,298],[35,318,90,318],[90,318,90,495],[90,495,55,495],[258,590,258,553],[258,553,348,553]],"doors":[[382,720,482,720]],"pillars":[],"zones":[{"name":"Pesi","x":200,"y":225},{"name":"Cardio","x":420,"y":380},{"name":"Ingresso","x":432,"y":665}],"equip":[{"id":"panca3","name":"Panca piana 1","zone":"Sala attrezzi","aka":["Panca piana 3"],"x":165,"y":327,"w":56,"d":14,"h":10,"r":0},{"id":"panca4","name":"Panca piana 2","zone":"Sala attrezzi","x":165,"y":357,"w":56,"d":14,"h":10,"r":0},{"id":"multipower","name":"Multipower","zone":"Sala attrezzi","x":186,"y":402,"w":52,"d":26,"h":46,"r":0},{"id":"pecfly","name":"Pec fly","zone":"Sala attrezzi","x":257,"y":388,"w":36,"d":22,"h":40,"r":0},{"id":"crunch","name":"Crunch machine","zone":"Sala attrezzi","x":250,"y":494,"w":26,"d":24,"h":30,"r":0},{"id":"manubri","name":"Rastrelliera manubri","zone":"Pesi","x":58,"y":406,"w":20,"d":150,"h":22,"r":0},{"id":"bike1","name":"Bicicletta 1","zone":"Cardio","x":356,"y":338,"w":18,"d":34,"h":22,"r":0},{"id":"bike2","name":"Bicicletta 2","zone":"Cardio","x":412,"y":338,"w":18,"d":34,"h":22,"r":0},{"id":"bike3","name":"Bicicletta 3","zone":"Cardio","x":474,"y":338,"w":18,"d":34,"h":22,"r":0},{"id":"calf","name":"Calf in piedi","zone":"Cardio","aka":["Calf machine"],"x":474,"y":402,"w":30,"d":26,"h":40,"r":0},{"id":"tapis1","name":"Tapis roulant 1","zone":"Cardio","x":474,"y":442,"w":56,"d":22,"h":16,"r":0},{"id":"tapis2","name":"Tapis roulant 2","zone":"Cardio","x":474,"y":490,"w":56,"d":22,"h":16,"r":0},{"id":"tapis3","name":"Tapis roulant 3","zone":"Cardio","x":474,"y":537,"w":56,"d":22,"h":16,"r":0},{"id":"tapis4","name":"Tapis roulant 4","zone":"Cardio","x":474,"y":580,"w":56,"d":22,"h":16,"r":0},{"id":"panca1","name":"Panca regolabile 1","zone":"Pesi"},{"id":"panca2","name":"Panca regolabile 2","zone":"Pesi"},{"id":"pedana","name":"Pedana bilancieri e Q-bar","zone":"Pesi"},{"id":"tbar","name":"T-bar row","zone":"Pesi"},{"id":"legext","name":"Leg extension","zone":"Macchine"},{"id":"legcurl","name":"Leg curl","zone":"Macchine"},{"id":"belt","name":"Belt squat","zone":"Macchine"},{"id":"hack","name":"Hack squat","zone":"Macchine"},{"id":"chest","name":"Chest press","zone":"Macchine"},{"id":"addut","name":"Adduttori","zone":"Macchine"},{"id":"curlm","name":"Curl machine","zone":"Macchine"},{"id":"lombari","name":"Panca lombari","zone":"Macchine"},{"id":"cavi1","name":"Stazione cavi 1","zone":"Cavi e trazioni"},{"id":"cavi2","name":"Stazione cavi 2","zone":"Cavi e trazioni"},{"id":"pulley","name":"Pulley","zone":"Cavi e trazioni"},{"id":"dip","name":"Parallele dip","zone":"Cavi e trazioni"},{"id":"sbarra","name":"Sbarra trazioni","zone":"Cavi e trazioni"},{"id":"tappeti","name":"Area tappetini","zone":"Tappetini","kind":"area"}]};
+const MAP_USE0 = {"pedana bilancieri e q-bar":["Stacco con Q-bar","Curl con bilanciere"],"sbarra trazioni":["Trazioni"],"t-bar row":["Rematore T-bar"],"parallele dip":["Dips"],"stazione cavi 1":["Overhead extension al cavo basso","Croci ai cavi / pec fly","Bayesian curl","Rear delt"],"stazione cavi 2":["Pushdown a un braccio"],"calf in piedi":["Calf in piedi"],"area tappetini":["Leg raises","Side plank dinamico","Dead bug con fitball","Plank con peso"],"panca piana 1":["Panca piana","Hip thrust"],"chest press":["Chest press"],"panca regolabile 1":["Curl su panca 60°"],"crunch machine":["Crunch alla macchina"],"panca lombari":["Lombari con peso"],"leg extension":["Leg extension"],"belt squat":["Belt squat"],"leg curl":["Leg curl"],"panca regolabile 2":["Distensioni 60° con manubri"],"rastrelliera manubri":["Alzate laterali con manubri"]};
+const clone = o => JSON.parse(JSON.stringify(o));
+const GRID = 5;
+const M = { L: null, saved: '', use: {}, sel: null, tool: 'sel', hist: [], fut: [], view: '2d', q: '', drag: null, vb: null, rot: -14, tilt: 52, newName: '' };
+const TOOLS = [
+  ['sel', 'Seleziona', 'Tocca per scegliere, trascina per spostare. Il pallino rosso cambia le misure, quello sopra ruota. Trascina il vuoto per muovere il foglio, rotellina per lo zoom.'],
+  ['wall', 'Muro', 'Trascina da un punto all\'altro. Gli estremi si agganciano agli altri muri e restano dritti.'],
+  ['door', 'Porta', 'Trascina sul muro dove c\'è l\'ingresso: compare il tratteggio rosso.'],
+  ['pil', 'Pilastro', 'Tocca dove si trova il pilastro.'],
+  ['area', 'Area', 'Trascina un rettangolo: area stretching, tappetini, zona funzionale.'],
+  ['zone', 'Scritta', 'Tocca dove scrivere il nome della zona (Pesi, Cardio…).'],
+  ['floor', 'Pavimento', 'Trascina i punti bianchi per cambiare la forma. Il + a metà lato aggiunge un punto.']
+];
+const um = u => (Math.round(u * M.L.m * 100) / 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const mu = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? null : v / M.L.m; };
+const snap = (v, free) => free ? Math.round(v * 10) / 10 : Math.round(v / GRID) * GRID;
+const eqNames = e => [e.name].concat(e.aka || []).map(n => String(n).toLowerCase());
+const useOf = e => { const out = []; eqNames(e).forEach(n => (M.use[n] || []).forEach(x => { if (!out.includes(x)) out.push(x); })); return out; };
+const isPlaced = e => e && e.x != null;
+const mapDirty = () => !!M.L && JSON.stringify(M.L) !== M.saved;
+const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'attrezzo';
+/* la pianta salvata più gli attrezzi di partenza che mancano (restano da piazzare) */
+function mapMerge(saved) {
+  const L = saved && Array.isArray(saved.floor) ? clone(saved) : clone(MAP_DEFAULT);
+  ['walls', 'doors', 'pillars', 'zones', 'equip'].forEach(k => { if (!Array.isArray(L[k])) L[k] = []; });
+  if (!(+L.m > 0)) L.m = 0.05;
+  MAP_DEFAULT.equip.forEach(e => { if (!L.equip.some(q => q.id === e.id)) { const o = clone(e); ['x', 'y', 'w', 'd', 'h', 'r'].forEach(k => delete o[k]); L.equip.push(o); } });
+  return L;
+}
+const loadMap = () => api({ a: 'map' }).catch(e => { toast('Mappa non letta dal foglio (' + e.message + '): parto dalla pianta iniziale'); return {}; }).then(j => {
+  M.L = mapMerge(j.map); M.saved = JSON.stringify(M.L); M.hist = []; M.fut = []; M.sel = null; M.vb = null;
+  M.use = clone(MAP_USE0); Object.keys(j.use || {}).forEach(k => { const l = M.use[k] || (M.use[k] = []); j.use[k].forEach(x => { if (!l.includes(x)) l.push(x); }); });
+});
+function mapPush() { M.hist.push(JSON.stringify(M.L)); if (M.hist.length > 80) M.hist.shift(); M.fut = []; }
+/* riquadro visibile: tutta la pianta con un margine */
+function mapFit() {
+  const xs = [], ys = [];
+  M.L.floor.forEach(p => { xs.push(p[0]); ys.push(p[1]); }); M.L.walls.forEach(w => { xs.push(w[0], w[2]); ys.push(w[1], w[3]); });
+  M.L.equip.filter(isPlaced).forEach(e => { xs.push(e.x); ys.push(e.y); });
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), x1 = Math.max(...xs), y1 = Math.max(...ys), pad = 50;
+  M.vb = { x: x0 - pad, y: y0 - pad, w: x1 - x0 + pad * 2, h: y1 - y0 + pad * 2 };
+}
+const selObj = () => { const s = M.sel; if (!s) return null; const L = M.L; return s.k === 'eq' ? L.equip[s.i] : s.k === 'wall' ? L.walls[s.i] : s.k === 'door' ? L.doors[s.i] : s.k === 'pil' ? L.pillars[s.i] : s.k === 'zone' ? L.zones[s.i] : null; };
+const rotT = e => `translate(${e.x} ${e.y}) rotate(${e.r || 0})`;
+function mapSvg() {
+  const L = M.L, vb = M.vb, s = M.sel || {}, tool = M.tool;
+  const seg = (w, cls, k, i) => `<line class="${cls}${s.k === k && s.i === i ? ' on' : ''}" x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/><line class="me-hit" data-k="${k}" data-i="${i}" x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`;
+  const box = (e, i) => {
+    const on = s.k === 'eq' && s.i === i, area = e.kind === 'area', w = e.w, d = e.d;
+    const fs = Math.max(7, Math.min(13, w / Math.max(4, e.name.length) * 1.9));
+    return `<g class="${area ? 'me-area' : 'me-eq'}${on ? ' on' : ''}" data-k="eq" data-i="${i}" transform="${rotT(e)}"><rect x="${-w / 2}" y="${-d / 2}" width="${w}" height="${d}" rx="${area ? 6 : 3}"/><text font-size="${area ? 14 : fs}" ${!area && d > w * 2 ? 'transform="rotate(-90)"' : ''}>${esc(e.name)}</text></g>`;
+  };
+  let hs = '';
+  const o = selObj();
+  if (o && (s.k === 'eq' || s.k === 'pil')) {
+    const e = s.k === 'pil' ? Object.assign({ r: 0 }, o) : o;
+    hs = `<g transform="${rotT(e)}"><rect class="me-selbox" x="${-e.w / 2 - 3}" y="${-e.d / 2 - 3}" width="${e.w + 6}" height="${e.d + 6}"/>
+      <circle class="me-h" data-h="size" cx="${e.w / 2 + 3}" cy="${e.d / 2 + 3}" r="${M.vb.w / 110}"/>
+      ${s.k === 'eq' ? `<line class="me-selbox" x1="0" y1="${-e.d / 2 - 3}" x2="0" y2="${-e.d / 2 - 22}"/><circle class="me-h rot" data-h="rot" cx="0" cy="${-e.d / 2 - 22}" r="${M.vb.w / 120}"/>` : ''}</g>
+      <text class="me-dim" x="${e.x}" y="${e.y + Math.max(e.w, e.d) / 2 + 16}">${um(e.w)} × ${um(e.d)} m</text>`;
+  }
+  if (o && (s.k === 'wall' || s.k === 'door')) {
+    hs = `<circle class="me-h" data-h="p1" cx="${o[0]}" cy="${o[1]}" r="${M.vb.w / 110}"/><circle class="me-h" data-h="p2" cx="${o[2]}" cy="${o[3]}" r="${M.vb.w / 110}"/>
+      <text class="me-dim" x="${(o[0] + o[2]) / 2}" y="${(o[1] + o[3]) / 2 - 10}">${um(Math.hypot(o[2] - o[0], o[3] - o[1]))} m</text>`;
+  }
+  if (tool === 'floor') {
+    const n = L.floor.length, r = M.vb.w / 110;
+    hs += L.floor.map((p, i) => { const q = L.floor[(i + 1) % n]; return `<g class="me-mid" data-h="mid" data-i="${i}"><circle cx="${(p[0] + q[0]) / 2}" cy="${(p[1] + q[1]) / 2}" r="${r * .9}"/><text x="${(p[0] + q[0]) / 2}" y="${(p[1] + q[1]) / 2}" font-size="${r * 1.6}">+</text></g>`; }).join('')
+      + L.floor.map((p, i) => `<circle class="me-v${s.k === 'v' && s.i === i ? ' on' : ''}" data-h="v" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`).join('');
+  }
+  const dr = M.draft;
+  const draft = !dr ? '' : dr.k === 'area' ? `<rect class="me-draft" x="${Math.min(dr.a[0], dr.b[0])}" y="${Math.min(dr.a[1], dr.b[1])}" width="${Math.abs(dr.b[0] - dr.a[0])}" height="${Math.abs(dr.b[1] - dr.a[1])}"/>`
+    : `<line class="me-draft" x1="${dr.a[0]}" y1="${dr.a[1]}" x2="${dr.b[0]}" y2="${dr.b[1]}"/><text class="me-dim" x="${(dr.a[0] + dr.b[0]) / 2}" y="${(dr.a[1] + dr.b[1]) / 2 - 10}">${um(Math.hypot(dr.b[0] - dr.a[0], dr.b[1] - dr.a[1]))} m</text>`;
+  const eqs = L.equip.map((e, i) => [e, i]).filter(([e]) => isPlaced(e));
+  return `<svg class="me-svg" data-tool="${tool}" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pianta della palestra da modificare">
+    <defs><pattern id="meg" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="var(--line)" stroke-width=".8"/></pattern>
+      <pattern id="meh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--greenA)"/><path d="M0 0V10" stroke="var(--greenA2)" stroke-width="4"/></pattern></defs>
+    <rect x="${vb.x - vb.w}" y="${vb.y - vb.h}" width="${vb.w * 3}" height="${vb.h * 3}" fill="url(#meg)"/>
+    <polygon class="me-floor" points="${L.floor.map(p => p.join(',')).join(' ')}"/>
+    ${eqs.filter(([e]) => e.kind === 'area').map(([e, i]) => box(e, i)).join('')}
+    ${L.zones.map((z, i) => `<text class="me-zone${s.k === 'zone' && s.i === i ? ' on' : ''}" data-k="zone" data-i="${i}" x="${z.x}" y="${z.y}">${esc(z.name)}</text>`).join('')}
+    ${L.walls.map((w, i) => seg(w, 'me-wall', 'wall', i)).join('')}
+    ${L.doors.map((w, i) => seg(w, 'me-door', 'door', i)).join('')}
+    ${L.pillars.map((c, i) => `<rect class="me-pil${s.k === 'pil' && s.i === i ? ' on' : ''}" data-k="pil" data-i="${i}" x="${c.x - c.w / 2}" y="${c.y - c.d / 2}" width="${c.w}" height="${c.d}"/>`).join('')}
+    ${eqs.filter(([e]) => e.kind !== 'area').map(([e, i]) => box(e, i)).join('')}
+    ${hs}${draft}
+  </svg>`;
+}
+/* anteprima 3D: come la vede l'iscritto nell'app */
+function me3d() {
+  const L = M.L, xs = [], ys = [];
+  L.floor.forEach(p => { xs.push(p[0]); ys.push(p[1]); }); L.walls.forEach(w => { xs.push(w[0], w[2]); ys.push(w[1], w[3]); });
+  const ox = Math.min(...xs), oy = Math.min(...ys), W = Math.max(...xs) - ox, H = Math.max(...ys) - oy, WH = 30;
+  const faces = '<i class="t"></i><i class="f n"></i><i class="f s"></i><i class="f w"></i><i class="f e"></i>';
+  const walls = L.walls.map(([x1, y1, x2, y2]) => `<i class="m3-wall" style="width:${Math.hypot(x2 - x1, y2 - y1).toFixed(1)}px;transform:translate(${x1 - ox}px,${y1 - oy}px) rotate(${(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI).toFixed(2)}deg) rotateX(90deg)"></i>`).join('');
+  const items = L.equip.filter(isPlaced).map(e => {
+    const pos = `left:${e.x - e.w / 2 - ox}px;top:${e.y - e.d / 2 - oy}px;width:${e.w}px;height:${e.d}px;${e.r ? `transform:rotate(${e.r}deg);` : ''}`;
+    return e.kind === 'area' ? `<span class="m3-area" style="${pos}"><span>${esc(e.name)}</span></span>` : `<span class="m3-box" style="${pos}--h:${e.h || 20}px">${faces}</span><span class="m3-lbl" style="left:${e.x - ox}px;top:${e.y + e.d / 2 + 3 - oy}px">${esc(e.name)}</span>`;
+  }).join('') + L.pillars.map(c => `<span class="m3-box pil" style="left:${c.x - c.w / 2 - ox}px;top:${c.y - c.d / 2 - oy}px;width:${c.w}px;height:${c.d}px;--h:${WH}px">${faces}</span>`).join('');
+  const zones = L.zones.map(z => `<span class="m3-zone" style="left:${z.x - ox}px;top:${z.y - oy}px">${esc(z.name)}</span>`).join('');
+  const pts = L.floor.map(p => p.join(',')).join(' ');
+  return `<div class="m3" data-w="${W}" data-h="${H}" style="--rot:${M.rot}deg;--tilt:${M.tilt}deg">
+    <div class="m3-scene" style="width:${W}px;height:${H}px;margin:${-H / 2}px 0 0 ${-W / 2}px">
+      <svg class="m3-floor" width="${W}" height="${H}" viewBox="${ox} ${oy} ${W} ${H}"><polygon points="${pts}" fill="var(--m3floor)"/><polygon points="${pts}" fill="url(#meg)"/>
+        ${L.doors.map(d => `<path d="M${d[0]} ${d[1]}L${d[2]} ${d[3]}" stroke="var(--red)" stroke-width="6" stroke-dasharray="10 8"/>`).join('')}</svg>
+      ${zones}${walls}${items}
+    </div><span class="m3-hint">Trascina per ruotare · è la vista dell'app</span></div>`;
+}
+function m3fit() {
+  const el = root.querySelector('.m3'); if (!el) return;
+  const W = +el.dataset.w, H = +el.dataset.h;
+  el.style.setProperty('--z', String(Math.min(el.clientWidth / (W * 1.35), el.clientHeight / (H * .95))));
+}
+function vMapEd() {
+  if (!M.L) return `<p class="empty">Carico la mappa…</p>`;
+  if (!M.vb) mapFit();
+  const L = M.L, o = selObj(), s = M.sel || {}, tool = TOOLS.find(t => t[0] === M.tool);
+  const dirty = mapDirty();
+  let props = '';
+  const num = (k, v, lab, unit) => `<label class="fl">${lab}<span class="row" style="gap:6px"><input class="fi" data-in="mp" data-k="${k}" value="${v}" inputmode="decimal">${unit ? `<span class="hint">${unit}</span>` : ''}</span></label>`;
+  if (o && s.k === 'eq') {
+    const use = useOf(o);
+    props = `<div class="box card mep"><header><span class="eyebrow">${o.kind === 'area' ? 'Area' : 'Attrezzo'}</span><button type="button" class="ib" data-a="mpSel" aria-label="Chiudi">${ic('x', 16)}</button></header>
+      <label class="fl">Nome<input class="fi" data-in="mp" data-k="name" value="${esc(o.name)}"></label>
+      <div class="g2s">${num('w', um(o.w), 'Larghezza', 'm')}${num('d', um(o.d), 'Profondità', 'm')}</div>
+      <div class="g2s">${o.kind === 'area' ? '' : num('h', um(o.h || 0), 'Altezza', 'm')}${num('r', Math.round(o.r || 0), 'Rotazione', '°')}</div>
+      <label class="fl">Zona<input class="fi" data-in="mp" data-k="zone" value="${esc(o.zone || '')}" placeholder="Pesi, Cardio…"></label>
+      <div class="row" style="flex-wrap:wrap"><button type="button" class="btn" data-a="mpRot" data-v="-15">⟲ 15°</button><button type="button" class="btn" data-a="mpRot" data-v="15">⟳ 15°</button><button type="button" class="btn" data-a="mpRot" data-v="90">90°</button><button type="button" class="btn" data-a="mpDup">${ic('copy', 15)}Duplica</button></div>
+      <p class="hint">${use.length ? '<b>Nelle schede:</b> ' + esc(use.join(', ')) : 'Nessun esercizio nelle schede lo usa.'}</p>
+      <button type="button" class="btn" data-a="mpDel" style="color:var(--sad)">${ic('x', 15)}Togli dalla mappa</button></div>`;
+  } else if (o && (s.k === 'wall' || s.k === 'door')) {
+    const len = Math.hypot(o[2] - o[0], o[3] - o[1]);
+    props = `<div class="box card mep"><header><span class="eyebrow">${s.k === 'wall' ? 'Muro' : 'Porta'}</span><button type="button" class="ib" data-a="mpSel" aria-label="Chiudi">${ic('x', 16)}</button></header>
+      ${num('len', um(len), 'Lunghezza', 'm')}
+      ${s.k === 'wall' ? `<label class="fl">Misura vera di questo muro<span class="row" style="gap:6px"><input class="fi" data-in="mp" data-k="scale" placeholder="es. 12,5" inputmode="decimal"><span class="hint">m</span></span></label>
+      <p class="hint">Scrivi quanto è lungo davvero: tutta la mappa prende la scala giusta (ora 1 quadretto = ${um(25)} m).</p>` : ''}
+      <button type="button" class="btn" data-a="mpDel" style="color:var(--sad)">${ic('x', 15)}Elimina</button></div>`;
+  } else if (o && s.k === 'pil') {
+    props = `<div class="box card mep"><header><span class="eyebrow">Pilastro</span><button type="button" class="ib" data-a="mpSel" aria-label="Chiudi">${ic('x', 16)}</button></header>
+      <div class="g2s">${num('w', um(o.w), 'Larghezza', 'm')}${num('d', um(o.d), 'Profondità', 'm')}</div>
+      <div class="row"><button type="button" class="btn" data-a="mpDup">${ic('copy', 15)}Duplica</button><button type="button" class="btn" data-a="mpDel" style="color:var(--sad)">${ic('x', 15)}Elimina</button></div></div>`;
+  } else if (o && s.k === 'zone') {
+    props = `<div class="box card mep"><header><span class="eyebrow">Scritta</span><button type="button" class="ib" data-a="mpSel" aria-label="Chiudi">${ic('x', 16)}</button></header>
+      <label class="fl">Testo<input class="fi" data-in="mp" data-k="zname" value="${esc(o.name)}" autofocus></label>
+      <button type="button" class="btn" data-a="mpDel" style="color:var(--sad)">${ic('x', 15)}Elimina</button></div>`;
+  } else if (s.k === 'v') {
+    props = `<div class="box card mep"><header><span class="eyebrow">Punto del pavimento</span></header>
+      <button type="button" class="btn" data-a="mpDel" style="color:var(--sad)" ${L.floor.length <= 3 ? 'disabled' : ''}>${ic('x', 15)}Togli il punto</button></div>`;
+  }
+  /* elenco: tutti gli attrezzi, quelli delle schede che mancano e quelli già sulla mappa */
+  const q = M.q.trim().toLowerCase(), hit = e => !q || eqNames(e).some(n => n.includes(q)) || useOf(e).some(x => x.toLowerCase().includes(q));
+  const known = new Set(); L.equip.forEach(e => eqNames(e).forEach(n => known.add(n)));
+  const fromSheet = Object.keys(M.use).filter(n => !known.has(n) && (!q || n.includes(q) || M.use[n].some(x => x.toLowerCase().includes(q))));
+  const todo = L.equip.map((e, i) => [e, i]).filter(([e]) => !isPlaced(e) && hit(e)), on = L.equip.map((e, i) => [e, i]).filter(([e]) => isPlaced(e) && hit(e));
+  const row = (e, i, placed) => { const use = useOf(e);
+    return `<div class="mer${s.k === 'eq' && s.i === i ? ' on' : ''}"><button type="button" class="grow" data-a="${placed ? 'mpPick' : 'mpPlace'}" data-i="${i}"><b>${esc(e.name)}${e.kind === 'area' ? ' <small class="hint">area</small>' : ''}</b><small>${use.length ? esc(use.slice(0, 3).join(', ')) + (use.length > 3 ? ' +' + (use.length - 3) : '') : 'non usato nelle schede'}</small></button>
+      ${placed ? '' : `<button type="button" class="btn" data-a="mpPlace" data-i="${i}" style="height:32px">Piazza</button>`}</div>`; };
+  const list = `<div class="box card mel">
+      <header><span class="eyebrow">Attrezzi</span><span class="hint">${L.equip.filter(isPlaced).length} sulla mappa</span></header>
+      <input class="fi" data-in="mpq" value="${esc(M.q)}" placeholder="Cerca attrezzo o esercizio" aria-label="Cerca attrezzo o esercizio">
+      ${todo.length || fromSheet.length ? `<span class="eyebrow" style="margin-top:4px">Da piazzare · ${todo.length + fromSheet.length}</span>` : ''}
+      ${fromSheet.map(n => `<div class="mer"><span class="grow"><b>${esc(n.charAt(0).toUpperCase() + n.slice(1))} <small class="hint">dalle schede</small></b><small>${esc(M.use[n].slice(0, 3).join(', '))}</small></span><button type="button" class="btn" data-a="mpNew" data-n="${esc(n.charAt(0).toUpperCase() + n.slice(1))}" style="height:32px">Piazza</button></div>`).join('')}
+      ${todo.map(([e, i]) => row(e, i, false)).join('')}
+      ${on.length ? `<span class="eyebrow" style="margin-top:4px">Sulla mappa · ${on.length}</span>${on.map(([e, i]) => row(e, i, true)).join('')}` : ''}
+      <form data-form="mpNew" class="row" style="margin-top:6px"><input class="fi" name="n" placeholder="Nuovo attrezzo (es. Lat machine)" aria-label="Nome del nuovo attrezzo"><button class="btn pri">Aggiungi</button></form>
+    </div>`;
+  return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><h1 class="h1">Mappa</h1><p class="sub">${dirty ? '<b style="color:var(--amber)">Modifiche non salvate</b> · ' : ''}La vedono gli iscritti nell'app, in Strumenti › Mappa.</p></div>
+      <div class="row" style="flex-wrap:wrap">
+        <button type="button" class="btn" data-a="mpUndo" ${M.hist.length ? '' : 'disabled'} title="Annulla (Ctrl+Z)">${ic('undo', 16)}Annulla</button>
+        <button type="button" class="btn" data-a="mpRedo" ${M.fut.length ? '' : 'disabled'} title="Ripeti (Ctrl+Y)">${ic('redo', 16)}</button>
+        <div class="chips"><button type="button" class="${M.view === '2d' ? 'on' : ''}" data-a="mpView" data-v="2d">Modifica</button><button type="button" class="${M.view === '3d' ? 'on' : ''}" data-a="mpView" data-v="3d">Anteprima 3D</button></div>
+        ${dirty ? `<button type="button" class="btn ghost" data-a="mpRevert">Scarta</button>` : ''}
+        <button type="button" class="btn pri" data-a="mpSave" ${dirty && boss() && !T.busy ? '' : 'disabled'} title="${boss() ? '' : 'Solo il titolare può salvare la mappa'}">${T.busy === 'Salvo la mappa…' ? 'Salvo…' : 'Salva mappa'}</button>
+      </div></header>
+    <div class="mped">
+      <div class="mec">
+        ${M.view === '2d' ? `<div class="metools" role="toolbar" aria-label="Strumenti">${TOOLS.map(([k, l]) => `<button type="button" class="${M.tool === k ? 'on' : ''}" aria-pressed="${M.tool === k}" data-a="mpTool" data-v="${k}">${l}</button>`).join('')}</div>
+        <p class="hint" style="margin:0">${tool[2]}</p>` : ''}
+        <div class="me-canvas${M.view === '3d' ? ' d3' : ''}">${M.view === '2d' ? mapSvg() : me3d()}
+          ${M.view === '2d' ? `<div class="mezoom"><button type="button" data-a="mpZoom" data-v="-1" aria-label="Ingrandisci">+</button><button type="button" data-a="mpZoom" data-v="1" aria-label="Rimpicciolisci">−</button><button type="button" data-a="mpZoom" data-v="0" aria-label="Adatta">${ic('fit', 15)}</button></div>` : ''}
+        </div>
+        <p class="hint" style="margin:0">Scala: 1 quadretto = ${um(25)} m · Canc elimina · R ruota · frecce spostano · Ctrl+D duplica</p>
+      </div>
+      <div class="mes">${props}${list}
+        <div class="row" style="flex-wrap:wrap"><button type="button" class="btn ghost" data-a="mpReset" style="font-size:13px">Torna alla pianta di partenza</button></div>
+      </div>
+    </div>`;
+}
+const mapRedraw = () => { const c = root.querySelector('.me-canvas'); if (c && M.view === '2d') { const z = c.querySelector('.mezoom'); c.innerHTML = mapSvg(); if (z) c.appendChild(z); } };
+function toSvg(ev) {
+  const svg = root.querySelector('.me-svg'); const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y];
+}
+/* aggancio degli estremi: ad altri muri e ai punti del pavimento, poi dritto in orizzontale o verticale */
+function snapPt(p, other, skip, free) {
+  if (free) return [snap(p[0], true), snap(p[1], true)];
+  const r = M.vb.w / 70;
+  let best = null, bd = r;
+  const tryP = (x, y, id) => { if (id === skip) return; const d = Math.hypot(x - p[0], y - p[1]); if (d < bd) { bd = d; best = [x, y]; } };
+  M.L.walls.forEach((w, i) => { tryP(w[0], w[1], 'w' + i + 'a'); tryP(w[2], w[3], 'w' + i + 'b'); });
+  M.L.floor.forEach((f, i) => tryP(f[0], f[1], 'v' + i));
+  if (best) return best;
+  let x = snap(p[0]), y = snap(p[1]);
+  if (other) { if (Math.abs(x - other[0]) < r) x = other[0]; if (Math.abs(y - other[1]) < r) y = other[1]; }
+  return [x, y];
+}
+function defSize(name) {
+  const n = String(name).toLowerCase();
+  if (/tapis/.test(n)) return { w: 56, d: 22, h: 16 };
+  if (/bici|cyclette|spin|ellitt|vogator/.test(n)) return { w: 18, d: 34, h: 22 };
+  if (/panca/.test(n)) return { w: 56, d: 14, h: 10 };
+  if (/area|tappet|stretch/.test(n)) return { w: 120, d: 80, h: 0 };
+  if (/cavi|pulley|crossover|lat/.test(n)) return { w: 40, d: 20, h: 50 };
+  if (/rastrell|manubri/.test(n)) return { w: 80, d: 16, h: 22 };
+  return { w: 36, d: 26, h: 34 };
+}
+const vbCenter = () => [snap(M.vb.x + M.vb.w / 2), snap(M.vb.y + M.vb.h / 2)];
+function placeAt(e, at) {
+  const sz = defSize(e.name), c = at || vbCenter();
+  Object.assign(e, { x: c[0], y: c[1], w: sz.w, d: sz.d, h: sz.h, r: 0 });
+  if (/area|tappet|stretch/i.test(e.name) && e.kind == null) e.kind = 'area';
+}
+Object.assign(A, {
+  mpTool(el) { M.tool = el.dataset.v; if (M.tool !== 'sel' && M.sel && M.sel.k === 'v' && M.tool !== 'floor') M.sel = null; render(); },
+  mpView(el) { M.view = el.dataset.v; render(); },
+  mpSel() { M.sel = null; render(); },
+  mpPick(el) { M.sel = { k: 'eq', i: +el.dataset.i }; const e = M.L.equip[+el.dataset.i]; if (e && isPlaced(e) && (e.x < M.vb.x || e.x > M.vb.x + M.vb.w || e.y < M.vb.y || e.y > M.vb.y + M.vb.h)) mapFit(); M.tool = 'sel'; M.view = '2d'; render(); },
+  mpPlace(el) { const i = +el.dataset.i; mapPush(); placeAt(M.L.equip[i]); M.sel = { k: 'eq', i }; M.tool = 'sel'; M.view = '2d'; render(); toast('Messo al centro: trascinalo dove si trova'); },
+  mpNew(el) { addEq(el.dataset.n); },
+  mpDel() {
+    const s = M.sel, L = M.L; if (!s) return;
+    mapPush();
+    if (s.k === 'eq') { const e = L.equip[s.i]; ['x', 'y', 'w', 'd', 'h', 'r'].forEach(k => delete e[k]); toast(e.name + ' tolto dalla mappa: resta nell\'elenco'); }
+    else if (s.k === 'wall') L.walls.splice(s.i, 1); else if (s.k === 'door') L.doors.splice(s.i, 1);
+    else if (s.k === 'pil') L.pillars.splice(s.i, 1); else if (s.k === 'zone') L.zones.splice(s.i, 1);
+    else if (s.k === 'v' && L.floor.length > 3) L.floor.splice(s.i, 1);
+    M.sel = null; render();
+  },
+  mpDup() {
+    const s = M.sel, o = selObj(); if (!o) return;
+    mapPush();
+    if (s.k === 'pil') { M.L.pillars.push(Object.assign({}, o, { x: o.x + 20, y: o.y + 20 })); M.sel = { k: 'pil', i: M.L.pillars.length - 1 }; }
+    else if (s.k === 'eq') {
+      const base = o.name.replace(/\s*\d+$/, ''), n = M.L.equip.filter(e => e.name.replace(/\s*\d+$/, '') === base).length + 1;
+      const name = base + ' ' + n; let id = slug(name), k = 2; while (M.L.equip.some(e => e.id === id)) id = slug(name) + '-' + k++;
+      const c = clone(o); delete c.aka; Object.assign(c, { id, name, x: o.x + (o.w > o.d ? 0 : o.w + 6), y: o.y + (o.w > o.d ? o.d + 6 : 0) });
+      M.L.equip.push(c); M.sel = { k: 'eq', i: M.L.equip.length - 1 };
+    }
+    render();
+  },
+  mpRot(el) { const o = selObj(); if (!o || M.sel.k !== 'eq') return; mapPush(); o.r = (((o.r || 0) + +el.dataset.v) % 360 + 360) % 360; render(); },
+  mpUndo() { if (!M.hist.length) return; M.fut.push(JSON.stringify(M.L)); M.L = JSON.parse(M.hist.pop()); M.sel = null; render(); },
+  mpRedo() { if (!M.fut.length) return; M.hist.push(JSON.stringify(M.L)); M.L = JSON.parse(M.fut.pop()); M.sel = null; render(); },
+  mpZoom(el) { const v = +el.dataset.v; if (!v) mapFit(); else { const k = v > 0 ? 1.25 : 0.8, c = [M.vb.x + M.vb.w / 2, M.vb.y + M.vb.h / 2]; M.vb = { x: c[0] - M.vb.w * k / 2, y: c[1] - M.vb.h * k / 2, w: M.vb.w * k, h: M.vb.h * k }; } render(); },
+  mpRevert() { if (!confirm('Scartare le modifiche e tornare all\'ultima mappa salvata?')) return; M.L = JSON.parse(M.saved); M.hist = []; M.fut = []; M.sel = null; render(); },
+  mpReset() { if (!confirm('Tornare alla pianta di partenza (quella del disegno)? Le modifiche si salvano solo premendo Salva mappa.')) return; mapPush(); M.L = mapMerge(null); M.sel = null; mapFit(); render(); },
+  mpSave() {
+    if (!boss()) { toast('Solo il titolare può salvare la mappa'); return; }
+    run('Salvo la mappa…', async () => {
+      const j = await api({ a: 'mapSave', map: M.L });
+      M.L = mapMerge(j.map); M.saved = JSON.stringify(M.L);
+      toast('Mappa salvata: gli iscritti la vedono alla prossima apertura dell\'app' + (j.added ? ' · ' + j.added + ' attrezzi aggiunti all\'elenco del foglio' : ''));
+    });
+  }
+});
+function addEq(name) {
+  name = String(name || '').trim(); if (!name) return;
+  if (M.L.equip.some(e => eqNames(e).includes(name.toLowerCase()))) { toast(name + ' è già in elenco'); return; }
+  mapPush();
+  let id = slug(name), k = 2; while (M.L.equip.some(e => e.id === id)) id = slug(name) + '-' + k++;
+  const e = { id, name, zone: '' }; placeAt(e); M.L.equip.push(e);
+  M.sel = { k: 'eq', i: M.L.equip.length - 1 }; M.tool = 'sel'; M.view = '2d'; render(); toast(name + ' aggiunto al centro: trascinalo al suo posto');
+}
+/* modifica dai campi a destra: si applica quando lasci il campo o premi Invio */
+function mpField(el) {
+  const o = selObj(), s = M.sel, k = el.dataset.k, v = el.value; if (!o) return;
+  mapPush();
+  if (k === 'name') { const n = v.trim(); if (n && n !== o.name) { o.aka = (o.aka || []).concat(o.name).filter((x, i, a) => a.indexOf(x) === i && x !== n); o.name = n; } }
+  else if (k === 'zone') o.zone = v.trim();
+  else if (k === 'zname') { if (v.trim()) o.name = v.trim(); }
+  else if (k === 'r') { const r = parseFloat(v); if (!isNaN(r)) o.r = ((r % 360) + 360) % 360; }
+  else if (k === 'len') {
+    const n = mu(v); if (n && n > 0) { const L0 = Math.hypot(o[2] - o[0], o[3] - o[1]) || 1; o[2] = Math.round((o[0] + (o[2] - o[0]) * n / L0) * 10) / 10; o[3] = Math.round((o[1] + (o[3] - o[1]) * n / L0) * 10) / 10; }
+  } else if (k === 'scale') {
+    const m = parseFloat(String(v).replace(',', '.')), L0 = Math.hypot(o[2] - o[0], o[3] - o[1]);
+    if (m > 0 && L0 > 0) { M.L.m = Math.round(m / L0 * 100000) / 100000; toast('Scala impostata: 1 quadretto = ' + um(25) + ' m'); }
+  } else { const n = mu(v); if (n != null && n >= 0) o[k] = Math.round(n * 10) / 10; }
+  if (JSON.stringify(M.L) === M.hist[M.hist.length - 1]) M.hist.pop();
+  render();
+}
+/* trascinamenti sulla pianta */
+root.addEventListener('pointerdown', ev => {
+  const ae = document.activeElement; if (ae && ae.dataset && ae.dataset.in === 'mp' && ev.target.closest && ev.target.closest('.me-canvas')) ae.blur();
+  const svg = ev.target.closest && ev.target.closest('.me-svg');
+  const m3 = ev.target.closest && ev.target.closest('.me-canvas.d3 .m3');
+  if (m3) { M.drag = { t: '3d', sx: ev.clientX, sy: ev.clientY, r: M.rot, tl: M.tilt }; return; }
+  if (!svg || ev.button > 0) return;
+  ev.preventDefault();
+  const p = toSvg(ev), free = ev.altKey, L = M.L, before = JSON.stringify(L);
+  const h = ev.target.closest('[data-h]'), it = ev.target.closest('[data-k]');
+  const D = { before, sx: ev.clientX, sy: ev.clientY, p0: p, moved: false };
+  if (M.tool === 'sel' || M.tool === 'floor') {
+    if (h) {
+      const hk = h.dataset.h;
+      if (hk === 'mid') { const i = +h.dataset.i, a = L.floor[i], b = L.floor[(i + 1) % L.floor.length]; L.floor.splice(i + 1, 0, [snap((a[0] + b[0]) / 2), snap((a[1] + b[1]) / 2)]); M.sel = { k: 'v', i: i + 1 }; Object.assign(D, { t: 'v', i: i + 1 }); }
+      else if (hk === 'v') { M.sel = { k: 'v', i: +h.dataset.i }; Object.assign(D, { t: 'v', i: +h.dataset.i }); }
+      else Object.assign(D, { t: hk });
+    } else if (it && M.tool === 'sel') {
+      const k = it.dataset.k, i = +it.dataset.i;
+      M.sel = { k, i }; const o = selObj();
+      if (k === 'wall' || k === 'door') Object.assign(D, { t: 'seg', o0: o.slice() });
+      else Object.assign(D, { t: 'move', dx: p[0] - o.x, dy: p[1] - o.y });
+    } else { if (M.tool === 'sel') M.sel = null; Object.assign(D, { t: 'pan', vb0: Object.assign({}, M.vb), upp: M.vb.w / svg.getBoundingClientRect().width }); }
+  } else if (M.tool === 'wall' || M.tool === 'door') { const a = snapPt(p, null, null, free); M.draft = { k: M.tool, a, b: a }; D.t = 'draw'; }
+  else if (M.tool === 'area') { const a = [snap(p[0], free), snap(p[1], free)]; M.draft = { k: 'area', a, b: a }; D.t = 'draw'; }
+  else if (M.tool === 'pil') { mapPush(); L.pillars.push({ x: snap(p[0], free), y: snap(p[1], free), w: 12, d: 12 }); M.sel = { k: 'pil', i: L.pillars.length - 1 }; M.tool = 'sel'; render(); return; }
+  else if (M.tool === 'zone') { mapPush(); L.zones.push({ name: 'Zona', x: snap(p[0], free), y: snap(p[1], free) }); M.sel = { k: 'zone', i: L.zones.length - 1 }; M.tool = 'sel'; render(); const f = root.querySelector('[data-k="zname"]'); if (f) f.select(); return; }
+  M.drag = D; mapRedraw();
+});
+window.addEventListener('pointermove', ev => {
+  const D = M.drag; if (!D) return;
+  if (D.t === '3d') { M.rot = Math.round(D.r + (ev.clientX - D.sx) * .45); M.tilt = Math.max(0, Math.min(72, Math.round(D.tl - (ev.clientY - D.sy) * .3))); const el = root.querySelector('.m3'); if (el) { el.style.setProperty('--rot', M.rot + 'deg'); el.style.setProperty('--tilt', M.tilt + 'deg'); } return; }
+  if (!D.moved && Math.hypot(ev.clientX - D.sx, ev.clientY - D.sy) < 3) return;
+  D.moved = true;
+  const free = ev.altKey, L = M.L, o = selObj();
+  if (D.t === 'pan') { M.vb.x = D.vb0.x - (ev.clientX - D.sx) * D.upp; M.vb.y = D.vb0.y - (ev.clientY - D.sy) * D.upp; mapRedraw(); return; }
+  const p = toSvg(ev);
+  if (D.t === 'draw') {
+    if (M.draft.k === 'area') M.draft.b = [snap(p[0], free), snap(p[1], free)]; else M.draft.b = snapPt(p, M.draft.a, null, free);
+  } else if (D.t === 'move' && o) { o.x = snap(p[0] - D.dx, free); o.y = snap(p[1] - D.dy, free); }
+  else if (D.t === 'seg' && o) { const dx = snap(p[0] - D.p0[0], free), dy = snap(p[1] - D.p0[1], free); o[0] = D.o0[0] + dx; o[1] = D.o0[1] + dy; o[2] = D.o0[2] + dx; o[3] = D.o0[3] + dy; }
+  else if ((D.t === 'p1' || D.t === 'p2') && o) {
+    const a = D.t === 'p1' ? 0 : 2, b = 2 - a, q = snapPt(p, [o[b], o[b + 1]], 'w' + M.sel.i + (a ? 'b' : 'a'), free); o[a] = q[0]; o[a + 1] = q[1];
+  } else if (D.t === 'v') { const q = snapPt(p, null, 'v' + D.i, free); L.floor[D.i] = q; }
+  else if (D.t === 'size' && o) {
+    const rad = -(o.r || 0) * Math.PI / 180, dx = p[0] - o.x, dy = p[1] - o.y;
+    const lx = dx * Math.cos(rad) - dy * Math.sin(rad), ly = dx * Math.sin(rad) + dy * Math.cos(rad);
+    o.w = Math.max(4, snap(Math.abs(lx) * 2 - 6, free)); o.d = Math.max(4, snap(Math.abs(ly) * 2 - 6, free));
+  } else if (D.t === 'rot' && o) { let r = Math.atan2(p[1] - o.y, p[0] - o.x) * 180 / Math.PI + 90; if (!free) r = Math.round(r / 15) * 15; o.r = ((Math.round(r) % 360) + 360) % 360; }
+  mapRedraw();
+});
+window.addEventListener('pointerup', () => {
+  const D = M.drag; if (!D) return; M.drag = null;
+  if (D.t === '3d') return;
+  if (D.t === 'draw') {
+    const d = M.draft; M.draft = null;
+    if (d.k === 'area') {
+      const w = Math.abs(d.b[0] - d.a[0]), h = Math.abs(d.b[1] - d.a[1]);
+      if (w >= 10 && h >= 10) { mapPush(); let n = M.L.equip.filter(e => e.kind === 'area').length + 1, id = 'area-' + n; while (M.L.equip.some(e => e.id === id)) id = 'area-' + ++n;
+        M.L.equip.push({ id, name: 'Area stretching', zone: '', kind: 'area', x: (d.a[0] + d.b[0]) / 2, y: (d.a[1] + d.b[1]) / 2, w, d: h, h: 0, r: 0 }); M.sel = { k: 'eq', i: M.L.equip.length - 1 }; M.tool = 'sel'; }
+    } else if (Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]) >= 8) {
+      mapPush(); const arr = d.k === 'wall' ? M.L.walls : M.L.doors; arr.push([d.a[0], d.a[1], d.b[0], d.b[1]]); M.sel = { k: d.k, i: arr.length - 1 };
+    }
+    render(); return;
+  }
+  if (D.t !== 'pan' && JSON.stringify(M.L) !== D.before) { M.hist.push(D.before); if (M.hist.length > 80) M.hist.shift(); M.fut = []; }
+  render();
+});
+root.addEventListener('wheel', ev => {
+  const c = ev.target.closest && ev.target.closest('.me-svg'); if (!c) return;
+  ev.preventDefault();
+  const p = toSvg(ev), k = ev.deltaY > 0 ? 1.12 : 1 / 1.12, vb = M.vb;
+  M.vb = { x: p[0] - (p[0] - vb.x) * k, y: p[1] - (p[1] - vb.y) * k, w: vb.w * k, h: vb.h * k }; mapRedraw();
+}, { passive: false });
+document.addEventListener('keydown', ev => {
+  if (T.sec !== 'map' || T.sel || !M.L || M.view !== '2d') return;
+  const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  const k = ev.key, ctrl = ev.ctrlKey || ev.metaKey;
+  if (ctrl && k.toLowerCase() === 'z') { ev.preventDefault(); ev.shiftKey ? A.mpRedo() : A.mpUndo(); return; }
+  if (ctrl && k.toLowerCase() === 'y') { ev.preventDefault(); A.mpRedo(); return; }
+  if (ctrl && k.toLowerCase() === 'd') { ev.preventDefault(); A.mpDup(); return; }
+  if (k === 'Escape') { M.sel = null; M.tool = 'sel'; render(); return; }
+  if ((k === 'Delete' || k === 'Backspace') && M.sel) { ev.preventDefault(); A.mpDel(); return; }
+  const o = selObj();
+  if (k.toLowerCase() === 'r' && o && M.sel.k === 'eq') { A.mpRot({ dataset: { v: ev.shiftKey ? -15 : 15 } }); return; }
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+  if (dir && o) {
+    ev.preventDefault(); const st = ev.shiftKey ? 25 : GRID; mapPush();
+    if (Array.isArray(o)) { o[0] += dir[0] * st; o[1] += dir[1] * st; o[2] += dir[0] * st; o[3] += dir[1] * st; } else { o.x += dir[0] * st; o.y += dir[1] * st; }
+    render();
+  }
+});
+root.addEventListener('change', ev => { const el = ev.target; if (el.dataset && el.dataset.in === 'mp') mpField(el); });
+root.addEventListener('keydown', ev => { const el = ev.target; if (ev.key === 'Enter' && el.dataset && el.dataset.in === 'mp') { ev.preventDefault(); el.blur(); } });
+window.addEventListener('resize', () => { if (T.sec === 'map') m3fit(); });
+
 function leaveOk() {
-  if (!T.dirty && !T.pdirty) return true;
-  return confirm('Ci sono modifiche non salvate. Le perdi?');
+  if (!T.dirty && !T.pdirty && !mapDirty()) return true;
+  if (!confirm('Ci sono modifiche non salvate. Le perdi?')) return false;
+  if (mapDirty()) { M.L = JSON.parse(M.saved); M.hist = []; M.fut = []; M.sel = null; }
+  return true;
 }
 /* aggiorna i tentativi mostrati (nella Home solo quelli di oggi) */
 function setAtt(list) {
@@ -1203,6 +1668,8 @@ root.addEventListener('submit', e => {
     if (!name) return;
     if ((T.tl || []).some(t => t.name.toLowerCase() === name.toLowerCase())) { toast(name + ' è già in elenco'); return; }
     run('Creo…', async () => { const j = await api({ a:'trainerSave', name, role }); T.tl = j.list; T.trAdding = false; T.showPin[name] = true; await loadMembers(); toast(name + ' creato: comunicagli il PIN'); });
+  } else if (kind === 'mpNew') {
+    addEq(f.n.value);
   } else if (kind === 'add') {
     const name = f.name.value.trim(), copy = f.copy.value;
     if (!name) return;
@@ -1220,6 +1687,8 @@ root.addEventListener('input', e => {
   if (k === 'q' || k === 'deskQ') { T[k] = el.value; if (k === 'deskQ') T.refused = null; const pos = el.selectionStart; render(); const i = root.querySelector(`[data-in="${k}"]`); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (k === 'coachT') { T.coachT = el.value; T.coach = null; T.coachOpen = {}; render(); return; }
   if (k === 'paste') { T.pasteTxt = el.value; return; }
+  if (k === 'mp') return;
+  if (k === 'mpq') { M.q = el.value; const pos = el.selectionStart; render(); const i = root.querySelector('[data-in="mpq"]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (k === 'trainerF') { T.trainerF = el.value; render(); return; }
   if (k === 'trRole') {
     const n = el.dataset.n, role = el.value, t = (T.tl || []).find(x => x.name === n);
@@ -1273,7 +1742,7 @@ function restoreFocus(a, s) {
   const b = sel && root.querySelector(sel);
   if (b) { b.focus(); try { if (s != null) b.setSelectionRange(s, s); } catch (er) {} }
 }
-window.addEventListener('beforeunload', e => { if (T.dirty || T.pdirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (T.dirty || T.pdirty || mapDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
 render();
 if (API && T.pw) run('Accesso…', loadMembers);

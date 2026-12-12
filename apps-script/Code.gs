@@ -40,6 +40,9 @@ const H_PAGAMENTI = ['Data', 'Iscritto', 'Nome', 'Importo', 'Causale', 'Metodo',
 const T_LEZIONI = 'Lezioni', T_PRENOT = 'Prenotazioni';
 /* Tentativi di ingresso non riusciti (dall'app o dal tornello): la reception li fa entrare o li annulla */
 const T_TENT = 'Tentativi';
+/* Pianta della palestra disegnata nel gestionale: una riga per salvataggio, vale l'ultima */
+const T_MAPPA = 'Mappa';
+const H_MAPPA = ['Salvata', 'Da', 'Dati'];
 const H_TENT = ['Data', 'Ora', 'Iscritto', 'Nome', 'Motivo', 'Origine', 'Stato', 'Gestito da', 'Ora gestione'];
 const TENT_APERTO = 'Da gestire';
 /* Orario settimanale: una riga per ogni fascia della sala o corso. Giorni: "Lun-Ven", "Lun, Mer, Ven", "Sab" o "Tutti" */
@@ -181,6 +184,8 @@ function route_(q) {
     case 'payments': boss(); return { ok: true, list: payments_(q.code, q.days || 400) };
     case 'version': return { ok: true, rows: versionRows_(q.code, q.id) };
     case 'logs': return { ok: true, sessions: logList_(q.code, q.days || 180) };
+    case 'map': return { ok: true, map: mapGet_(), use: mapUse_() };
+    case 'mapSave': boss(); return mapSave_(q.map, me.name);
   }
   throw new Error('Azione sconosciuta');
 }
@@ -194,7 +199,7 @@ function plan_(code) {
   const vers = versions_(m.code);
   const prev = vers.filter(x => x.state !== 'attiva')[0];
   return { ok: true, name: m.name, since: m.since, msg: m.msg, msgWhen: m.msgWhen, trainer: m.trainer, rows: planRows_(m.code),
-    status: status_(m), pay: lastPay_(m.code), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_(),
+    status: status_(m), pay: lastPay_(m.code), map: mapGet_(), inside: insideOf_(visits), visits: visits.map(v => ({ date: v.date, in: v.in, out: v.out })), today: today_(),
     history: vers.map(versionMeta_), prevRows: prev ? prev.rows() : [], log: logList_(m.code, 200) };
 }
 
@@ -928,6 +933,72 @@ function disdici_(code, date, start, name) {
     lock.releaseLock();
   }
   return lezioni_(code);
+}
+
+/* ---------------- Mappa della palestra ---------------- */
+
+function mapGet_() {
+  const sh = tab_(T_MAPPA, H_MAPPA), last = sh.getLastRow();
+  if (last < 2) return null;
+  try { return JSON.parse(String(sh.getRange(last, 3).getValue() || 'null')); } catch (e) { return null; }
+}
+
+/* controlla e pulisce la pianta che arriva dal gestionale */
+function mapClean_(L) {
+  if (!L || typeof L !== 'object') throw new Error('Pianta non valida');
+  const n = v => { const x = Math.round(+v * 10) / 10; if (!isFinite(x) || Math.abs(x) > 5000) throw new Error('Pianta non valida'); return x; };
+  const pt = p => [n(p[0]), n(p[1])], seg = w => [n(w[0]), n(w[1]), n(w[2]), n(w[3])];
+  const list = (a, max) => (Array.isArray(a) ? a : []).slice(0, max);
+  const floor = list(L.floor, 200).map(pt);
+  if (floor.length < 3) throw new Error('Il pavimento ha bisogno di almeno 3 punti');
+  const ids = {};
+  const equip = list(L.equip, 400).map(e => {
+    const id = clean_(e.id, 40).replace(/[^a-z0-9-]/gi, '');
+    if (!id || ids[id]) return null;
+    ids[id] = 1;
+    const o = { id: id, name: clean_(e.name, 80) || id, zone: clean_(e.zone, 60) };
+    if (e.kind === 'area') o.kind = 'area';
+    if (Array.isArray(e.aka)) o.aka = e.aka.slice(0, 10).map(a => clean_(a, 80)).filter(String);
+    if (e.x != null && e.x !== '') { o.x = n(e.x); o.y = n(e.y); o.w = Math.max(2, n(e.w)); o.d = Math.max(2, n(e.d)); o.h = Math.max(0, n(e.h || 0)); o.r = n(e.r || 0) % 360; }
+    return o;
+  }).filter(Boolean);
+  return { v: 1, m: +L.m > 0 && +L.m < 10 ? +L.m : 0.05, floor: floor, walls: list(L.walls, 400).map(seg), doors: list(L.doors, 50).map(seg),
+    pillars: list(L.pillars, 200).map(c => ({ x: n(c.x), y: n(c.y), w: Math.max(2, n(c.w)), d: Math.max(2, n(c.d)) })),
+    zones: list(L.zones, 50).map(z => ({ name: clean_(z.name, 40), x: n(z.x), y: n(z.y) })).filter(z => z.name), equip: equip };
+}
+
+function mapSave_(L, by) {
+  const map = mapClean_(L), data = JSON.stringify(map);
+  if (data.length > 45000) throw new Error('Pianta troppo grande');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = tab_(T_MAPPA, H_MAPPA);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, 3).setNumberFormat('@').setValues([[new Date().toISOString(), clean_(by, 60), data]]);
+    const extra = sh.getLastRow() - 1 - 30; // tiene gli ultimi 30 salvataggi
+    if (extra > 0) sh.deleteRows(2, extra);
+    // gli attrezzi nuovi entrano anche nell'elenco Attrezzi (menu a tendina delle schede)
+    const att = tab_(T_ATTREZZI, ['Attrezzo', 'Zona']);
+    const have = {};
+    att.getDataRange().getDisplayValues().slice(1).forEach(r => { have[String(r[0]).trim().toLowerCase()] = 1; });
+    const add = map.equip.filter(e => e.kind !== 'area' && !have[e.name.toLowerCase()] && !(e.aka || []).some(a => have[a.toLowerCase()])).map(e => [e.name, e.zone || '']);
+    if (add.length) att.getRange(att.getLastRow() + 1, 1, add.length, 2).setValues(add);
+    return { ok: true, map: map, added: add.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* per ogni attrezzo (nome in minuscolo): gli esercizi che lo usano nelle schede attive */
+function mapUse_() {
+  const use = {};
+  const addRow = r => { const eq = String(r[8] || '').trim().toLowerCase(), ex = String(r[3] || '').trim(); if (!eq || !ex) return; const l = use[eq] || (use[eq] = []); if (l.indexOf(ex) < 0) l.push(ex); };
+  const pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow();
+  if (pl > 1) pi.getRange(2, 1, pl - 1, 11).getValues().forEach(r => { if (String(r[6]) !== 'attiva') return; try { JSON.parse(String(r[10] || '[]')).forEach(addRow); } catch (e) {} });
+  const sc = tab_(T_SCHEDE, H_SCHEDE), sl = sc.getLastRow();
+  if (sl > 1) sc.getRange(2, 2, sl - 1, HEAD.length).getValues().forEach(addRow);
+  Object.keys(use).forEach(k => use[k].sort());
+  return use;
 }
 
 /* ---------------- Account demo ---------------- */

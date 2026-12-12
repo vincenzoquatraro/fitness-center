@@ -90,7 +90,7 @@ Per gli iscritti successivi usa "Parti dalla scheda di…" per copiare una sched
 
 ## Il gestionale (`gestione.html`)
 
-In alto ci sono quattro sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** (per un allenatore si chiama **I miei iscritti**).
+In alto ci sono cinque sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** (per un allenatore si chiama **I miei iscritti**) e **Mappa**.
 
 - **Home**: le cose più importanti in riquadri. Con **Personalizza** sposti i riquadri con le frecce, scegli metà o intera larghezza e nascondi quelli che non usi (**Ripristina** torna com'era). Ognuno ha la sua Home sul suo computer. I riquadri:
   - numeri di oggi: in palestra adesso, ingressi, iscritti attivi, incassi del mese (solo titolare);
@@ -108,6 +108,13 @@ In alto ci sono quattro sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenat
   - con **Tutti**, la tabella **Per allenatore** per confrontarli (toccando una riga si vede quell'allenatore);
   - la tabella degli iscritti seguiti: scheda attiva (da quando, quanti esercizi, **da rinnovare** dopo 8 settimane), allenamenti settimana per settimana, ultimo allenamento, faccine e note. Toccando un nome si aprono i suoi grafici, i feedback degli ultimi allenamenti e i tasti per aprire la scheda, tutti i feedback e le presenze;
   - **Accessi e PIN** (solo titolare): creare gli allenatori, i PIN e i ruoli.
+- **Mappa**: l'editor della pianta che gli iscritti vedono nell'app (Strumenti › Mappa). Gli allenatori la vedono, **solo il titolare la salva**.
+  - **Seleziona**: tocca un attrezzo, un muro, una porta o un pilastro e trascinalo. Il pallino rosso in basso a destra cambia le misure, quello in alto ruota. Nel riquadro a destra si scrivono nome, larghezza, profondità e altezza in metri, rotazione e zona.
+  - **Muro**, **Porta**: trascina da un punto all'altro (si aggancia agli angoli e resta dritto; Alt per toglierlo). Selezionato un muro, si spostano i due capi; scrivendo la sua **misura vera** si sistema la scala di tutta la pianta.
+  - **Pilastro**: tocca dove si trova. **Area**: trascina un rettangolo, per esempio la zona stretching (nell'app è tratteggiata). **Scritta**: il nome di una zona sul pavimento. **Pavimento**: sposta gli angoli della sala; il pallino + a metà di un lato aggiunge un angolo.
+  - A destra l'elenco **Attrezzi**: per ognuno gli esercizi delle schede che lo usano. **Da piazzare** ha quelli non ancora sulla mappa, anche gli attrezzi scritti nelle schede che l'app non conosceva: **Piazza** lo mette al centro, poi lo trascini. In fondo si aggiunge un attrezzo nuovo.
+  - Tasti: Ctrl+Z annulla, Ctrl+Y ripete, Canc toglie, R ruota, frecce spostano, Ctrl+D duplica. **Anteprima 3D** mostra la mappa come nell'app.
+  - **Salva mappa** la scrive nella scheda **Mappa** del foglio (tiene gli ultimi 30 salvataggi) e aggiunge gli attrezzi nuovi alla scheda Attrezzi. Gli iscritti la vedono al prossimo aggiornamento dell'app.
 - **Pagina di un iscritto**, con cinque schede:
   - **Profilo**: anagrafica, stato (attivo o sospeso), abbonamento (tipo, dal, al), certificato medico (tipo, scadenza), note della reception;
   - **Presenze**: calendario delle ultime 18 settimane, giorni per mese, elenco degli ingressi;
@@ -237,4 +244,4 @@ Ognuno entra nel gestionale con il suo accesso:
 - Il PIN è comodo ma corto: se un allenatore se ne va o il PIN gira, generane uno nuovo o disattivalo. Per più palestre servirà un accesso con account vero.
 - Le risposte di Google arrivano in 1–2 secondi. L'app tiene sempre la scheda sul telefono, quindi in palestra funziona anche senza rete.
 - I feedback possono contenere informazioni sulla salute ("spalla che tira"). Tieni il foglio nell'account della palestra e non condividerlo, e informa gli iscritti che le note arrivano al trainer.
-- Gli attrezzi che l'app riconosce sono quelli della scheda Attrezzi. Se ne aggiungi uno nuovo, anche l'app va aggiornata (mappa e posizione).
+- Gli attrezzi nuovi si piazzano dal gestionale, sezione **Mappa**: non serve aggiornare l'app.

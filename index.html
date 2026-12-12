@@ -736,7 +736,7 @@ input.cell.kg.hold{border-color:var(--redt);box-shadow:0 0 0 3px var(--redA28)}
 
 /* --- Mappa 3D --- */
 .m3{position:relative;flex:none;height:430px;margin:0 -4px;border-radius:20px;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;background:radial-gradient(120% 90% at 50% 35%,var(--card2),var(--sunk) 70%);touch-action:none;-webkit-user-select:none;user-select:none;--z:.6}
-.m3-scene{position:absolute;left:50%;top:50%;width:480px;height:705px;margin:-352px 0 0 -240px;transform-style:preserve-3d;transform:translate(-18px,-14px) scale(var(--z)) rotateX(var(--tilt)) rotateZ(var(--rot));transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.m3-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate(-18px,-14px) scale(var(--z)) rotateX(var(--tilt)) rotateZ(var(--rot));transition:transform .6s cubic-bezier(.32,.72,0,1)}
 .m3.drag .m3-scene{transition:none}
 .m3-floor{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 18px 30px var(--shadow))}
 .m3.flat .m3-scene{transform:translate(0,-6px) scale(var(--z))}
@@ -754,6 +754,11 @@ input.cell.kg.hold{border-color:var(--redt);box-shadow:0 0 0 3px var(--redA28)}
 .m3-box.td{--bt:var(--text);--bs:var(--soft);--bs2:var(--muted)}
 .m3-box.off{--bt:var(--amber);--bs:var(--line2);--bs2:var(--line)}
 .m3-box.on{--bt:var(--red);--bs:#B0050F;--bs2:#8A040C}
+.m3-box.pil{--bt:var(--m3wt);--bs:var(--m3wa);--bs2:var(--m3wb);pointer-events:none}
+.m3-area{position:absolute;padding:0;border-radius:6px;border:2px dashed var(--m3wt);background:repeating-linear-gradient(45deg,transparent 0 8px,var(--m3grid) 8px 10px);display:flex;align-items:center;justify-content:center;transition:background-color .3s,border-color .3s}
+.m3-area span{font-size:15px;font-weight:700;color:var(--m3lbl);white-space:nowrap}
+.m3-area.td{border-color:var(--text)}.m3-area.td span{color:var(--text)}
+.m3-area.on{border-color:var(--red);background:var(--redA28)}.m3-area.on span{color:var(--redt)}
 .m3-tag{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none;transform:translateZ(var(--h)) rotateZ(calc(var(--rot) * -1)) rotateX(calc(var(--tilt) * -1))}
 .m3-tag b{position:absolute;left:0;bottom:0;transform:translate(-50%,0);padding:7px 12px;border-radius:12px;background:var(--glass2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--text);font-size:22px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px var(--shadow)}
 .m3-tag.on b{background:var(--red);color:#fff;font-size:26px}
@@ -843,6 +848,9 @@ const WALLS = [
   [35,318,90,318],[90,318,90,495],[90,495,55,495], // nicchia dei pesi
   [258,590,258,553],[258,553,348,553]        // vano vicino all'ingresso
 ];
+const PILLARS = []; // pilastri: { x, y, w, d }
+const DOORS = [[382,720,482,720]]; // ingressi: tratteggio rosso
+const MAPM = { m: 0.05 }; // metri per unità del disegno
 const ZONES = [
   { name:'Pesi', x:200, y:225 },
   { name:'Cardio', x:420, y:380 },
@@ -882,10 +890,29 @@ const EQUIP = [
   { id:'pulley', name:'Pulley', zone:'Cavi e trazioni' },
   { id:'dip', name:'Parallele dip', zone:'Cavi e trazioni' },
   { id:'sbarra', name:'Sbarra trazioni', zone:'Cavi e trazioni' },
-  { id:'tappeti', name:'Area tappetini', zone:'Tappetini' }
+  { id:'tappeti', name:'Area tappetini', zone:'Tappetini', kind:'area' }
 ];
 const placed = e => !!e && e.x != null;
 const EQ = Object.fromEntries(EQUIP.map(e => [e.id, e]));
+/* Pianta salvata dal gestionale (scheda Mappa del foglio): sostituisce quella di partenza.
+   Gli attrezzi già noti tengono il loro id (le schede li usano), quelli nuovi si aggiungono. */
+function applyMap(L) {
+  if (!L || !Array.isArray(L.floor) || L.floor.length < 3) return;
+  const put = (arr, src) => { arr.length = 0; (src || []).forEach(v => arr.push(v)); };
+  put(FLOOR, L.floor); put(WALLS, L.walls); put(ZONES, L.zones); put(PILLARS, L.pillars); put(DOORS, L.doors);
+  if (+L.m > 0) MAPM.m = +L.m;
+  const seen = {};
+  (L.equip || []).forEach(q => {
+    if (!q || !q.id) return;
+    seen[q.id] = 1;
+    const e = EQ[q.id] || (EQ[q.id] = { id: q.id });
+    if (!EQUIP.includes(e)) EQUIP.push(e);
+    ['x','y','w','d','h','r'].forEach(k => { if (q[k] == null) delete e[k]; else e[k] = +q[k]; });
+    if (q.name && q.name !== e.name) { if (e.name) delete e.short; e.name = String(q.name); } if (q.zone != null) e.zone = String(q.zone); if (q.kind) e.kind = q.kind; else delete e.kind;
+    if (Array.isArray(q.aka)) e.aka = q.aka.map(String);
+  });
+  EQUIP.forEach(e => { if (!seen[e.id]) delete e.x; });
+}
 
 /* ---------- Scheda di partenza (foglio del trainer, dal 30/11/2026) ---------- */
 /* Recuperi e muscoli non sono sul foglio: sono valori di partenza da confermare col trainer. */
@@ -1354,13 +1381,14 @@ function sxScroll(sc) {
 }
 
 /* ---------- Esercizio ---------- */
-const FLOOR_PTS = FLOOR.map(p => p.join(',')).join(' ');
+const floorPts = () => FLOOR.map(p => p.join(',')).join(' ');
 function miniMap(eqId) {
   const e = EQ[eqId];
   return `<div aria-hidden="true" class="mmap"><svg viewBox="20 5 510 725" width="120" height="130" preserveAspectRatio="xMidYMid meet">
-    <polygon points="${FLOOR_PTS}" fill="var(--card2)"/>
+    <polygon points="${floorPts()}" fill="var(--card2)"/>
     ${WALLS.map(w => `<line x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}" stroke="var(--line3)" stroke-width="9" stroke-linecap="round"/>`).join('')}
-    ${EQUIP.filter(placed).map(q => `<rect x="${q.x - q.w / 2}" y="${q.y - q.d / 2}" width="${q.w}" height="${q.d}" rx="4" fill="${q === e ? 'var(--red)' : 'var(--line2)'}"/>`).join('')}
+    ${EQUIP.filter(placed).map(q => `<rect x="${q.x - q.w / 2}" y="${q.y - q.d / 2}" width="${q.w}" height="${q.d}" rx="4" transform="rotate(${q.r || 0} ${q.x} ${q.y})" fill="${q === e ? 'var(--red)' : q.kind === 'area' ? 'var(--line)' : 'var(--line2)'}"/>`).join('')}
+    ${PILLARS.map(c => `<rect x="${c.x - c.w / 2}" y="${c.y - c.d / 2}" width="${c.w}" height="${c.d}" fill="var(--line3)"/>`).join('')}
     ${placed(e) ? `<circle cx="${e.x}" cy="${e.y}" r="42" fill="var(--redA28)"/>` : ''}
   </svg>${placed(e) ? '' : '<span class="mmap-q">Da aggiungere</span>'}</div>`;
 }
@@ -1725,29 +1753,39 @@ function exercisesOn(eqId) {
 }
 /* Mappa 3D: la pianta inclinata, i muri in rilievo e gli attrezzi come blocchi. Si ruota e si inclina col dito. */
 const M3 = { ox: 35, oy: 15, w: 480, h: 705, wall: 30 };
+/* ingombro della pianta: pavimento e muri */
+function mapBox() {
+  const xs = [], ys = [];
+  FLOOR.forEach(p => { xs.push(p[0]); ys.push(p[1]); }); WALLS.forEach(w => { xs.push(w[0], w[2]); ys.push(w[1], w[3]); });
+  const ox = Math.min(...xs), oy = Math.min(...ys);
+  return { ox, oy, w: Math.max(...xs) - ox, h: Math.max(...ys) - oy };
+}
 function map3d(sel, todayEq) {
-  const { ox, oy } = M3;
+  const { ox, oy, w: MW, h: MH } = mapBox();
   const walls = WALLS.map(([x1, y1, x2, y2]) => {
     const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
     return `<i class="m3-wall" style="width:${L.toFixed(1)}px;transform:translate(${x1 - ox}px,${y1 - oy}px) rotate(${a.toFixed(2)}deg) rotateX(90deg)"></i>`;
   }).join('');
   const boxes = EQUIP.filter(placed).map(e => {
     const st = sel && sel.id === e.id ? 'on' : e.broken ? 'off' : todayEq.has(e.id) ? 'td' : '';
-    return `<button type="button" class="m3-box ${st}" data-a="pin" data-id="${e.id}" aria-pressed="${st === 'on'}" aria-label="${esc(e.name + (e.broken ? ', fuori servizio' : '') + (todayEq.has(e.id) ? ', nel tuo allenamento di oggi' : ''))}" style="left:${e.x - e.w / 2 - ox}px;top:${e.y - e.d / 2 - oy}px;width:${e.w}px;height:${e.d}px;--h:${e.h}px"><i class="t"></i><i class="f n"></i><i class="f s"></i><i class="f w"></i><i class="f e"></i></button>`;
-  }).join('');
+    const lab = esc(e.name + (e.broken ? ', fuori servizio' : '') + (todayEq.has(e.id) ? ', nel tuo allenamento di oggi' : ''));
+    const pos = `left:${e.x - e.w / 2 - ox}px;top:${e.y - e.d / 2 - oy}px;width:${e.w}px;height:${e.d}px;${e.r ? `transform:rotate(${e.r}deg);` : ''}`;
+    if (e.kind === 'area') return `<button type="button" class="m3-area ${st}" data-a="pin" data-id="${e.id}" aria-pressed="${st === 'on'}" aria-label="${lab}" style="${pos}"><span>${esc(e.short || e.name)}</span></button>`;
+    return `<button type="button" class="m3-box ${st}" data-a="pin" data-id="${e.id}" aria-pressed="${st === 'on'}" aria-label="${lab}" style="${pos}--h:${e.h || 20}px"><i class="t"></i><i class="f n"></i><i class="f s"></i><i class="f w"></i><i class="f e"></i></button>`;
+  }).join('') + PILLARS.map(c => `<span class="m3-box pil" aria-hidden="true" style="left:${c.x - c.w / 2 - ox}px;top:${c.y - c.d / 2 - oy}px;width:${c.w}px;height:${c.d}px;--h:${M3.wall}px"><i class="t"></i><i class="f n"></i><i class="f s"></i><i class="f w"></i><i class="f e"></i></span>`).join('');
   const tags = EQUIP.filter(e => placed(e) && ((sel && sel.id === e.id) || todayEq.has(e.id))).map(e => {
     const on = sel && sel.id === e.id;
-    return `<span class="m3-tag${on ? ' on' : ''}" aria-hidden="true" style="left:${e.x - ox}px;top:${e.y - oy}px;--h:${e.h + 10}px"><b>${esc(e.name)}</b></span>`;
+    return `<span class="m3-tag${on ? ' on' : ''}" aria-hidden="true" style="left:${e.x - ox}px;top:${e.y - oy}px;--h:${(e.kind === 'area' ? 0 : e.h || 20) + 10}px"><b>${esc(e.name)}</b></span>`;
   }).join('');
-  const lbls = EQUIP.filter(placed).map(e => e.d > e.w * 2 ? `<span class="m3-lbl v" aria-hidden="true" style="left:${e.x + e.w / 2 + 10 - ox}px;top:${e.y - oy}px">${esc(e.short || e.name)}</span>` : `<span class="m3-lbl" aria-hidden="true" style="left:${e.x - ox}px;top:${e.y + e.d / 2 + 3 - oy}px">${esc(e.short || e.name)}</span>`).join('');
+  const lbls = EQUIP.filter(e => placed(e) && e.kind !== 'area').map(e => e.d > e.w * 2 ? `<span class="m3-lbl v" aria-hidden="true" style="left:${e.x + e.w / 2 + 10 - ox}px;top:${e.y - oy}px">${esc(e.short || e.name)}</span>` : `<span class="m3-lbl" aria-hidden="true" style="left:${e.x - ox}px;top:${e.y + e.d / 2 + 3 - oy}px">${esc(e.short || e.name)}</span>`).join('');
   const zones = ZONES.map(z => `<span class="m3-zone" aria-hidden="true" style="left:${z.x - ox}px;top:${z.y - oy}px">${esc(z.name)}</span>`).join('');
   const flat = S.mapFlat;
-  return `<div class="m3${flat ? ' flat' : ''}" role="group" aria-label="Pianta della palestra in 3D: trascina per ruotarla" style="--rot:${flat ? 0 : S.mapRot}deg;--tilt:${flat ? 0 : S.mapTilt}deg">
-    <div class="m3-scene">
-      <svg class="m3-floor" aria-hidden="true" width="${M3.w}" height="${M3.h}" viewBox="${ox} ${oy} ${M3.w} ${M3.h}">
+  return `<div class="m3${flat ? ' flat' : ''}" role="group" aria-label="Pianta della palestra in 3D: trascina per ruotarla" data-w="${MW}" data-h="${MH}" style="--rot:${flat ? 0 : S.mapRot}deg;--tilt:${flat ? 0 : S.mapTilt}deg">
+    <div class="m3-scene" style="width:${MW}px;height:${MH}px;margin:${-MH / 2}px 0 0 ${-MW / 2}px">
+      <svg class="m3-floor" aria-hidden="true" width="${MW}" height="${MH}" viewBox="${ox} ${oy} ${MW} ${MH}">
         <defs><pattern id="m3g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="var(--m3grid)" stroke-width="1"/></pattern></defs>
-        <polygon points="${FLOOR_PTS}" fill="var(--m3floor)"/><polygon points="${FLOOR_PTS}" fill="url(#m3g)"/>
-        <path d="M382 720H482" stroke="var(--red)" stroke-width="6" stroke-dasharray="10 8"/>
+        <polygon points="${floorPts()}" fill="var(--m3floor)"/><polygon points="${floorPts()}" fill="url(#m3g)"/>
+        ${DOORS.map(d => `<path d="M${d[0]} ${d[1]}L${d[2]} ${d[3]}" stroke="var(--red)" stroke-width="6" stroke-dasharray="10 8"/>`).join('')}
       </svg>
       ${zones}${lbls}${walls}${boxes}${tags}
     </div>
@@ -1775,7 +1813,8 @@ function m3Init(el) {
   const up = () => { if (!st) return; el._drag = st.moved; st = null; el.classList.remove('drag'); setTimeout(() => { el._drag = false; }, 0); };
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   el.addEventListener('click', ev => { if (el._drag) { ev.stopPropagation(); ev.preventDefault(); } }, true);
-  const fit = () => { el.style.setProperty('--z', String(Math.min(el.classList.contains('flat') ? (el.clientHeight - 30) / 705 : .58, el.clientWidth / 660))); };
+  const W = +el.dataset.w || 480, H = +el.dataset.h || 705, sc = 705 / Math.max(H, W * 1.47);
+  const fit = () => { el.style.setProperty('--z', String(el.classList.contains('flat') ? Math.min((el.clientHeight - 30) / H, (el.clientWidth - 20) / W) : Math.min(.58, el.clientWidth / 660) * sc)); };
   fit();
 }
 function vMappa() {
@@ -2763,6 +2802,7 @@ const API = String(window.FC_API || '').trim();
 const SYNC_KEY = 'fc-sync-v1';
 const SY = { code:'', hash:'', at:0, err:'', sent:{}, status:null, visits:[], inside:null, today:'' };
 try { Object.assign(SY, JSON.parse(localStorage.getItem(SYNC_KEY)) || {}); } catch (e) {}
+if (SY.map) applyMap(SY.map);
 const sySave = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(SY)); } catch (e) {} };
 (() => { const m = String(location.search || "").match(/[?&]c=([A-Za-z0-9]{4,12})/); if (m && m[1].toUpperCase() !== SY.code) { SY.code = m[1].toUpperCase(); SY.hash = ''; SY.linked = false; SY.status = null; SY.visits = []; SY.inside = null; sySave(); } })();
 async function api(body) {
@@ -2779,6 +2819,7 @@ async function syncPlan(manual) {
   try {
     const j = await api({ a:'plan', code: SY.code });
     /* abbonamento, certificato e ingressi: cambiano ogni giorno, si salvano sempre */
+    if (j.map) { SY.map = j.map; applyMap(j.map); }
     SY.status = j.status || null; SY.pay = j.pay || null; SY.visits = (j.visits || []).slice(0, 150); SY.today = j.today || '';
     SY.inside = j.inside ? { date: j.inside.date, in: j.inside.in } : null;
     SY.linked = true;
