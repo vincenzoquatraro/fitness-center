@@ -306,6 +306,25 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 
 /* --- Scheda: play, pressione lunga, note --- */
 .lp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hub-fabs{position:absolute;right:16px;bottom:90px;z-index:7;display:flex;align-items:center;gap:10px}
+.hasmini .hub-fabs{bottom:150px}
+.hub-fabs .play-fab{position:static}
+.hub-mode{height:56px;padding:0 18px 0 14px;border-radius:28px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:background-color .35s,color .35s,border-color .35s,transform .2s}
+.hub-mode .sw{position:relative;flex:none;width:34px;height:20px;border-radius:10px;background:var(--line3);transition:background-color .35s}
+.hub-mode .sw::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.32,1.4,.5,1)}
+.hub-mode.on{border-color:var(--red)}
+.hub-mode.on .sw{background:var(--red)}
+.hub-mode.on .sw::after{transform:translateX(14px)}
+.hub-mode:active{transform:scale(.95)}
+.hstk{position:sticky;top:-28px;z-index:4;margin:0 -20px;padding:12px 20px 10px;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid transparent}
+.hstk .pd-l{width:36px;height:36px;font-size:20px;border-radius:10px}
+.hstk .sx-big{margin:0;flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstk-m{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 8px}
+.hubv.swap > *{animation:hubIn .5s cubic-bezier(.32,.72,0,1) both}
+.hubv.swap li{animation:hubIn .5s cubic-bezier(.32,.72,0,1) both}
+.hubv.swap li:nth-child(1){animation-delay:0ms}.hubv.swap li:nth-child(2){animation-delay:35ms}.hubv.swap li:nth-child(3){animation-delay:70ms}.hubv.swap li:nth-child(4){animation-delay:105ms}.hubv.swap li:nth-child(5){animation-delay:140ms}.hubv.swap li:nth-child(6){animation-delay:175ms}.hubv.swap li:nth-child(7){animation-delay:210ms}.hubv.swap li:nth-child(8){animation-delay:245ms}.hubv.swap li:nth-child(9){animation-delay:280ms}.hubv.swap li:nth-child(10){animation-delay:315ms}.hubv.swap li:nth-child(11){animation-delay:350ms}.hubv.swap li:nth-child(12){animation-delay:385ms}
+@keyframes hubIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hubv.swap > *,.hubv.swap li,.hub-mode .sw,.hub-mode .sw::after{animation:none!important;transition:none!important}}
 .play-fab{position:absolute;right:16px;bottom:90px;z-index:7;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--cond);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 24px var(--shadow)}
 .hasmini .play-fab{bottom:150px}
 #app[data-view="scheda"] .fab{bottom:166px}
@@ -532,6 +551,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .sm-vf .fm{display:flex;flex-direction:column;align-items:center;gap:2px;width:auto;height:auto;background:none}
 .sm-vf b{font-family:var(--cond);font-weight:800;font-size:22px}.sm-vf small{font-size:11.5px;color:var(--muted)}
 .wgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tc-info{margin:-4px 0 -6px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.tc-info svg{flex:none;color:var(--dim)}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .tc-h{display:flex;align-items:center;gap:12px}
 .tc-h .pd-l{width:48px;height:48px;font-size:26px;border-radius:14px}
@@ -730,6 +750,22 @@ html.f-soft .pm b{font-style:normal;font-size:21px}
 .fb-x{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--dim)}
 .fb-note{height:40px;font-size:14px;flex:1}
 /* Strumenti */
+.gcard{position:relative;display:flex;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;overflow:hidden}
+.gcard:active{transform:scale(.98)}
+.gcard .go{position:absolute;right:14px;top:50%;margin-top:-10px;color:var(--faint)}
+.gc{flex-direction:column;gap:8px;padding:16px 44px 16px 16px}
+.gc-n{display:flex;align-items:baseline;gap:8px}.gc-n b{font-family:var(--cond);font-style:italic;font-weight:900;font-size:44px;line-height:.9}.gc-n small{font-size:14px;color:var(--soft)}
+.gc-s{font-size:13px;font-weight:600}.gc-s.l0{color:var(--good)}.gc-s.l1{color:var(--amber)}.gc-s.l2{color:var(--redt)}
+.gm{flex-direction:column;min-height:260px}
+.gm-svg{display:block;width:100%;height:230px;padding:14px 14px 0;box-sizing:border-box}
+.gm-t{display:flex;flex-direction:column;gap:2px;padding:10px 44px 16px 16px}
+.gm-t b,.gt b{font-family:var(--cond);font-style:italic;font-weight:900;font-size:26px;line-height:1;text-transform:uppercase}
+.gm-t .d,.gt .d{font-size:13px;color:var(--muted);line-height:1.35;display:flex;align-items:center;gap:6px}
+.gm-k{width:12px;height:10px;border-radius:3px;background:var(--text);flex:none}
+.gm .go{top:auto;bottom:22px;margin:0}
+.g2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gt{flex-direction:column;gap:8px;padding:16px;min-height:150px}
+.gt .ti{width:44px;height:44px;border-radius:12px;background:var(--redA14);color:var(--redt);display:flex;align-items:center;justify-content:center;margin-bottom:auto}
 .tool{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;position:relative;overflow:hidden;min-height:170px}
 .tool .ti{width:52px;height:52px;border-radius:14px;background:var(--redA14);color:var(--redt);display:flex;align-items:center;justify-content:center}
 .tool b{font-family:var(--cond);font-style:italic;font-weight:900;font-size:32px;line-height:1;text-transform:uppercase}
@@ -1115,7 +1151,7 @@ const BLOCKS = {
   'oggi.book':['Oggi','Prossima prenotazione'],
   'oggi.tip':['Oggi','Spunto (record, muscoli fermi)'],
   'oggi.week':['Oggi','Questa settimana'],
-  'oggi.footer':['Oggi','Riga sotto i riquadri'],
+  'oggi.footer':['Oggi','Info della scheda (sopra l\'allenamento di oggi)'],
   'scheda.gaps':['Scheda','Riposo tra un esercizio e l\'altro'],
   'scheda.notes':['Scheda','Note sotto gli esercizi'],
   'scheda.play':['Scheda','Pulsante Avvia'],
@@ -1285,6 +1321,7 @@ function vOggi() {
     </header>
 
     ${linkCard(false)}
+    ${blk('oggi.footer', `<p class="tc-info">${ic('list', 14, 2.4)}<span>${t('oggi.footer', 'Scheda dal ' + CFG.since)}${API && SY.code ? ' · aggiornata ' + syncWhen() : ''}</span></p>`)}
     ${blk('oggi.hero', todayCard(td))}
 
     ${blk('oggi.week', `<section class="card" style="padding:16px 16px 18px;display:flex;flex-direction:column;gap:14px;border-radius:18px" aria-label="Questa settimana">
@@ -1297,7 +1334,6 @@ function vOggi() {
 
     ${vWidgets()}
 
-    ${blk('oggi.footer', `<p style="margin:0;font-size:12px;color:var(--dim);text-align:center">${t('oggi.footer', 'Scheda dal ' + CFG.since)}${API && SY.code ? ' · aggiornata ' + syncWhen() : ''}</p>`)}
   </div>`;
 }
 
@@ -1323,7 +1359,6 @@ function todayCard(td) {
       <div class="tc-h"><span class="pd-l">${p.letter}</span><span class="pd-t"><small>${done ? 'Fatto oggi ✓' : 'Allenamento di oggi'}</small><b>${esc(dayTitle(td))}</b></span></div>
       <p class="tc-m"><b>${st.ex}</b> esercizi · <b>${st.sets}</b> serie · circa <b>${st.min}</b> min</p>
       ${st.mus.length ? `<div class="tc-mus">${st.mus.slice(0, 4).map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
-      ${cwBar(td)}
       <div class="tc-b">${go}<a href="#allenamento" class="tc-all" data-a="pickDay" data-d="${td}" data-go="1">Vedi esercizi${ic('chev', 16, 2.4)}</a></div>
     </section>`;
 }
@@ -1892,20 +1927,23 @@ function vRiepilogo() {
   </div>`;
 }
 function vAllHub() {
-  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd];
+  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], live = !!CFG.hubLive, anim = S.hubAnim; S.hubAnim = false;
   return `<div class="scroll">
     <header style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 class="h1">Allenamento</h1></header>
     <section class="hsx" aria-label="Scegli l'allenamento">
       <div class="hsx-top">
         <div role="tablist" aria-label="Giorni della scheda" class="sx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>
       </div>
-      ${dayHead(hd, td)}
       ${cwBar(hd)}
-      ${hp.blocks.length ? `<ol class="sx-live">${liveBlocks(hd, null, true)}</ol>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     </section>
-    <div style="height:64px;flex:none"></div>
+    <div class="hstk"><span class="pd-l">${hp.letter}</span><h2 class="sx-big">${esc(dayTitle(hd))}</h2>${live ? '<span class="hstk-m">Interattiva</span>' : ''}</div>
+    ${hp.blocks.length ? `<div class="hubv${anim ? ' swap' : ''}">${live ? `<ol class="sx-live">${liveBlocks(hd, null, true)}</ol>` : `<div>${listHead()}<ol class="sx-list">${listBlocks(hd, true)}</ol></div>`}</div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
+    <div style="height:72px;flex:none"></div>
   </div>
-  ${hp.blocks.length ? `<button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>` : ''}`;
+  ${hp.blocks.length ? `<div class="hub-fabs">
+    <button type="button" class="hub-mode${live ? ' on' : ''}" data-a="hubMode" aria-pressed="${live}" aria-label="Vista interattiva: segna le serie senza avviare l'allenamento"><i class="sw" aria-hidden="true"></i><span>Interattiva</span></button>
+    <button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>
+  </div>` : ''}`;
 }
 function vAllenamento() {
   const W = S.w;
@@ -2842,11 +2880,45 @@ function vDiario() {
 }
 
 /* ---------- Strumenti ---------- */
+/* pianta piccola e leggera (SVG piatto): pavimento, muri e attrezzi, in bianco quelli di oggi */
+function gymPlan(todayEq) {
+  const { ox, oy, w, h } = mapBox();
+  const eq = EQUIP.filter(placed).map(e => `<rect x="${e.x - e.w / 2}" y="${e.y - e.d / 2}" width="${e.w}" height="${e.d}" rx="3" fill="${todayEq.has(e.id) ? 'var(--text)' : e.kind === 'area' ? 'none' : 'var(--line3)'}"${e.kind === 'area' ? ' stroke="var(--line3)" stroke-dasharray="6 5" stroke-width="2"' : ''}${e.r ? ` transform="rotate(${e.r} ${e.x} ${e.y})"` : ''}/>`).join('');
+  return `<svg class="gm-svg" aria-hidden="true" viewBox="${ox - 10} ${oy - 10} ${w + 20} ${h + 20}" preserveAspectRatio="xMidYMid meet">
+    <polygon points="${floorPts()}" fill="var(--m3floor)"/>
+    ${WALLS.map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--m3wt)" stroke-width="7" stroke-linecap="round"/>`).join('')}
+    ${DOORS.map(d => `<line x1="${d[0]}" y1="${d[1]}" x2="${d[2]}" y2="${d[3]}" stroke="var(--red)" stroke-width="7" stroke-dasharray="10 8"/>`).join('')}
+    ${eq}</svg>`;
+}
+/* Palestra: com'è adesso la sala, dove sono gli attrezzi, il timer e le prenotazioni */
 function vStrumenti() {
+  const td = TD(), todayEq = new Set();
+  (PLAN[td] ? PLAN[td].blocks : []).forEach(b => (b.circuit ? b.items : [b]).forEach(x => todayEq.add(x.eq)));
+  const nTd = EQUIP.filter(e => placed(e) && todayEq.has(e.id)).length;
+  const c = CROWD && API && SY.code ? crowdOf(td) : null;
+  const its = c ? [].concat(...c.filter(Boolean).map(bl => bl.items)).filter(Boolean) : [];
+  const busy = [...new Set(its.filter(it => it.lv === 2).map(it => it.eq))], maybe = [...new Set(its.filter(it => it.lv === 1).map(it => it.eq))];
+  const lst = a => esc(a.slice(0, 2).join(', ')) + (a.length > 2 ? ' +' + (a.length - 2) : '');
+  const crowd = CROWD && API && SY.code ? `<a href="#affollamento" class="gcard gc">
+      <span class="gc-n"><b>${CROWD.here}</b><small>${CROWD.here === 1 ? 'persona' : 'persone'} in sala adesso</small></span>
+      <span class="gc-s ${busy.length ? 'l2' : maybe.length ? 'l1' : 'l0'}">${busy.length ? 'Occupati: ' + lst(busy) : maybe.length ? 'Forse occupati: ' + lst(maybe) : 'I tuoi attrezzi di oggi sono liberi'}</span>
+      <span class="go">${ic('chev', 20)}</span></a>` : '';
+  const book = hid('porta.prenota') || (API && !SY.code) ? '' : (() => {
+    const days = bkDays(), mine = days ? [].concat(...days.map(x => x.slots.filter(z => z.mine))).length : 0;
+    return `<a href="#porta" class="gcard gt"><span class="ti">${ic('cal', 22)}</span><b>Prenota</b><span class="d">${mine ? mine + (mine === 1 ? ' prenotazione attiva' : ' prenotazioni attive') : 'Sala attrezzi e corsi'}</span></a>`;
+  })();
+  if (!hid('porta.prenota') && !(API && !SY.code)) bkLoad();
   return `<div class="scroll">
     <h1 class="h1">${t('tools.title', 'Palestra')}</h1>
-    <a class="tool" href="#mappa"><span class="ti">${ic('map', 26)}</span><b>${t('tools.map', 'Mappa')}</b><span class="d">${t('tools.mapText', "Dove si trova ogni attrezzo, quali usi oggi e quali sono fuori servizio.")}</span><span class="go">${ic('chev', 22)}</span></a>
-    <a class="tool" href="#timer"><span class="ti">${ic('timer', 26)}</span><b>${t('tools.timer', 'Timer')}</b><span class="d">${t('tools.timerText', 'Tabata, EMOM, AMRAP, For Time, intervalli, recupero, countdown e cronometro. Suona e vibra a ogni cambio.')}</span><span class="go">${ic('chev', 22)}</span></a>
+    ${crowd}
+    <a href="#mappa" class="gcard gm" aria-label="Apri la mappa della palestra">
+      ${gymPlan(todayEq)}
+      <span class="gm-t"><b>${t('tools.map', 'Mappa')}</b><span class="d">${nTd ? `<i class="gm-k"></i>${nTd} attrezz${nTd === 1 ? 'o' : 'i'} del tuo allenamento di oggi` : t('tools.mapText', 'Dove si trova ogni attrezzo')}</span></span>
+      <span class="go">${ic('chev', 20)}</span></a>
+    <div class="g2c">
+      <a href="#timer" class="gcard gt"><span class="ti">${ic('timer', 22)}</span><b>${t('tools.timer', 'Timer')}</b><span class="d">Tabata, EMOM, AMRAP, recupero…</span></a>
+      ${book}
+    </div>
   </div>`;
 }
 
@@ -3715,7 +3787,7 @@ function render() {
   const mini = nav && !S.edit && S.w.active && PLAN[S.w.day] && PLAN[S.w.day].blocks.length ? wMini() : '';
   app.classList.toggle('hasmini', !!mini);
   app.dataset.view = r.name;
-  if (['oggi', 'affollamento', 'allenamento'].includes(r.name)) crowdLoad();
+  if (['oggi', 'affollamento', 'allenamento', 'strumenti'].includes(r.name)) crowdLoad();
   S.dirty = false;
   app.innerHTML = `<div class="view ${anim}">${html}</div>` + mini + (nav ? navHtml(nav) : '') + (['progressi', 'diario'].includes(r.name) && !progTop() ? progNav(r.name === 'diario' ? 'd' : 'p') : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (toast ? toast.outerHTML : '');
   if (mfull) app.appendChild(mfull);
@@ -3963,6 +4035,7 @@ const A = {
   wStop() { if (!confirm('Fermare l\'allenamento? Le serie fatte restano salvate nei progressi.')) return; A.wDone(); },
   wDone() { const d = S.w.day; A.finishWorkout(true); S.wSum = wSummary(d); location.hash = S.wSum ? '#riepilogo' : '#oggi'; },
   wLater() { A.nextStep(); },
+  hubMode() { CFG.hubLive = !CFG.hubLive; S.hsel = null; S.hubAnim = true; save(); softRender(); },
   wDelSet() { const d = wData(S.w.step); for (let i = d.sets.length - 1; i >= 0; i--) if (d.sets[i].added) { d.sets.splice(i, 1); break; } render(); },
   wPrevClose() { S.wPrev = null; render(); },
   pickDay(el) { if (el.dataset.go) { S.day = +el.dataset.d; return; }
