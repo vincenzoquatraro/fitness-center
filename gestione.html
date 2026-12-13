@@ -1373,7 +1373,7 @@ function vMapEd() {
       <form data-form="mpNew" class="row" style="margin-top:6px"><input class="fi" name="n" placeholder="Nuovo attrezzo (es. Lat machine)" aria-label="Nome del nuovo attrezzo"><button class="btn pri">Aggiungi</button></form>
     </div>`;
   return `<header class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
-      <div><h1 class="h1">Mappa</h1><p class="sub">${dirty ? '<b style="color:var(--amber)">Modifiche non salvate</b> · ' : ''}La vedono gli iscritti nell'app, in Strumenti › Mappa.</p></div>
+      <div><h1 class="h1">Mappa</h1><p class="sub">${dirty ? '<b style="color:var(--amber)">Modifiche non salvate</b> · ' : ''}La vedono gli iscritti nell'app, in Palestra › Mappa.</p></div>
       <div class="row" style="flex-wrap:wrap">
         <button type="button" class="btn" data-a="mpUndo" ${M.hist.length ? '' : 'disabled'} title="Annulla (Ctrl+Z)">${ic('undo', 16)}Annulla</button>
         <button type="button" class="btn" data-a="mpRedo" ${M.fut.length ? '' : 'disabled'} title="Ripeti (Ctrl+Y)">${ic('redo', 16)}</button>
