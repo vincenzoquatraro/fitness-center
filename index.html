@@ -149,8 +149,9 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .porta-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
 .porta-hi{margin:0;font-family:var(--cond);font-style:italic;font-weight:900;font-size:min(50px,12.5vw);line-height:.95;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:4px}
 .porta-head{position:relative;z-index:2;margin:-22px -22px 0;padding:16px 22px 16px;display:flex;flex-direction:column;gap:8px;--bandh:100%}
-.porta-head .porta-top{justify-content:flex-start;gap:12px}
-.porta-head .porta-day{margin-top:6px}
+.porta-head .porta-top{align-items:flex-start;gap:12px}
+.porta-head .porta-top>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.porta-head .porta-date{color:var(--muted)}
 .porta-head .band{z-index:-1}
 .porta-date{color:var(--soft)}
 .porta-day{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--card)}
@@ -206,13 +207,21 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .bk-b.off{background:transparent;color:var(--soft);border-color:var(--line3)}
 .bk-b.wl{background:transparent;color:var(--amber);border-color:var(--amber)}
 .bk-none{margin:0 0 10px;font-size:14px;color:var(--muted)}
-.porta .porta-open{align-self:center;margin-top:auto;background:transparent;border-color:transparent;color:var(--soft);min-height:40px}
-.bk-mine{position:relative;z-index:2;flex:none;max-height:168px;overflow-y:auto;scrollbar-width:none;background:var(--card);border-radius:22px;padding:12px 14px 2px;display:flex;flex-direction:column;box-shadow:inset 3px 0 0 var(--good)}
+.porta .swipe,.porta>.btn-primary{margin-top:auto}
+.pdc{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:20px;background:var(--card)}
+.pdc .porta-day{padding:0 4px 0 0;background:none;border-radius:0}
+.pdc .porta-open{justify-content:center;height:46px;border-radius:14px;background:var(--card2);border-color:var(--line2);padding:0 12px}
+.porta-sec{position:relative;z-index:2;flex:none;margin:6px 0 -4px;font-family:var(--cond);font-style:italic;font-weight:800;font-size:26px;line-height:1;text-transform:uppercase}
+.bk-mine{position:relative;z-index:2;flex:none;display:flex;gap:10px;overflow-x:auto;margin:0 -22px;padding:0 22px;scroll-snap-type:x mandatory;scroll-padding:0 22px;scrollbar-width:none}
+.bk-mc{flex:none;width:min(250px,74%);scroll-snap-align:start;position:relative;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--card)}
+.bk-mc:only-child{width:100%}
+.bk-mc::before{content:'';position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--cc)}
+.bk-mc .bk-n{flex:1}
+.bk-mc small{color:var(--good)}.bk-mc.wt small{color:var(--amber)}
+.bk-top b{font-size:16px;font-weight:700}
+.bk-more svg{transition:transform .25s}.bk-more.on svg{transform:rotate(90deg)}
+.bk-dsl{animation:fade .25s ease-out both}
 .bk-mine::-webkit-scrollbar,.bk-dsl::-webkit-scrollbar,.bk-scr::-webkit-scrollbar{display:none}
-.bk-mine .bk-h{display:flex;align-items:center;gap:6px;color:var(--text);margin-bottom:4px}
-.bk-mine .bk-h i{display:inline-flex;color:var(--good);font-style:normal}
-.bk-mine .bk-row:first-of-type{border-top:0}
-.bk-top small{font-size:13px;font-weight:600;color:var(--soft)}
 .bk-dsl{flex:none;display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scroll-snap-type:x proximity;scroll-padding:0 14px;scrollbar-width:none}
 .bk-dc{flex:none;position:relative;width:52px;height:58px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:capitalize;scroll-snap-align:start;transition:background .2s,border-color .2s,transform .15s}
 .bk-dc:active{transform:scale(.95)}
@@ -3485,9 +3494,10 @@ async function bkLoad(force) {
 /* ridisegna tenendo la posizione delle fasce orarie */
 function bkRender() {
   const sl = [...app.querySelectorAll('.bk-sl')].map(x => x.scrollLeft), sc = app.querySelector('.bk-sheet .bk-body'), st = sc ? sc.scrollTop : 0;
-  const ds = app.querySelector('.bk-dsl'), dl = ds ? ds.scrollLeft : 0;
+  const ds = app.querySelector('.bk-dsl'), dl = ds ? ds.scrollLeft : 0, mn = app.querySelector('.bk-mine'), ml = mn ? mn.scrollLeft : 0;
   softRender();
   const ds2 = app.querySelector('.bk-dsl'); if (ds2) ds2.scrollLeft = dl;
+  const mn2 = app.querySelector('.bk-mine'); if (mn2) mn2.scrollLeft = ml;
   app.querySelectorAll('.bk-sl').forEach((x, i) => { x.scrollLeft = sl[i] || 0; });
   const sc2 = app.querySelector('.bk-sheet .bk-body'); if (sc2) sc2.scrollTop = st;
 }
@@ -3531,7 +3541,7 @@ function bkCard() {
       body = day.slots.length ? bkList(day) : `<p class="bk-none">Palestra chiusa o nessuna fascia prenotabile.</p>`;
     }
   }
-  return `<section class="bk" aria-label="Prenota"><div class="bk-top"><span class="eyebrow">Prenota</span>${dn ? `<small>${esc(dn)}</small>` : ''}</div>${strip}<div class="bk-scr">${body}</div></section>`;
+  return `<section class="bk" aria-label="Prenota ${esc(dn)}"><div class="bk-top"><b>${esc(dn || 'Prenota')}</b>${strip ? `<button type="button" class="bk-more${S.bkStrip ? ' on' : ''}" data-a="bkStrip" aria-expanded="${!!S.bkStrip}">Altri giorni${ic('chev', 16, 2.4)}</button>` : ''}</div>${S.bkStrip ? strip : ''}<div class="bk-scr">${body}</div></section>`;
 }
 /* le prenotazioni fatte: un riquadro a parte, sopra la lista */
 function bkMine() {
@@ -3539,9 +3549,9 @@ function bkMine() {
   const days = bkDays() || [];
   const mine = [].concat(...days.map(x => x.slots.filter(s => s.mine).map(s => ({ x, s }))));
   if (!mine.length) return '';
-  return `<section class="bk-mine" aria-label="Le tue prenotazioni"><span class="bk-h"><i>${ic('check', 15, 2.8)}</i>Le tue prenotazioni</span>${mine.map(({ x, s }) => { const w = s.mine === 'attesa';
-    return `<div class="bk-row ${w ? 'wt' : 'on'}" style="--cc:${s.kind === 'sala' ? 'var(--red)' : bkColor(s.name)}"><span class="bk-t">${esc(s.start)}</span><span class="bk-n"><b>${esc(s.kind === 'sala' ? 'Sala attrezzi' : s.name)}</b><small>${esc(bkDayName(x.date))} · ${w ? 'in lista d\'attesa' : esc(s.start) + ' – ' + esc(s.end)}</small></span>
-      <button type="button" class="bk-b off" data-a="bkTap" data-date="${x.date}" data-start="${esc(s.start)}" data-name="${esc(s.name)}">${w ? 'Esci' : 'Disdici'}</button></div>`; }).join('')}</section>`;
+  return `<div class="bk-mine" aria-label="Le tue prenotazioni">${mine.map(({ x, s }) => { const w = s.mine === 'attesa';
+    return `<div class="bk-mc${w ? ' wt' : ''}" style="--cc:${s.kind === 'sala' ? 'var(--red)' : bkColor(s.name)}"><span class="bk-n"><b>${esc(s.kind === 'sala' ? 'Sala attrezzi' : s.name)}</b><small>${esc(bkDayName(x.date))} · ${esc(s.start)}${w ? ' · in attesa' : ''}</small></span>
+      <button type="button" class="bk-b off" data-a="bkTap" data-date="${x.date}" data-start="${esc(s.start)}" data-name="${esc(s.name)}">${w ? 'Esci' : 'Disdici'}</button></div>`; }).join('')}</div>`;
 }
 function bkSheet() {
   const days = bkDays() || [], i = Math.min(BK.sheet, days.length - 1), day = days[i];
@@ -3564,17 +3574,20 @@ function vPorta() {
     <header class="porta-head">
     ${hid('oggi.slash') ? '' : '<div class="band" aria-hidden="true"></div>'}
     <div class="porta-top">
-      <img src="${esc(logoSrc())}" alt="${esc(CFG.gym || 'Fitness Center')}" width="40" height="40" style="border-radius:50%;object-fit:cover">
-      <span class="eyebrow porta-date">${esc(dateLbl.charAt(0).toUpperCase() + dateLbl.slice(1))}</span>
+      <div><span class="eyebrow porta-date">${esc(dateLbl.charAt(0).toUpperCase() + dateLbl.slice(1))}</span>
+      <h1 class="h1">Ciao, ${esc(API && SY.name ? SY.name.split(/\s+/)[0] : CFG.name)}</h1></div>
+      <img src="${esc(logoSrc())}" alt="${esc(CFG.gym || 'Fitness Center')}" width="52" height="52" style="flex:none;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px var(--shadow)">
     </div>
-    <h1 class="porta-hi">Ciao, ${esc(API && SY.name ? SY.name.split(/\s+/)[0] : CFG.name)}</h1>
-    ${d && (!API || SY.hash) ? `<section class="porta-day" aria-label="Scheda di oggi"><span class="pd-l">${d.letter}</span><span class="pd-t"><small>Scheda di oggi</small><b>${esc(dayTitle(td))}</b></span></section>` : ''}
     </header>
+    <section class="pdc">
+      ${d && (!API || SY.hash) ? `<div class="porta-day" aria-label="Scheda di oggi"><span class="pd-l">${d.letter}</span><span class="pd-t"><small>Scheda di oggi</small><b>${esc(dayTitle(td))}</b></span></div>` : ''}
+      <a href="#oggi" class="porta-open" data-a="portaOpen">Apri l'app${ic('chev',18,2.4)}</a>
+    </section>
     ${chips && !hid('porta.status') ? `<div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;z-index:2">${chips}</div>` : ''}
+    ${hid('porta.prenota') || (API && !SY.code) ? '' : '<h2 class="porta-sec">Prenotazioni</h2>'}
     ${bkMine()}
     ${bkCard()}
     ${S.portaErr ? `<p class="porta-err" role="alert">${esc(S.portaErr)}</p>` : ''}
-    <a href="#oggi" class="porta-open" data-a="portaOpen">Apri l'app${ic('chev',18,2.4)}</a>
     ${ins ? `<a href="#oggi" class="btn-primary" style="position:relative;z-index:2;height:64px;border-radius:32px">Vai all'allenamento${ic('arrow',22,2.4)}</a>`
     : `<div class="swipe" data-swipe="1">
       <span class="swipe-fill" aria-hidden="true"></span>
@@ -3960,6 +3973,7 @@ const A = {
     syncPlan(true); sendFeedback(); sendLog();
   },
   portaOpen() { S.portaErr = ''; },
+  bkStrip() { S.bkStrip = !S.bkStrip; bkRender(); },
   bkPick(el) { S.bkDi = +el.dataset.i || 0; bkRender(); const o = app.querySelector('.bk-dc.on'); if (o) o.scrollIntoView({ inline:'nearest', block:'nearest', behavior:'smooth' }); },
   setTheme(el) { CFG.theme = el.dataset.v; save(); render(); },
   setFont(el) { CFG.font = el.dataset.v; save(); render(); },
