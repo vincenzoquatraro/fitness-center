@@ -525,6 +525,10 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxrn.run .hxrn-t{font-family:var(--cond);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;color:var(--text)}
 @keyframes hxPulse{0%{box-shadow:0 0 0 0 rgba(229,22,30,.45)}70%,100%{box-shadow:0 0 0 10px rgba(229,22,30,0)}}
 @media (prefers-reduced-motion:reduce){.hxs-tab,.hxs,.hxs > *,.hxrn-i{animation:none!important}}
+.hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
+.hub-x:active{transform:scale(.95)}
+.hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.hub-go small{font-family:var(--sans);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:none;opacity:.85;margin-top:3px}
 @keyframes hubIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hubv.swap > *,.hubv.swap li,.hub-mode .sw,.hub-mode .sw::after{animation:none!important;transition:none!important}}
 .play-fab{position:absolute;right:16px;bottom:90px;z-index:7;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--cond);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 24px var(--shadow)}
@@ -2197,6 +2201,8 @@ function vRiepilogo() {
     <a href="#oggi" class="btn-ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Torna a Oggi</a>
   </div>`;
 }
+/* nella vista avanzata hai già segnato qualche serie di questo giorno? */
+const hubStarted = d => Object.keys(S.done).some(k => S.done[k] && k.startsWith(d + ':') && /:c?n\d+$/.test(k));
 function vAllHub() {
   const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], live = !!CFG.hubLive;
   return `<div class="scroll">
@@ -2207,8 +2213,10 @@ function vAllHub() {
     ${hp.blocks.length ? `<div class="hubv">${hubTable(hd, live)}</div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     <div style="height:72px;flex:none"></div>
   </div>
-  ${hp.blocks.length ? `<div class="hub-fabs">
-    <button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>
+  ${hp.blocks.length ? `<div class="hub-fabs">${hubStarted(hd) ? `
+    <button type="button" class="hub-x" data-a="hubCancel" data-d="${hd}" aria-label="Annulla le serie segnate oggi nel giorno ${hp.letter}, senza registrarle">${ic('x', 18, 2.6)}Annulla</button>
+    <button type="button" class="play-fab hub-go" data-a="wFromHub" data-d="${hd}" aria-label="Continua l'allenamento del giorno ${hp.letter} a schermo intero, con le serie già segnate">${ic('play',20)}<span>Continua<small>a schermo intero</small></span></button>` : `
+    <button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>`}
   </div>` : ''}`;
 }
 function vAllenamento() {
@@ -4316,6 +4324,31 @@ const A = {
   },
   finishWorkout(quiet) { logBuild(S.w.day); sendLog(); S.w.active = false; S.w.timer = null; S.w.pane = 0; if (quiet !== true) setTimeout(() => toast('Allenamento salvato nei progressi'), 50); },
   crowdRefresh() { crowdLoad(true); },
+  /* dalla vista avanzata all'allenamento a schermo intero: le serie segnate e i pesi passano con te */
+  wFromHub(el) {
+    const d = Math.min(+el.dataset.d || 0, PLAN.length - 1), W = { active:true, day:d, step:0, elapsed:0, data:{}, timer:null, noteOpen:false, paused:false };
+    let step = -1;
+    PLAN[d].blocks.forEach((b, bi) => {
+      const key = d + ':' + bi;
+      if (b.circuit) W.data[key] = { rounds: Array.from({ length: Math.max(1, b.circuit | 0) }, (_, r) => !!S.done[key + ':cn' + r]) };
+      else { const low = parseInt(b.reps, 10) || 10;
+        W.data[key] = { sets: Array.from({ length: Math.max(1, b.sets | 0) + (b.opt | 0) }, (_, i) => ({ kg: hubKg(d, bi, i, b), reps: String(low), done: !!S.done[key + ':n' + i], opt: i >= (b.sets | 0) })) }; }
+      const dd = W.data[key], full = b.circuit ? dd.rounds.every(Boolean) : dd.sets.filter(z => !z.opt).every(z => z.done);
+      if (!full && step < 0) step = bi;
+    });
+    W.step = Math.max(0, step); S.w = W; S.run = null; S.fadeIn = true;
+    if (location.hash !== '#allenamento') location.hash = '#allenamento'; else render();
+  },
+  /* toglie le serie segnate oggi nella vista avanzata, senza registrarle */
+  hubCancel(el) {
+    const d = +el.dataset.d || 0;
+    if (!confirm('Annullare le serie segnate oggi? Non verranno registrate.')) return;
+    Object.keys(S.done).forEach(k => { if (k.startsWith(d + ':')) delete S.done[k]; });
+    const h = hkgAll(); Object.keys(h).forEach(k => { if (k.startsWith(d + ':')) delete h[k]; }); hkgSave();
+    if (S.run && String(S.run.key).startsWith(d + ':')) S.run = null;
+    S.hsel = null; HXF = {};
+    logBuild(d); render(); toast('Serie annullate');
+  },
   wStart(el) { const d = Math.min(+el.dataset.d || 0, PLAN.length - 1); S.w = { active:true, day:d, step:0, elapsed:0, data:{}, timer:null, noteOpen:false, paused:false }; S.fadeIn = true; if (location.hash !== '#allenamento') location.hash = '#allenamento'; else render(); },
   wHowClose() { S.w.how = null; render(); },
   wPause() { S.w.paused = !S.w.paused; render(); },
