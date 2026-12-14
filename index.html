@@ -529,6 +529,25 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hub-x:active{transform:scale(.95)}
 .hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
 .hub-go small{font-family:var(--sans);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:none;opacity:.85;margin-top:3px}
+/* pressione lunga: anello che si riempie e fumetto della prima volta */
+.lpring{position:absolute;z-index:90;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;animation:lpIn .15s ease-out both}
+.lpring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.lpring circle{fill:rgba(229,22,30,.10);stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;animation:lpFill var(--lpt,400ms) linear forwards;filter:drop-shadow(0 0 6px rgba(229,22,30,.6))}
+.lpring.done{animation:lpPop .4s cubic-bezier(.3,1.4,.5,1) both}
+.lpring.out{animation:lpOut .18s ease-in both}
+@keyframes lpIn{from{opacity:0;transform:scale(.6)}}
+@keyframes lpFill{to{stroke-dashoffset:0}}
+@keyframes lpPop{to{opacity:0;transform:scale(1.5)}}
+@keyframes lpOut{to{opacity:0;transform:scale(.7)}}
+.lptip{position:absolute;z-index:91;width:260px;padding:10px 12px;border-radius:14px;background:var(--text);color:var(--bg);box-shadow:0 10px 30px var(--shadow);display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;pointer-events:none;animation:lptIn .35s cubic-bezier(.32,1.3,.5,1) both}
+.lptip b{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.lptip::after{content:'';position:absolute;left:calc(var(--ax) - 7px);width:14px;height:14px;background:var(--text);transform:rotate(45deg);border-radius:3px}
+.lptip.up::after{bottom:-5px}.lptip.dn::after{top:-5px}
+.lptip.out,.lphand.out{animation:lpOut .22s ease-in both}
+@keyframes lptIn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.lphand{position:absolute;z-index:90;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;border:2.5px solid var(--red);background:rgba(229,22,30,.14);animation:lpHand 1.6s ease-in-out infinite}
+@keyframes lpHand{0%{transform:scale(1.25);opacity:0}20%{transform:scale(1);opacity:1}55%{transform:scale(.88);opacity:1;box-shadow:0 0 0 0 rgba(229,22,30,.5)}85%{transform:scale(.88);opacity:.9;box-shadow:0 0 0 14px rgba(229,22,30,0)}100%{transform:scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lpring,.lpring circle,.lptip,.lphand{animation-duration:.01ms!important}.lpring circle{stroke-dashoffset:0}}
 @keyframes hubIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hubv.swap > *,.hubv.swap li,.hub-mode .sw,.hub-mode .sw::after{animation:none!important;transition:none!important}}
 .play-fab{position:absolute;right:16px;bottom:90px;z-index:7;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--cond);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 24px var(--shadow)}
@@ -4104,6 +4123,7 @@ function render() {
   lastKey = key;
   if (sc2 && sc2.classList.contains('sxs')) sxScroll(sc2);
   pushWidget();
+  setTimeout(hintCheck, 0);
   if (S.scrollFocus) {
     S.scrollFocus = false;
     const f = app.querySelector('.blk.focus');
@@ -4969,6 +4989,67 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('pointerup', () => { clearTimeout(kgTimer); kgTimer = null; if (KG) kgEnd(true); });
 document.addEventListener('pointercancel', () => { clearTimeout(kgTimer); kgTimer = null; if (KG) kgEnd(KG.mode === 'slide'); });
 
+/* ---------- Pressione lunga: si vede ----------
+   1) appena appoggi il dito su qualcosa che si può tenere premuto, attorno parte un anello che si riempie nel tempo giusto;
+   2) le prime volte un fumetto spiega cosa fa la pressione lunga lì (una volta per tipo, al massimo due volte). */
+const LP_SEL = '[data-pick],input.cell.kg,[data-hk],.wprev,.track.kg .tset';
+let LPR = null;
+const lpXY = (x, y) => { const ar = app.getBoundingClientRect(), sc = ar.width / app.offsetWidth || 1; return [(x - ar.left) / sc, (y - ar.top) / sc]; };
+function lpRingEnd(ok) {
+  const r = LPR; if (!r) return; LPR = null; clearTimeout(r.t);
+  r.el.classList.add(ok ? 'done' : 'out'); setTimeout(() => r.el.remove(), ok ? 420 : 200);
+}
+app.addEventListener('pointerdown', e => {
+  const t = e.target.closest && e.target.closest(LP_SEL); if (!t || e.button > 0) return;
+  lpRingEnd(false);
+  const ms = t.matches('[data-pick]') ? 450 : t.matches('.track.kg .tset') ? 420 : 380;
+  const [x, y] = lpXY(e.clientX, e.clientY), el = document.createElement('div');
+  el.className = 'lpring'; el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = `left:${x}px;top:${y}px;--lpt:${ms}ms`;
+  el.innerHTML = '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/></svg>';
+  app.appendChild(el);
+  LPR = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => { lpRingEnd(true); hintSeen(lpKind(t), 9); }, ms) };
+}, true);
+document.addEventListener('pointermove', e => { if (LPR && Math.hypot(e.clientX - LPR.x, e.clientY - LPR.y) > 10) lpRingEnd(false); }, true);
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => lpRingEnd(false), true));
+document.addEventListener('scroll', () => lpRingEnd(false), true);
+/* i fumetti della prima volta */
+const lpKind = el => el.matches('.wprev') ? 'prev' : el.matches('input.cell.kg,input[data-hk]') ? 'kg' : el.matches('.tset[data-hk]') ? 'set' : el.matches('[data-pick="gap"]') ? 'gap' : el.matches('[data-pick]') ? 'rest' : '';
+const HINTS = [
+  ['kg', 'input.cell.kg,.hxs input[data-hk]', 'Tieni premuto sui kg: trascina su per copiare la serie prima, giù per scegliere scorrendo'],
+  ['set', '.hx.live .tset[data-hk]', 'Tieni premuto su una serie per cambiarne il peso'],
+  ['rest', '.trest[data-pick]', 'Tieni premuto sul recupero per cambiare il tempo'],
+  ['gap', '.hx.live .hxrn,.gapb[data-pick]', 'Tieni premuto sul riposo per cambiare il tempo'],
+  ['prev', '.wprev', 'Tieni premuto su «Ultima volta» per vedere le volte precedenti']
+];
+let HSEEN = {}; try { HSEEN = JSON.parse(localStorage.getItem('fc-hints')) || {}; } catch (e) {}
+function hintSeen(k, n) { if (!k) return; HSEEN[k] = Math.max(HSEEN[k] || 0, n || (HSEEN[k] || 0) + 1); try { localStorage.setItem('fc-hints', JSON.stringify(HSEEN)); } catch (e) {} }
+let HINT = null, hintT = null;
+function hintClose() { const h = HINT; if (!h) return; HINT = null; clearTimeout(h.t); h.els.forEach(x => { x.classList.add('out'); setTimeout(() => x.remove(), 250); }); }
+function hintCheck() {
+  clearTimeout(hintT);
+  hintT = setTimeout(() => { try {
+    if (HINT || S.panel || S.picker || KG || document.querySelector('.wpeek,.kgsl,.bk-ov')) return;
+    const ar = app.getBoundingClientRect();
+    for (const [k, sel, txt] of HINTS) {
+      if ((HSEEN[k] || 0) >= 2) continue;
+      const el = [...app.querySelectorAll(sel)].find(x => { if (x.closest('[inert],[hidden]')) return false; const r = x.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.top > ar.top + 90 && r.bottom < ar.bottom - 150; });
+      if (!el) continue;
+      const r = el.getBoundingClientRect(), [cx, cy] = lpXY(r.left + r.width / 2, r.top + r.height / 2), [, top] = lpXY(0, r.top), [, bot] = lpXY(0, r.bottom);
+      const up = top > 140, W = app.offsetWidth;
+      const tip = document.createElement('div'), dot = document.createElement('div');
+      dot.className = 'lphand'; dot.setAttribute('aria-hidden', 'true'); dot.style.cssText = `left:${cx}px;top:${cy}px`;
+      tip.className = 'lptip ' + (up ? 'up' : 'dn'); tip.setAttribute('role', 'status');
+      tip.style.cssText = `left:${Math.max(16, Math.min(W - 16 - 260, cx - 130))}px;${up ? 'bottom:' + (app.offsetHeight - top + 14) : 'top:' + (bot + 14)}px;--ax:${cx - Math.max(16, Math.min(W - 16 - 260, cx - 130))}px`;
+      tip.innerHTML = `<b>Tieni premuto</b><span>${esc(txt)}</span>`;
+      app.appendChild(dot); app.appendChild(tip);
+      HINT = { els: [tip, dot], t: setTimeout(hintClose, 5200) };
+      hintSeen(k);
+      return;
+    }
+  } catch (e) {} }, 900);
+}
+document.addEventListener('pointerdown', () => { if (HINT) hintClose(); }, true);
 /* Allenamento: swipe orizzontale tra le serie e "come si esegue" */
 let SWP = null;
 app.addEventListener('pointerdown', e => {
