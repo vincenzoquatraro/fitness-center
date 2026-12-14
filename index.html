@@ -454,6 +454,33 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxo .nrow.hfb{padding:0}
 .hxo-sep{height:1px;background:var(--line2);margin:2px 0}
 @media (prefers-reduced-motion:reduce){.hxl,.hx.live .hxl,.hx-mode .sw::after{transition:none!important}.hxi.open::before,.hxo{animation:none!important}}
+/* avanzata: meno linee tratteggiate, la serie di adesso si allarga nel riquadro sotto */
+.hxl-in{border-top:0;padding-top:2px;margin-top:2px}
+.hx .snote{border-bottom:1px solid var(--line2)}
+.hxs-w{position:relative;display:flex;flex-direction:column}
+.hxs-w .track{position:relative;z-index:1}
+.hxs-tab{position:absolute;top:-4px;bottom:30px;width:48px;left:calc((100% - 34px) * var(--f) - 7px);border-radius:24px 24px 16px 16px;background:var(--card2);animation:hxsMove .45s cubic-bezier(.32,.72,0,1) both}
+@keyframes hxsMove{from{left:calc((100% - 34px) * var(--f0) - 7px)}}
+.hxs{position:relative;z-index:1;margin:8px -7px 0;padding:10px 12px 10px;border-radius:16px;background:var(--card2);display:flex;flex-direction:column;gap:7px;animation:hxoIn .4s cubic-bezier(.32,.72,0,1) both}
+.hxl{grid-template-columns:minmax(0,1fr)}
+.hxs-w{min-width:0}
+.hxs .eyebrow{font-size:10px}
+.hxs .hxo-now{padding:4px 8px}
+.hxs .hxo-now input{font-size:19px;width:46px}
+.hxs-h{list-style:none;margin:0;padding:0 0 0 6px;flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none}
+.hxs-h::-webkit-scrollbar{display:none}
+.hxs-h li{flex:none;min-width:38px;height:30px;padding:0 6px;border-radius:9px;background:var(--card);display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.hxs-h li.up{color:var(--good)}.hxs-h li.dn{color:var(--bad)}
+.hxs-none{align-self:center;padding-left:6px;font-size:12.5px;color:var(--dim)}
+.hxs .nrow.hfb{padding:0}
+.hxb.sel .hxs,.hxb.sel .hxs-tab{background:var(--card3)}
+.hxgr{justify-content:flex-start!important;padding:2px 0!important}
+.hxgr::before,.hxgr::after{display:none}
+.hxg .hxl>div{display:block}
+.hxg .gapb{padding-left:12px}
+.gbar{display:block;height:3px;margin:0 0 4px;border-radius:2px;background:var(--line2);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width 1s linear}
+@media (prefers-reduced-motion:reduce){.hxs-tab,.hxs{animation:none!important}}
 @keyframes hubIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hubv.swap > *,.hubv.swap li,.hub-mode .sw,.hub-mode .sw::after{animation:none!important;transition:none!important}}
 .play-fab{position:absolute;right:16px;bottom:90px;z-index:7;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--cond);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 24px var(--shadow)}
@@ -1570,6 +1597,7 @@ function fbGeneral(d) {
 
 /* ---------- Scheda ---------- */
 const runSpan = () => `<span data-live="run">${fmt(S.run.left)}</span>`;
+const runPct = () => { const r = S.run; if (!r) return 0; const t = +(r.phases[r.idx] || [])[1] || 1; return Math.max(0, Math.min(100, (1 - r.left / t) * 100)).toFixed(1); };
 function trackHtml(prefix, count, opt, secs, word, d, b, kgf) {
   let out = '';
   const total = Math.max(1, count | 0) + (opt | 0), len = total * 2 - 1;
@@ -1741,6 +1769,24 @@ function hxShape(x, b, d, bi) {
     ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span>${hxFaces(b, d, bi)}`}
   </div>`;
 }
+/* modalità avanzata: la serie di adesso (l'ultima fatta, se no la prima) si allarga in un riquadro con pesi e com'è andata */
+let HXF = {};
+function hxSet(x, d, bi, live) {
+  const P = d + ':' + bi + ':', tot = (x.sets | 0) + (x.opt | 0) || 1;
+  let cur = 0; for (let i = 0; i < tot; i++) if (S.done[P + 'n' + i]) cur = i;
+  const f = tot > 1 ? cur / (tot - 1) : 0, me = d + ':' + bi, f0 = HXF[me] != null ? HXF[me] : f; HXF[me] = f;
+  const k = P + 'n' + cur, fb = fbGet(k);
+  const hist = exHistory(x.name).filter(r => r.date < todayIso()).slice(-6).reverse().map(r => { const z = r.sets[cur], v = z ? kgNum(z.kg) : null; return v; });
+  const chips = hist.map((v, j) => { const nx = hist[j + 1]; const c = v != null && nx != null ? (v > nx ? ' up' : v < nx ? ' dn' : '') : '';
+    return `<li class="${c.trim()}">${v != null ? kgTxt(v) : '—'}</li>`; }).join('');
+  return `<div class="hxs-w" style="--f:${f.toFixed(3)};--f0:${f0.toFixed(3)}"><span class="hxs-tab" aria-hidden="true"></span>
+    ${trackHtml(P, x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, i => hubKg(d, bi, i, x))}
+    <div class="hxs" role="group" aria-label="Serie ${cur + 1}: peso e com'è andata">
+      <span class="eyebrow">Serie ${cur + 1} · peso</span>
+      <div class="hxo-kg"><label class="hxo-now"><small>Oggi</small><span class="tpk-in"><input inputmode="decimal" data-in="hkg" data-k="${k}" value="${esc(hubKg(d, bi, cur, x))}" aria-label="Chili di oggi, serie ${cur + 1}"><i>kg</i></span></label>${chips ? `<ol class="hxs-h" aria-label="Le volte precedenti">${chips}</ol>` : '<span class="hxs-none">Nessun peso registrato</span>'}</div>
+      ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span><div class="nrow hfb"><span class="nfaces" role="group" aria-label="Serie ${cur + 1}: com'è andata?">${faces(k, fb.v)}</span><input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Nota serie ${cur + 1}" aria-label="Nota serie ${cur + 1}"></div>`}
+    </div></div>`;
+}
 function hubTable(d, live) {
   const day = PLAN[d], P = d + ':', ina = live ? '' : ' inert';
   let num = 0; LCW = crowdOf(d);
@@ -1757,7 +1803,8 @@ function hubTable(d, live) {
       let chips = '';
       if (holdOf(x)) { const hk = P + 'h' + bi + ':' + ii; chips += holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk); }
       if (x.tempo) chips += `<span class="pill xchip tempo">${ic('pause',14,2.4)}${esc(x.tempo)}</span>`;
-      const extra = (chips ? `<div class="row hxc">${chips}</div>` : '') + (b.circuit ? '' : trackHtml(P + bi + ':', x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, i => hubKg(d, bi, i, x)));
+      const sel = live && S.hsel === me && !b.circuit;
+      const extra = (chips ? `<div class="row hxc">${chips}</div>` : '') + (b.circuit ? '' : sel ? hxSet(x, d, bi, live) : trackHtml(P + bi + ':', x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, i => hubKg(d, bi, i, x)));
       return `<div class="hxi${open ? ' open' : ''}">
         <div class="trw"><button type="button" class="hxn" data-a="hxOpen" data-k="${ok}" aria-expanded="${open}" aria-label="${open ? 'Chiudi' : 'Apri pesi, note e com\'è andata'}: ${esc(x.name)}">${n}</button><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exname">${esc(x.name)}${LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : ''}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${open ? '' : kgBtn(x.name)}</div>
         ${open ? '' : kgPanel(x.name)}
@@ -1766,9 +1813,9 @@ function hubTable(d, live) {
       </div>`;
     }).join('');
     const circ = b.circuit ? `<div class="hxl-in"><span class="eyebrow" style="font-size:10px">Giri</span>${trackHtml(P + bi + ':c', b.circuit, 0, +b.rest || 0, 'Giro', d, bi)}</div>` : '';
-    const fb = anyOpen ? '' : hxFaces(b, d, bi);
+    const fb = anyOpen || !b.circuit ? '' : hxFaces(b, d, bi);
     const gk = P + 'g' + bi, gon = S.run && S.run.key === gk, gs = gapOf(b);
-    const gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') ? `<li class="hxg" style="--i:${bi}"><div class="hxl"${ina}><div><div class="gapr"><button type="button" class="gapb lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}">${ic('timer',13,2.4)}${gon ? 'Riposo ' + runSpan() : 'Riposo ' + restLabel(gs)}</button></div></div></div></li>` : '';
+    const gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') ? `<li class="hxg" style="--i:${bi}"><div class="hxl"${ina}><div><div class="gapr hxgr"><button type="button" class="gapb lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}">${ic('timer',13,2.4)}${gon ? 'Riposo ' + runSpan() : 'Riposo ' + restLabel(gs)}</button></div>${gon ? `<span class="gbar" aria-hidden="true"><i data-live="rbar" style="width:${runPct()}%"></i></span>` : ''}</div></div></li>` : '';
     return `<li class="hxb${b.circuit ? ' ss' : ''}${live && S.hsel === me ? ' sel' : ''}${dn >= tot ? ' dn' : ''}" style="--i:${bi};--p:${(dn / tot).toFixed(3)}" data-fk="${me}">${b.circuit ? ssHead(b) : ''}${items}${circ || fb ? `<div class="hxl"${ina}><div>${circ}${fb}</div></div>` : ''}</li>${gap}`;
   }).join('')}</ol>`;
 }
@@ -4015,7 +4062,7 @@ function render() {
 /* Aggiorna solo i numeri che scorrono, senza ridisegnare la pagina (niente sfarfallio) */
 function liveUpdate() {
   const put = (k, v) => app.querySelectorAll('[data-live="' + k + '"]').forEach(e => { if (e.textContent !== v) e.textContent = v; });
-  if (S.run) put('run', fmt(S.run.left));
+  if (S.run) { put('run', fmt(S.run.left)); app.querySelectorAll('[data-live="rbar"]').forEach(b => { b.style.width = runPct() + '%'; }); }
   if (S.w.active) put('elapsed', fmt(S.w.elapsed));
   const tm = S.w.timer;
   if (tm) {
@@ -4247,6 +4294,7 @@ const A = {
   },
   hxOpen(el) {
     const k = el.dataset.k, cur = app.querySelector('.hxi.open');
+    if (CFG.hubLive) { const me = k.split(':').slice(0, 2).join(':'); S.hxo = null; S.hsel = S.hsel === me ? null : me; vib(8); softRender(); return; }
     if (S.hxo === k && cur) { cur.classList.add('shut'); setTimeout(() => { S.hxo = null; softRender(); }, 230); return; }
     S.hxo = k; vib(8); softRender();
   },
