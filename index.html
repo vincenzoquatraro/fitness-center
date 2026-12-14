@@ -481,6 +481,50 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .gbar{display:block;height:3px;margin:0 0 4px;border-radius:2px;background:var(--line2);overflow:hidden}
 .gbar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width 1s linear}
 @media (prefers-reduced-motion:reduce){.hxs-tab,.hxs{animation:none!important}}
+/* avanzata v3: forma morbida con raccordi curvi, linea verticale tra i numeri, riposo come nodo */
+.hxs-tab{top:-6px;bottom:30px;width:48px;left:calc((100% - 34px) * var(--f) - 7px);border-radius:24px 24px 0 0;animation:none;transition:none}
+.hxs-tab::before,.hxs-tab::after{content:'';position:absolute;top:36px;width:14px;height:14px}
+.hxs-tab::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card2) 14px)}
+.hxs-tab::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card2) 14px)}
+.hxs-w.l .hxs-tab::before,.hxs-w.r .hxs-tab::after{display:none}
+.hxs-w.l .hxs{border-top-left-radius:0}.hxs-w.r .hxs{border-top-right-radius:0}
+.hxb.sel .hxs-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card3) 14px)}
+.hxb.sel .hxs-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card3) 14px)}
+.hxs{margin:8px -7px 0;border-radius:20px;animation:none}
+.hxs-w.move .hxs-tab{animation:hxsMove .6s cubic-bezier(.3,1.35,.45,1) both}
+.hxs-w.first .hxs-tab{animation:hxsGrow .5s cubic-bezier(.3,1.25,.45,1) both;transform-origin:50% 20px}
+.hxs-w.first .hxs{animation:hxsOpen .55s .06s cubic-bezier(.32,.72,0,1) both}
+.hxs-w.move .hxs > *{animation:hxoIn .35s cubic-bezier(.32,.72,0,1) both}
+@keyframes hxsGrow{from{clip-path:inset(0 0 calc(100% - 44px) 0 round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes hxsOpen{from{clip-path:inset(0 calc((1 - var(--f)) * (100% - 48px)) calc(100% - 4px) calc(var(--f) * (100% - 48px)) round 20px);opacity:.5}to{clip-path:inset(0 0 0 0 round 20px);opacity:1}}
+.hxs-w.first .hxs > *{animation:hxoIn .4s .18s cubic-bezier(.32,.72,0,1) both}
+.hxs-tip{flex:1;min-width:0;align-self:center;padding-left:6px;font-size:11.5px;line-height:1.35;color:var(--dim)}
+.hxs .hxo-now input{touch-action:none;-webkit-user-select:none;user-select:none}
+.hx .tset{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* linea verticale che unisce i numeri */
+.hxb::before{content:'';position:absolute;left:18px;top:40px;bottom:-1px;width:2px;border-radius:1px;background:var(--line2);transition:background-color .4s}
+.hxb.ss::before{top:32px}
+.hx > .hxb:last-of-type::before{display:none}
+.hx.live .hxb.dn::before{background:var(--red)}
+.hxb{border-bottom-color:transparent}
+.hxb > *{position:relative}
+.hxg{position:relative}
+.hxg::before,.hxg::after{content:'';position:absolute;left:18px;top:0;width:2px;border-radius:1px}
+.hxg::before{bottom:0;background:var(--line2)}
+.hxg::after{height:calc(var(--rp, 0) * 100%);background:linear-gradient(var(--red),#ff5a3c);box-shadow:0 0 8px rgba(229,22,30,.7);transition:height 1s linear;opacity:0}
+.hxg.run::after{opacity:1}
+.hxg .hxl>div{display:block}
+.hxgr{padding:4px 0!important}
+/* il nodo del riposo: icona sulla linea, anello che si consuma */
+.hxrn{height:34px;padding:0 12px 0 5px!important;gap:8px!important;border-radius:17px;color:var(--dim);background:none}
+.hxrn-i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line2);color:var(--muted)}
+.hxb.sel + .hxg .hxrn-i{background:var(--bg)}
+.hxg .hxrn.run{color:var(--text);background:none}
+.hxg .hxrn.run .hxrn-i{width:32px;height:32px;margin-left:-2px;color:var(--redt);background:radial-gradient(circle,var(--bg) 0 12.5px,transparent 13px),conic-gradient(var(--red) calc(var(--rp, 0) * 360deg),var(--line3) 0);box-shadow:0 0 0 0 rgba(229,22,30,.45);animation:hxPulse 1.8s ease-out infinite}
+.hxrn.run .hxrn-t::after{content:'riposo';margin-left:6px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hxrn.run .hxrn-t{font-family:var(--cond);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;color:var(--text)}
+@keyframes hxPulse{0%{box-shadow:0 0 0 0 rgba(229,22,30,.45)}70%,100%{box-shadow:0 0 0 10px rgba(229,22,30,0)}}
+@media (prefers-reduced-motion:reduce){.hxs-tab,.hxs,.hxs > *,.hxrn-i{animation:none!important}}
 @keyframes hubIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hubv.swap > *,.hubv.swap li,.hub-mode .sw,.hub-mode .sw::after{animation:none!important;transition:none!important}}
 .play-fab{position:absolute;right:16px;bottom:90px;z-index:7;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--cond);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 8px 24px var(--shadow)}
@@ -1598,13 +1642,13 @@ function fbGeneral(d) {
 /* ---------- Scheda ---------- */
 const runSpan = () => `<span data-live="run">${fmt(S.run.left)}</span>`;
 const runPct = () => { const r = S.run; if (!r) return 0; const t = +(r.phases[r.idx] || [])[1] || 1; return Math.max(0, Math.min(100, (1 - r.left / t) * 100)).toFixed(1); };
-function trackHtml(prefix, count, opt, secs, word, d, b, kgf) {
+function trackHtml(prefix, count, opt, secs, word, d, b, kgf, hk) {
   let out = '';
   const total = Math.max(1, count | 0) + (opt | 0), len = total * 2 - 1;
   for (let i = 0; i < total; i++) {
     const nk = prefix + 'n' + i, dn = !!S.done[nk], optional = i >= (count | 0), fv = fbGet(nk).v;
     const kv = kgf ? kgf(i) : '';
-    out += `<button type="button" class="tset${dn ? ' on' : optional ? ' opt' : ''}"${kv && kv !== '0' ? ` data-kg="${esc(kv)}"` : ''} data-a="trackTap" data-p="${prefix}" data-pos="${i * 2}" data-len="${len}" data-s="${secs}" data-d="${d}" data-b="${b}" aria-pressed="${dn}" aria-label="${esc(word + ' ' + (i + 1) + (optional ? ' (facoltativa)' : '') + (dn ? ', fatta' : '') + (fv != null ? ', ' + FACES[fv][1].toLowerCase() : ''))}">${i + 1}${faceMini(fv, true)}</button>`;
+    out += `<button type="button" class="tset${dn ? ' on' : optional ? ' opt' : ''}"${kv && kv !== '0' ? ` data-kg="${esc(kv)}"` : ''}${hk ? ` data-hk="${nk}"` : ''} data-a="trackTap" data-p="${prefix}" data-pos="${i * 2}" data-len="${len}" data-s="${secs}" data-d="${d}" data-b="${b}" aria-pressed="${dn}" aria-label="${esc(word + ' ' + (i + 1) + (optional ? ' (facoltativa)' : '') + (dn ? ', fatta' : '') + (fv != null ? ', ' + FACES[fv][1].toLowerCase() : ''))}">${i + 1}${faceMini(fv, true)}</button>`;
     if (i < total - 1) {
       const rk = prefix + 'r' + i, on = S.run && S.run.key === rk, rd = !!S.done[rk];
       out += `<span class="tgap"><span aria-hidden="true" class="tline${dn ? ' on' : ''}"></span>
@@ -1774,16 +1818,14 @@ let HXF = {};
 function hxSet(x, d, bi, live) {
   const P = d + ':' + bi + ':', tot = (x.sets | 0) + (x.opt | 0) || 1;
   let cur = 0; for (let i = 0; i < tot; i++) if (S.done[P + 'n' + i]) cur = i;
-  const f = tot > 1 ? cur / (tot - 1) : 0, me = d + ':' + bi, f0 = HXF[me] != null ? HXF[me] : f; HXF[me] = f;
+  const f = tot > 1 ? cur / (tot - 1) : 0, me = d + ':' + bi, first = HXF[me] == null, f0 = first ? f : HXF[me]; HXF[me] = f;
   const k = P + 'n' + cur, fb = fbGet(k);
-  const hist = exHistory(x.name).filter(r => r.date < todayIso()).slice(-6).reverse().map(r => { const z = r.sets[cur], v = z ? kgNum(z.kg) : null; return v; });
-  const chips = hist.map((v, j) => { const nx = hist[j + 1]; const c = v != null && nx != null ? (v > nx ? ' up' : v < nx ? ' dn' : '') : '';
-    return `<li class="${c.trim()}">${v != null ? kgTxt(v) : '—'}</li>`; }).join('');
-  return `<div class="hxs-w" style="--f:${f.toFixed(3)};--f0:${f0.toFixed(3)}"><span class="hxs-tab" aria-hidden="true"></span>
-    ${trackHtml(P, x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, i => hubKg(d, bi, i, x))}
+  const edge = f === 0 ? ' l' : f === 1 ? ' r' : '';
+  return `<div class="hxs-w${first ? ' first' : f !== f0 ? ' move' : ''}${edge}" style="--f:${f.toFixed(3)};--f0:${f0.toFixed(3)}"><span class="hxs-tab" aria-hidden="true"></span>
+    ${trackHtml(P, x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, null, true)}
     <div class="hxs" role="group" aria-label="Serie ${cur + 1}: peso e com'è andata">
       <span class="eyebrow">Serie ${cur + 1} · peso</span>
-      <div class="hxo-kg"><label class="hxo-now"><small>Oggi</small><span class="tpk-in"><input inputmode="decimal" data-in="hkg" data-k="${k}" value="${esc(hubKg(d, bi, cur, x))}" aria-label="Chili di oggi, serie ${cur + 1}"><i>kg</i></span></label>${chips ? `<ol class="hxs-h" aria-label="Le volte precedenti">${chips}</ol>` : '<span class="hxs-none">Nessun peso registrato</span>'}</div>
+      <div class="hxo-kg"><label class="hxo-now"><small>Oggi</small><span class="tpk-in"><input inputmode="decimal" data-in="hkg" data-k="${k}" data-hk="${k}" value="${esc(hubKg(d, bi, cur, x))}" aria-label="Chili di oggi, serie ${cur + 1}. Tieni premuto: su copia la serie prima, giù scegli scorrendo"><i>kg</i></span></label><span class="hxs-tip">Tocca per scrivere · tieni premuto: ↑ copia la serie prima, ↓ scegli scorrendo</span></div>
       ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span><div class="nrow hfb"><span class="nfaces" role="group" aria-label="Serie ${cur + 1}: com'è andata?">${faces(k, fb.v)}</span><input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Nota serie ${cur + 1}" aria-label="Nota serie ${cur + 1}"></div>`}
     </div></div>`;
 }
@@ -1804,7 +1846,8 @@ function hubTable(d, live) {
       if (holdOf(x)) { const hk = P + 'h' + bi + ':' + ii; chips += holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk); }
       if (x.tempo) chips += `<span class="pill xchip tempo">${ic('pause',14,2.4)}${esc(x.tempo)}</span>`;
       const sel = live && S.hsel === me && !b.circuit;
-      const extra = (chips ? `<div class="row hxc">${chips}</div>` : '') + (b.circuit ? '' : sel ? hxSet(x, d, bi, live) : trackHtml(P + bi + ':', x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, i => hubKg(d, bi, i, x)));
+      if (!sel && ii === 0) delete HXF[me];
+      const extra = (chips ? `<div class="row hxc">${chips}</div>` : '') + (b.circuit ? '' : sel ? hxSet(x, d, bi, live) : trackHtml(P + bi + ':', x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, null, true));
       return `<div class="hxi${open ? ' open' : ''}">
         <div class="trw"><button type="button" class="hxn" data-a="hxOpen" data-k="${ok}" aria-expanded="${open}" aria-label="${open ? 'Chiudi' : 'Apri pesi, note e com\'è andata'}: ${esc(x.name)}">${n}</button><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exname">${esc(x.name)}${LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : ''}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${open ? '' : kgBtn(x.name)}</div>
         ${open ? '' : kgPanel(x.name)}
@@ -1815,7 +1858,7 @@ function hubTable(d, live) {
     const circ = b.circuit ? `<div class="hxl-in"><span class="eyebrow" style="font-size:10px">Giri</span>${trackHtml(P + bi + ':c', b.circuit, 0, +b.rest || 0, 'Giro', d, bi)}</div>` : '';
     const fb = anyOpen || !b.circuit ? '' : hxFaces(b, d, bi);
     const gk = P + 'g' + bi, gon = S.run && S.run.key === gk, gs = gapOf(b);
-    const gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') ? `<li class="hxg" style="--i:${bi}"><div class="hxl"${ina}><div><div class="gapr hxgr"><button type="button" class="gapb lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}">${ic('timer',13,2.4)}${gon ? 'Riposo ' + runSpan() : 'Riposo ' + restLabel(gs)}</button></div>${gon ? `<span class="gbar" aria-hidden="true"><i data-live="rbar" style="width:${runPct()}%"></i></span>` : ''}</div></div></li>` : '';
+    const gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') ? `<li class="hxg${gon ? ' run' : ''}"${gon ? ' data-live="rbar"' : ''} style="--i:${bi};--rp:${gon ? (runPct() / 100).toFixed(3) : 0}"><div class="hxl"${ina}><div><div class="gapr hxgr"><button type="button" class="gapb hxrn lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}"><span class="hxrn-i" aria-hidden="true">${ic('timer',14,2.4)}</span><span class="hxrn-t">${gon ? runSpan() : 'Riposo ' + restLabel(gs)}</span></button></div></div></div></li>` : '';
     return `<li class="hxb${b.circuit ? ' ss' : ''}${live && S.hsel === me ? ' sel' : ''}${dn >= tot ? ' dn' : ''}" style="--i:${bi};--p:${(dn / tot).toFixed(3)}" data-fk="${me}">${b.circuit ? ssHead(b) : ''}${items}${circ || fb ? `<div class="hxl"${ina}><div>${circ}${fb}</div></div>` : ''}</li>${gap}`;
   }).join('')}</ol>`;
 }
@@ -4062,7 +4105,7 @@ function render() {
 /* Aggiorna solo i numeri che scorrono, senza ridisegnare la pagina (niente sfarfallio) */
 function liveUpdate() {
   const put = (k, v) => app.querySelectorAll('[data-live="' + k + '"]').forEach(e => { if (e.textContent !== v) e.textContent = v; });
-  if (S.run) { put('run', fmt(S.run.left)); app.querySelectorAll('[data-live="rbar"]').forEach(b => { b.style.width = runPct() + '%'; }); }
+  if (S.run) { put('run', fmt(S.run.left)); app.querySelectorAll('[data-live="rbar"]').forEach(b => { b.style.setProperty('--rp', (runPct() / 100).toFixed(3)); }); }
   if (S.w.active) put('elapsed', fmt(S.w.elapsed));
   const tm = S.w.timer;
   if (tm) {
@@ -4798,11 +4841,20 @@ const KG_VALS = (() => { const a = []; for (let v = 0; v < 30; v++) a.push(v); f
 const KG_TK = 14;
 const kgNear = v => { let b = 0; KG_VALS.forEach((x, j) => { if (Math.abs(x - v) < Math.abs(KG_VALS[b] - v)) b = j; }); return b; };
 function kgStart(el, x0, y0) {
-  const i = +el.dataset.i, sets = wData(S.w.step).sets;
-  let up = null, upLbl = '';
+  const hm = String(el.dataset.hk || '').match(/^(\d+):(\d+):n(\d+)$/);
+  let i, up = null, upLbl = '', cur;
+  if (hm) {
+    const d = +hm[1], bi = +hm[2], b = PLAN[d] && PLAN[d].blocks[bi]; if (!b) return;
+    i = +hm[3];
+    if (i > 0 && kgNum(hubKg(d, bi, i - 1, b)) != null) { up = kgNum(hubKg(d, bi, i - 1, b)); upLbl = 'serie ' + i; }
+    else if (i === 0) { const ls = lastSets(b.name); if (ls && ls.sets[0] && kgNum(ls.sets[0].kg) != null) { up = kgNum(ls.sets[0].kg); upLbl = 'ultima volta'; } }
+    const c0 = kgNum(hubKg(d, bi, i, b)); cur = c0 != null ? c0 : up != null ? up : 0;
+  } else {
+  const sets = wData(S.w.step).sets; i = +el.dataset.i;
   if (i > 0 && kgNum(sets[i - 1].kg) != null) { up = kgNum(sets[i - 1].kg); upLbl = 'serie ' + i; }
   else if (i === 0) { const ls = lastSets(PLAN[S.w.day].blocks[S.w.step].name); if (ls && ls.sets[0] && kgNum(ls.sets[0].kg) != null) { up = kgNum(ls.sets[0].kg); upLbl = 'ultima volta'; } }
-  const cur = kgNum(sets[i].kg) != null ? kgNum(sets[i].kg) : up != null ? up : 0;
+  cur = kgNum(sets[i].kg) != null ? kgNum(sets[i].kg) : up != null ? up : 0;
+  }
   el.blur(); el.classList.add('hold'); S.eatClick = true;
   const ar = app.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = ar.width / app.offsetWidth || 1;
   const pop = document.createElement('div');
@@ -4811,7 +4863,7 @@ function kgStart(el, x0, y0) {
   pop.style.top = (r.top + r.height / 2 - ar.top) / sc + 'px';
   pop.innerHTML = `<span class="o" data-o="up">${ic('up', 14, 2.6)}${up != null ? 'Copia ' + kgTxt(up) + ' kg <small style="opacity:.7">(' + upLbl + ')</small>' : 'Niente da copiare'}</span><span class="c">${kgTxt(cur)}</span><span class="o" data-o="down">${ic('down', 14, 2.6)}Scegli scorrendo</span>`;
   app.appendChild(pop);
-  KG = { el, i, x0, y0, cur, up, mode: null, pop, sl: null, val: cur, pos: 0, lx: 0, lt: 0 };
+  KG = { el, i, x0, y0, cur, up, mode: null, pop, sl: null, val: cur, pos: 0, lx: 0, lt: 0, hk: hm ? el.dataset.hk : null };
   try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
 }
 function kgSlider(x) {
@@ -4847,6 +4899,7 @@ function kgEnd(apply) {
   if (apply && k.mode === 'slide') v = k.val;
   setTimeout(() => { S.eatClick = false; }, 400);
   if (v == null) return;
+  if (k.hk) { hkgAll()[k.hk] = String(v).replace('.', ','); hkgSave(); if (S.done[k.hk]) logBuild(+k.hk.split(':')[0]); render(); toast('Serie ' + (k.i + 1) + ': ' + kgTxt(v) + ' kg'); return; }
   const s0 = wData(S.w.step).sets[k.i];
   s0.kg = String(v).replace('.', ',');
   if (s0.done) logBuild(S.w.day);
@@ -4854,7 +4907,7 @@ function kgEnd(apply) {
   toast('Serie ' + (k.i + 1) + ': ' + kgTxt(v) + ' kg');
 }
 app.addEventListener('pointerdown', e => {
-  const el = e.target.closest('input.cell.kg');
+  const el = e.target.closest('input.cell.kg,[data-hk]');
   if (!el || KG) return;
   kgDown = [e.clientX, e.clientY];
   clearTimeout(kgTimer);
