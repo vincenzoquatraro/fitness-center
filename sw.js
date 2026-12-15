@@ -2,7 +2,8 @@
    Prima prova la rete (così gli aggiornamenti arrivano subito), se manca usa la copia salvata.
    Le chiamate al Google Sheet (POST) non passano di qui. */
 const CACHE = 'fc-app-v1';
-const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './assets/logo.png', './assets/icon-192.png', './assets/icon-512.png'];
+const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './assets/logo.png', './assets/icon-192.png', './assets/icon-512.png',
+  './assets/ingresso/facciata.webp', './assets/ingresso/loop0.webp', './assets/ingresso/loop1.webp', './assets/ingresso/loop2.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
