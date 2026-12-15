@@ -172,6 +172,12 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - toccando un esercizio: carico per seduta, ripetizioni rispetto all'obiettivo, voti serie per serie, note;
   - **Storico delle schede**: le schede precedenti e cosa è cambiato.
   - Prima del primo allenamento si può premere **Vedi con dati di esempio**.
+- **Nuovo allenamento** (facoltativo): si accende in **Profilo › Opzioni › Allenamento**. Spento, resta tutto come descritto sotto. Si può accendere e spegnere anche a metà allenamento senza perdere le serie.
+  - Tre viste della stessa sessione, con **un solo cronometro**: cambiare vista o pagina non tocca il tempo totale, il recupero e la serie in corso. Il tempo resta giusto anche a schermo spento, e l'allenamento si ritrova riaprendo l'app nello stesso giorno.
+  - **Scheda**: la tabella classica. **Avanzata**: gli esercizi si aprono come un diario, in qualsiasi ordine, anche tutti insieme (*Apri tutti*); **Nota** e **Tipo e dettagli** (riscaldamento, drop set, a cedimento, recupero, muscoli, attrezzo, pesi settimana per settimana). **Focus**: a schermo intero, guida serie, recupero ed esercizio dopo.
+  - **Gesti**: chili e ripetizioni si trascinano di lato (un tocco al centro per scriverli); si scorre a destra per segnare una serie, a sinistra per toglierla; un tocco su una serie per correggerla. Il tipo e le etichette veloci finiscono nella nota della serie, che il trainer vede.
+  - La barra sopra il menu è staccata e del colore del tema: nelle altre pagine c'è sempre, in Allenati solo durante il recupero, e si svuota col tempo che passa.
+  - In fondo alla tabella: **Termina allenamento** e **Annulla** (non registra le serie di oggi).
 - **Durante l'allenamento**:
   - l'animazione dell'esercizio compare sfumata sotto la barra del tempo e svanisce dietro al nome. A sinistra del nome c'è l'icona della posizione (apre la mappa sull'attrezzo). Sotto al nome ci sono la nota del trainer e la tua nota, scritta direttamente senza riquadro (la vedi anche nella Scheda);
   - l'animazione parte da sola appena apri l'esercizio. Tirandola giù, sotto al nome si costruisce **Come si esegue** mentre tiri. Se lasci dopo averla tirata abbastanza restano solo animazione, note e come si esegue (le serie si nascondono); **Torna alle serie** o un altro tiro le riportano. Se lasci prima torna tutto com'era;
