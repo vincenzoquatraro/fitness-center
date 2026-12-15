@@ -105,22 +105,7 @@ html.light .nav{--navbg:#fff}
 .nav .nt a.mid{justify-content:flex-end;padding-bottom:6px;box-sizing:border-box;color:var(--text);font-weight:700}
 .nav .mc{position:absolute;left:50%;top:-20px;width:54px;height:54px;margin-left:-27px;box-sizing:border-box;border-radius:50%;border:3px solid var(--bg);background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .25s,color .25s}
 .nav a.mid[aria-current="page"] .mc{background:var(--text);color:var(--bg)}
-.nav.wk{height:124px;border-radius:28px}
-.nav.wk.up{animation:navUp .42s cubic-bezier(.32,.72,0,1)}
-@keyframes navUp{from{height:54px}to{height:124px}}
-.nav.wk .nw{position:absolute;left:0;right:0;top:0;height:70px;display:grid;grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr);align-items:center;padding:0 16px;color:var(--text);text-decoration:none;overflow:hidden}
-.nw>span{display:flex;flex-direction:column;gap:3px;min-width:0}
-.nw>span:last-child{grid-column:3;text-align:right;align-items:flex-end}
-.nw small{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.nw b{font-size:14px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nw b.kg{display:block;font-family:var(--cond);font-style:italic;font-weight:800;font-size:26px;line-height:1;white-space:nowrap}
-.nw b.kg i{font-size:15px;margin-left:3px}
-.nav.wk .mc{width:72px;height:72px;top:-62px;margin-left:-36px;border:0;background:conic-gradient(#fff calc(var(--rp,0) * 1%),rgba(255,255,255,.28) 0);color:#fff;font-family:var(--cond);font-style:italic;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;isolation:isolate}
-.nav.wk .mc::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--red);z-index:-1}
-.nav.wk .mc:not(.rest){background:var(--red)}
-html.light .nav.wk .mc.rest{background:conic-gradient(var(--text) calc(var(--rp,0) * 1%),var(--line3) 0)}
-@media (max-width:350px){.nav{left:8px;right:8px;padding:0 4px}.nav .nt{left:4px;right:4px}.nav .nt a{font-size:10.5px}.nav.wk .nw{padding:0 12px}}
-@media (prefers-reduced-motion:reduce){.nav.wk.up{animation:none}}
+@media (max-width:350px){.nav{left:8px;right:8px;padding:0 4px}.nav .nt{left:4px;right:4px}.nav .nt a{font-size:10.5px}}
 .hasnav .scroll{bottom:0}
 .hasnav .scroll::after{content:'';flex:none;height:92px}
 /* Transizioni tra le pagine (curva delle animazioni iOS) */
@@ -650,7 +635,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .tpk-in i{font-style:normal;font-size:11px;color:var(--dim)}
 .whd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .wpos{font-family:var(--cond);font-weight:800;font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums}.wpos b{font-size:26px;color:var(--text)}
-.wnext{max-width:72%;height:44px;padding:0 10px 0 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;gap:8px;text-align:left;color:var(--text);text-decoration:none}
+.wnext{max-width:48%;height:44px;padding:0 10px 0 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;gap:8px;text-align:left;color:var(--text);text-decoration:none}
 .wnext .t{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .wnext small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.wnext small em{font-style:normal;letter-spacing:0;text-transform:none}
 .wnext b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -662,10 +647,6 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wseg>span{display:block;width:100%;height:6px;transform:skewX(-20deg);background:var(--line2);overflow:hidden}
 .wseg>span>i{display:block;height:100%;background:var(--red);transition:width .35s cubic-bezier(.32,.72,0,1)}
 .wseg.cur>span{height:9px;background:var(--mid)}
-.wctl{align-items:end}
-.wmid{display:flex;flex-direction:column;gap:6px;min-width:0}
-.wtime{display:flex;align-items:center;justify-content:center;gap:8px;height:26px}
-.wtime .num{font-size:24px;font-variant-numeric:tabular-nums}
 .wlet{min-width:24px;height:24px;padding:0 4px;border-radius:7px;background:var(--red);color:#fff;font-family:var(--cond);font-style:italic;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
 .wsrow.cur{box-shadow:inset 0 0 0 2px var(--red)}
 .wsrow.cur > .num{color:var(--redt)!important}
@@ -681,7 +662,27 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wpane.xopen .wbody > section:not(.whead){display:none!important}
 @keyframes xopen{from{opacity:.6}to{opacity:1}}
 .hsx-t .eyebrow.tdy{color:var(--redt)}
-.wctl{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
+.wctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wclk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:center;padding:0 4px}
+.wclk>span{display:flex;flex-direction:column}.wclk b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}.wclk small{font-size:12px;color:var(--muted);white-space:nowrap}
+.wclk .wc{width:48px;height:44px;border-radius:14px;background:var(--hi);color:var(--text);display:flex;align-items:center;justify-content:center}.wclk .wc.on{background:var(--amber);color:#17171A}
+.wday{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.wday .wlet{flex:none;width:40px;height:40px;border-radius:12px;font-size:25px}
+.wday>span{min-width:0;line-height:1.2}.wday>span b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wday small{font-size:12px;color:var(--muted);white-space:nowrap}
+/* le volte precedenti di una serie: l'ultima intera, quella prima sfumata a sinistra; si scorre */
+.wprev.wpx{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;text-decoration:none;margin-left:-8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px);scroll-snap-type:x proximity}
+.wprev.wpx::-webkit-scrollbar{display:none}
+.wpx>span{flex:none;scroll-snap-align:end;white-space:nowrap;font-size:14px;line-height:1.25;color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+.wpx>span:first-child{margin-left:auto;padding-left:30px}
+.wpx>span:not(:last-child){color:var(--muted)}
+.wpx small{display:block;font-size:11px;color:var(--muted)}
+/* scorrendo di lato cambia l'esercizio */
+.wpane.sw{transition:none!important}.wpane.swb{transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .3s}
+.wpane.in-r{animation:wInR .34s cubic-bezier(.32,.72,0,1)}.wpane.in-l{animation:wInL .34s cubic-bezier(.32,.72,0,1)}
+@keyframes wInR{from{opacity:0;transform:translateX(38%)}to{opacity:1;transform:none}}
+@keyframes wInL{from{opacity:0;transform:translateX(-38%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wpane.in-r,.wpane.in-l{animation:none}}
+@media (max-width:350px){.wsrow,.wsth{grid-template-columns:30px minmax(0,1fr) 56px 44px 44px!important;gap:6px!important}.wsth{font-size:9.5px!important;letter-spacing:0!important}.wctl .wc{font-size:13px}.wday .wlet{width:34px;height:34px;font-size:21px}}
 .wctl .wc{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none}
 .wctl .wc.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .wctl .wc.stop{color:var(--redt)}
@@ -1314,6 +1315,16 @@ input.cell.kg.hold{border-color:var(--redt);box-shadow:0 0 0 3px var(--redA28)}
 .nf-wb{position:absolute;left:14px;right:14px;bottom:74px;height:66px;border-radius:24px;overflow:hidden;background:var(--redx);color:#fff;z-index:19;transform:translateY(74px) scale(.94);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .3s,visibility 0s .5s}
 .nf-wb.on{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1),opacity .25s,visibility 0s}
 .nf-wb.on.in{animation:nfWb .5s cubic-bezier(.32,.72,0,1)}
+.nf-wb.wk2{height:98px;background:var(--redx)}
+.nf-wb.wk2 .wk-a{position:absolute;inset:0;display:flex;flex-direction:column;padding:11px 78px 0 18px;color:#fff;text-decoration:none}
+.wk-n{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.2}.wk-n b{min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wk-n span{flex:none;font-size:13px}
+.wk-s{font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk-t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}.wk-t>span{display:flex;align-items:baseline;gap:7px;min-width:0}
+.wk-t b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:29px;line-height:1;font-variant-numeric:tabular-nums}.wk-t small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf-wb.wk2 .k{position:absolute;right:13px;top:23px}
+.hasmini:has(.wk2) .scroll::after{height:186px}.hasmini:has(.wk2) .play-fab{bottom:186px}.hasmini:has(.wk2) .bkp .bkm-list{padding-bottom:190px}
+@media (max-width:350px){.nf-wb.wk2 .wk-a{padding-left:14px;padding-right:70px}.wk-t{gap:6px}.wk-t b{font-size:25px}.wk-t small{font-size:12px}.nf-wb.wk2 .k{right:10px}}
+html.f-soft .wk-t b{font-size:23px}
 @keyframes nfWb{from{opacity:0;transform:translateY(74px) scale(.94)}to{opacity:1;transform:none}}
 .nf-wb>i{position:absolute;inset:0;background:var(--redd);transform-origin:0 50%;transition:transform 1s linear}
 .nf-wb>div{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;align-items:center;padding:0 7px 0 18px}
@@ -1643,25 +1654,33 @@ function route() {
   return { name, args };
 }
 const NAV = [['oggi','Oggi','home'], ['progressi','Progressi','chart'], ['allenamento','Allenati','dumbbell'], ['strumenti','Palestra','map'], ['profilo','Profilo','user']];
-let navWk = false;
-/* il tasto al centro è rosso e apre Allenamento. Con un allenamento ridotto il menu si alza: il tasto diventa il timer
-   (recupero o tempo totale), a sinistra l'esercizio in corso, a destra il peso della serie da fare */
+/* Allenati sta al centro. Con un allenamento in corso compare sopra il menu una barra staccata, del colore del tema */
 function navHtml(active) {
-  const tabs = NAV.filter(([id]) => !hid('nav.' + id)), W = S.w, live = W.active && PLAN[W.day] && PLAN[W.day].blocks.length && !S.edit && !nfOn(), rest = live && W.timer && !W.timer.done;
-  let top = '';
-  if (live) {
-    const n = PLAN[W.day].blocks.length, i = Math.min(W.step || 0, n - 1), b = PLAN[W.day].blocks[i], d = wData(i), l = b.circuit ? d.rounds : d.sets;
-    let k = l.findIndex(x => b.circuit ? !x : !x.done); const full = k < 0; if (full) k = l.length - 1;
-    const nm = b.circuit ? b.items.map(x => x.name).join(' + ') : b.name, kg = b.circuit ? '' : l[k].kg, lab = full ? (b.circuit ? 'Giri finiti' : 'Serie finite') : (b.circuit ? 'Giro ' : 'Serie ') + (k + 1) + ' di ' + l.length;
-    top = `<a href="#allenamento" class="nw" aria-label="Allenamento in corso: ${esc(nm)}, ${lab}${kg ? ', ' + esc(kg) + ' kg' : ''}. Tocca per tornare agli esercizi"><span><small>Esercizio ${i + 1} di ${n}</small><b>${esc(nm)}</b></span><span><small>${lab}</small><b class="kg">${kg ? esc(kg) + '<i>kg</i>' : esc(b.circuit ? l.filter(Boolean).length + '/' + l.length : l[k].reps) + (b.circuit ? '' : '<i>rip.</i>')}</b></span></a>`;
-  }
-  const up = live && !navWk; navWk = !!live;
-  const bar = nfOn() ? nfBar(active === 'allenamento' && route().name === 'allenamento') : '';
-  return bar + `<nav class="nav${bar && NF.bar ? ' snk' : ''}${live ? ' wk' + (up ? ' up' : '') : ''}" aria-label="Navigazione principale">${top}<div class="nt" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(([id, l, ico]) => {
+  const tabs = NAV.filter(([id]) => !hid('nav.' + id)), nf = nfOn(), bar = nf ? nfBar(active === 'allenamento' && route().name === 'allenamento') : wkBar(), snk = nf ? bar && NF.bar : bar;
+  return bar + `<nav class="nav${snk ? ' snk' : ''}" aria-label="Navigazione principale"><div class="nt" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(([id, l, ico]) => {
     const cur = active === id ? ' aria-current="page"' : '';
     if (id !== 'allenamento') return `<a href="#${id}"${cur}>${ic(ico, 21, 2)}<span>${l}</span></a>`;
-    return `<a href="#allenamento" class="mid"${live ? '' : cur} aria-label="${live ? 'Allenamento in corso: torna agli esercizi' : 'Allenati: apri la scheda'}"><span class="mc${rest ? ' rest' : ''}"${rest ? ` data-live="mring" style="--rp:${timerPct(W.timer)}"` : ''} aria-hidden="true">${!live ? ic(ico, 26, 2.4) : rest ? `<span data-live="tleft">${fmt(W.timer.left)}</span>` : `<span data-live="elapsed">${fmt(W.elapsed)}</span>`}</span><span>${!live ? l : rest ? 'Recupero' : 'In corso'}</span></a>`;
+    return `<a href="#allenamento" class="mid"${cur} aria-label="Allenati: ${S.w.active ? 'torna agli esercizi' : 'apri la scheda'}"><span class="mc" aria-hidden="true">${ic(ico, 26, 2.4)}</span><span>${l}</span></a>`;
   }).join('')}</div></nav>`;
+}
+/* secondi passati sull'esercizio aperto, recuperi compresi */
+const wExAdd = n => { const W = S.w, x = W.ext || (W.ext = {}); x[W.step] = (x[W.step] || 0) + n; };
+const wExSec = () => (S.w.ext && S.w.ext[S.w.step]) || 0;
+/* barra dell'allenamento ridotto: esercizio, serie e peso da fare, recupero (o tempo dell'esercizio) e tempo totale */
+let wkOn = false;
+function wkBar() {
+  const W = S.w, day = W.active && !S.edit && PLAN[W.day];
+  if (!day || !day.blocks.length) { wkOn = false; return ''; }
+  const n = day.blocks.length, i = Math.min(W.step || 0, n - 1), b = day.blocks[i], d = wData(i), l = b.circuit ? d.rounds : d.sets, rest = W.timer && !W.timer.done ? W.timer : null;
+  let k = l.findIndex(x => b.circuit ? !x : !x.done); const full = k < 0;
+  const nm = b.circuit ? b.items.map(x => x.name).join(' + ') : b.name, kg = !full && !b.circuit && kgNum(l[k].kg) ? kgTxt(kgNum(l[k].kg)) + ' kg × ' + l[k].reps : '';
+  const what = full ? (b.circuit ? 'Giri finiti' : 'Serie finite') : (b.circuit ? 'Giro ' : 'Serie ') + (k + 1) + ' di ' + l.length, up = !wkOn; wkOn = true;
+  return `<div class="nf-wb wk2 on${up ? ' in' : ''}" role="group" aria-label="Allenamento in corso"><i data-live="nfx" style="transform:scaleX(${rest ? (timerPct(rest) / 100).toFixed(3) : 1})"></i>
+    <a href="#allenamento" class="wk-a" aria-label="Torna all'allenamento: ${esc(nm)}, ${what}">
+      <span class="wk-n"><b>${esc(nm)}</b><span>${i + 1} di ${n}</span></span>
+      <span class="wk-s">${what}${kg ? ', ' + esc(kg) : ''}</span>
+      <span class="wk-t"><span><b data-live="${rest ? 'tleft' : 'exsec'}">${fmt(rest ? rest.left : wExSec())}</b><small>${rest ? (rest.kind === 'hold' ? esc(rest.phases[rest.idx][0]) : 'Recupero') : 'Esercizio'}</small></span><span><b data-live="elapsed">${fmt(W.elapsed)}</b><small>${W.paused ? 'In pausa' : 'Totale'}</small></span></span></a>
+    ${rest ? `<button type="button" class="k" data-a="wTimer" data-v="skip" aria-label="Salta il recupero">${ic('nfskip', 22, 2.4)}</button>` : `<button type="button" class="k" data-a="wPause" aria-label="${W.paused ? 'Riprendi' : 'Metti in pausa'}">${ic(W.paused ? 'play' : 'pause', 22, 2.6)}</button>`}</div>`;
 }
 
 /* ---------- Oggi ---------- */
@@ -2465,15 +2484,18 @@ function vAllenamento() {
         <div style="${G}" class="eyebrow wsth"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span style="display:flex;justify-content:center">${kgBtn(blk0.name)}</span></div>${kgPanel(blk0.name)}
         ${data.sets.map((s, i) => { const fk = W.day + ':' + b + ':n' + i, p = ls && ls.sets[i];
           const prevTxt = p ? (kgNum(p.kg) ? kgTxt(kgNum(p.kg)) + ' × ' : '') + esc(p.reps) : blk0.kg == null || blk0.kg === '' ? '—' : kgTxt(blk0.kg) + ' × ' + (parseInt(blk0.reps, 10) || 10);
+          /* le volte prima dell'ultima, dalla più vecchia: restano a sinistra, sfumate */
+          const old = ls ? exHistory(blk0.name).filter(r => r.date < ls.date && r.sets[i]).slice(-8) : [];
+          const pv = (d0, z, tx) => `<span>${tx || (kgNum(z.kg) ? kgTxt(kgNum(z.kg)) + ' × ' : '') + esc(z.reps)}${d0 ? `<small>${fdIt(d0).split(' ').slice(0, 2).join(' ')}</small>` : ''}</span>`;
           return `<div class="wsrow${i === firstTodo ? ' cur' : ''}" style="${G};align-items:center;padding:6px 8px;border-radius:12px;background:${s.done ? 'var(--redA10)' : i === firstTodo ? 'var(--card)' : 'var(--rowbg)'}">
           <span class="num" style="font-size:20px;display:flex;align-items:center;gap:3px;color:${s.done ? 'var(--redt)' : s.opt ? 'var(--dim)' : 'var(--text)'}">${i + 1}</span>
-          <span class="wprev${S.wPrev === fk ? ' on' : ''}" data-k="${fk}" title="Tieni premuto: le volte precedenti di questa serie">${prevTxt}</span>
+          <div class="wprev wpx" data-k="${fk}" tabindex="0" role="group" aria-label="Serie ${i + 1}: le volte precedenti, scorri per vederle">${old.map(r => pv(r.date, r.sets[i])).join('')}${pv(ls ? ls.date : '', null, prevTxt)}</div>
           <input class="cell kg lp" inputmode="decimal" aria-label="Chili serie ${i + 1}. Tieni premuto: su copia la serie sopra, giù apre il selettore" value="${esc(s.kg)}" data-in="kg" data-i="${i}">
           <input class="cell" inputmode="numeric" aria-label="Ripetizioni serie ${i + 1}" value="${esc(s.reps)}" data-in="reps" data-i="${i}">
           <button type="button" data-a="wSet" data-i="${i}" aria-pressed="${s.done}" aria-label="${s.done ? 'Serie ' + (i + 1) + ' completata' : 'Completa serie ' + (i + 1)}" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;${s.done ? 'background:var(--red);color:#fff' : 'border:2px solid var(--line3);color:var(--mid)'}">${ic('check',20,3)}</button>
         </div>${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : noteRow(fk, 'Serie ' + (i + 1))}`; }).join('')}
         <div class="wsetb"><button type="button" class="btn-dash" data-a="wAddSet">+ Aggiungi serie</button>${data.sets.some(z => z.added) ? `<button type="button" class="btn-dash" data-a="wDelSet">− Togli serie</button>` : ''}</div>
-        <p style="margin:2px 0 0;font-size:11px;color:var(--dim);text-align:center">Tieni premuto sui kg: ↑ copia la serie sopra · ↓ scegli scorrendo · su «${ls ? 'Ultima volta' : 'Prec.'}»: le volte precedenti</p>
+        <p style="margin:2px 0 0;font-size:11px;color:var(--dim);text-align:center">Tieni premuto sui kg: ↑ copia la serie sopra · ↓ scegli scorrendo <br>Scorri «${ls ? 'Ultima volta' : 'Prec.'}» per le volte prima, il resto della pagina per cambiare esercizio</p>
       </section>
       ${CFG.wHist ? wHist(blk0.name) : ''}`;
   }
@@ -2499,12 +2521,13 @@ function vAllenamento() {
       </div>
       <div aria-hidden="true" style="height:8px;background:${tm.kind === 'hold' ? 'rgba(0,0,0,.25)' : 'var(--line)'};border-radius:4px;overflow:hidden"><div data-live="tbar" style="height:8px;border-radius:4px;background:${tm.kind === 'hold' ? '#fff' : 'var(--red)'};width:${timerPct(tm)}%;transition:width 1s linear"></div></div>
     </section>` : '';
-  const padB = tm ? 290 : 150;
+  const wIn = W.anim || ''; W.anim = '';
+  const padB = tm ? 300 : 170;
 
   return `
   <header style="position:absolute;top:0;left:0;right:0;padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px;background:var(--bg);z-index:3">
     <div class="whd">
-      <span class="wpos"><b>${b + 1}</b>/${blocks.length}</span>
+      <span class="wday"><b class="wlet">${day.letter}</b><span><b>${esc(dayTitle(W.day))}</b><small>Esercizio ${b + 1} di ${blocks.length}</small></span></span>
       ${isLast ? `<button type="button" data-a="wDone" class="wnext fin">Termina${ic('check', 18, 2.6)}</button>`
         : `<button type="button" class="wnext${pend >= 0 ? ' back' : ''}" data-a="goStep" data-i="${nIdx}" aria-label="${pend >= 0 ? 'Da recuperare' : 'Prossimo'}: ${esc(nextName)}"><span class="t"><small>${pend >= 0 ? 'Da recuperare' : 'Prossimo'}${cwNext && cwNext.lv ? ` · <em class="cwt l${cwNext.lv}">${CW_TXT[cwNext.lv].toLowerCase()}</em>` : ''}</small><b>${esc(nextName)}</b></span>${ic('arrow', 18, 2.4)}</button>`}
     </div>
@@ -2512,7 +2535,7 @@ function vAllenamento() {
   </header>
   <div class="wwrap">
     <div class="wstick" aria-hidden="true">${blk0.circuit ? '' : `<span class="wpin">${ic('pin',16,2.2)}</span>`}<span class="n">${esc(blk0.circuit ? 'Circuito × ' + blk0.circuit : blk0.name)}</span></div>
-    <div class="wpane scroll pullhost${W.how === W.step ? ' xopen' : ''}">
+    <div class="wpane scroll pullhost${wIn ? ' ' + wIn : ''}${W.how === W.step ? ' xopen' : ''}">
       ${mhero(mainX, 'top wk', true, true)}
       <div class="wbody" style="padding-bottom:${padB}px">${body}
         ${isLast ? fbGeneral(W.day) : ''}</div>
@@ -2520,10 +2543,12 @@ function vAllenamento() {
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 12px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(to bottom,transparent,var(--bg) 28px);z-index:3">
     ${timerHtml}
+    <div class="wclk"><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="elapsed">${fmt(W.elapsed)}</b><small>${W.paused ? 'Totale, in pausa' : 'Totale'}</small></span><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="exsec">${fmt(wExSec())}</b><small>Su questo esercizio</small></span>
+      <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}" aria-label="${W.paused ? 'Riprendi' : 'Pausa'}">${ic(W.paused ? 'play' : 'pause', 20, 2.4)}</button></div>
     <div class="wctl" role="group" aria-label="Comandi dell'allenamento">
-      <a href="#oggi" class="wc" aria-label="Riduci: l'allenamento continua in basso" title="Riduci">${ic('down', 22, 2.4)}</a>
-      <div class="wmid"><div class="wtime"><b class="wlet">${day.letter}</b><span class="num${W.paused ? ' wpaused' : ''}" data-live="elapsed">${fmt(W.elapsed)}</span>${W.paused ? '<span class="wpl">In pausa</span>' : ''}</div><button type="button" class="wc stop" data-a="wStop">${ic('stop', 18, 2.4)}<span>Ferma</span></button></div>
-      <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}" aria-label="${W.paused ? 'Riprendi' : 'Pausa'}" title="${W.paused ? 'Riprendi' : 'Pausa'}">${ic(W.paused ? 'play' : 'pause', 22, 2.4)}</button>
+      <button type="button" class="wc" data-a="nfCancel" aria-label="Annulla l'allenamento senza registrare le serie">Annulla</button>
+      <a href="#oggi" class="wc" aria-label="Togli focus: l'allenamento continua nella barra in basso">Togli focus</a>
+      <button type="button" class="wc stop" data-a="wStop" aria-label="Ferma e salva l'allenamento">${ic('stop', 16, 2.4)}Ferma</button>
     </div>
   </div>`;
 }
@@ -4353,7 +4378,7 @@ function render() {
   app.classList.toggle('noband', hid('oggi.slash'));
   app.classList.toggle('hasnav', !!nav);
   const mini = nav && !S.edit && S.w.active && PLAN[S.w.day] && PLAN[S.w.day].blocks.length;
-  if (!S.w.active) navWk = false;
+  if (!S.w.active) wkOn = false;
   app.classList.toggle('hasmini', !!mini);
   app.classList.toggle('nffoc', nfOn() && r.name === 'allenamento' && NF.foc && !!S.w.active && !S.edit);
   app.dataset.view = r.name;
@@ -4381,6 +4406,7 @@ function render() {
   if (sc2) sc2.scrollTop = top;
   if (nfOn() && r.name === 'allenamento' && anim && S.w.active && !NF.foc) nfFollow(0);
   if (sc2 && sc2.classList.contains('wpane')) wStick(sc2);
+  app.querySelectorAll('.wpx').forEach(x => { x.scrollLeft = x.scrollWidth; });
   const ps2 = app.querySelector('.panel-scroll');
   if (ps2) ps2.scrollTop = ptop;
   lastKey = key;
@@ -4397,15 +4423,13 @@ function render() {
 function liveUpdate() {
   const put = (k, v) => app.querySelectorAll('[data-live="' + k + '"]').forEach(e => { if (e.textContent !== v) e.textContent = v; });
   if (S.run) { put('run', fmt(S.run.left)); app.querySelectorAll('[data-live="rbar"]').forEach(b => { b.style.setProperty('--rp', (runPct() / 100).toFixed(3)); }); }
-  if (S.w.active) put('elapsed', fmt(S.w.elapsed));
+  if (S.w.active) { put('elapsed', fmt(S.w.elapsed)); put('exsec', fmt(wExSec())); }
   const tm = S.w.timer;
   if (tm) {
     put('tleft', fmt(tm.left));
     const bar = app.querySelector('[data-live="tbar"]');
     if (bar) bar.style.width = timerPct(tm) + '%';
-    if (nfOn()) nfLive();
-    const ring = app.querySelector('[data-live="mring"]');
-    if (ring) ring.style.setProperty('--rp', timerPct(tm));
+    nfLive();
   }
   const ins = insideNow();
   if (ins) put('inmin', durTxt(ins.mins));
@@ -4452,7 +4476,7 @@ function toast(msg) {
   let el = app.querySelector('.toast');
   if (!el) { el = document.createElement('div'); el.className = 'toast'; app.appendChild(el); }
   el.setAttribute('role', 'status');
-  el.style.cssText = 'position:absolute;left:20px;right:20px;bottom:' + (app.classList.contains('hasmini') ? 156 : 100) + 'px;z-index:90;background:var(--inv);color:var(--invt);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px var(--shadow);text-align:center';
+  el.style.cssText = 'position:absolute;left:20px;right:20px;bottom:' + (app.querySelector('.wk2') ? 188 : app.classList.contains('hasmini') ? 156 : 100) + 'px;z-index:90;background:var(--inv);color:var(--invt);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px var(--shadow);text-align:center';
   el.textContent = msg;
   el.classList.remove('seen'); void el.offsetWidth;
   setTimeout(() => { const x = app.querySelector('.toast'); if (x) x.classList.add('seen'); }, 450);
@@ -4708,8 +4732,8 @@ const A = {
   exAll() { S.exAll = !S.exAll; render(); },
   demo() { S.demo = !S.demo; DERIVED = null; lastKey = ''; render(); if (S.demo) toast('Dati di esempio: non sono i tuoi allenamenti'); },
   wPane(el) { S.w.pane = +el.dataset.v ? 1 : 0; render(); },
-  goStep(el) { S.w.step = +el.dataset.i; S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
-  nextStep() { S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
+  goStep(el) { const i0 = S.w.step; S.w.step = +el.dataset.i; S.w.anim = S.w.step > i0 ? 'in-r' : S.w.step < i0 ? 'in-l' : ''; S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
+  nextStep() { S.w.anim = 'in-r'; S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
   wSet(el) {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], s = wData(S.w.step).sets[i];
     s.done = !s.done;
@@ -5082,7 +5106,7 @@ function plStart(t, y, x) {
   const mf = t.closest('.mfull');
   if (mf) { if (!t.closest('button')) PL = { mf, y0: y, x0: x, dy: 0 }; return; }
   const host = t.closest('.pullhost');
-  if (!host || KG || S.picker || t.closest('input,textarea,select,button')) return;
+  if (!host || KG || S.picker || t.closest('input,textarea,select,button,.wprev')) return;
   const hero = host.querySelector('.mhero');
   if (!hero || (!hero.offsetHeight && !host.classList.contains('wpane')) || host.scrollTop > 1) return;
   PL = { host, hero, y0: y, x0: x, dy: 0, on: false, st: '', was: hero.classList.contains('play') };
@@ -5330,37 +5354,34 @@ function hintCheck() {
   } catch (e) {} }, 900);
 }
 document.addEventListener('pointerdown', () => { if (HINT) hintClose(); }, true);
-/* Allenamento: swipe orizzontale tra le serie e "come si esegue" */
+/* Allenamento: scorrendo di lato si passa all'esercizio prima o dopo */
 let SWP = null;
 app.addEventListener('pointerdown', e => {
-  const tr = e.target.closest('.wtrack');
-  if (!tr || KG || e.target.closest('input,textarea,select')) return;
-  SWP = { x0: e.clientX, y0: e.clientY, tr, w: tr.parentElement.getBoundingClientRect().width, base: S.w.pane ? 1 : 0, on: false, dx: 0 };
+  const tr = e.target.closest('.wwrap > .wpane');
+  if (!tr || KG || SWP || e.button > 0 || S.w.how === S.w.step || e.target.closest('input,textarea,select,.wprev,.wpeek,.kgw')) return;
+  SWP = { id: e.pointerId, x0: e.clientX, y0: e.clientY, tr, on: false, dx: 0, t: performance.now() };
 });
 document.addEventListener('pointermove', e => {
-  const sw = SWP; if (!sw || KG) return;
+  const sw = SWP; if (!sw || sw.id !== e.pointerId) return;
+  if (KG || (PL && PL.on)) { SWP = null; return; }
   const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0;
   if (!sw.on) {
-    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) { sw.on = true; sw.tr.classList.add('drag'); S.eatClick = true; clearTimeout(kgTimer); kgTimer = null; }
+    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) { sw.on = true; sw.tr.classList.remove('in-l', 'in-r'); sw.tr.classList.add('sw'); S.eatClick = true; PL = null; }
     else if (Math.abs(dy) > 14) { SWP = null; return; }
     else return;
   }
-  sw.dx = dx;
-  const off = Math.max(-sw.w, Math.min(0, -sw.base * sw.w + dx));
-  sw.tr.style.transform = `translateX(${off}px)`;
+  const n = PLAN[S.w.day].blocks.length, end = dx > 0 ? S.w.step <= 0 : S.w.step >= n - 1;
+  sw.dx = end ? dx * .2 : dx; sw.end = end;
+  sw.tr.style.transform = `translateX(${sw.dx.toFixed(1)}px)`; sw.tr.style.opacity = String(Math.max(.35, 1 - Math.abs(sw.dx) / 420));
 });
-const swpEnd = () => {
-  const sw = SWP; SWP = null;
-  if (!sw || !sw.on) return;
-  let p = sw.base;
-  if (sw.base === 0 && sw.dx < -60) p = 1;
-  if (sw.base === 1 && sw.dx > 60) p = 0;
-  sw.tr.classList.remove('drag');
-  sw.tr.style.transform = `translateX(${p ? -50 : 0}%)`;
-  S.w.pane = p;
-  app.querySelectorAll('.wdots button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === p)));
-  sw.tr.querySelectorAll('.wpane').forEach((x, j) => x.setAttribute('aria-hidden', String(j !== p)));
+const swpEnd = e => {
+  const sw = SWP; if (!sw || sw.id !== e.pointerId) return; SWP = null;
+  if (!sw.on) return;
   setTimeout(() => { S.eatClick = false; }, 350);
+  const fast = performance.now() - sw.t < 260 && Math.abs(sw.dx) > 40;
+  if (e.type === 'pointerup' && !sw.end && S.w.active && (Math.abs(sw.dx) > 80 || fast)) { vib(8); A.goStep({ dataset: { i: S.w.step + (sw.dx < 0 ? 1 : -1) } }); return; }
+  sw.tr.classList.remove('sw'); sw.tr.classList.add('swb'); sw.tr.style.transform = ''; sw.tr.style.opacity = '';
+  setTimeout(() => sw.tr.classList.remove('swb'), 320);
 };
 document.addEventListener('pointerup', swpEnd);
 document.addEventListener('pointercancel', swpEnd);
@@ -5478,6 +5499,7 @@ function nfTick() {
   if (gap > 4 * 3600000) { W.paused = true; W.timer = null; return true; }
   if (!W.nf || W.nf.i !== -1) W.ms += gap;
   const e = Math.floor(W.ms / 1000), inc = e - W.elapsed; W.elapsed = e;
+  if (inc > 0) wExAdd(inc);
   const t = W.timer;
   if (t && !t.done && inc > 0) {
     let k = inc;
@@ -5775,7 +5797,8 @@ Object.assign(A, {
   nfEnd() { if (S.w.nf.i >= 0 && !confirm('Terminare l\'allenamento? Le serie fatte restano salvate nei progressi.')) return; A.wDone(); },
   nfCancel() {
     if (!confirm('Annullare l\'allenamento? Le serie di oggi non verranno registrate.')) return;
-    const d = S.w.day; S.w.data = {}; S.w.active = false; S.w.pre = false; logBuild(d); S.w.data = null; S.w.day = -1; S.w.timer = null; NF.foc = false; NF.opens = {}; nfKeep(); render(); toast('Allenamento annullato');
+    const d = S.w.day, h = hkgAll(); nfClean(d); Object.keys(h).forEach(k => { if (k.startsWith(d + ':')) delete h[k]; }); hkgSave();
+    S.w.data = {}; S.w.active = false; S.w.pre = false; logBuild(d); S.day = d; S.fadeIn = !nfOn(); S.w.day = -1; S.w.timer = null; NF.foc = false; NF.opens = {}; nfKeep(); render(); toast('Allenamento annullato');
   }
 });
 document.addEventListener('visibilitychange', () => { if (nfOn() && S.w.active) { if (document.visibilityState === 'hidden') nfKeep(); else { const f = nfTick(); liveUpdate(); if (f) softRender(); } } });
@@ -5795,7 +5818,7 @@ setInterval(() => {
   if (W.active && nfOn()) { if (!W.paused) live = true; if (nfTick()) full = true; }
   else if (W.active) {
     if (W.paused) { /* in pausa: si ferma tutto */ } else {
-    W.elapsed++; live = true;
+    W.elapsed++; live = true; wExAdd(1);
     const tm = W.timer;
     if (tm && !tm.done) {
       if (tm.left > 1) tm.left--;
