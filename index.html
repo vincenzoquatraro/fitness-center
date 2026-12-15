@@ -168,8 +168,20 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 @keyframes poRg{from{transform:scale(1);opacity:.7}to{transform:scale(1.22);opacity:0}}
 .po-red{position:absolute;inset:0;background:var(--red);pointer-events:none;clip-path:circle(calc(var(--r0) + var(--p) * var(--rx)) at 50% var(--cy))}
 .po-btn{position:absolute;left:calc(50% - var(--r0));top:calc(var(--cy) - var(--r0));width:calc(var(--r0) * 2);height:calc(var(--r0) * 2);border-radius:50%;color:#fff;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* quanto manca: l'anello tratteggiato è il traguardo, quando il rosso lo riempie compare "Rilascia per entrare" */
+.po-goal{position:absolute;left:50%;top:var(--cy);width:calc(var(--rt,170px) * 2);height:calc(var(--rt,170px) * 2);margin:calc(var(--rt,170px) * -1) 0 0 calc(var(--rt,170px) * -1);border-radius:50%;border:3px dashed rgba(255,255,255,.85);pointer-events:none;opacity:0;transform:scale(.94);transition:opacity .18s,transform .25s cubic-bezier(.32,.72,0,1)}
+.porta.sw .po-goal{opacity:1;transform:none}
+.porta.arm .po-goal{border-style:solid;border-color:#fff;border-width:5px;transform:scale(1.03)}
+.porta.sw .po-rg{animation:none;opacity:0}
+.po-rel{position:absolute;left:0;right:0;top:var(--cy);transform:translateY(-50%) scale(.8);display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;text-align:center;pointer-events:none;opacity:0;transition:opacity .14s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.po-rel b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:min(52px,13vw);line-height:1;text-transform:uppercase}
+.po-rel span{font-size:18px;font-weight:700}
+.porta.arm .po-rel{opacity:1;transform:translateY(-50%)}
+.po-no{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--rt,170px) + 18px);text-align:center;font-size:14.5px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7);pointer-events:none;opacity:0;transition:opacity .18s}
+.porta.arm .po-no{opacity:1}
+.porta:is(.arm,.go) .po-btn span{opacity:0}
 .po-btn:focus-visible{outline:3px solid #fff;outline-offset:6px}
-.po-btn span{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;opacity:calc(1 - (var(--p) - .1) * 3.4);transform:scale(calc(1 + var(--p)))}
+.po-btn span{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;transition:opacity .14s;opacity:calc(1 - (var(--p) - .22) * 5);transform:scale(calc(1 + var(--p)))}
 .po-btn b,.po-in b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:36px;line-height:1;text-transform:uppercase}
 .po-in{position:absolute;left:20px;right:20px;top:var(--cy);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .po-in b{font-size:46px}
@@ -252,7 +264,7 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .bkm-list.sr>*{animation:bkmR .34s cubic-bezier(.2,.8,.2,1) both}
 @keyframes bkmL{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes bkmR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.po-rg,.bkm-sh,.bkm-scrim,.bkm-list>*,.bkm-sk{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.po-rg,.po-goal,.po-rel,.bkm-sh,.bkm-scrim,.bkm-list>*,.bkm-sk{animation:none!important}}
 html.f-soft .h1{font-size:30px}
 html.f-soft :is(.po-bh,.bkm-tt) h2{font-size:min(24px,6vw)}
 html.f-soft .po-bk.no h2{font-size:30px}
@@ -3885,13 +3897,14 @@ function vPorta() {
       ${S.portaErr ? `<p class="porta-err" role="alert">${esc(S.portaErr)}</p>` : ''}</div>
     ${ins ? `<div class="po-in"><b>Sei dentro</b><span>Dalle ${esc(ins.in)} · ${durTxt(ins.mins)}</span><a href="#oggi">Vai all'allenamento${ic('arrow', 20, 2.4)}</a></div>`
     : `<i class="po-rg" aria-hidden="true"></i><i class="po-rg" aria-hidden="true"></i><div class="po-tip" aria-hidden="true">Scorri il cerchio per entrare</div>
-    <div class="po-red" aria-hidden="true"></div>
+    <div class="po-red" aria-hidden="true"></div><i class="po-goal" aria-hidden="true"></i>
+    <div class="po-rel" aria-hidden="true"><b>Rilascia</b><span>per entrare</span></div><div class="po-no" aria-hidden="true">Torna indietro per annullare</div>
     <button type="button" class="po-btn" aria-label="Accedi: scorri sul cerchio, oppure premi Invio, per entrare in palestra"><span>${ic('enter', 46, 2.1)}<b>Accedi</b></span></button>`}
     ${pb}
   </div>`;
 }
 /* ---------- Il cerchio dell'ingresso: --p va da 0 (cerchio) a 1 (tutto rosso) ---------- */
-const ENT = { p: 0, raf: 0, sw: null, rx: 1, im: null, loop: 0 };
+const ENT = { p: 0, raf: 0, sw: null, rx: 1, pt: .2, im: null, loop: 0 };
 let GATE = null;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const entSet = p => { ENT.p = p; const e = app.querySelector('.porta'); if (e) e.style.setProperty('--p', p.toFixed(4)); };
@@ -3899,7 +3912,7 @@ const entSet = p => { ENT.p = p; const e = app.querySelector('.porta'); if (e) e
 function entInit() {
   const e = app.querySelector('.porta'); if (!e) return;
   const b = e.querySelector('.po-btn'), cv = e.querySelector('canvas');
-  if (b) { const r = b.offsetWidth / 2, cy = b.offsetTop + r; ENT.rx = Math.hypot(e.clientWidth / 2, Math.max(cy, e.clientHeight - cy)) + 4 - r; e.style.setProperty('--rx', ENT.rx + 'px'); }
+  if (b) { const r = b.offsetWidth / 2, cy = b.offsetTop + r; ENT.rx = Math.hypot(e.clientWidth / 2, Math.max(cy, e.clientHeight - cy)) + 4 - r; e.style.setProperty('--rx', ENT.rx + 'px'); const rt = Math.min(e.clientWidth / 2 - 22, 180); ENT.pt = (rt - r) / ENT.rx; e.style.setProperty('--rt', rt + 'px'); }
   if (!ENT.sw && !S.entering) { cancelAnimationFrame(ENT.raf); ENT.p = 0; }
   entSet(ENT.p);
   cancelAnimationFrame(ENT.loop);
@@ -3933,6 +3946,7 @@ async function doEnter() {
     return api({ a:'checkin', code: SY.code });
   })();
   call.catch(() => {});
+  const pe = app.querySelector('.porta'); if (pe) { pe.classList.remove('sw', 'arm'); pe.classList.add('go'); }
   await entGo(1, 480);
   const g = GATE = document.createElement('div');
   g.className = 'gate'; g.innerHTML = '<div class="gate-bg"></div><div class="gate-w" role="status"><span class="gate-sp"></span><span class="sr">Un attimo…</span></div>';
@@ -3951,6 +3965,7 @@ async function doEnter() {
   } catch (e) {
     g.remove(); GATE = null;
     try { navigator.vibrate && navigator.vibrate(200); } catch (er) {}
+    const pb = app.querySelector('.porta'); if (pb) pb.classList.remove('go');
     await entGo(0, 420);
     S.entering = false;
     S.portaErr = e && e.message && !/fetch|network|json|load/i.test(e.message) ? e.message : 'Nessuna connessione: riprova, oppure fatti registrare in reception';
@@ -3985,23 +4000,33 @@ async function doLeave() {
     toast('Uscita registrata · ' + durTxt(ins.mins) + ' in palestra');
   } catch (e) { toast('Nessuna connessione: riprova tra poco'); }
 }
-/* scorrendo dal cerchio, in qualunque direzione, il rosso si allarga insieme al dito */
+/* scorrendo dal cerchio, in qualunque direzione, il rosso si allarga insieme al dito.
+   Si entra solo se il rosso ha riempito l'anello (ARM px) e si rilascia lì: un colpo veloce non basta, tornando indietro si annulla */
+const ARM = 130;
+const entArm = (w, on) => {
+  if (w.arm === on) return;
+  w.arm = on; const e = app.querySelector('.porta'); if (e) e.classList.toggle('arm', on);
+  try { navigator.vibrate && navigator.vibrate(on ? 25 : 10); } catch (er) {}
+};
 app.addEventListener('pointerdown', e => {
   if (!e.target.closest('.po-btn') || S.entering || ENT.sw) return;
   cancelAnimationFrame(ENT.raf);
-  ENT.sw = { x: e.clientX, y: e.clientY, id: e.pointerId, p: ENT.p, d: 0, v: 0, t: e.timeStamp, on: false };
+  ENT.sw = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false, arm: false };
 });
 window.addEventListener('pointermove', e => {
   const w = ENT.sw; if (!w || e.pointerId !== w.id) return;
   const d = Math.hypot(e.clientX - w.x, e.clientY - w.y);
-  w.v = w.v * .5 + (d - w.d) / Math.max(1, e.timeStamp - w.t) * .5; w.d = d; w.t = e.timeStamp;
-  if (d > 6) w.on = true;
-  if (w.on) entSet(Math.min(1, w.p + d / ENT.rx));
+  if (d > 6 && !w.on) { w.on = true; const e1 = app.querySelector('.porta'); if (e1) e1.classList.add('sw'); }
+  if (!w.on) return;
+  entSet(d < ARM ? d / ARM * ENT.pt : ENT.pt + Math.min(.06, (d - ARM) * .2 / ENT.rx));
+  entArm(w, d >= (w.arm ? ARM - 22 : ARM));
 });
 const entEnd = e => {
   const w = ENT.sw; if (!w || e.pointerId !== w.id) return;
   ENT.sw = null;
-  if (e.type === 'pointerup' && w.on && w.v > -.3 && (ENT.p > .24 || (w.v > .45 && ENT.p > .06))) { doEnter(); return; }
+  const pe = app.querySelector('.porta'), go = e.type === 'pointerup' && w.arm;
+  if (go) { doEnter(); return; }
+  if (pe) pe.classList.remove('sw', 'arm');
   /* un tocco solo: il cerchio si allarga un attimo e fa capire il gesto */
   (w.on ? entGo(0, 360) : entGo(.07, 180).then(() => { if (!ENT.sw && !S.entering) return entGo(0, 320); })).then(() => { if (S.dirty) softRender(); });
 };
