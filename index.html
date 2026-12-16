@@ -128,8 +128,7 @@ html.light .nav{--navbg:#fff}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes sheetIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pg-push,.pg-pop,.pg-fade,.toast,.picker,.picker-box,.sx-in-l,.sx-in-r,.mfull{animation:none!important}}
-.band,.hasnav .scroll::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--bandh,116px);pointer-events:none;z-index:-1;background:linear-gradient(100deg,rgba(var(--redr),.5),rgba(var(--redr),.2) 60%,rgba(var(--redr),.06));clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
-html.light .band,html.light .hasnav .scroll::before{background:linear-gradient(100deg,rgba(var(--redr),.32),rgba(var(--redr),.12) 60%,rgba(var(--redr),.04))}
+.band,.hasnav .scroll::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--bandh,20px);pointer-events:none;z-index:-1;background:var(--red);clip-path:polygon(0 0,100% 0,100% 35%,0 100%)}
 .hasnav .scroll{isolation:isolate}
 .noband .band,.noband .hasnav .scroll::before{display:none}
 .pill{min-height:40px;padding:0 12px;border-radius:20px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -192,21 +191,22 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .po-in b{font-size:46px}
 .po-in span{font-size:16px;font-weight:600}
 .po-in a{margin-top:14px;width:100%;height:60px;border-radius:30px;background:#fff;color:#1B1B1D;text-decoration:none;text-shadow:none;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
-/* card e finestra delle prenotazioni: sempre chiare, sopra alla foto */
-.lt{--bg:#fff;--card:#F4F4F5;--card2:#F1F1F2;--line:#ECECEE;--line3:#C4C4CA;--text:#1B1B1D;--soft:#4A4A50;--muted:#66666C;--faint:#77777D;--amber:#A84E00;--bad:#B3141B;color:var(--text);color-scheme:light}
+/* card e finestra delle prenotazioni: seguono il tema dell'app */
+.lt{--bg:#17171A;--card:#232327;--card2:#2A2A2F;--line:#2E2E33;--line3:#55555C;--text:#F5F3F0;--soft:#D6D6DA;--muted:#A9A9B0;--faint:#8A8A92;--amber:#FFB020;--bad:#FF8A8F;color:var(--text);color-scheme:dark}
+html.light .lt{--bg:#fff;--card:#F4F4F5;--card2:#F1F1F2;--line:#ECECEE;--line3:#C4C4CA;--text:#1B1B1D;--soft:#4A4A50;--muted:#66666C;--faint:#77777D;--amber:#A84E00;--bad:#B3141B;color:var(--text);color-scheme:light}
 .po-bk{position:absolute;left:0;right:0;bottom:0;padding:16px 20px max(20px,env(safe-area-inset-bottom));background:var(--bg);border-radius:24px 24px 0 0;overflow:hidden;transform:translateY(calc(clamp(0,(var(--p) - .03) * 3,1) * 105%))}
 .po-bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .po-bk h2,.bkm h2{margin:0;font-family:var(--cond);font-style:italic;font-weight:800;font-size:min(32px,8vw);line-height:1;text-transform:uppercase}
 .po-pill{flex:none;height:44px;padding:0 10px 0 16px;border-radius:22px;background:var(--text);color:var(--bg);font-size:14.5px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:transform .15s}
 .po-pill:active{transform:scale(.96)}
 .po-pill.gh{background:var(--card2);color:var(--text)}
-.po-nx{position:relative;height:88px;border-radius:18px;background:#1B1B1D;color:#fff;overflow:hidden;display:flex;align-items:center;padding-right:16px}
+.po-nx{position:relative;height:88px;border-radius:18px;background:var(--card);color:var(--text);overflow:hidden;display:flex;align-items:center;padding-right:16px}
 .po-nx::before{content:'';position:absolute;left:0;top:0;bottom:0;width:132px;background:var(--red);clip-path:polygon(0 0,100% 0,80% 100%,0 100%)}
-.po-nt{position:relative;flex:none;width:138px;padding-left:16px;display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:700}
+.po-nt{position:relative;flex:none;width:138px;padding-left:16px;display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:700;color:#fff}
 .po-nt b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:40px;line-height:.9}
-.po-nn{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#D6D6DA}
-.po-nn b{font-size:16px;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.po-ck{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#1B1B1D;display:flex;align-items:center;justify-content:center}
+.po-nn{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+.po-nn b{font-size:16px;line-height:1.2;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.po-ck{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);display:flex;align-items:center;justify-content:center}
 .po-bk.sk .po-nx{background:var(--card)}.po-bk.sk .po-nx::before{background:var(--line)}
 .po-bk.no{height:calc(176px + max(20px,env(safe-area-inset-bottom)));background:var(--red);color:#fff;display:flex;flex-direction:column}
 .po-bk.no::before{content:'';position:absolute;inset:0;background:#000;opacity:.16;clip-path:polygon(62% 0,100% 0,100% 100%,40% 100%)}
@@ -247,8 +247,8 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .bkm-pp{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 .bkm-pp.full{color:var(--amber)}
 .bks .bkm-pp{margin-top:12px}
-.bks em{margin-top:12px;font-style:normal;font-size:14px;font-weight:700;color:#C4121A}
-.bks.mine{background:var(--text);color:#fff}.bks.mine small,.bks.mine .bkm-pp{color:#D6D6DA}.bks.mine em{color:#fff}.bks.mine.ask em{color:#FF9A9E}
+.bks em{margin-top:12px;font-style:normal;font-size:14px;font-weight:700;color:var(--redt)}
+.bks.mine{background:var(--text);color:var(--bg)}.bks.mine :is(small,.bkm-pp,em){color:inherit}.bks.mine.ask em{text-decoration:underline}
 .bkc{flex:none;display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--card)}
 .bkc-t{flex:none;width:46px;display:flex;flex-direction:column;gap:5px}
 .bkc-t b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -272,7 +272,7 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 @media (prefers-reduced-motion:reduce){.po-rg,.po-goal,.po-rel,.bkm-sh,.bkm-scrim,.bkm-list>*,.bkm-sk{animation:none!important}}
 html.f-soft .h1{font-size:30px}
 html.f-soft :is(.po-bh,.bkm-tt) h2{font-size:min(24px,6vw)}
-html.f-soft .po-bk.no h2{font-size:30px}
+html.f-soft .po-bk.no h2{font-size:30px}html.f-soft .po-nt b{font-size:31px}
 html.f-soft .btn-primary{font-size:18px;letter-spacing:.02em}
 html.f-soft .play-fab{font-size:17px;letter-spacing:.02em}
 html.light .nav{box-shadow:0 8px 28px rgba(60,40,20,.12)}
@@ -1525,7 +1525,7 @@ const DEFAULT_PLAN = [
 
 /* ---------- Sezioni che si possono nascondere ---------- */
 const BLOCKS = {
-  'oggi.slash':['Oggi','Striscia rossa in alto'],
+  'oggi.slash':['Oggi','Striscia colorata in alto'],
   'oggi.hero':['Oggi','Allenamento di oggi'],
   'oggi.book':['Oggi','Prossima prenotazione'],
   'oggi.tip':['Oggi','Spunto (record, muscoli fermi)'],
@@ -1779,7 +1779,7 @@ function nextBooking() {
     const s0 = days[n].slots.filter(x => x.mine).sort((a, b) => a.start.localeCompare(b.start))[0];
     if (!s0) continue;
     const w = s0.mine === 'attesa', dn = bkDayName(days[n].date);
-    return `<a href="#prenota/mie" class="nbk" style="--cc:${s0.kind === 'sala' ? 'var(--red)' : bkColor(s0.name)}" aria-label="Prossima prenotazione: ${esc(s0.kind === 'sala' ? 'Sala attrezzi' : s0.name)}, ${esc(dn)} alle ${esc(s0.start)}">
+    return `<a href="#prenota/mie" class="nbk" style="--cc:var(--redt)" aria-label="Prossima prenotazione: ${esc(s0.kind === 'sala' ? 'Sala attrezzi' : s0.name)}, ${esc(dn)} alle ${esc(s0.start)}">
       <span class="nbk-t">${esc(s0.start)}</span><span class="nbk-n"><small>Prossima prenotazione</small><b>${esc(s0.kind === 'sala' ? 'Sala attrezzi' : s0.name)}</b><em>${esc(dn)} · ${w ? 'in lista d\'attesa' : 'prenotato'}</em></span>${ic('chev', 16)}</a>`;
   }
   return '';
@@ -3927,8 +3927,6 @@ async function bkLoad(force) {
 function bkRender() { softRender(); bkmPaint(); }
 const bkDayName = iso => { const w = new Date(iso + 'T12:00').toLocaleDateString('it-IT', { weekday:'long', day:'numeric' }); return w.charAt(0).toUpperCase() + w.slice(1); };
 /* ogni corso ha il suo colore (sempre lo stesso per lo stesso nome) */
-const BKC = ['#8B5CF6', '#F59E0B', '#14B8A6', '#3B82F6', '#EC4899', '#84CC16', '#F97316', '#06B6D4'];
-const bkColor = name => { let h = 0; for (const c of String(name).toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return BKC[h % BKC.length]; };
 /* ---------- Prenota: dati comuni ---------- */
 const bkAll = () => bkDays() || [];
 const bkFind = k => { for (const x of bkAll()) for (const s of x.slots) if (bkKey(x.date, s) === k) return { x, s }; return null; };
@@ -4154,12 +4152,12 @@ function gateLand() {
   const end = () => { g.remove(); if (GATE === g) GATE = null; S.entering = false; ENT.p = 0; if (S.dirty) softRender(); };
   if (calm()) { end(); return; }
   const bg = g.querySelector('.gate-bg'), w = g.querySelector('.gate-w'), H = g.clientHeight, sc = app.querySelector('.scroll');
-  const bh = hid('oggi.slash') || !sc ? 0 : parseFloat(getComputedStyle(sc, '::before').height) || 116;
+  const bh = hid('oggi.slash') || !sc ? 0 : parseFloat(getComputedStyle(sc, '::before').height) || 20;
   const ez = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; };
   let t = 0, last = 0;
   const step = now => {
     t = Math.min(1, t + (last ? Math.min(40, now - last) : 16) / 950); last = now;
-    const yr = H + (bh * .62 - H) * ez(0, .72, t), yl = H + (bh - H) * ez(.08, .8, t);
+    const yr = H + (bh * .35 - H) * ez(0, .72, t), yl = H + (bh - H) * ez(.08, .8, t);
     bg.style.clipPath = `polygon(0 0,100% 0,100% ${yr.toFixed(1)}px,0 ${yl.toFixed(1)}px)`;
     bg.style.opacity = String(1 - ez(.68, 1, t)); w.style.opacity = String(1 - ez(0, .28, t));
     if (t < 1) requestAnimationFrame(step); else end();
