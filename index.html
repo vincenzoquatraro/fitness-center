@@ -49,6 +49,27 @@ html.light{
   --shadow:rgba(60,40,20,.14); --barbg:rgba(246,243,238,.82); --rowbg:rgba(255,255,255,.8);
   color-scheme:light;
 }
+/* Colori Ardesia: grigio-blu al posto del nero (e della carta calda nel tema chiaro) */
+html.slate{
+  --page:#090B0E; --bg:#101419; --card:#171D24; --card2:#202832; --card3:#293440;
+  --line:#26313C; --line2:#35414E; --line3:#465565;
+  --text:#F4F7FA; --soft:#D5DDE6; --muted:#9AA8B7; --dim:#8593A3; --faint:#6C7B8B;
+  --mid:#566473; --field:#1B232C; --sunk:#131920; --sunk2:#19212A;
+  --thumb:#566678; --segbg:rgba(110,132,156,.22); --glass:rgba(30,38,47,.62); --glass2:rgba(26,33,41,.95);
+  --hi:rgba(190,215,240,.09); --hi2:rgba(215,230,245,.4); --inv:rgba(244,247,250,.96); --invt:#101419;
+  --shadow:rgba(0,0,0,.42); --barbg:rgba(16,20,25,.82); --rowbg:rgba(16,20,25,.55);
+  --m3floor:#1C242D; --m3grid:#27313C; --m3wa:#52606F; --m3wb:#2C3743; --m3wt:#8593A3; --m3bt:#647384; --m3bs:#3F4C5A; --m3bs2:#33404D; --m3zone:#303C48; --m3lbl:#9AA8B7;
+}
+html.slate.light{
+  --page:#E3E8ED; --bg:#F3F6F9; --card:#FFFFFF; --card2:#EBEFF4; --card3:#E1E7ED;
+  --line:#E1E7ED; --line2:#D3DCE5; --line3:#BCC8D5;
+  --text:#17212B; --soft:#3C4B5A; --muted:#5C6D7E; --dim:#68798A; --faint:#8A97A4;
+  --mid:#B0BDCA; --field:#EFF3F7; --sunk:#E8EDF2; --sunk2:#DFE6EC;
+  --thumb:#FFFFFF; --segbg:rgba(80,105,130,.14); --glass:rgba(255,255,255,.72); --glass2:rgba(255,255,255,.95);
+  --hi:rgba(23,50,80,.06); --hi2:rgba(0,0,0,.3); --inv:rgba(23,33,43,.96); --invt:#FFFFFF;
+  --shadow:rgba(29,45,61,.13); --barbg:rgba(243,246,249,.84); --rowbg:rgba(255,255,255,.8);
+  --m3floor:#FFFFFF; --m3grid:#E5EBF1; --m3wa:#C6D1DC; --m3wb:#E1E7ED; --m3wt:#AEBBC8; --m3bt:#D2DBE4; --m3bs:#B7C3CF; --m3bs2:#A8B5C2; --m3zone:#DAE2E9; --m3lbl:#68798A;
+}
 /* Terzo carattere: Nunito, uguale su tutti i telefoni */
 html.f-soft{--sans:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif; --cond:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif}
 html.f-soft body *{font-style:normal!important}
@@ -193,6 +214,7 @@ input.cell{width:100%;height:44px;border-radius:10px;border:1px solid var(--line
 .po-in a{margin-top:14px;width:100%;height:60px;border-radius:30px;background:#fff;color:#1B1B1D;text-decoration:none;text-shadow:none;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 /* card e finestra delle prenotazioni: seguono il tema dell'app */
 .lt{--bg:#17171A;--card:#232327;--card2:#2A2A2F;--line:#2E2E33;--line3:#55555C;--text:#F5F3F0;--soft:#D6D6DA;--muted:#A9A9B0;--faint:#8A8A92;--amber:#FFB020;--bad:#FF8A8F;color:var(--text);color-scheme:dark}
+html.slate:not(.light) .lt{--bg:#171D24;--card:#202832;--card2:#293440;--line:#2C3743;--line3:#52606F;--text:#F4F7FA;--soft:#D5DDE6;--muted:#A3B0BE;--faint:#8593A3}
 html.light .lt{--bg:#fff;--card:#F4F4F5;--card2:#F1F1F2;--line:#ECECEE;--line3:#C4C4CA;--text:#1B1B1D;--soft:#4A4A50;--muted:#66666C;--faint:#77777D;--amber:#A84E00;--bad:#B3141B;color:var(--text);color-scheme:light}
 .po-bk{position:absolute;left:0;right:0;bottom:0;padding:16px 20px max(20px,env(safe-area-inset-bottom));background:var(--bg);border-radius:24px 24px 0 0;overflow:hidden;transform:translateY(calc(clamp(0,(var(--p) - .03) * 3,1) * 105%))}
 .po-bh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -1650,7 +1672,9 @@ const isBusy = () => { if (ENT.sw || S.entering || WR.g) return true; const a = 
 function relabel() { PLAN.forEach((p, i) => { p.letter = String.fromCharCode(65 + i); }); }
 
 function applyTheme() {
-  const hex = /^#[0-9a-f]{6}$/i.test(CFG.accent) ? CFG.accent : '#E5161E';
+  const ac = /^#[0-9a-f]{6}$/i.test(CFG.accent) ? CFG.accent : '#E5161E', lt0 = document.documentElement.classList.contains('light');
+  /* con Ardesia il rosso di partenza diventa corallo; un colore scelto apposta resta quello */
+  const hex = CFG.pal === 'slate' && ac.toUpperCase() === '#E5161E' ? (lt0 ? '#E8493D' : '#F04B3E') : ac;
   const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
   /* testo in colore: più chiaro sul tema scuro, più scuro sul tema chiaro; tinte più leggere sul chiaro */
   const lt = document.documentElement.classList.contains('light');
@@ -4406,6 +4430,8 @@ function vProfilo() {
       <div class="card" style="border-radius:14px;padding:4px 14px 0">
         <span class="grp" style="display:block;margin:10px 0 8px">Aspetto</span>
         <div class="seg" role="group" aria-label="Tema" style="grid-template-columns:repeat(3,minmax(0,1fr))"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'light', 'dark'].indexOf(CFG.theme || 'auto')}"></i>${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, l]) => `<button type="button" data-a="setTheme" data-v="${v}" class="${(CFG.theme || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.theme || 'auto') === v}">${l}</button>`).join('')}</div>
+        <span class="grp" style="display:block;margin:14px 0 8px">Colori</span>
+        <div class="seg" role="group" aria-label="Colori" style="grid-template-columns:repeat(2,minmax(0,1fr))"><i class="seg-th" aria-hidden="true" style="--n:2;--i:${CFG.pal === 'slate' ? 1 : 0}"></i>${[['', 'Classici'], ['slate', 'Ardesia e corallo']].map(([v, l]) => `<button type="button" data-a="setPal" data-v="${v}" class="${(CFG.pal || '') === v ? 'on' : ''}" aria-pressed="${(CFG.pal || '') === v}">${l}</button>`).join('')}</div>
         <span class="grp" style="display:block;margin:14px 0 8px">Carattere</span>
         <div class="seg" role="group" aria-label="Carattere" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'sport', 'soft'].indexOf(CFG.font || 'auto')}"></i>${[['auto', 'Col tema'], ['sport', 'Sportivo'], ['soft', 'Nunito']].map(([v, l]) => `<button type="button" data-a="setFont" data-v="${v}" class="${(CFG.font || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.font || 'auto') === v}">${l}</button>`).join('')}</div>
         <span class="grp" style="display:block;margin:10px 0 2px">Widget nella schermata Oggi</span>
@@ -4474,9 +4500,10 @@ const MQL = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : nu
 function applyMode() {
   const th = CFG.theme || 'auto', light = th === 'light' || (th === 'auto' && !!MQL && MQL.matches);
   const f = CFG.font || 'auto', soft = f === 'soft' || (f === 'auto' && light), h = document.documentElement;
-  if (h.classList.contains('light') !== light) { h.classList.toggle('light', light); applyTheme(); }
+  const slate = CFG.pal === 'slate';
+  if (h.classList.contains('light') !== light || h.classList.contains('slate') !== slate) { h.classList.toggle('light', light); h.classList.toggle('slate', slate); applyTheme(); }
   if (h.classList.contains('f-soft') !== soft) h.classList.toggle('f-soft', soft);
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light ? '#F6F3EE' : '#0B0B0C');
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', slate ? (light ? '#F3F6F9' : '#101419') : light ? '#F6F3EE' : '#0B0B0C');
 }
 if (MQL && MQL.addEventListener) MQL.addEventListener('change', () => { if ((CFG.theme || 'auto') === 'auto') render(); });
 function render() {
@@ -4691,6 +4718,7 @@ const A = {
   },
   portaOpen() { S.portaErr = ''; },
   setTheme(el) { CFG.theme = el.dataset.v; save(); render(); },
+  setPal(el) { CFG.pal = el.dataset.v; save(); render(); },
   setFont(el) { CFG.font = el.dataset.v; save(); render(); },
   bkOpen(el) { const d = (el && el.dataset) || {}; S.bkOpen = true; bkmOpen({ tab: d.tab }); },
   bkClose() { bkmClose(); },
