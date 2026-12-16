@@ -727,6 +727,24 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wc-b b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.wc-b i{width:100%;border-radius:5px 5px 0 0;background:var(--line3)}
 .wc-b .on{color:var(--text)}.wc-b .on b{font-weight:800}.wc-b .on i{background:var(--red)}
 .wvol{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0;font-size:14px;color:var(--soft)}.wvol:empty{display:none}.wvol b{color:var(--text)}.wvol .wd b{color:inherit}
+html.f-soft .wsrow.cur .cell{font-size:23px}html.f-soft .wsrow .v{font-size:19px}@media (max-width:350px){html.f-soft .wsrow.cur .cell{font-size:20px}html.f-soft .wsrow .v{font-size:17px}}
+/* record e serie saltate */
+.wrec{display:flex;align-items:center;gap:7px;margin:4px 0 2px;padding:7px 11px;border-radius:12px;background:var(--redA14);color:var(--redt);font-size:13px}.wrec svg{flex:none}.wrec b{font-weight:800}
+.wrec.ok{margin:0 0 8px 32px;background:var(--redd);color:#fff;font-weight:600}
+.wsrow.rec{box-shadow:inset 0 0 0 1.5px var(--redA28)}
+.wsrow.new{animation:recIn 1.2s cubic-bezier(.2,.8,.3,1)}.wsrow.new .wrec svg{animation:recCup .7s .1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes recIn{0%{background:var(--red);box-shadow:0 0 0 0 var(--red)}45%{box-shadow:0 0 0 12px transparent}100%{background:transparent}}
+@keyframes recCup{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.wsrow.new,.wsrow.new .wrec svg{animation:none}}
+.wsrow.sk .wsg>.v,.wsrow.sk .wpx,.wsrow.sk .wn{opacity:.5}.wsrow.sk .wsg>.v{text-decoration:line-through}
+.wf-h>span{display:flex;align-items:center;gap:14px}
+/* recupero in grande */
+.wrs{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:141px;padding:8px 10px 10px;border-radius:20px;background:var(--redx);color:#fff;overflow:hidden}
+.wrs>i{position:absolute;inset:0;background:var(--redd);transform-origin:0 50%;transition:transform 1s linear}
+.wrs-t{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 6px}.wrs-t>b{font-family:var(--cond);font-weight:800;font-size:66px;line-height:1;font-variant-numeric:tabular-nums}
+.wrs-t>span{min-width:0;text-align:right;font-size:18px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.wrs-t small{display:block;font-size:13px;font-weight:500}
+.wrs-b{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}.wrs-b button{height:46px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:700}.wrs-b .m{background:#fff;color:#17171A}
+@media (max-height:700px){.wrs{height:116px;padding:6px 8px 8px}.wrs-t>b{font-size:50px}.wrs-b button{height:44px}}
 /* comandi in basso */
 .wft{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 20px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(to bottom,transparent,var(--bg) 24px);z-index:3;pointer-events:none}.wft>*{pointer-events:auto}
 .wr{position:relative;height:74px;border-radius:18px;background:var(--card2);overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -1456,6 +1474,7 @@ const ICON = {
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a4 4 0 0 0 3.5 4M17 6h3v1a4 4 0 0 1-3.5 4"/>',
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
   tools:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 13.5v7.5M13.5 17.25h7.5"/>',
   swipe:'<path d="M8 12h12M16 8l4 4-4 4M4 7v10"/>',
@@ -1741,7 +1760,7 @@ function wkBar() {
   const W = S.w, day = W.active && !S.edit && PLAN[W.day];
   if (!day || !day.blocks.length) { wkOn = false; return ''; }
   const n = day.blocks.length, i = Math.min(W.step || 0, n - 1), b = day.blocks[i], d = wData(i), l = b.circuit ? d.rounds : d.sets, rest = W.timer && !W.timer.done ? W.timer : null;
-  let k = l.findIndex(x => b.circuit ? !x : !x.done); const full = k < 0;
+  let k = l.findIndex(x => b.circuit ? !x : wTodo(x)); const full = k < 0;
   const nm = b.circuit ? b.items.map(x => x.name).join(' + ') : b.name, kg = !full && !b.circuit && kgNum(l[k].kg) ? kgTxt(kgNum(l[k].kg)) + ' kg × ' + l[k].reps : '';
   const what = full ? (b.circuit ? 'Giri finiti' : 'Serie finite') : (b.circuit ? 'Giro ' : 'Serie ') + (k + 1) + ' di ' + l.length, up = !wkOn; wkOn = true;
   return `<div class="nf-wb wk2 on${up ? ' in' : ''}" role="group" aria-label="Allenamento in corso"><i data-live="nfx" style="transform:scaleX(${rest ? (timerPct(rest) / 100).toFixed(3) : 1})"></i>
@@ -2487,8 +2506,10 @@ const wTx = v => String(v).replace('.', ',');
 const wInt = v => { const n = parseInt(v, 10); return isNaN(n) ? null : n; };
 const wBlk = () => PLAN[S.w.day].blocks[S.w.step];
 const wFk = i => S.w.day + ':' + S.w.step + ':n' + i;
+/* da fare: non fatta e non saltata */
+const wTodo = s => !s.done && !s.skip;
 /* la serie aperta: quella toccata, se no la prima da fare (-1 quando sono finite) */
-const wCur = () => { const l = wData(S.w.step).sets, t = S.w.sel; return t && t.b === S.w.step && l[t.i] ? t.i : l.findIndex(s => !s.done); };
+const wCur = () => { const l = wData(S.w.step).sets, t = S.w.sel; return t && t.b === S.w.step && l[t.i] ? t.i : l.findIndex(wTodo); };
 const wCellK = s => S.w.cell && S.w.cell.b === S.w.step ? S.w.cell.k : kgNum(s.kg) != null ? 'kg' : 'reps';
 /* l'ultima volta che hai fatto questa serie (magari l'ultima seduta ne avevi fatte meno) */
 const wLastAt = i => { const h = exHistory(wBlk().name).filter(r => r.date < todayIso() && r.sets[i]).pop(); return h ? { date: h.date, set: h.sets[i] } : null; };
@@ -2509,6 +2530,13 @@ function wChart(i) {
   const mx = Math.max(1, ...l.map(x => x.v)), lo = Math.min(...l.filter(x => x.v).map(x => x.v), mx) * .8, u = useKg ? 'kg' : holdOf(b) ? 'secondi' : 'ripetizioni';
   return `<div class="wc-t">Serie ${i + 1}, ${u} delle ultime volte</div><div class="wc-b" role="img" aria-label="Serie ${i + 1}, ${u}: ${l.map(x => x.d + ' ' + wTx(x.v)).join(', ')}">${l.map(x => `<div${x.on ? ' class="on"' : ''}><b>${x.v ? wTx(x.v) : '–'}</b><i style="height:${x.v ? Math.round(6 + 34 * (x.v - lo) / Math.max(.1, mx - lo)) : 3}px"></i><span>${x.d}</span></div>`).join('')}</div>`;
 }
+/* record: più chili del massimo di sempre su questo esercizio, comprese le serie già fatte oggi */
+function wRec(i) {
+  const l = wData(S.w.step).sets, k = kgNum(l[i].kg), old = Math.max(0, ...exHistory(wBlk().name).filter(r => r.date < todayIso()).map(r => r.top || 0));
+  if (!old || !k || !wInt(l[i].reps)) return 0;
+  return Math.max(0, Math.round((k - Math.max(old, ...l.map((s, j) => j !== i && s.done && (j < i || !l[i].done) ? kgNum(s.kg) || 0 : 0))) * 100) / 100);
+}
+const wRecTx = i => { const u = wRec(i), dn = wData(S.w.step).sets[i].done; return u ? `<div class="wrec${dn ? ' ok' : ''}">${ic('trophy', 16, 2.2)}<span>${dn ? 'Nuovo record' : 'Se la chiudi è record'}, <b>+${wTx(u)} kg</b></span></div>` : ''; };
 /* chili sollevati finora, contro le stesse serie dell'ultima volta */
 function wVol() {
   const l = wData(S.w.step).sets, vol = z => z ? (kgNum(z.kg) || 0) * (wInt(z.reps) || 0) : 0;
@@ -2536,15 +2564,16 @@ function wSerie(b) {
     const prev = `<div class="wprev wpx" data-k="${fk}" tabindex="0" role="group" aria-label="${lb}: le volte precedenti, scorri per vederle">${old.map(r => pv(r.date, (kgNum(r.sets[i].kg) ? kgTxt(kgNum(r.sets[i].kg)) + ' × ' : '') + esc(r.sets[i].reps))).join('')}${pv(la ? la.date : '', last)}</div>`;
     if (!on) {
       const op = S.fbAsk === fk, has = !noF && f.v != null && FACES[f.v];
-      return `<div class="wsrow${s.done ? ' ok' : ' td'}"><div class="wsg" data-a="wPick" data-i="${i}">
+      const rec = s.done ? wRecTx(i) : '';
+      return `<div class="wsrow${s.done ? ' ok' : s.skip ? ' td sk' : ' td'}${rec ? ' rec' : ''}${rec && S.w.recNew === fk ? ' new' : ''}"><div class="wsg" data-a="wPick" data-i="${i}">
         <button type="button" class="wn" data-a="wPick" data-i="${i}" aria-label="${s.done ? 'Correggi la ' + lb.toLowerCase() : 'Passa alla ' + lb.toLowerCase()}">${s.done ? ic('check', 16, 3.2) : i + 1}</button>${prev}
-        <span class="v">${esc(s.kg) || '–'}</span><span class="v">${esc(s.reps)}</span>${s.done ? wDiff(s, p) : '<span></span>'}
+        <span class="v">${esc(s.kg) || '–'}</span><span class="v">${esc(s.reps)}</span>${s.done ? wDiff(s, p) : s.skip ? '<span class="wd"><small>saltata</small></span>' : '<span></span>'}
         <button type="button" class="wfbtn" data-a="fbAsk" data-k="${fk}" aria-expanded="${op}" aria-label="${lb}: faccina e nota${has ? ', ' + FACES[f.v][1].toLowerCase() : ''}${f.note ? ', con nota' : ''}"><span${has ? ` class="fm" data-f="${f.v}"` : ''}>${ic(noF ? 'note' : has ? FACES[f.v][0] : 'happy', 22, 2)}</span>${f.note ? '<i></i>' : ''}</button></div>
-        ${op ? fbLine(fk, lb) : f.note ? `<p class="wnt">${esc(f.note)}</p>` : ''}</div>`;
+        ${rec}${op ? fbLine(fk, lb) : f.note ? `<p class="wnt">${esc(f.note)}</p>` : ''}</div>`;
     }
     const cell = (c, v, w) => `<input class="cell${c === 'kg' ? ' kg lp' : ''}${k === c ? ' sel' : ''}" readonly data-a="wCell" data-c="${c}" data-in="${c}" data-i="${i}" inputmode="${c === 'kg' ? 'decimal' : 'numeric'}" value="${esc(v)}" placeholder="–" aria-label="${w} ${lb.toLowerCase()}: tocca per il righello, ritocca per scrivere">`;
-    return `<div class="wsrow cur" data-cur="${i}"><div class="wf-h"><b>${s.done ? 'Correggi la serie ' + (i + 1) : resting ? 'Tra poco: serie ' + (i + 1) : 'Stai facendo la serie ' + (i + 1)}</b>${s.done ? `<button type="button" data-a="wSet" data-i="${i}">Non fatta</button>` : `<span>${s.opt && !s.added ? 'facoltativa' : 'di ' + Math.max(nN, i + 1)}</span>`}</div>
-      <div class="wsg"><b class="wn">${i + 1}</b>${prev}${cell('kg', s.kg, 'Chili')}${cell('reps', s.reps, 'Ripetizioni')}<span data-wd>${wDiff(s, p)}</span></div>
+    return `<div class="wsrow cur" data-cur="${i}"><div class="wf-h"><b>${s.done ? 'Correggi la serie ' + (i + 1) : resting ? 'Tra poco: serie ' + (i + 1) : 'Stai facendo la serie ' + (i + 1)}</b>${s.done ? `<button type="button" data-a="wSet" data-i="${i}">Non fatta</button>` : `<span>${s.opt && !s.added ? 'facoltativa' : 'di ' + Math.max(nN, i + 1)}<button type="button" data-a="wSkip" data-i="${i}" aria-label="Salta la serie ${i + 1}">Salta</button></span>`}</div>
+      <div class="wsg"><b class="wn">${i + 1}</b>${prev}${cell('kg', s.kg, 'Chili')}${cell('reps', s.reps, 'Ripetizioni')}<span data-wd>${wDiff(s, p)}</span></div><div data-wrec>${wRecTx(i)}</div>
       ${tip && i === 0 ? `<div class="wtip"><span>L'ultima volta hai chiuso tutte le serie.</span><button type="button" data-a="wTip">Prova ${wTx(tip)} kg</button></div>` : ''}
       ${fbLine(fk, lb)}
       <div class="wc" data-wc>${wChart(i)}</div></div>`;
@@ -2573,7 +2602,7 @@ const wLogSoon = () => { clearTimeout(logInTimer); logInTimer = setTimeout(() =>
 function wLive(i) {
   const s = wData(S.w.step).sets[i], la = wLastAt(i), put = (q, h) => { const e = app.querySelector(q); if (e) e.innerHTML = h; };
   if (wCur() !== i) return;
-  put('[data-wd]', wDiff(s, la && la.set)); put('[data-wc]', wChart(i)); put('[data-wv]', wVol());
+  put('[data-wd]', wDiff(s, la && la.set)); put('[data-wrec]', wRecTx(i)); put('[data-wc]', wChart(i)); put('[data-wv]', wVol());
 }
 function wrPut(el, g, p) {
   g.p = Math.max(0, Math.min(g.l.length - 1, p)); const c = Math.round(g.p), t = el.firstElementChild;
@@ -2607,7 +2636,7 @@ function vAllenamento() {
   /* gli esercizi lasciati indietro ("Fai dopo") si recuperano alla fine, prima di Termina */
   const segDone = i => { const dd = W.data[W.day + ':' + i], bk = blocks[i]; if (!dd) return false;
     if (bk.circuit) return dd.rounds.every(Boolean);
-    return dd.sets.filter(z => !z.opt).every(z => z.done); };
+    return dd.sets.filter(z => !z.opt).every(z => !wTodo(z)); };
   const pend = b === blocks.length - 1 ? blocks.findIndex((_, i) => i !== b && !segDone(i)) : -1;
   const isLast = b === blocks.length - 1 && pend < 0;
   const nIdx = pend >= 0 ? pend : b + 1;
@@ -2617,7 +2646,7 @@ function vAllenamento() {
   /* ogni tacca si riempie con le serie (o i giri) fatte */
   const segFrac = i => { const dd = W.data[W.day + ':' + i], bk = blocks[i]; if (!dd) return 0;
     if (bk.circuit) return dd.rounds.filter(Boolean).length / Math.max(1, dd.rounds.length);
-    const need = dd.sets.filter(z => !z.opt || z.done).length; return need ? Math.min(1, dd.sets.filter(z => z.done).length / need) : 0; };
+    const need = dd.sets.filter(z => (!z.opt || z.done) && !z.skip).length; if (!need && dd.sets.some(z => z.skip)) return 1; return need ? Math.min(1, dd.sets.filter(z => z.done).length / need) : 0; };
   const segs = blocks.map((_, i) => `<button type="button" class="wseg${i === b ? ' cur' : ''}" data-a="goStep" data-i="${i}" aria-label="Vai al blocco ${i + 1}"><span><i style="width:${Math.round(segFrac(i) * 100)}%"></i></span></button>`).join('');
   const noteIn = (k, label) => `<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fbGet(k).note || '')}" placeholder="Nota ${esc(label.toLowerCase())}" aria-label="Nota ${esc(label.toLowerCase())}">`;
   /* sotto ogni serie: a sinistra la faccina (apre il feedback), accanto la nota */
@@ -2695,6 +2724,11 @@ function vAllenamento() {
     </section>` : '';
   const wIn = W.anim || ''; W.anim = '';
   const v2 = !blk0.circuit, wi = v2 && !howOn ? wCur() : -1, rs = v2 && tm && tm.kind === 'rest' ? !tm.done : false, hold = v2 && tm && tm.kind === 'hold', wl = v2 && wi >= 0 ? data.sets[wi] : null;
+  /* recupero in grande al posto del righello; toccando chili o ripetizioni il righello torna e il tempo resta nel tasto */
+  const big = rs && !(W.restRul && wl);
+  const bigHtml = !big ? '' : `<div class="wrs" role="group" aria-label="Recupero"><i data-live="nfx" style="transform:scaleX(${(timerPct(tm) / 100).toFixed(3)})"></i>
+      <div class="wrs-t"><b data-live="tleft">${fmt(tm.left)}</b><span><small>${wl ? 'Poi serie ' + (wi + 1) : next ? 'Poi' : 'Recupero'}</small>${wl ? (kgNum(wl.kg) ? wTx(kgNum(wl.kg)) + ' kg × ' : '') + esc(wl.reps) + (kgNum(wl.kg) ? '' : holdOf(blk0) ? ' sec' : ' rip.') : next ? esc(nextName) : 'Ultima serie fatta'}</span></div>
+      <div class="wrs-b"><button type="button" data-a="wTimer" data-v="-15" aria-label="Togli 15 secondi">−15</button><button type="button" class="m" data-a="wTimer" data-v="skip">${wl ? 'Inizia la serie ' + (wi + 1) : 'Salta recupero'}</button><button type="button" data-a="wTimer" data-v="15" aria-label="Aggiungi 15 secondi">+15</button></div></div>`;
   const padB = !v2 ? tm ? 300 : 170 : hold ? 340 : wi >= 0 ? 310 : 230;
   const goHtml = !v2 ? '' : rs ? `<div class="wgo rs"><button type="button" class="s" data-a="wTimer" data-v="-15" aria-label="Togli 15 secondi">−15</button><button type="button" class="g" data-a="wTimer" data-v="skip" aria-label="Salta il recupero"><i data-live="nfx" style="transform:scaleX(${(timerPct(tm) / 100).toFixed(3)})"></i><span><b data-live="tleft">${fmt(tm.left)}</b><em>${wi < 0 ? 'Salta recupero' : 'Vai alla serie ' + (wi + 1)}</em></span></button><button type="button" class="s" data-a="wTimer" data-v="15" aria-label="Aggiungi 15 secondi">+15</button></div>`
     : `<div class="wgo">${wl ? `<button type="button" class="g" data-a="wGo"><span>${ic('check', 20, 3)}<em>${wl.done ? 'Salva la serie ' + (wi + 1) : 'Serie ' + (wi + 1) + ' fatta'}</em></span></button>` : howOn ? '' : isLast ? `<button type="button" class="g" data-a="wDone"><span><em>Termina l'allenamento</em>${ic('check', 20, 3)}</span></button>` : `<button type="button" class="g" data-a="goStep" data-i="${nIdx}"><span><em>Vai a ${esc(nextName)}</em>${ic('arrow', 20, 2.6)}</span></button>`}</div>`;
@@ -2718,8 +2752,7 @@ function vAllenamento() {
   </div>
   <div class="wft">
     ${!v2 || hold ? timerHtml : ''}
-    ${hold || wi < 0 ? '' : wRuler(wi)}
-    ${hold ? '' : goHtml}
+    ${big ? bigHtml : (hold || wi < 0 ? '' : wRuler(wi)) + (hold ? '' : goHtml)}
     <div class="wclk"><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="elapsed">${fmt(W.elapsed)}</b><small>${W.paused ? 'Totale, in pausa' : 'Totale'}</small></span><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="exsec">${fmt(wExSec())}</b><small>Su questo esercizio</small></span>
       <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}" aria-label="${W.paused ? 'Riprendi' : 'Pausa'}">${ic(W.paused ? 'play' : 'pause', 20, 2.4)}</button></div>
     <div class="wctl" role="group" aria-label="Comandi dell'allenamento">
@@ -4913,9 +4946,12 @@ const A = {
   wPane(el) { S.w.pane = +el.dataset.v ? 1 : 0; render(); },
   goStep(el) { const i0 = S.w.step; S.w.step = +el.dataset.i; S.w.anim = S.w.step > i0 ? 'in-r' : S.w.step < i0 ? 'in-l' : ''; S.w.noteOpen = false; S.fbAsk = null; S.w.sel = null; lastKey = ''; render(); },
   nextStep() { S.w.anim = 'in-r'; S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; S.w.sel = null; lastKey = ''; render(); },
-  wPick(el) { const i = +el.dataset.i, f = wData(S.w.step).sets.findIndex(s => !s.done); S.w.sel = i === f ? null : { b: S.w.step, i }; S.fbAsk = null; vib(6); render(); wFollow(); },
+  /* salta: la serie non si registra; toccandola torna da fare */
+  wSkip(el) { const i = +el.dataset.i, s = wData(S.w.step).sets[i]; if (!s || s.done) return; s.skip = true; S.w.sel = null; vib(8); render(); wFollow(); toast('Serie ' + (i + 1) + ' saltata: toccala se ci ripensi'); },
+  wPick(el) { const i = +el.dataset.i, l = wData(S.w.step).sets; l[i].skip = false; const f = l.findIndex(wTodo); S.w.sel = i === f ? null : { b: S.w.step, i }; S.fbAsk = null; vib(6); render(); wFollow(); },
   wCell(el) {
     const c = el.dataset.c, s = wData(S.w.step).sets[+el.dataset.i];
+    const tm = S.w.timer; if (tm && !tm.done && tm.kind === 'rest' && !S.w.restRul) { S.w.restRul = true; S.w.cell = { b: S.w.step, k: c }; vib(6); render(); return; }
     if (wCellK(s) === c) { if (el.readOnly) { el.readOnly = false; el.focus(); el.select(); } return; }
     S.w.cell = { b: S.w.step, k: c }; vib(6); render();
   },
@@ -4923,8 +4959,9 @@ const A = {
   wGo() { const i = wCur(), s = wData(S.w.step).sets[i]; if (!s) return; if (s.done) { S.w.sel = null; logBuild(S.w.day); render(); wFollow(); return; } vib(18); A.wSet({ dataset: { i } }); wFollow(); },
   wSet(el) {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], s = wData(S.w.step).sets[i];
-    s.done = !s.done;
+    s.done = !s.done; s.skip = false;
     const fk = S.w.day + ':' + S.w.step + ':n' + i;
+    S.w.restRul = false; S.w.recNew = s.done && wRec(i) ? fk : null; if (S.w.recNew) { vib([30, 60, 30, 60, 80]); clearTimeout(S.recT); S.recT = setTimeout(() => { S.w.recNew = null; }, 1500); }
     S.w.sel = null; S.fbAsk = s.done ? fk : null; /* appena fatta restano aperte faccine e nota */
     /* hai cambiato peso: le serie dopo che avevano lo stesso peso ti seguono */
     if (s.done && s.k0 != null && s.k0 !== s.kg) { wData(S.w.step).sets.slice(i + 1).forEach(z => { if (!z.done && z.k0 == null && z.kg === s.k0) z.kg = s.kg; }); s.k0 = s.kg; }
