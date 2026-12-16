@@ -49,8 +49,8 @@ html.light{
   --shadow:rgba(60,40,20,.14); --barbg:rgba(246,243,238,.82); --rowbg:rgba(255,255,255,.8);
   color-scheme:light;
 }
-/* Carattere morbido (arrotondato): SF Pro Rounded su iPhone e Mac, Nunito altrove */
-html.f-soft{--sans:ui-rounded,'SF Pro Rounded','Nunito',system-ui,sans-serif; --cond:ui-rounded,'SF Pro Rounded','Nunito',system-ui,sans-serif}
+/* Terzo carattere: Nunito, uguale su tutti i telefoni */
+html.f-soft{--sans:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif; --cond:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif}
 html.f-soft body *{font-style:normal!important}
 
 *{box-sizing:border-box}
@@ -648,10 +648,6 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wseg>span>i{display:block;height:100%;background:var(--red);transition:width .35s cubic-bezier(.32,.72,0,1)}
 .wseg.cur>span{height:9px;background:var(--mid)}
 .wlet{min-width:24px;height:24px;padding:0 4px;border-radius:7px;background:var(--red);color:#fff;font-family:var(--cond);font-style:italic;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
-.wsrow.cur{box-shadow:inset 0 0 0 2px var(--red)}
-.wsrow.cur > .num{color:var(--redt)!important}
-.wsrow.cur .cell{border-color:var(--red)}
-.wsrow{position:relative}
 .wpeek{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:6;padding:10px 12px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line3);box-shadow:0 14px 34px var(--shadow);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(10px) scale(.96);transform-origin:20% 100%;transition:opacity .22s ease,transform .32s cubic-bezier(.32,.72,0,1);pointer-events:none}
 .wpeek.in{opacity:1;transform:none;pointer-events:auto}
 .wpk-s{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -676,13 +672,62 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wpx>span:first-child{margin-left:auto;padding-left:30px}
 .wpx>span:not(:last-child){color:var(--muted)}
 .wpx small{display:block;font-size:11px;color:var(--muted)}
+/* Allenamento classico: oggi contro l'ultima volta */
+.ws{display:flex;flex-direction:column;gap:2px}
+.wsg,.wsth{display:grid;grid-template-columns:30px minmax(0,1fr) 62px 46px 46px 40px;gap:6px;align-items:center;text-align:center}
+.wsth{letter-spacing:.04em!important;white-space:nowrap}.wsth span:nth-child(2){text-align:right}
+.wsrow{position:relative;border-radius:16px;padding:0 8px}
+.wsrow .wsg{min-height:50px;cursor:pointer}
+.wn{width:30px;height:44px;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;font-size:20px;color:var(--muted)}
+.wsrow.ok .wn svg{box-sizing:content-box;padding:5px;border-radius:50%;background:var(--red);color:#fff}
+.wsrow .v{font-family:var(--cond);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wsrow.td .v,.wsrow.td .wpx>span{color:var(--muted)}
+.wd{display:flex;flex-direction:column;align-items:center;line-height:1.1;color:var(--muted);white-space:nowrap}.wd b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.wd small{font-size:11px}
+.wd.u{color:var(--good)}.wd.d{color:var(--bad)}
+.wfbtn{position:relative;width:40px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--faint)}.wfbtn>span{display:flex}
+.wfbtn>i{position:absolute;right:6px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--redt)}
+.wfb{display:flex;align-items:center;gap:6px;min-height:40px}.wfb .nfaces{gap:0}.wfb .nfaces .face{width:38px;height:38px}.wfb .nfaces .face svg{width:23px;height:23px}
+.wsrow:not(.cur) .wfb{padding:0 0 6px 32px;animation:kgIn .25s ease}
+.wfb .snote{font-size:14px;height:36px;min-width:0}
+.wnt{margin:-6px 0 6px 36px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* la serie che stai facendo: fascia piena del colore dell'app e bordo */
+.wsrow.cur{margin:6px -4px 10px;padding:0 12px 12px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 2px var(--red),0 10px 26px var(--shadow)}
+.wf-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -12px 6px;padding:0 14px;min-height:40px;border-radius:20px 20px 0 0;background:var(--red);color:#fff;font-size:14px}
+.wf-h b{font-family:var(--cond);font-style:italic;font-weight:800;font-size:22px;line-height:1.1}.wf-h button{height:40px;color:#fff;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.wsrow.cur .wsg{grid-template-columns:24px minmax(0,1fr) 78px 60px 46px;min-height:58px;cursor:default}
+.wsrow.cur .wn{width:24px;font-size:26px;color:var(--redt)}
+.wsrow.cur .cell{height:50px;padding:0 2px;border:0;border-radius:14px;background:var(--hi);color:var(--text);font-family:var(--cond);font-weight:800;font-size:27px;font-variant-numeric:tabular-nums}
+.wsrow.cur .cell.sel{box-shadow:inset 0 0 0 2.5px var(--red)}.wsrow.cur .cell:focus{outline:none;background:var(--field)}
+.wtip{display:flex;align-items:center;gap:10px;margin:6px 0 2px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--redA14);font-size:13px;line-height:1.3}.wtip span{flex:1}
+.wtip button{flex:none;height:40px;padding:0 14px;border-radius:12px;background:var(--red);color:#fff;font-size:14px;font-weight:700}
+.wc[data-wc]{margin-top:6px}.wc-t,.wc-0{margin:0;font-size:12px;color:var(--muted)}
+.wc-b{display:flex;align-items:flex-end;gap:6px;margin-top:4px}.wc-b>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);white-space:nowrap}
+.wc-b b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.wc-b i{width:100%;border-radius:5px 5px 0 0;background:var(--line3)}
+.wc-b .on{color:var(--text)}.wc-b .on b{font-weight:800}.wc-b .on i{background:var(--red)}
+.wvol{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0;font-size:14px;color:var(--soft)}.wvol:empty{display:none}.wvol b{color:var(--text)}.wvol .wd b{color:inherit}
+/* comandi in basso */
+.wft{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 20px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(to bottom,transparent,var(--bg) 24px);z-index:3;pointer-events:none}.wft>*{pointer-events:auto}
+.wr{position:relative;height:74px;border-radius:18px;background:var(--card2);overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.wr>div{position:absolute;left:50%;top:4px;height:48px;width:490px;margin-left:-245px;display:grid;grid-template-columns:repeat(7,70px);font-family:var(--cond);font-weight:800;font-variant-numeric:tabular-nums;will-change:transform}
+.wr>div>span{display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--muted)}.wr>div>span:nth-child(4){font-size:36px;color:var(--text)}
+.wr>small{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:12px;color:var(--muted)}
+.wr::before{content:'';position:absolute;left:50%;top:0;width:26px;height:4px;margin-left:-13px;border-radius:0 0 3px 3px;background:var(--red)}
+.wgo{display:flex;gap:8px}.wgo>button{height:58px;border-radius:18px;font-size:16px;font-weight:700}
+.wgo>.s{flex:none;width:56px;background:var(--card2);color:var(--text);font-size:14px}
+.wgo>.g{position:relative;flex:1;min-width:0;overflow:hidden;background:var(--red);color:#fff}
+.wgo>.g>span{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;min-width:0}.wgo>.g em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgo.rs>.g{background:var(--redx)}.wgo.rs>.g>i{position:absolute;inset:0;background:var(--redd);transform-origin:0 50%;transition:transform 1s linear}.wgo.rs>.g>span{justify-content:space-between}
+.wgo.rs b{font-family:var(--cond);font-weight:800;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+@media (max-height:700px){.wft{gap:6px;padding-bottom:12px}.wr{height:60px}.wr>div{height:38px}.wr>div>span:nth-child(4){font-size:30px}.wr>small{bottom:4px;font-size:11px}.wgo>button{height:50px}.wft .wctl .wc{height:40px}.wft .wclk b{font-size:20px}.wft .wclk small{font-size:11px}.wft .wclk .wc{height:36px}}
+@media (max-width:350px){.wgo{gap:6px}.wgo>.s{width:44px}.wgo>.g>span{padding:0 10px;gap:8px;font-size:14px}.wgo.rs b{font-size:27px}.wsg,.wsth{grid-template-columns:26px minmax(0,1fr) 48px 34px 40px 34px;gap:4px}.wsrow.cur .wsg{grid-template-columns:20px minmax(0,1fr) 66px 50px 42px;gap:5px}.wsth{font-size:9.5px!important;letter-spacing:0!important}.wsrow .v{font-size:19px}.wsrow.cur .cell{font-size:23px}.wf-h b{font-size:19px}.wfbtn{width:34px}.wctl .wc{font-size:13px}.wday .wlet{width:34px;height:34px;font-size:21px}}
+.wpane:not(.pulling):not(.xopen) .wbody > .wxp + .ws{margin-top:-14px}
 /* scorrendo di lato cambia l'esercizio */
 .wpane.sw{transition:none!important}.wpane.swb{transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .3s}
 .wpane.in-r{animation:wInR .34s cubic-bezier(.32,.72,0,1)}.wpane.in-l{animation:wInL .34s cubic-bezier(.32,.72,0,1)}
 @keyframes wInR{from{opacity:0;transform:translateX(38%)}to{opacity:1;transform:none}}
 @keyframes wInL{from{opacity:0;transform:translateX(-38%)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wpane.in-r,.wpane.in-l{animation:none}}
-@media (max-width:350px){.wsrow,.wsth{grid-template-columns:30px minmax(0,1fr) 56px 44px 44px!important;gap:6px!important}.wsth{font-size:9.5px!important;letter-spacing:0!important}.wctl .wc{font-size:13px}.wday .wlet{width:34px;height:34px;font-size:21px}}
+
 .wctl .wc{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);text-decoration:none}
 .wctl .wc.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .wctl .wc.stop{color:var(--redt)}
@@ -1601,7 +1646,7 @@ const holdOf = x => {
   return x.holdSides ? [['Lato sinistro', s], ['Lato destro', s]] : [['Tieni', s]];
 };
 const gapOf = b => (b.gap == null || b.gap === '') ? (+b.rest || 0) : +b.gap;
-const isBusy = () => { if (ENT.sw || S.entering) return true; const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)); };
+const isBusy = () => { if (ENT.sw || S.entering || WR.g) return true; const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)); };
 function relabel() { PLAN.forEach((p, i) => { p.letter = String.fromCharCode(65 + i); }); }
 
 function applyTheme() {
@@ -2192,7 +2237,7 @@ function wData(b) {
       /* peso proposto: quello della stessa serie l'ultima volta (o l'ultimo usato), se no quello della scheda */
       const ls = lastSets(blk0.name), lk = ls ? ls.sets.map(s => kgNum(s.kg)) : [], known = lk.filter(v => v != null);
       const kgFor = i => { const v = lk[i] != null ? lk[i] : known.length ? known[known.length - 1] : kgNum(blk0.kg); return v == null ? '' : String(v).replace('.', ','); };
-      W.data[key] = { sets: Array.from({ length: Math.max(1, blk0.sets | 0) + (blk0.opt | 0) }, (_, i) => ({ kg: kgFor(i), reps: String(low), done: false, opt: i >= (blk0.sets | 0) })) };
+      W.data[key] = { sets: Array.from({ length: Math.max(1, blk0.sets | 0) + (blk0.opt | 0) }, (_, i) => ({ kg: kgFor(i), reps: !nfOn() && ls && ls.sets[i] && parseInt(ls.sets[i].reps, 10) ? String(parseInt(ls.sets[i].reps, 10)) : String(low), done: false, opt: i >= (blk0.sets | 0) })) };
     }
   }
   return W.data[key];
@@ -2411,6 +2456,122 @@ function vAllHub() {
     <button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play',22)}Inizia ${hp.letter}</button>`}
   </div>` : ''}`;
 }
+/* ---------- Allenamento classico: oggi contro l'ultima volta ----------
+   La serie che stai facendo è una scheda aperta nella tabella; il righello in basso cambia chili o ripetizioni. */
+const WR = { g: null, raf: 0 };
+const wTx = v => String(v).replace('.', ',');
+const wInt = v => { const n = parseInt(v, 10); return isNaN(n) ? null : n; };
+const wBlk = () => PLAN[S.w.day].blocks[S.w.step];
+const wFk = i => S.w.day + ':' + S.w.step + ':n' + i;
+/* la serie aperta: quella toccata, se no la prima da fare (-1 quando sono finite) */
+const wCur = () => { const l = wData(S.w.step).sets, t = S.w.sel; return t && t.b === S.w.step && l[t.i] ? t.i : l.findIndex(s => !s.done); };
+const wCellK = s => S.w.cell && S.w.cell.b === S.w.step ? S.w.cell.k : kgNum(s.kg) != null ? 'kg' : 'reps';
+/* l'ultima volta che hai fatto questa serie (magari l'ultima seduta ne avevi fatte meno) */
+const wLastAt = i => { const h = exHistory(wBlk().name).filter(r => r.date < todayIso() && r.sets[i]).pop(); return h ? { date: h.date, set: h.sets[i] } : null; };
+/* differenza di una serie con la stessa serie dell'ultima volta */
+function wDiff(s, p) {
+  if (!p) return '';
+  const a = kgNum(s.kg), b = kgNum(p.kg), dk = a != null && b != null ? Math.round((a - b) * 100) / 100 : 0, r = wInt(s.reps), q = wInt(p.reps), dr = r != null && q != null ? r - q : 0;
+  if (!dk && !dr) return '<span class="wd"><b>=</b><small>uguale</small></span>';
+  const v = dk || dr;
+  return `<span class="wd ${v > 0 ? 'u' : 'd'}"><b>${v > 0 ? '+' : '−'}${wTx(Math.abs(v))}</b><small>${dk ? 'kg' : holdOf(wBlk()) ? 'sec' : 'rip'}</small></span>`;
+}
+/* la stessa serie nelle ultime sedute, più oggi */
+function wChart(i) {
+  const b = wBlk(), s = wData(S.w.step).sets[i], h = exHistory(b.name).filter(r => r.date < todayIso() && r.sets[i]).slice(-5);
+  if (!h.length) return `<p class="wc-0">Serie ${i + 1}: è la prima volta. Dalla prossima vedi qui come sei andato.</p>`;
+  const useKg = kgNum(s.kg) != null && h.some(r => kgNum(r.sets[i].kg)), val = z => (useKg ? kgNum(z.kg) : wInt(z.reps)) || 0;
+  const l = h.map(r => ({ v: val(r.sets[i]), r: r.sets[i].reps, d: fdIt(r.date).split(' ').slice(0, 2).join(' ') })).concat({ v: val(s), r: s.reps, d: 'Oggi', on: 1 });
+  const mx = Math.max(1, ...l.map(x => x.v)), lo = Math.min(...l.filter(x => x.v).map(x => x.v), mx) * .8, u = useKg ? 'kg' : holdOf(b) ? 'secondi' : 'ripetizioni';
+  return `<div class="wc-t">Serie ${i + 1}, ${u} delle ultime volte</div><div class="wc-b" role="img" aria-label="Serie ${i + 1}, ${u}: ${l.map(x => x.d + ' ' + wTx(x.v)).join(', ')}">${l.map(x => `<div${x.on ? ' class="on"' : ''}><b>${x.v ? wTx(x.v) : '–'}</b><i style="height:${x.v ? Math.round(6 + 34 * (x.v - lo) / Math.max(.1, mx - lo)) : 3}px"></i><span>${x.d}</span></div>`).join('')}</div>`;
+}
+/* chili sollevati finora, contro le stesse serie dell'ultima volta */
+function wVol() {
+  const l = wData(S.w.step).sets, vol = z => z ? (kgNum(z.kg) || 0) * (wInt(z.reps) || 0) : 0;
+  let a = 0, b = 0, ok = true; l.forEach((s, i) => { if (!s.done) return; a += vol(s); const p = wLastAt(i); if (p) b += vol(p.set); else ok = false; });
+  if (!a) return '';
+  const d = Math.round(a - b);
+  return `<span>Sollevati <b>${Math.round(a).toLocaleString('it-IT')} kg</b></span>${ok ? `<span class="wd ${d > 0 ? 'u' : d < 0 ? 'd' : ''}"><b>${d ? (d > 0 ? '+' : '−') + Math.abs(d).toLocaleString('it-IT') + ' kg' : 'come l\'ultima volta'}</b></span>` : ''}`;
+}
+/* l'ultima volta hai chiuso tutte le serie al massimo delle ripetizioni: si propone il peso dopo */
+function wTipKg() {
+  const b = wBlk(), l = wData(S.w.step).sets, ls = lastSets(b.name), hi = Math.max(0, ...(String(b.reps).match(/\d+/g) || []).map(Number));
+  if (!ls || !hi || holdOf(b) || l.some(s => s.done) || ls.sets.length < (b.sets | 0) || !ls.sets.every(z => kgNum(z.kg) && wInt(z.reps) >= hi)) return null;
+  const k = kgNum(ls.sets[0].kg); if (kgNum(l[0].kg) !== k) return null;
+  const n = KG_VALS.find(v => v > k); return n == null ? null : n;
+}
+function wSerie(b) {
+  const l = wData(S.w.step).sets, cur = wCur(), tip = wTipKg(), noF = hid('scheda.feedback'), resting = S.w.timer && !S.w.timer.done && S.w.timer.kind === 'rest', nN = l.filter(s => !s.opt || s.added).length;
+  const note = (k, lb) => `<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fbGet(k).note || '')}" placeholder="Nota" aria-label="Nota ${lb}">`;
+  const fbLine = (k, lb) => `<div class="wfb">${noF ? '' : `<span class="nfaces" role="group" aria-label="${lb}: com'è andata?">${faces(k, fbGet(k).v)}</span>`}${note(k, lb)}</div>`;
+  return l.map((s, i) => {
+    const fk = wFk(i), lb = 'Serie ' + (i + 1), la = wLastAt(i), p = la && la.set, f = fbGet(fk), on = i === cur, k = wCellK(s);
+    const last = p ? (kgNum(p.kg) ? kgTxt(kgNum(p.kg)) + ' × ' : '') + esc(p.reps) : 'nuova';
+    const old = la ? exHistory(b.name).filter(r => r.date < la.date && r.sets[i]).slice(-8) : [];
+    const pv = (d0, tx) => `<span>${tx}${d0 ? `<small>${fdIt(d0).split(' ').slice(0, 2).join(' ')}</small>` : ''}</span>`;
+    const prev = `<div class="wprev wpx" data-k="${fk}" tabindex="0" role="group" aria-label="${lb}: le volte precedenti, scorri per vederle">${old.map(r => pv(r.date, (kgNum(r.sets[i].kg) ? kgTxt(kgNum(r.sets[i].kg)) + ' × ' : '') + esc(r.sets[i].reps))).join('')}${pv(la ? la.date : '', last)}</div>`;
+    if (!on) {
+      const op = S.fbAsk === fk, has = !noF && f.v != null && FACES[f.v];
+      return `<div class="wsrow${s.done ? ' ok' : ' td'}"><div class="wsg" data-a="wPick" data-i="${i}">
+        <button type="button" class="wn" data-a="wPick" data-i="${i}" aria-label="${s.done ? 'Correggi la ' + lb.toLowerCase() : 'Passa alla ' + lb.toLowerCase()}">${s.done ? ic('check', 16, 3.2) : i + 1}</button>${prev}
+        <span class="v">${esc(s.kg) || '–'}</span><span class="v">${esc(s.reps)}</span>${s.done ? wDiff(s, p) : '<span></span>'}
+        <button type="button" class="wfbtn" data-a="fbAsk" data-k="${fk}" aria-expanded="${op}" aria-label="${lb}: faccina e nota${has ? ', ' + FACES[f.v][1].toLowerCase() : ''}${f.note ? ', con nota' : ''}"><span${has ? ` class="fm" data-f="${f.v}"` : ''}>${ic(noF ? 'note' : has ? FACES[f.v][0] : 'happy', 22, 2)}</span>${f.note ? '<i></i>' : ''}</button></div>
+        ${op ? fbLine(fk, lb) : f.note ? `<p class="wnt">${esc(f.note)}</p>` : ''}</div>`;
+    }
+    const cell = (c, v, w) => `<input class="cell${c === 'kg' ? ' kg lp' : ''}${k === c ? ' sel' : ''}" readonly data-a="wCell" data-c="${c}" data-in="${c}" data-i="${i}" inputmode="${c === 'kg' ? 'decimal' : 'numeric'}" value="${esc(v)}" placeholder="–" aria-label="${w} ${lb.toLowerCase()}: tocca per il righello, ritocca per scrivere">`;
+    return `<div class="wsrow cur" data-cur="${i}"><div class="wf-h"><b>${s.done ? 'Correggi la serie ' + (i + 1) : resting ? 'Tra poco: serie ' + (i + 1) : 'Stai facendo la serie ' + (i + 1)}</b>${s.done ? `<button type="button" data-a="wSet" data-i="${i}">Non fatta</button>` : `<span>${s.opt && !s.added ? 'facoltativa' : 'di ' + Math.max(nN, i + 1)}</span>`}</div>
+      <div class="wsg"><b class="wn">${i + 1}</b>${prev}${cell('kg', s.kg, 'Chili')}${cell('reps', s.reps, 'Ripetizioni')}<span data-wd>${wDiff(s, p)}</span></div>
+      ${tip && i === 0 ? `<div class="wtip"><span>L'ultima volta hai chiuso tutte le serie.</span><button type="button" data-a="wTip">Prova ${wTx(tip)} kg</button></div>` : ''}
+      ${fbLine(fk, lb)}
+      <div class="wc" data-wc>${wChart(i)}</div></div>`;
+  }).join('') + `<div class="wvol" data-wv>${wVol()}</div>`;
+}
+/* righello: sette valori attorno a quello scelto */
+function wVals(k, s) {
+  if (k === 'reps') return Array.from({ length: 100 }, (_, i) => i + 1);
+  const c = kgNum(s.kg); return c == null || KG_VALS.includes(c) ? KG_VALS : KG_VALS.concat(c).sort((a, b) => a - b);
+}
+const wNear = (l, v) => l.reduce((b, x, j) => Math.abs(x - v) < Math.abs(l[b] - v) ? j : b, 0);
+const wTicks = (l, c) => [-3, -2, -1, 0, 1, 2, 3].map(q => `<span>${l[c + q] == null ? '' : wTx(l[c + q])}</span>`).join('');
+function wRuler(i) {
+  const s = wData(S.w.step).sets[i], k = wCellK(s), l = wVals(k, s), v = (k === 'kg' ? kgNum(s.kg) : wInt(s.reps)) || 0, u = k === 'kg' ? 'kg' : holdOf(wBlk()) ? 'secondi' : 'ripetizioni';
+  return `<div class="wr" data-i="${i}" data-k="${k}" tabindex="0" role="slider" aria-label="${u} serie ${i + 1}" aria-valuemin="${l[0]}" aria-valuemax="${l[l.length - 1]}" aria-valuenow="${v}"><div>${wTicks(l, wNear(l, v))}</div><small>${u}, trascina di lato</small></div>`;
+}
+/* scrive il valore e aggiorna solo quello che cambia */
+function wSetVal(i, k, v) {
+  const s = wData(S.w.step).sets[i]; if (!s) return;
+  if (k === 'kg' && s.k0 == null) s.k0 = s.kg;
+  s[k] = wTx(v);
+  const c = app.querySelector(`.wsrow.cur .cell[data-c="${k}"]`); if (c && c !== document.activeElement) c.value = s[k];
+  wLive(i); if (s.done) wLogSoon();
+}
+const wLogSoon = () => { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(S.w.day), 800); };
+function wLive(i) {
+  const s = wData(S.w.step).sets[i], la = wLastAt(i), put = (q, h) => { const e = app.querySelector(q); if (e) e.innerHTML = h; };
+  if (wCur() !== i) return;
+  put('[data-wd]', wDiff(s, la && la.set)); put('[data-wc]', wChart(i)); put('[data-wv]', wVol());
+}
+function wrPut(el, g, p) {
+  g.p = Math.max(0, Math.min(g.l.length - 1, p)); const c = Math.round(g.p), t = el.firstElementChild;
+  if (c !== g.c) { g.c = c; t.innerHTML = wTicks(g.l, c); el.setAttribute('aria-valuenow', g.l[c]); wSetVal(+el.dataset.i, el.dataset.k, g.l[c]); vib(4); }
+  t.style.transform = `translateX(${((c - g.p) * g.u).toFixed(1)}px)`;
+}
+const wrNew = el => { const s = wData(S.w.step).sets[+el.dataset.i], k = el.dataset.k, l = wVals(k, s), c = wNear(l, (k === 'kg' ? kgNum(s.kg) : wInt(s.reps)) || 0); return { el, l, c, p: c, u: el.firstElementChild.offsetWidth / 7 }; };
+function wrTo(g, to) {
+  const from = g.p, t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  to = Math.max(0, Math.min(g.l.length - 1, Math.round(to)));
+  const f = t => { const q = still ? 1 : Math.min(1, Math.max(0, (t - t0) / 240)); wrPut(g.el, g, from + (to - from) * (1 - Math.pow(1 - q, 3)));
+    if (q < 1) WR.raf = requestAnimationFrame(f); else { WR.g = null; if (S.dirty) softRender(); } };
+  WR.raf = requestAnimationFrame(f);
+}
+/* tiene in vista la serie aperta, tra l'intestazione e i comandi in basso */
+function wFollow(first) {
+  const sc = app.querySelector('.wwrap > .wpane'), c = sc && sc.querySelector('.wsrow.cur'), ft = app.querySelector('.wft'); if (!c || !ft) return;
+  const z = app.getBoundingClientRect().width / app.offsetWidth || 1, a = sc.getBoundingClientRect(), r = c.getBoundingClientRect(), hi = a.top + 92 * z, lo = ft.getBoundingClientRect().top + 14 * z;
+  if (first && r.top + 110 * z < lo) return; /* appena aperto l'esercizio: si muove solo se la serie non si vede */
+  let d = 0; if (r.bottom > lo) d = r.bottom - lo; if (r.top - d < hi) d = r.top - hi;
+  if (Math.abs(d) > 4) sc.scrollTo({ top: sc.scrollTop + d / z, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
 function vAllenamento() {
   const W = S.w;
   if (!W.active) return vAllHub();
@@ -2467,9 +2628,7 @@ function vAllenamento() {
       </section>`;
   } else {
     const e = EQ[blk0.eq] || EQUIP[0];
-    const firstTodo = data.sets.findIndex(s => !s.done);
     const ls = lastSets(blk0.name);
-    const G = 'display:grid;grid-template-columns:40px minmax(0,1fr) 70px 58px 48px;gap:8px';
     const pills = (blk0.tempo ? `<span class="pill" style="border:1px dashed var(--mid);color:var(--soft)">${ic('pause',14,2.4)}${esc(blk0.tempo)}</span>` : '')
       + (holdOf(blk0) ? `<button type="button" class="pill" data-a="wHold" data-i="0" style="border:1px solid var(--red);background:var(--redA14);color:var(--redt);font-weight:700">${ic('hour',14)}Timer ${holdOf(blk0)[0][1]}"</button>` : '');
     body = `<section class="whead">
@@ -2480,22 +2639,11 @@ function vAllenamento() {
         ${e.broken ? `<p style="margin:0;font-size:13px;font-weight:600;color:var(--amber);display:flex;gap:6px;align-items:center">${ic('warn',15,2.4)}${e.name} fuori servizio: usa ${EQ[e.alt].name}</p>` : ''}
       </section><!--wxp-->
 
-      <section aria-label="Serie" style="display:flex;flex-direction:column;gap:4px">
-        <div style="${G}" class="eyebrow wsth"><span>Serie</span><span>${ls ? 'Ultima volta' : 'Prec.'}</span><span style="text-align:center">Kg</span><span style="text-align:center">Rip</span><span style="display:flex;justify-content:center">${kgBtn(blk0.name)}</span></div>${kgPanel(blk0.name)}
-        ${data.sets.map((s, i) => { const fk = W.day + ':' + b + ':n' + i, p = ls && ls.sets[i];
-          const prevTxt = p ? (kgNum(p.kg) ? kgTxt(kgNum(p.kg)) + ' × ' : '') + esc(p.reps) : blk0.kg == null || blk0.kg === '' ? '—' : kgTxt(blk0.kg) + ' × ' + (parseInt(blk0.reps, 10) || 10);
-          /* le volte prima dell'ultima, dalla più vecchia: restano a sinistra, sfumate */
-          const old = ls ? exHistory(blk0.name).filter(r => r.date < ls.date && r.sets[i]).slice(-8) : [];
-          const pv = (d0, z, tx) => `<span>${tx || (kgNum(z.kg) ? kgTxt(kgNum(z.kg)) + ' × ' : '') + esc(z.reps)}${d0 ? `<small>${fdIt(d0).split(' ').slice(0, 2).join(' ')}</small>` : ''}</span>`;
-          return `<div class="wsrow${i === firstTodo ? ' cur' : ''}" style="${G};align-items:center;padding:6px 8px;border-radius:12px;background:${s.done ? 'var(--redA10)' : i === firstTodo ? 'var(--card)' : 'var(--rowbg)'}">
-          <span class="num" style="font-size:20px;display:flex;align-items:center;gap:3px;color:${s.done ? 'var(--redt)' : s.opt ? 'var(--dim)' : 'var(--text)'}">${i + 1}</span>
-          <div class="wprev wpx" data-k="${fk}" tabindex="0" role="group" aria-label="Serie ${i + 1}: le volte precedenti, scorri per vederle">${old.map(r => pv(r.date, r.sets[i])).join('')}${pv(ls ? ls.date : '', null, prevTxt)}</div>
-          <input class="cell kg lp" inputmode="decimal" aria-label="Chili serie ${i + 1}. Tieni premuto: su copia la serie sopra, giù apre il selettore" value="${esc(s.kg)}" data-in="kg" data-i="${i}">
-          <input class="cell" inputmode="numeric" aria-label="Ripetizioni serie ${i + 1}" value="${esc(s.reps)}" data-in="reps" data-i="${i}">
-          <button type="button" data-a="wSet" data-i="${i}" aria-pressed="${s.done}" aria-label="${s.done ? 'Serie ' + (i + 1) + ' completata' : 'Completa serie ' + (i + 1)}" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;${s.done ? 'background:var(--red);color:#fff' : 'border:2px solid var(--line3);color:var(--mid)'}">${ic('check',20,3)}</button>
-        </div>${S.fbAsk === fk ? fbRow(fk, 'Serie ' + (i + 1)) : noteRow(fk, 'Serie ' + (i + 1))}`; }).join('')}
+      <section aria-label="Serie" class="ws">
+        <div class="eyebrow wsth"><span>Serie</span><span>Ultima volta</span><span>Kg</span><span>Rip</span><span>Oggi</span><span style="display:flex;justify-content:center">${kgBtn(blk0.name)}</span></div>${kgPanel(blk0.name)}
+        ${wSerie(blk0)}
         <div class="wsetb"><button type="button" class="btn-dash" data-a="wAddSet">+ Aggiungi serie</button>${data.sets.some(z => z.added) ? `<button type="button" class="btn-dash" data-a="wDelSet">− Togli serie</button>` : ''}</div>
-        <p style="margin:2px 0 0;font-size:11px;color:var(--dim);text-align:center">Tieni premuto sui kg: ↑ copia la serie sopra · ↓ scegli scorrendo <br>Scorri «${ls ? 'Ultima volta' : 'Prec.'}» per le volte prima, il resto della pagina per cambiare esercizio</p>
+        <p style="margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--dim);text-align:center">Tocca una serie per aprirla o correggerla. Scorri «Ultima volta» per le volte prima.</p>
       </section>
       ${CFG.wHist ? wHist(blk0.name) : ''}`;
   }
@@ -2522,7 +2670,10 @@ function vAllenamento() {
       <div aria-hidden="true" style="height:8px;background:${tm.kind === 'hold' ? 'rgba(0,0,0,.25)' : 'var(--line)'};border-radius:4px;overflow:hidden"><div data-live="tbar" style="height:8px;border-radius:4px;background:${tm.kind === 'hold' ? '#fff' : 'var(--red)'};width:${timerPct(tm)}%;transition:width 1s linear"></div></div>
     </section>` : '';
   const wIn = W.anim || ''; W.anim = '';
-  const padB = tm ? 300 : 170;
+  const v2 = !blk0.circuit, wi = v2 && !howOn ? wCur() : -1, rs = v2 && tm && tm.kind === 'rest' ? !tm.done : false, hold = v2 && tm && tm.kind === 'hold', wl = v2 && wi >= 0 ? data.sets[wi] : null;
+  const padB = !v2 ? tm ? 300 : 170 : hold ? 340 : wi >= 0 ? 310 : 230;
+  const goHtml = !v2 ? '' : rs ? `<div class="wgo rs"><button type="button" class="s" data-a="wTimer" data-v="-15" aria-label="Togli 15 secondi">−15</button><button type="button" class="g" data-a="wTimer" data-v="skip" aria-label="Salta il recupero"><i data-live="nfx" style="transform:scaleX(${(timerPct(tm) / 100).toFixed(3)})"></i><span><b data-live="tleft">${fmt(tm.left)}</b><em>${wi < 0 ? 'Salta recupero' : 'Vai alla serie ' + (wi + 1)}</em></span></button><button type="button" class="s" data-a="wTimer" data-v="15" aria-label="Aggiungi 15 secondi">+15</button></div>`
+    : `<div class="wgo">${wl ? `<button type="button" class="g" data-a="wGo"><span>${ic('check', 20, 3)}<em>${wl.done ? 'Salva la serie ' + (wi + 1) : 'Serie ' + (wi + 1) + ' fatta'}</em></span></button>` : howOn ? '' : isLast ? `<button type="button" class="g" data-a="wDone"><span><em>Termina l'allenamento</em>${ic('check', 20, 3)}</span></button>` : `<button type="button" class="g" data-a="goStep" data-i="${nIdx}"><span><em>Vai a ${esc(nextName)}</em>${ic('arrow', 20, 2.6)}</span></button>`}</div>`;
 
   return `
   <header style="position:absolute;top:0;left:0;right:0;padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px;background:var(--bg);z-index:3">
@@ -2541,8 +2692,10 @@ function vAllenamento() {
         ${isLast ? fbGeneral(W.day) : ''}</div>
     </div>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 12px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(to bottom,transparent,var(--bg) 28px);z-index:3">
-    ${timerHtml}
+  <div class="wft">
+    ${!v2 || hold ? timerHtml : ''}
+    ${hold || wi < 0 ? '' : wRuler(wi)}
+    ${hold ? '' : goHtml}
     <div class="wclk"><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="elapsed">${fmt(W.elapsed)}</b><small>${W.paused ? 'Totale, in pausa' : 'Totale'}</small></span><span><b class="num${W.paused ? ' wpaused' : ''}" data-live="exsec">${fmt(wExSec())}</b><small>Su questo esercizio</small></span>
       <button type="button" class="wc${W.paused ? ' on' : ''}" data-a="wPause" aria-pressed="${!!W.paused}" aria-label="${W.paused ? 'Riprendi' : 'Pausa'}">${ic(W.paused ? 'play' : 'pause', 20, 2.4)}</button></div>
     <div class="wctl" role="group" aria-label="Comandi dell'allenamento">
@@ -4254,7 +4407,7 @@ function vProfilo() {
         <span class="grp" style="display:block;margin:10px 0 8px">Aspetto</span>
         <div class="seg" role="group" aria-label="Tema" style="grid-template-columns:repeat(3,minmax(0,1fr))"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'light', 'dark'].indexOf(CFG.theme || 'auto')}"></i>${[['auto', 'Automatico'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([v, l]) => `<button type="button" data-a="setTheme" data-v="${v}" class="${(CFG.theme || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.theme || 'auto') === v}">${l}</button>`).join('')}</div>
         <span class="grp" style="display:block;margin:14px 0 8px">Carattere</span>
-        <div class="seg" role="group" aria-label="Carattere" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'sport', 'soft'].indexOf(CFG.font || 'auto')}"></i>${[['auto', 'Col tema'], ['sport', 'Sportivo'], ['soft', 'Morbido']].map(([v, l]) => `<button type="button" data-a="setFont" data-v="${v}" class="${(CFG.font || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.font || 'auto') === v}">${l}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Carattere" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px"><i class="seg-th" aria-hidden="true" style="--n:3;--i:${['auto', 'sport', 'soft'].indexOf(CFG.font || 'auto')}"></i>${[['auto', 'Col tema'], ['sport', 'Sportivo'], ['soft', 'Nunito']].map(([v, l]) => `<button type="button" data-a="setFont" data-v="${v}" class="${(CFG.font || 'auto') === v ? 'on' : ''}" aria-pressed="${(CFG.font || 'auto') === v}">${l}</button>`).join('')}</div>
         <span class="grp" style="display:block;margin:10px 0 2px">Widget nella schermata Oggi</span>
         ${WGS.map(([id, l, dsc]) => `<label class="chk"><span>${l}<small>${dsc}</small></span><input type="checkbox" data-in="wgToggle" data-k="${id}" ${(CFG.widgets || []).includes(id) ? 'checked' : ''}></label>`).join('')}
         <label class="chk"><span>Questa settimana<small>I giorni della settimana con gli allenamenti fatti</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.week" ${hid('oggi.week') ? '' : 'checked'}></label>
@@ -4316,7 +4469,7 @@ let lastKey = '', lastRoute = null;
 let toastTimer = null;
 const DEPTH = { prenota:1, riepilogo:2, affollamento:1, scheda:1, esercizio:2, mappa:1, timer:1, progex:1, storico:1, allenamento:1 };
 const SEGP = {};
-/* tema: automatico (segue il telefono), chiaro o scuro; carattere sportivo o morbido */
+/* tema: automatico (segue il telefono), chiaro o scuro; carattere sportivo o Nunito */
 const MQL = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
 function applyMode() {
   const th = CFG.theme || 'auto', light = th === 'light' || (th === 'auto' && !!MQL && MQL.matches);
@@ -4403,7 +4556,7 @@ function render() {
   const sc2 = app.querySelector('.scroll');
   if (sc2) sc2.scrollTop = top;
   if (nfOn() && r.name === 'allenamento' && anim && S.w.active && !NF.foc) nfFollow(0);
-  if (sc2 && sc2.classList.contains('wpane')) wStick(sc2);
+  if (sc2 && sc2.classList.contains('wpane')) { wStick(sc2); if (key !== lastKey) setTimeout(() => wFollow(true), 380); }
   app.querySelectorAll('.wpx').forEach(x => { x.scrollLeft = x.scrollWidth; });
   const ps2 = app.querySelector('.panel-scroll');
   if (ps2) ps2.scrollTop = ptop;
@@ -4639,7 +4792,7 @@ const A = {
     S.sheetOut = sheetOf(PLAN); render();
     try { navigator.clipboard.writeText(S.sheetOut).then(() => toast('Scheda copiata: incollala in Excel'), () => {}); } catch (e) {}
   },
-  finishWorkout(quiet) { NF.foc = false; NF.opens = {}; NF.pan = {}; setTimeout(nfKeep, 0); logBuild(S.w.day); sendLog(); S.w.active = false; S.w.timer = null; S.w.pane = 0; if (quiet !== true) setTimeout(() => toast('Allenamento salvato nei progressi'), 50); },
+  finishWorkout(quiet) { S.fbAsk = null; NF.foc = false; NF.opens = {}; NF.pan = {}; setTimeout(nfKeep, 0); logBuild(S.w.day); sendLog(); S.w.active = false; S.w.timer = null; S.w.pane = 0; if (quiet !== true) setTimeout(() => toast('Allenamento salvato nei progressi'), 50); },
   crowdRefresh() { crowdLoad(true); },
   /* dalla vista avanzata all'allenamento a schermo intero: le serie segnate e i pesi passano con te */
   wFromHub(el) {
@@ -4730,13 +4883,23 @@ const A = {
   exAll() { S.exAll = !S.exAll; render(); },
   demo() { S.demo = !S.demo; DERIVED = null; lastKey = ''; render(); if (S.demo) toast('Dati di esempio: non sono i tuoi allenamenti'); },
   wPane(el) { S.w.pane = +el.dataset.v ? 1 : 0; render(); },
-  goStep(el) { const i0 = S.w.step; S.w.step = +el.dataset.i; S.w.anim = S.w.step > i0 ? 'in-r' : S.w.step < i0 ? 'in-l' : ''; S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
-  nextStep() { S.w.anim = 'in-r'; S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; lastKey = ''; render(); },
+  goStep(el) { const i0 = S.w.step; S.w.step = +el.dataset.i; S.w.anim = S.w.step > i0 ? 'in-r' : S.w.step < i0 ? 'in-l' : ''; S.w.noteOpen = false; S.fbAsk = null; S.w.sel = null; lastKey = ''; render(); },
+  nextStep() { S.w.anim = 'in-r'; S.w.step = Math.min(S.w.step + 1, PLAN[S.w.day].blocks.length - 1); S.w.noteOpen = false; S.fbAsk = null; S.w.sel = null; lastKey = ''; render(); },
+  wPick(el) { const i = +el.dataset.i, f = wData(S.w.step).sets.findIndex(s => !s.done); S.w.sel = i === f ? null : { b: S.w.step, i }; S.fbAsk = null; vib(6); render(); wFollow(); },
+  wCell(el) {
+    const c = el.dataset.c, s = wData(S.w.step).sets[+el.dataset.i];
+    if (wCellK(s) === c) { if (el.readOnly) { el.readOnly = false; el.focus(); el.select(); } return; }
+    S.w.cell = { b: S.w.step, k: c }; vib(6); render();
+  },
+  wTip() { const n = wTipKg(); if (n == null) return; wData(S.w.step).sets.forEach(s => { const k = kgNum(s.kg), v = k && KG_VALS.find(x => x > k); if (!s.done && v) s.kg = wTx(v); }); vib(12); render(); },
+  wGo() { const i = wCur(), s = wData(S.w.step).sets[i]; if (!s) return; if (s.done) { S.w.sel = null; logBuild(S.w.day); render(); wFollow(); return; } vib(18); A.wSet({ dataset: { i } }); wFollow(); },
   wSet(el) {
     const i = +el.dataset.i, blk0 = PLAN[S.w.day].blocks[S.w.step], s = wData(S.w.step).sets[i];
     s.done = !s.done;
     const fk = S.w.day + ':' + S.w.step + ':n' + i;
-    if (!s.done && S.fbAsk === fk) S.fbAsk = null;
+    S.w.sel = null; S.fbAsk = s.done ? fk : null; /* appena fatta restano aperte faccine e nota */
+    /* hai cambiato peso: le serie dopo che avevano lo stesso peso ti seguono */
+    if (s.done && s.k0 != null && s.k0 !== s.kg) { wData(S.w.step).sets.slice(i + 1).forEach(z => { if (!z.done && z.k0 == null && z.kg === s.k0) z.kg = s.kg; }); s.k0 = s.kg; }
     if (s.done && blk0.rest) S.w.timer = { kind:'rest', phases:[['Recupero', blk0.rest]], idx:0, left:blk0.rest, done:false };
     logBuild(S.w.day); render();
   },
@@ -4764,7 +4927,7 @@ const A = {
   wAddSet() {
     const d = wData(S.w.step), lastS = d.sets[d.sets.length - 1];
     d.sets.push({ kg:lastS.kg, reps:lastS.reps, done:false, opt:true, added:true });
-    render();
+    render(); wFollow();
   },
   wNote() { S.w.noteOpen = !S.w.noteOpen; render(); },
   tmMode(el) {
@@ -4896,7 +5059,7 @@ app.addEventListener('input', e => {
   }
   const k = el.dataset && el.dataset.in;
   if (!k) return;
-  if (k === 'kg' || k === 'reps') { const s0 = wData(S.w.step).sets[+el.dataset.i]; s0[k] = el.value; if (s0.done) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(S.w.day), 800); } }
+  if (k === 'kg' || k === 'reps') { const s0 = wData(S.w.step).sets[+el.dataset.i]; if (k === 'kg' && s0.k0 == null) s0.k0 = s0.kg; s0[k] = el.value; wLive(+el.dataset.i); if (s0.done) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(S.w.day), 800); } }
   else if (k === 'note') { const b0 = PLAN[S.w.day] && PLAN[S.w.day].blocks[S.w.step]; if (b0) { b0.myNote = el.value; save(); } }
   else if (k === 'myNote') { const x = itemOf(+el.dataset.d, +el.dataset.b, +el.dataset.i); if (x) { x.myNote = el.value; save(); } }
   else if (k === 'nfNote') { const b0 = nfB(+el.dataset.b), x0 = b0 && (b0.circuit ? b0.items[0] : b0); if (x0) { x0.myNote = el.value; save(); } }
@@ -5037,7 +5200,7 @@ let WPL = null;
 app.addEventListener('pointerdown', e => {
   const c = e.target.closest && e.target.closest('.wprev'); if (!c) return;
   const k = c.dataset.k;
-  WPL = { x: e.clientX, y: e.clientY, t: setTimeout(() => { WPL = null; vib(10); wPeek(c); }, 380) };
+  WPL = { x: e.clientX, y: e.clientY, t: setTimeout(() => { WPL = null; vib(10); S.eatClick = true; document.addEventListener('pointerup', () => setTimeout(() => { S.eatClick = false; }, 400), { once: true }); wPeek(c); }, 380) };
 });
 app.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wprev,.track.kg .tset')) e.preventDefault(); });
 app.addEventListener('click', e => {
@@ -5256,6 +5419,7 @@ function kgEnd(apply) {
   if (v == null) return;
   if (k.hk) { hkgAll()[k.hk] = String(v).replace('.', ','); hkgSave(); if (S.done[k.hk]) logBuild(+k.hk.split(':')[0]); render(); toast('Serie ' + (k.i + 1) + ': ' + kgTxt(v) + ' kg'); return; }
   const s0 = wData(S.w.step).sets[k.i];
+  if (s0.k0 == null) s0.k0 = s0.kg;
   s0.kg = String(v).replace('.', ',');
   if (s0.done) logBuild(S.w.day);
   render();
@@ -5352,6 +5516,29 @@ function hintCheck() {
   } catch (e) {} }, 900);
 }
 document.addEventListener('pointerdown', () => { if (HINT) hintClose(); }, true);
+/* Allenamento classico: il righello segue il dito e si ferma sul valore più vicino */
+app.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('.wr'); if (!el || e.button > 0) return;
+  cancelAnimationFrame(WR.raf); try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  const a = document.activeElement; if (a && a.matches && a.matches('.cell')) a.blur();
+  const g = WR.g && WR.g.el === el ? WR.g : wrNew(el);
+  g.id = e.pointerId; g.x = e.clientX; g.p0 = g.p; g.mv = false; g.lx = e.clientX; g.lt = performance.now(); g.v = 0; g.z = el.getBoundingClientRect().width / el.offsetWidth || 1; WR.g = g;
+});
+document.addEventListener('pointermove', e => {
+  const g = WR.g; if (!g || g.id !== e.pointerId) return;
+  const dx = (e.clientX - g.x) / g.z; if (!g.mv && Math.abs(dx) < 4) return; g.mv = true;
+  const n = performance.now(); g.v = .6 * (e.clientX - g.lx) / Math.max(8, n - g.lt) + .4 * g.v; g.lx = e.clientX; g.lt = n;
+  wrPut(g.el, g, g.p0 - dx / g.u);
+});
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => {
+  const g = WR.g; if (!g || g.id !== e.pointerId) return; g.id = null;
+  if (!g.mv && ev === 'pointerup') { const b = g.el.getBoundingClientRect(), o = (e.clientX - b.left - b.width / 2) / g.z / g.u; wrTo(g, g.p + (Math.abs(o) > .45 ? Math.round(o) || Math.sign(o) : 0)); return; }
+  wrTo(g, g.p - (performance.now() - g.lt < 80 ? Math.max(-3, Math.min(3, g.v * 130 / g.u)) : 0));
+}));
+app.addEventListener('keydown', e => {
+  const el = e.target.closest && e.target.closest('.wr'), q = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+  if (el && q) { e.preventDefault(); const g = wrNew(el); wrPut(el, g, g.p + q); }
+});
 /* Allenamento: scorrendo di lato si passa all'esercizio prima o dopo */
 let SWP = null;
 app.addEventListener('pointerdown', e => {
