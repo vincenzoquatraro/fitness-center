@@ -415,20 +415,32 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .ufo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;opacity:0;visibility:hidden;margin:0 -10px;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .26s,visibility 0s .48s}.ufo>div{min-height:0;overflow:hidden;padding:0 10px}
 .ufo.op{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .38s .08s,visibility 0s}
 .uex .exnotes{margin:0 0 6px 37px}.uch{gap:6px;flex-wrap:wrap;margin:0 0 8px 37px}
+/* l'esercizio di adesso: nome grande, numero pieno come il cerchio della serie; gli altri si attenuano */
+.ux>.urw{transition:opacity .35s}.foc>.ux:not(.now)>.urw{opacity:.42}
+.uxn{display:block;transition:font-size .35s cubic-bezier(.32,.72,0,1)}.ux.now .uxn{font-size:17.5px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+.ukk{display:block;white-space:nowrap;max-height:0;overflow:hidden;opacity:0;font-size:12.5px;font-weight:700;line-height:17px;color:var(--muted);transition:max-height .35s cubic-bezier(.32,.72,0,1),opacity .3s}.ukk.on{max-height:17px;opacity:1;overflow:visible}.ukk.lv{color:var(--redt)}
+.ux.now:not(.ok) .unn{color:var(--bg)}.ux.now:not(.ok) .unn::before{background:var(--text);inset:3.5px}
+.utp{display:flex;align-items:center;gap:8px;flex:none;margin-bottom:-8px}.utp .sx-seg{flex:1;min-width:0;margin:0;overflow-x:auto;scrollbar-width:none}.utp .sx-pill{flex:none}
+.ucb{flex:none;width:40px;height:36px;border-radius:13px;background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center}
 /* cerchio e riquadro sono una forma sola, con un bordo unico */
 .us{position:relative;--pd:8px;--pt:20px}.us.nar{--pt:30px}.us>.ufo{position:relative}
 .ubg{position:absolute;inset:0 calc(var(--pd)*-1);opacity:0;transition:opacity .25s;filter:drop-shadow(1.5px 0 0 var(--red)) drop-shadow(-1.5px 0 0 var(--red)) drop-shadow(0 1.5px 0 var(--red)) drop-shadow(0 -1.5px 0 var(--red))}.us.pan .ubg{opacity:1}
 .upn{position:absolute;left:0;right:0;top:calc(var(--ds) + var(--pt) + 10px);bottom:2px;border-radius:20px;background:var(--card2);transition:border-radius .3s}
-.utb{position:absolute;left:var(--x);top:calc(var(--pt) - 8px);width:calc(var(--ds) + var(--pd)*2);height:calc(var(--ds) + 30px);border-radius:calc(var(--ds)/2 + var(--pd)) calc(var(--ds)/2 + var(--pd)) 0 0;background:var(--card2);opacity:0;transition:left .45s cubic-bezier(.32,.72,0,1),opacity .2s}.us.sel .utb{opacity:1}
-.utb::before,.utb::after{content:'';position:absolute;bottom:12px;width:14px;height:14px}.utb::before{left:-13.5px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card2) 14px)}.utb::after{right:-13.5px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card2) 14px)}
+.utb{position:absolute;left:var(--x);top:calc(var(--pt) - var(--pd));width:calc(var(--ds) + var(--pd)*2);height:calc(var(--ds) + 30px);border-radius:calc(var(--ds)/2 + var(--pd)) calc(var(--ds)/2 + var(--pd)) 0 0;background:var(--card2);opacity:0;transition:left .45s cubic-bezier(.32,.72,0,1),opacity .2s}.us.sel .utb{opacity:1}
+.utb::before,.utb::after{content:'';position:absolute;bottom:calc(20px - var(--pd));width:14px;height:14px}.utb::before{left:-13.5px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card2) 14px)}.utb::after{right:-13.5px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card2) 14px)}
 .us.l .utb::before,.us.r .utb::after{display:none}.us.l .upn{border-top-left-radius:0}.us.r .upn{border-top-right-radius:0}
 .utr{position:relative;display:flex;align-items:center;padding:var(--pt) 0 10px}
 .ud{position:relative;flex:none;width:var(--ds);height:var(--ds);border-radius:50%;background:var(--card2);color:var(--soft);font-family:var(--cond);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s,opacity .3s,box-shadow .3s}
 .udv{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:1px}.udv b{font-size:calc(var(--ds)*.38);font-weight:800}.udv b.lg{font-size:calc(var(--ds)*.32)}.udv small{font-size:calc(var(--ds)*.33)}
 .ud.ok{background:var(--red);color:#fff}.ud.opt:not(.ok){background:none;box-shadow:inset 0 0 0 1.5px var(--line3)}.ud.cu{background:var(--text);color:var(--bg)}.ud.cu.ok{background:var(--red);color:#fff;box-shadow:0 0 0 2.5px var(--text)}
 .us.sel .ud:not(.cu){opacity:.6}.ud.nx{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--line3)}
-.ud .fm.badge{right:-8px;bottom:-6px;width:22px;height:22px}
-.ugp{position:relative;flex:1;min-width:0;height:44px;font-size:13px;color:var(--muted)}
+.ud .fm.badge{right:-8px;bottom:-6px;width:22px;height:22px;transform:rotate(-10deg)}
+/* timbro: cade, schiaccia, lascia l'alone d'inchiostro */
+.ud.st .udv{animation:upress .44s both}.fm.badge.st{animation:ustamp .44s both}.fm.badge.st::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:uink .5s both}
+@keyframes ustamp{0%{opacity:0;transform:translate(5px,-16px) rotate(16deg) scale(2.7);animation-timing-function:cubic-bezier(.6,0,.9,.5)}34%{opacity:1;transform:rotate(-10deg) scale(.8);animation-timing-function:ease-out}58%{transform:rotate(-10deg) scale(1.12)}100%{opacity:1;transform:rotate(-10deg)}}
+@keyframes upress{0%,32%{transform:none}42%{transform:scale(.9)}100%{transform:none}}
+@keyframes uink{0%,32%{opacity:0;transform:scale(.8)}36%{opacity:.8}100%{opacity:0;transform:scale(1.9)}}
+.ugp{position:relative;flex:1;min-width:0;height:var(--ds);font-size:13px;color:var(--muted)}.ugp::before{content:'';position:absolute;inset:-8px 0}
 .ugp i{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--line3);overflow:hidden}.ugp i::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(var(--rp,0));transform-origin:0 50%;transition:transform 1s linear}.ugp.ok i::after{transform:none;transition-duration:.3s}
 .ugp b{position:absolute;left:50%;top:50%;padding:0 4px;font-weight:500;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--bg);transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.3,1.3,.5,1),color .3s,opacity .2s}
 .ugp.ok b{opacity:0}.ugp.on b{padding:0;background:none;color:var(--redt);font-family:var(--cond);font-weight:800;font-size:23px;transform:translate(-50%,calc(-50% - 19px))}
@@ -446,7 +458,18 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .ubar>i{position:absolute;inset:0;background:var(--redd);transform:scaleX(calc(1 - var(--rp,0)));transform-origin:0 50%;transition:transform 1s linear;opacity:0}.ubar.on{background:var(--redx);color:#fff}.ubar.on>i{opacity:1}.ubar.on b{font-size:26px}.ubar.on em{color:#fff}
 .uen{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}.uen button{height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--muted)}
 .ufi,.uen{flex:none}.ufi{padding:18px;text-align:center;display:flex;flex-direction:column;gap:12px}.ufi>b{font-family:var(--cond);font-weight:800;font-size:26px}
-@media (max-width:350px){.uwh .hks.wr>div{width:336px;margin-left:-168px;grid-template-columns:repeat(7,48px)}.uwh .hks.wr>div>span:nth-child(4){font-size:28px}html.f-soft .uwh .hks.wr>div>span:nth-child(4){font-size:22px}html.f-soft .uhd .h1{font-size:22px}.uhd .h1{font-size:26px}.uck{padding:0 10px 0 12px}.ubt button{padding:0 12px;font-size:15px}.ubar span{font-size:13px}}
+/* vista compatta: stesse forme, tutto in scala */
+.cmp .scroll{gap:10px}.cmp .uhd{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.cmp .utp{margin-bottom:-4px}.cmp .uck{height:36px;padding:0 10px 0 12px;border-radius:13px}.cmp .uck b{font-size:15px}
+.uni.cmp .hstk{min-height:42px;padding:6px 20px}.uni.cmp .hstk .sx-big{font-size:20px}.cmp .urp{height:30px;padding:0 11px;font-size:18px}.cmp .cwbar{min-height:36px;padding:4px 11px;font-size:12px}
+.cmp .ug{grid-template-columns:26px minmax(0,1fr) 28px 40px 40px 13px;min-height:42px}.cmp .uth{min-height:0;font-size:11px;padding-bottom:2px}.cmp .exname{font-size:14px}.cmp .ug .c{font-size:17px}.cmp .ug.it{min-height:24px;padding-bottom:2px}.cmp .ug.it .exname{font-size:13px}.cmp .ug.it .c{font-size:15px}
+.cmp .ux.now .uxn{font-size:16px}.cmp .ukk{font-size:11.5px;line-height:15px}.cmp .unn{width:26px;height:26px;font-size:14px}.cmp .unn svg{width:14px;height:14px}.cmp .uex .exnotes,.cmp .uch{margin-left:31px;margin-bottom:4px}
+.cmp .us{--pd:6px;--pt:16px}.cmp .us.nar{--pt:27px}.cmp .utr{padding-bottom:8px}.cmp .upn{border-radius:16px}.cmp .ud{font-size:17px}.cmp .udv svg{width:16px;height:16px}.cmp .udv b{font-size:calc(var(--ds)*.4)}.cmp .udv b.lg{font-size:calc(var(--ds)*.34)}
+.cmp .ud .fm.badge{width:19px;height:19px;right:-9px;bottom:-7px}.cmp .ud .fm.badge svg{width:16px;height:16px}.cmp .ugp{font-size:12px}.cmp .us .ugp.on b{font-size:18px}.cmp .us:not(.nar) .ugp.on b{transform:translate(-50%,calc(-50% - 15px))}
+.cmp .upa{padding:8px 0 8px}.cmp .uwh{gap:6px}.cmp .hks.wr{height:52px;border-radius:12px}.cmp .hks.wr>div{top:3px;height:32px}.cmp .hks.wr>div>span{font-size:13px}.cmp .hks.wr>div>span:nth-child(4){font-size:25px}html.f-soft .cmp .hks.wr>div>span:nth-child(4){font-size:21px}.cmp .hks.wr>small{bottom:5px;font-size:10.5px}.cmp .hks>input{font-size:25px}
+.cmp .ufb{margin:3px 0 0}.cmp .ufb .nface{width:38px;height:38px}.cmp .ufb .nface svg{width:23px;height:23px}.cmp .ufb .snote{height:38px;font-size:14px}.cmp .ubt{margin-top:3px;gap:6px}.cmp .ubt button{height:40px;border-radius:20px;font-size:14.5px;padding:0 14px}.cmp .ubt svg{width:17px;height:17px}
+.cmp .uas>b{font-size:15px}.cmp .uas>p{margin:0 0 6px;font-size:12px}.cmp .uas .ubt{margin-top:6px}.cmp .udt{padding:0}.cmp .udt a{min-height:34px;font-size:12px}
+.cmp .ubar{height:38px;margin:0 0 8px;padding:0 13px;border-radius:19px;font-size:13px}.cmp .ubar b{font-size:17px}.cmp .ubar.on b{font-size:21px}.cmp .ufi{padding:14px;gap:10px}.cmp .ufi>b{font-size:22px}
+@media (max-width:350px){.uwh .hks.wr>div{width:336px;margin-left:-168px;grid-template-columns:repeat(7,48px)}.uwh .hks.wr>div>span:nth-child(4){font-size:28px}html.f-soft .uwh .hks.wr>div>span:nth-child(4){font-size:22px}html.f-soft .uhd .h1{font-size:22px}.uhd .h1{font-size:26px}.uck{padding:0 10px 0 12px}.ubt button{padding:0 12px;font-size:15px}.ubar>span{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.uni *,.uni *::before,.uni *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 .hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
 .hub-x:active{transform:scale(.95)}
@@ -2007,7 +2030,8 @@ function liveBlocks(d, fk, hub) {
    U.o = esercizio aperto, U.j = serie aperta, U.ask = esercizio finito di cui confermare il peso (U.kg).
    Il tempo totale conta dall'orologio del telefono: resta giusto anche a schermo spento. */
 const UKEY = 'fc-uni', GKEY = 'fc-gen';
-const U = { on: false, d: 0, el: 0, t0: 0, pause: false, o: null, j: null, pj: {}, ask: null, kg: 0, show: null };
+const U = { on: false, d: 0, el: 0, t0: 0, pause: false, o: null, j: null, pj: {}, ask: null, kg: 0, show: null, ed: {} }; /* ed = serie non ancora fatte di cui hai cambiato i numeri */
+ICON.dense = '<path d="M7 3l5 5 5-5M7 21l5-5 5 5M4 12h16"/>'; ICON.loose = '<path d="M7 8l5-5 5 5M7 16l5 5 5-5M4 12h16"/>';
 const uFull = () => !!CFG.fullw; /* allenamento a schermo intero (Focus): per ora spento */
 const uSecs = () => U.on ? U.el + (U.pause ? 0 : Math.max(0, Math.floor((Date.now() - U.t0) / 1000))) : 0;
 const uSig = d => PLAN[d] ? PLAN[d].blocks.map(b => (b.name || b.label || '') + '|' + (b.circuit || b.sets)).join('~') : '';
@@ -2024,7 +2048,7 @@ function uSave() {
   try {
     if (!U.on) { localStorage.removeItem(UKEY); return; }
     const done = Object.keys(S.done).filter(k => S.done[k] && k.startsWith(U.d + ':')), r = S.run && S.run.u ? S.run : null;
-    localStorage.setItem(UKEY, JSON.stringify({ date: todayIso(), sig: uSig(U.d), d: U.d, el: U.el, t0: U.t0, pause: U.pause, o: U.o, j: U.j, ask: U.ask, kg: U.kg, done, run: r }));
+    localStorage.setItem(UKEY, JSON.stringify({ date: todayIso(), sig: uSig(U.d), d: U.d, el: U.el, t0: U.t0, pause: U.pause, o: U.o, j: U.j, ask: U.ask, kg: U.kg, ed: U.ed, done, run: r }));
   } catch (e) {}
 }
 /* riaprendo l'app nello stesso giorno si ritrova tutto, recupero compreso */
@@ -2033,12 +2057,12 @@ function uRestore() {
   try {
     const o = JSON.parse(localStorage.getItem(UKEY));
     if (!o || o.date !== todayIso() || o.sig !== uSig(o.d)) return;
-    Object.assign(U, { on: true, d: o.d, el: o.el, t0: o.t0, pause: o.pause, o: o.o, j: o.j, ask: o.ask, kg: o.kg, pj: {}, show: o.o });
+    Object.assign(U, { on: true, d: o.d, el: o.el, t0: o.t0, pause: o.pause, o: o.o, j: o.j, ask: o.ask, kg: o.kg, ed: o.ed || {}, pj: {}, show: o.o });
     S.day = o.d; o.done.forEach(k => { S.done[k] = true; });
     if (o.run && (U.pause || o.run.end > Date.now())) S.run = o.run;
   } catch (e) {}
 }
-function uReset() { Object.assign(U, { on: false, el: 0, pause: false, o: null, j: null, pj: {}, ask: null, show: null }); uSave(); }
+function uReset() { Object.assign(U, { on: false, el: 0, pause: false, o: null, j: null, pj: {}, ask: null, show: null, ed: {} }); uSave(); }
 function uStart(d) {
   if (U.on) { if (U.d === d) return true; toast('Hai il giorno ' + PLAN[U.d].letter + ' in corso: prima terminalo o annullalo'); return false; }
   Object.assign(U, { on: true, d, el: 0, t0: Date.now(), pause: false }); return true;
@@ -2082,7 +2106,10 @@ function hkSet(k, v, f) {
     [k].concat(S.hkf.f).forEach(q => { hkgAll()[q] = wTx(v); });
   }
   hkgSave();
-  if (S.done[k]) { const e = app.querySelector(`[data-ud="${k}"]`); if (e) e.innerHTML = uDone(k); clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(a.d), 800); }
+  if (!S.done[k]) { U.ed[k] = 1; if (U.on) uSave(); }
+  const e = app.querySelector(`.uni [data-ud="${k}"]`), t = uNum(k, a.i);
+  if (e && e.dataset.t !== hkVal(k) + '×' + hkVal(k, 'reps')) { e.innerHTML = t; e.dataset.t = hkVal(k) + '×' + hkVal(k, 'reps'); if (e.animate && !uStill()) e.animate([{ transform: 'scale(.82)' }, { transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
+  if (S.done[k]) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(a.d), 800); }
 }
 const hkTicks = (k, f) => { const s = { kg: hkVal(k), reps: hkVal(k, f) }, n = f === 'reps' ? wInt(s.reps) : kgNum(s.kg), l = wVals(f, s), h = wTicks(l, wNear(l, n || 0)); return n == null ? h.split('</span>').map((x, i) => i === 3 ? '<span>–' : x).join('</span>') : h; };
 const hkWheel = (k, f, u, lb) => `<div class="wr hks" data-hk2="${k}" data-k="${f}" tabindex="0" role="slider" aria-label="${lb}: trascina di lato, o tocca per scrivere" aria-valuemin="0" aria-valuemax="300" aria-valuenow="${kgNum(hkVal(k, f)) || 0}"><div style="">${hkTicks(k, f)}</div><small>${u}</small><input inputmode="${f === 'reps' ? 'numeric' : 'decimal'}" enterkeyhint="done" tabindex="-1" data-hkin="${k}" data-f="${f}" aria-label="Scrivi: ${lb}"></div>`;
@@ -2094,12 +2121,27 @@ const uOld = b => { const k = lastKg(b); return k == null ? 0 : +k; };
 const uYes = () => (U.ask != null && uBlk(U.ask) && +U.kg === uOld(uBlk(U.ask)) ? 'Conferma ' : 'Salva ') + kgTxt(+U.kg || 0) + (+U.kg ? ' kg' : '');
 /* dentro al cerchio di una serie fatta: peso e ripetizioni */
 const uDone = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'); return (kg ? `<b${String(kg).length > 3 ? ' class="lg"' : ''}>${wTx(kg)}</b>` : '') + (r !== '' ? `<small>×${esc(r)}</small>` : kg ? '' : ic('check', 18, 3)); };
+/* numero della serie; se hai già cambiato peso o ripetizioni, quelli */
+const uNum = (k, j) => S.done[k] || (U.ed[k] && (kgNum(hkVal(k)) || hkVal(k, 'reps') !== '')) ? uDone(k) : String(j + 1);
+const uStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* la faccina cade sul cerchio come un timbro */
+function uStamp(k) {
+  const n = app.querySelector(`.uni [data-ud="${k}"]`), c = n && n.parentNode, b = c && c.querySelector('.badge'); if (!b) return;
+  [c, b].forEach(x => x.classList.remove('st')); void b.offsetWidth; [c, b].forEach(x => x.classList.add('st'));
+  clearTimeout(U.st); U.st = setTimeout(() => [c, b].forEach(x => x.classList.remove('st')), 600); if (!uStill()) setTimeout(() => vib(14), 150);
+}
+/* l'esercizio di adesso: quello aperto, se no quello del recupero, se no il prossimo */
+function uNow(d) {
+  if (U.o != null) return U.o; if (!U.on || U.d !== d) return null;
+  const m = S.run && S.run.u && String(S.run.key).match(/^\d+:(g?)(\d+)/);
+  return m ? m[1] ? uNextB(d, +m[2]) : +m[2] : uNextB(d, -1);
+}
 function uTrack(d, bi, b, sel) {
   const n = uTot(b), req = uReq(b), w = b.circuit ? 'Giro ' : 'Serie ', sec = +b.rest || 0, nx = uNext(d, bi, -1);
   let h = '';
   for (let j = 0; j < n; j++) {
     const k = uK(d, bi, j), dn = !!S.done[k], v = fbGet(k).v;
-    h += `<button type="button" class="ud${dn ? ' ok' : ''}${j === sel ? ' cu' : ''}${j >= req ? ' opt' : ''}${j === nx && sel < 0 && U.on ? ' nx' : ''}" data-a="uDot" data-b="${bi}" data-j="${j}" aria-expanded="${j === sel}" aria-label="${w + (j + 1)}${j >= req ? ' (facoltativa)' : ''}${dn ? ', fatta' : ''}${v != null ? ', ' + FACES[v][1].toLowerCase() : ''}"><span class="udv" data-ud="${k}">${dn ? b.circuit ? ic('check', 20, 3) : uDone(k) : j + 1}</span>${v != null && FACES[v] ? `<span class="fm badge" data-f="${v}" aria-hidden="true">${ic(FACES[v][0], 19, 2.3)}</span>` : ''}</button>`;
+    h += `<button type="button" class="ud${dn ? ' ok' : ''}${j === sel ? ' cu' : ''}${j >= req ? ' opt' : ''}${j === nx && sel < 0 && U.on ? ' nx' : ''}" data-a="uDot" data-b="${bi}" data-j="${j}" aria-expanded="${j === sel}" aria-label="${w + (j + 1)}${j >= req ? ' (facoltativa)' : ''}${dn ? ', fatta' : ''}${v != null ? ', ' + FACES[v][1].toLowerCase() : ''}"><span class="udv" data-ud="${k}">${b.circuit ? dn ? ic('check', 20, 3) : j + 1 : uNum(k, j)}</span>${v != null && FACES[v] ? `<span class="fm badge" data-f="${v}" aria-hidden="true">${ic(FACES[v][0], 19, 2.3)}</span>` : ''}</button>`;
     if (j < n - 1) {
       const rk = uR(d, bi, j), on = !!S.run && S.run.key === rk, past = !on && dn && !!S.done[uK(d, bi, j + 1)];
       h += `<button type="button" class="ugp lp${on ? ' on' : past ? ' ok' : ''}" data-a="uRest" data-pick="rest" data-u="1" data-k="${rk}" data-p="${d}:${bi}:${b.circuit ? 'c' : ''}" data-i="${j}" data-d="${d}" data-b="${bi}" data-s="${sec}"${on ? ' data-live="rbar"' : ''} style="--rp:${on ? (runPct() / 100).toFixed(3) : 0}" aria-label="${on ? 'Salta il recupero' : 'Avvia il recupero di ' + esc(restLabel(sec))}. Tieni premuto per cambiare il tempo"><i></i><b>${on ? runSpan() : sec ? restLabel(sec) : ''}</b></button>`;
@@ -2119,28 +2161,32 @@ const uAskH = b => { const old = uOld(b); return `<div class="upa uas" data-key=
     ${hkWheel('ask', 'kg', 'kg', 'Peso per la prossima volta')}
     <div class="ubt${+U.kg === old ? ' one' : ''}"><button type="button" class="ub1" data-a="uKeep" data-v="old">${old ? 'Lascia ' + kgTxt(old) : 'Non tenerlo'}</button><button type="button" class="ub2" data-a="uKeep">${ic('check', 20, 3)}<span data-uy>${uYes()}</span></button></div></div>`; };
 function uRows(d) {
-  const day = PLAN[d], W = (app.offsetWidth || 390) - 40; LCW = crowdOf(d);
+  const day = PLAN[d], W = (app.offsetWidth || 390) - 40, cmp = !!CFG.ucmp, now = uNow(d); LCW = crowdOf(d);
   return day.blocks.map((b, bi) => {
     const its = b.circuit ? b.items : [b], req = uReq(b), n = uTot(b), op = U.o === bi, ask = U.ask === bi && U.j == null;
     let dn = 0; for (let i = 0; i < req; i++) if (S.done[uK(d, bi, i)]) dn++;
     const sel = op && U.j != null && U.j < n ? U.j : -1; if (sel >= 0) U.pj[bi] = sel;
     const pj = sel >= 0 ? sel : U.pj[bi] != null && U.pj[bi] < n ? U.pj[bi] : Math.max(0, uNext(d, bi, -1));
-    const ds = Math.round(Math.max(32, Math.min(50, W / n / 1.6))), f = n > 1 ? pj / (n - 1) : 0;
+    const ds = Math.round(Math.max(cmp ? 30 : 32, Math.min(cmp ? 38 : 50, W / n / 1.6))), f = n > 1 ? pj / (n - 1) : 0;
     const cw = ii => LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : '';
     const cell = x => { const kg = kgCell(x); return `<span class="c">${esc(x.reps)}</span><span class="c">${kg}</span>`; };
     const sets = b.circuit ? b.circuit : b.opt ? b.sets + '–' + (b.sets + b.opt) : b.sets;
+    const nw = now === bi, live = U.on && U.d === d, nx = uNext(d, bi, -1), w = b.circuit ? 'giro ' : 'serie ', rin = live && S.run && S.run.u && new RegExp('^' + d + ':' + bi + ':').test(S.run.key), of = j => w + (j + 1) + ' di ' + Math.max(req, j + 1);
+    /* riga sopra il nome: dice a che punto sei */
+    const kk = !nw ? '' : ask || nx < 0 && sel < 0 ? 'Finito' : sel < 0 && rin ? 'Recupero, poi ' + w + (nx + 1) : (!live ? '' : !op && S.run && S.run.u ? 'Prossimo · ' : 'Adesso · ') + of(sel >= 0 ? sel : nx);
+    const nm = t => `<span class="exname"><small class="ukk${nw ? ' on' : ''}${live ? ' lv' : ''}">${kk}</small><span class="uxn">${t}</span></span>`;
     const num = `<span class="unn" aria-hidden="true">${dn >= req ? ic('check', 17, 3) : `<span>${bi + 1}</span>`}</span>`, ch = ic('down', 17, 2.4);
     const head = b.circuit
-      ? `<span class="ug">${num}<span class="exname">${esc(b.label || 'Superset')}</span><span class="c">${esc(sets)}</span><span></span><span></span>${ch}</span>${b.items.map((x, ii) => `<span class="ug it"><span></span><span class="exname">${esc(x.name)}${cw(ii)}</span><span></span>${cell(x)}<span></span></span>`).join('')}`
-      : `<span class="ug">${num}<span class="exname">${esc(b.name)}${cw(0)}</span><span class="c">${esc(sets)}</span>${cell(b)}${ch}</span>`;
+      ? `<span class="ug">${num}${nm(esc(b.label || 'Superset'))}<span class="c">${esc(sets)}</span><span></span><span></span>${ch}</span>${b.items.map((x, ii) => `<span class="ug it"><span></span><span class="exname">${esc(x.name)}${cw(ii)}</span><span></span>${cell(x)}<span></span></span>`).join('')}`
+      : `<span class="ug">${num}${nm(esc(b.name) + cw(0))}<span class="c">${esc(sets)}</span>${cell(b)}${ch}</span>`;
     const extra = its.map((x, ii) => {
       const hk = d + ':h' + bi + ':' + ii;
       return (holdOf(x) ? holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk) : '') + (x.tempo ? `<span class="pill xchip tempo">${ic('pause', 14, 2.4)}${esc(x.tempo)}</span>` : '');
     }).join(''), notes = its.map(exNotes).join('');
     const gk = d + ':g' + bi, gon = !!S.run && S.run.key === gk, gs = gapOf(b), gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') && gs > 0;
     const pan = sel >= 0 || (op && ask), edge = f === 0 ? ' l' : f === 1 ? ' r' : '';
-    return `<li class="ux${op ? ' op' : ''}${dn >= req ? ' ok' : ''}" data-key="u${bi}" data-bi="${bi}" style="--p:${(dn / req).toFixed(3)}">
-      <button type="button" class="urw" data-a="uTap" data-b="${bi}" aria-expanded="${op}">${head}</button>
+    return `<li class="ux${op ? ' op' : ''}${nw ? ' now' : ''}${dn >= req ? ' ok' : ''}" data-key="u${bi}" data-bi="${bi}" style="--p:${(dn / req).toFixed(3)}">
+      <button type="button" class="urw" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''}>${head}</button>
       <div class="ufo${op ? ' op' : ''}"${op ? '' : ' inert'}><div>
         <div class="uex">${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
         <div class="us${sel >= 0 ? ' sel' + edge : ''}${pan ? ' pan' : ''}${n > 1 && (W - n * ds) / (n - 1) < 47 ? ' nar' : ''}" style="--ds:${ds}px;--x:${(f * (W - ds)).toFixed(1)}px"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
@@ -2152,13 +2198,14 @@ function uRows(d) {
 }
 function vAllHub() {
   if (U.show != null) setTimeout(uShow, 80);
-  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], mine = U.on && U.d === hd, st = mine || hubStarted(hd), all = st && uAll(hd) && U.ask == null, r = S.run && S.run.u ? S.run : null;
-  return `<div class="uni" data-d="${hd}"><div class="scroll">
-    <header class="uhd"><h1 class="h1">Allenamento</h1>${U.on ? `<button type="button" class="uck" data-a="uPause" aria-label="${U.pause ? 'Riprendi il tempo' : 'Metti in pausa'}"><b data-live="uel">${fmt(uSecs())}</b>${ic(U.pause ? 'play' : 'pause', 16, 2.6)}</button>` : ''}</header>
-    <div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>
+  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], mine = U.on && U.d === hd, st = mine || hubStarted(hd), all = st && uAll(hd) && U.ask == null, r = S.run && S.run.u ? S.run : null, cmp = !!CFG.ucmp;
+  const h1 = '<h1 class="h1">Allenamento</h1>', ck = U.on ? `<button type="button" class="uck" data-a="uPause" aria-label="${U.pause ? 'Riprendi il tempo' : 'Metti in pausa'}"><b data-live="uel">${fmt(uSecs())}</b>${ic(U.pause ? 'play' : 'pause', 16, 2.6)}</button>` : '';
+  return `<div class="uni${cmp ? ' cmp' : ''}" data-d="${hd}"><div class="scroll">
+    <header class="uhd" data-key="hd">${h1}${cmp ? '' : ck}</header>
+    <div class="utp"><div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div><button type="button" class="ucb" data-a="uCmp" aria-pressed="${cmp}" aria-label="${cmp ? 'Passa alla vista ampia' : 'Passa alla vista compatta'}">${ic(cmp ? 'loose' : 'dense', 18, 2.2)}</button>${cmp ? ck : ''}</div>
     <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2>${r ? `<button type="button" class="urp" data-a="uGo" aria-label="Recupero in corso: vai all'esercizio">${runSpan()}</button>` : ''}</div>
     ${cwBar(hd).replace('class="cwbar"', 'class="cwbar flat"')}
-    ${hp.blocks.length ? `<div class="hubv"><div class="ug uth" aria-hidden="true"><span></span><span>Esercizio</span><span>Serie</span><span>Rip.</span><span>Kg</span><span></span></div><ol class="uls">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
+    ${hp.blocks.length ? `<div class="hubv"><div class="ug uth" aria-hidden="true"><span></span><span>Esercizio</span><span>Serie</span><span>Rip.</span><span>Kg</span><span></span></div><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     ${all ? `<section class="card ufi" data-key="fin"><b>Allenamento finito</b><button type="button" class="btn-primary" data-a="uFinish" data-d="${hd}">Salva e vedi il riepilogo</button></section>` : ''}
     ${st ? `<div class="uen" data-key="end"><button type="button" data-a="hubCancel" data-d="${hd}">Annulla allenamento</button>${all ? '' : `<button type="button" data-a="uFinish" data-d="${hd}">Termina e salva</button>`}</div>` : ''}
     <div style="height:72px;flex:none"></div>
@@ -2235,6 +2282,7 @@ const UA = {
     uRun(k, s); U.j = null; if (el.dataset.pick === 'gap' && U.ask !== +el.dataset.b) U.o = null; uGo();
   },
   uGo() { S.day = U.d; const m = S.run && String(S.run.key).match(/^\d+:(g?)(\d+)/); if (!m) return; const nb = m[1] && U.ask == null ? U.o != null ? U.o : uNextB(S.day, +m[2]) : +m[2]; if (nb != null) { U.o = nb; U.show = nb; } uGo(); },
+  uCmp() { CFG.ucmp = !CFG.ucmp; vib(8); save(); if (U.o != null) U.show = U.o; uGo(); },
   uPause() { if (U.pause) { U.pause = false; U.t0 = Date.now(); } else { U.el = uSecs(); U.pause = true; } vib(8); uGo(); },
   uFinish(el) {
     const d = +el.dataset.d || 0; if (!hubStarted(d)) { toast('Non hai ancora segnato nessuna serie'); return; }
@@ -4546,6 +4594,7 @@ function vProfilo() {
         <label class="chk"><span>Spunto<small>Un record recente o un muscolo fermo da tanti giorni</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.tip" ${hid('oggi.tip') ? '' : 'checked'}></label>
         <span class="grp" style="display:block;margin:14px 0 2px">Allenamento</span>
         <label class="chk"><span>Nuovo allenamento<small>Scheda, Diario e Focus con un solo cronometro: pesi e serie si segnano scorrendo il dito. Spento, resta l'allenamento di prima.</small></span><input type="checkbox" data-in="flow2" ${CFG.flow2 ? 'checked' : ''}></label>
+        <label class="chk"><span>Vista compatta<small>La scheda occupa meno spazio. Si cambia anche dalla pagina Allenamento, col tasto accanto ai giorni.</small></span><input type="checkbox" data-in="optToggle" data-k="ucmp" ${CFG.ucmp ? 'checked' : ''}></label>
         <label class="chk"><span>Focus a schermo intero<small>Una serie alla volta a schermo intero, come prima. Spento, l'allenamento si fa tutto dalla scheda.</small></span><input type="checkbox" data-in="optToggle" data-k="fullw" ${CFG.fullw ? 'checked' : ''}></label>
         <label class="chk"><span>Le volte precedenti in fondo<small>Sotto le serie, le ultime 3 volte dell'esercizio. Anche senza, tieni premuto su «Ultima volta» di una serie.</small></span><input type="checkbox" data-in="optToggle" data-k="wHist" ${CFG.wHist ? 'checked' : ''}></label>
       </div>
@@ -4898,7 +4947,7 @@ const A = {
   fb(el) {
     const k = el.dataset.k, v = +el.dataset.v, tg = fbTarget(k, true);
     tg.v = tg.v === v ? null : v; tg.at = new Date().toISOString();
-    fbSave(); if (k[0] !== 'G') logBuild(fbDay(k)); render();
+    fbSave(); if (k[0] !== 'G') logBuild(fbDay(k)); render(); if (tg.v != null) uStamp(k);
   },
   fbClose() { S.fbAsk = null; render(); },
   fbAsk(el) { S.fbAsk = S.fbAsk === el.dataset.k ? null : el.dataset.k; render(); },
@@ -4955,7 +5004,7 @@ const A = {
     Object.keys(S.done).forEach(k => { if (k.startsWith(d + ':')) delete S.done[k]; });
     const h = hkgAll(); Object.keys(h).forEach(k => { if (k.startsWith(d + ':')) delete h[k]; }); hkgSave();
     if (S.run && String(S.run.key).startsWith(d + ':')) S.run = null;
-    if (U.on && U.d === d) uReset(); else Object.assign(U, { o: null, j: null, ask: null });
+    if (U.on && U.d === d) uReset(); else Object.assign(U, { o: null, j: null, ask: null, ed: {} });
     logBuild(d); render(); toast('Allenamento annullato');
   },
   wStart(el) { const d = Math.min(+el.dataset.d || 0, PLAN.length - 1);
