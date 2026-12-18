@@ -419,20 +419,15 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxb{position:relative;padding:4px 6px;border-bottom:1px solid var(--line);border-radius:0;transition:background-color .3s,border-radius .3s,border-color .3s}
 .hxb:last-of-type{border-bottom:0}
 .hxb.ss{background:var(--card);border-radius:16px;margin:8px 0;border-bottom:0;padding:2px 6px 6px}
-.hxb.sel{background:var(--card);border-radius:16px;border-bottom-color:transparent}
-.hxb.ss.sel{background:var(--card2)}
 .hxi{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:4px;padding:2px 0}
 .hx .trow{grid-template-columns:minmax(0,1fr) 32px 46px 46px}
 .hx .exnotes{margin-left:32px}
 .hx .kgp{margin:0 -26px}.hx .kgp .kgw{padding-left:58px}
 .hx .kgw-none{padding-left:58px}
 .hxn{position:relative;flex:none;width:26px;height:26px;margin-right:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-style:italic;font-weight:900;font-size:15px;color:var(--muted);background:var(--card);transition:background-color .3s,color .3s,transform .25s cubic-bezier(.34,1.56,.64,1)}
-.hxn::after{content:'';position:absolute;inset:-9px}
-.hxn:active{transform:scale(.9)}
 .hx.live .hxn{background:radial-gradient(circle,var(--bg) 0 10px,transparent 10.5px),conic-gradient(var(--red) calc(var(--p) * 360deg),var(--line3) 0)}
-.hx.live .hxb.sel .hxn,.hx.live .ss .hxn{background:radial-gradient(circle,var(--card) 0 10px,transparent 10.5px),conic-gradient(var(--red) calc(var(--p) * 360deg),var(--line3) 0)}
+.hx.live .ss .hxn{background:radial-gradient(circle,var(--card) 0 10px,transparent 10.5px),conic-gradient(var(--red) calc(var(--p) * 360deg),var(--line3) 0)}
 .hx.live .hxb.dn .hxn{background:var(--red);color:#fff}
-.hxi.open .hxn,.hx.live .hxi.open .hxn{background:var(--text);color:var(--bg)}
 /* la parte avanzata: si apre in altezza (0fr → 1fr) a cascata */
 .hxl{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.32,.72,0,1),opacity .3s;transition-delay:calc(var(--i, 0) * 25ms)}
 .hxl>div{min-height:0;overflow:hidden}
@@ -446,14 +441,6 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxg .hxl>div{display:flex;justify-content:center}
 .hxg .gapr{padding:2px 10px;min-height:0}
 /* la forma che si apre dal numero */
-.hxi.open{margin:6px 0;padding:8px 0 10px}
-.hxi.open::before{content:'';position:absolute;inset:0 -6px;border-radius:18px;background:var(--card2);z-index:-1;box-shadow:0 0 0 1px var(--line2);animation:hxBg .55s cubic-bezier(.32,.72,0,1) both}
-.hxb.sel .hxi.open::before,.hxb.ss .hxi.open::before{background:var(--card3)}
-.hxi.shut::before{animation:hxBgOut .23s ease-in both}
-.hxi.shut .hxo{transition:opacity .15s;opacity:0}
-@keyframes hxBg{from{clip-path:circle(13px at 19px 31px)}to{clip-path:circle(160% at 19px 31px)}}
-@keyframes hxBgOut{from{clip-path:circle(160% at 19px 31px)}to{clip-path:circle(13px at 19px 31px)}}
-.hxo{display:flex;flex-direction:column;gap:8px;margin:2px 6px 0 32px;animation:hxoIn .45s .12s cubic-bezier(.32,.72,0,1) both}
 @keyframes hxoIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .hxo .eyebrow{font-size:10px}
 .hxo-kg{display:flex;align-items:stretch;gap:8px;min-width:0}
@@ -488,7 +475,6 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxs-h li.up{color:var(--good)}.hxs-h li.dn{color:var(--bad)}
 .hxs-none{align-self:center;padding-left:6px;font-size:12.5px;color:var(--dim)}
 .hxs .nrow.hfb{padding:0}
-.hxb.sel .hxs,.hxb.sel .hxs-tab{background:var(--card3)}
 .hxgr{justify-content:flex-start!important;padding:2px 0!important}
 .hxgr::before,.hxgr::after{display:none}
 .hxg .hxl>div{display:block}
@@ -503,8 +489,6 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxs-tab::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card2) 14px)}
 .hxs-w.l .hxs-tab::before,.hxs-w.r .hxs-tab::after{display:none}
 .hxs-w.l .hxs{border-top-left-radius:0}.hxs-w.r .hxs{border-top-right-radius:0}
-.hxb.sel .hxs-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card3) 14px)}
-.hxb.sel .hxs-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card3) 14px)}
 .hxs{margin:8px -7px 0;border-radius:20px;animation:none}
 .hxs-w.move .hxs-tab{animation:hxsMove .6s cubic-bezier(.3,1.35,.45,1) both}
 .hxs-w.first .hxs-tab{animation:hxsGrow .5s cubic-bezier(.3,1.25,.45,1) both;transform-origin:50% 20px}
@@ -517,22 +501,54 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hxs .hxo-now input{touch-action:none;-webkit-user-select:none;user-select:none}
 .hx .tset{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* linea verticale che unisce i numeri */
-.hxb::before{content:'';position:absolute;left:18px;top:40px;bottom:-1px;width:2px;border-radius:1px;background:var(--line2);transition:background-color .4s}
-.hxb.ss::before{top:32px}
-.hx > .hxb:last-of-type::before{display:none}
+/* Diario: la linea passa dietro ai pallini e li tocca sempre; nella vista normale non c'è */
+.hxb::before,.hxb.ss .hxi:has(+ .hxi)::before{content:'';position:absolute;left:18px;top:0;bottom:-2px;width:2px;background:var(--line3);transform:scaleY(0);transform-origin:50% 0;transition:transform .2s,background-color .4s}
+.hxb.ss::before{top:-9px;bottom:-9px}.hxb.ss .hxi:has(+ .hxi)::before{left:12px;top:24px;bottom:-24px;z-index:-1}
+.hx > .hxb:first-of-type::before{top:28px}
+.hx > .hxb:last-of-type::before{bottom:auto;height:28px}.hx > .hxb.ss:last-of-type::before{height:66px}
+.hx.live .hxb::before,.hx.live .hxb.ss .hxi:has(+ .hxi)::before{transform:none;transition:transform .5s calc(var(--i,0) * 70ms) cubic-bezier(.4,0,.3,1),background-color .4s}
 .hx.live .hxb.dn::before{background:var(--red)}
+.hxn{z-index:1}.hx.live .ss .hxn,.hx.live .hxn{background-color:var(--bg)}.hx.live .hxb.dn .hxn{background:var(--red)}
+.hx .tline{height:2px;background:var(--line3)}.hx .tline.on{background:var(--red)}
+/* vista normale: niente cronologia */
+.hx .kgx,.hxh .kgsp{transition:width .4s cubic-bezier(.32,.72,0,1),opacity .3s,transform .4s cubic-bezier(.32,.72,0,1)}
+.hx:not(.live) .kgx{width:0;opacity:0;transform:scale(.4);pointer-events:none;visibility:hidden;overflow:hidden}.hubv:has(.hx:not(.live)) .kgsp{width:0}.hx:not(.live) .kgp{display:none}
+/* accendendo il Diario: la linea scende, i pallini compaiono in fila, i recuperi li uniscono */
+.hx.reveal .hxn{animation:diPop .5s calc(var(--i,0) * 70ms) cubic-bezier(.34,1.56,.64,1)}
+.hx.reveal .tset,.hx.reveal .hxrn-i{animation:diPop .5s calc(var(--i,0) * 70ms + var(--q,0) * 60ms + 220ms) cubic-bezier(.34,1.56,.64,1) backwards}
+.hx.reveal .tline{animation:diLine .35s calc(var(--i,0) * 70ms + var(--q,0) * 60ms + 260ms) ease-out backwards;transform-origin:0 50%}
+.hx.reveal .trest,.hx.reveal .hxrn-t,.hx.reveal .nrow{animation:diIn .4s calc(var(--i,0) * 70ms + var(--q,0) * 60ms + 300ms) ease-out backwards}
+.hx .track>:nth-child(2){--q:1}.hx .track>:nth-child(3){--q:2}.hx .track>:nth-child(4){--q:3}.hx .track>:nth-child(5){--q:4}.hx .track>:nth-child(6){--q:5}.hx .track>:nth-child(n+7){--q:6}
+@keyframes diPop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}@keyframes diLine{from{transform:scaleX(0)}to{transform:none}}@keyframes diIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hx.reveal *,.hx *::before,.hxb::before{animation:none!important;transition:none!important}}
+/* peso della serie: − valore +, e a destra le volte prima (un tocco le riusa) */
+.hkr{display:flex;align-items:stretch;gap:12px;min-width:0}
+.hks{flex:none;display:grid;grid-template-columns:40px 66px 40px;height:56px;border-radius:16px;background:var(--hi);overflow:hidden}
+.hks button{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:var(--text)}.hks button:active{background:var(--hi)}
+.hks .m{flex-direction:column;gap:1px;line-height:1}.hks .m b{font-family:var(--cond);font-weight:800;font-size:29px;font-variant-numeric:tabular-nums}.hks .m small{font-size:11px;font-weight:600;color:var(--muted)}html.f-soft .hks .m b{font-size:24px}
+.hkh{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:flex-end;gap:5px}
+.hkh button{flex:1;max-width:46px;min-width:0;height:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.hkh b{font-size:13px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}.hkh i{width:100%;border-radius:4px 4px 0 0;background:var(--line3)}.hkh .on b{color:var(--redt)}.hkh .on i{background:var(--red)}
+.hkh p{margin:auto 0;flex:1;font-size:12px;line-height:1.35;color:var(--dim)}
+.hkp{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end}.hkp>.bk{flex:1;width:100%}
+.hkp>div{background:var(--card2);border-radius:26px 26px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -14px 44px var(--shadow)}.hkp.in>div{animation:kgUp .42s cubic-bezier(.32,.72,0,1)}.hkp.out{pointer-events:none}.hkp.out>div{animation:kgDown .3s cubic-bezier(.32,.72,0,1) forwards}
+.hkp-h{display:flex;align-items:center;gap:10px}.hkp-h>span{flex:1;min-width:0;font-size:13px;color:var(--muted)}.hkp-h>span b{display:block;font-size:16px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hkp-h label{flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:13px;background:var(--hi);font-size:13px;color:var(--muted)}.hkp-h input{width:52px;border:0;background:none;color:var(--text);font-size:17px;font-weight:700;text-align:center;padding:0}.hkp-h input:focus{outline:none}.hkp-h label:focus-within{box-shadow:0 0 0 2px var(--red)}
+.hkp-h button{flex:none;height:44px;padding:0 18px;border-radius:13px;background:var(--red);color:#fff;font-size:15px;font-weight:700}
+.hkp .wr{height:92px;background:var(--hi)}.hkp .wr>div{height:64px;width:588px;margin-left:-294px;grid-template-columns:repeat(7,84px)}.hkp .wr>div>span:nth-child(4){font-size:44px}.hkp .wr>div>span{font-size:23px}
+@media (max-width:350px){.hkr{gap:8px}.hks{grid-template-columns:34px 56px 34px}.hks .m b{font-size:25px}.hkh button:first-child:nth-last-child(4){display:none}}
 .hxb{border-bottom-color:transparent}
 .hxb > *{position:relative}
 .hxg{position:relative}
 .hxg::before,.hxg::after{content:'';position:absolute;left:18px;top:0;width:2px;border-radius:1px}
-.hxg::before{bottom:0;background:var(--line2)}
+.hxg::before{bottom:0;border-radius:0;background:var(--line3)}
 .hxg::after{height:calc(var(--rp, 0) * 100%);background:linear-gradient(var(--red),var(--redh));box-shadow:0 0 8px rgba(var(--redr),.7);transition:height 1s linear;opacity:0}
 .hxg.run::after{opacity:1}
 .hxg .hxl>div{display:block}
 .hxgr{padding:4px 0!important}
 /* il nodo del riposo: icona sulla linea, anello che si consuma */
 .hxrn{height:34px;padding:0 12px 0 5px!important;gap:8px!important;border-radius:17px;color:var(--dim);background:none}
-.hxrn-i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line2);color:var(--muted)}
+.hxrn-i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line3);color:var(--muted)}
 .hxb.sel + .hxg .hxrn-i{background:var(--bg)}
 .hxg .hxrn.run{color:var(--text);background:none}
 .hxg .hxrn.run .hxrn-i{width:32px;height:32px;margin-left:-2px;color:var(--redt);background:radial-gradient(circle,var(--bg) 0 12.5px,transparent 13px),conic-gradient(var(--red) calc(var(--rp, 0) * 360deg),var(--line3) 0);box-shadow:0 0 0 0 rgba(var(--redr),.45);animation:hxPulse 1.8s ease-out infinite}
@@ -2097,19 +2113,33 @@ function hxFaces(b, d, bi) {
   const k = pre + 'n' + last, lb = (b.circuit ? 'Giro ' : 'Serie ') + (last + 1);
   return `<div class="nrow hfb"><span class="nfaces" role="group" aria-label="${lb}: com'è andata?">${faces(k, fbGet(k).v)}</span><input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fbGet(k).note || '')}" placeholder="Nota ${lb.toLowerCase()}" aria-label="Nota ${lb.toLowerCase()}"></div>`;
 }
-/* tocca il numero: l'esercizio si apre in una forma con i pesi (vecchi e di oggi), note, faccine */
-function hxShape(x, b, d, bi) {
-  const one = !b.circuit;
-  const now = one ? `<label class="hxo-now"><small>Oggi</small><span class="tpk-in"><input inputmode="decimal" data-in="hkgAll" data-d="${d}" data-b="${bi}" data-n="${(x.sets | 0) + (x.opt | 0)}" value="${esc(hubKg(d, bi, 0, x))}" aria-label="Chili di oggi: ${esc(x.name)}"><i>kg</i></span></label>` : '';
-  return `<div class="hxo" role="group" aria-label="Pesi, note e com'è andata: ${esc(x.name)}">
-    <span class="eyebrow">Pesi</span>
-    <div class="hxo-kg">${now}<div class="hxo-w">${kgTrend(x.name)}</div></div>
-    ${exNotes(x) ? `<div class="hxo-sep"></div>${exNotes(x)}` : ''}
-    ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span>${hxFaces(b, d, bi)}`}
-  </div>`;
-}
 /* modalità avanzata: la serie di adesso (l'ultima fatta, se no la prima) si allarga in un riquadro con pesi e com'è andata */
 let HXF = {};
+const hkAt = k => { const m = String(k).match(/^(\d+):(\d+):n(\d+)$/), b = m && PLAN[+m[1]] && PLAN[+m[1]].blocks[+m[2]]; return b ? { d: +m[1], bi: +m[2], i: +m[3], b } : null; };
+const hkVal = k => { const a = hkAt(k); return a ? hubKg(a.d, a.bi, a.i, a.b) : ''; };
+/* peso di una serie del Diario; le serie dopo, non fatte e con lo stesso peso, lo seguono */
+function hkSet(k, v) {
+  const a = hkAt(k); if (!a) return;
+  if (!S.hkf || S.hkf.k !== k) { const o = hkVal(k), n = (a.b.sets | 0) + (a.b.opt | 0), f = []; for (let j = a.i + 1; j < n; j++) { const q = a.d + ':' + a.bi + ':n' + j; if (!S.done[q] && hkVal(q) === o) f.push(q); } S.hkf = { k, f }; }
+  [k].concat(S.hkf.f).forEach(q => { hkgAll()[q] = wTx(v); }); hkgSave();
+  if (S.done[k]) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(a.d), 800); }
+  const c = app.querySelector(`[data-hkc="${k}"] .hkr`); if (c) c.outerHTML = hkRow(k);
+  const i = app.querySelector('.hkp input'); if (i && i !== document.activeElement) i.value = wTx(v);
+}
+function hkRow(k) {
+  const a = hkAt(k), v = hkVal(k), n = kgNum(v), h = exHistory(a.b.name).filter(r => r.date < todayIso() && r.sets[a.i] && kgNum(r.sets[a.i].kg)).slice(-4).map(r => ({ d: fdIt(r.date).split(' ').slice(0, 2).join(' '), v: kgNum(r.sets[a.i].kg) }));
+  const mx = Math.max(1, ...h.map(x => x.v)), lo = Math.min(...h.map(x => x.v), mx) * .85;
+  return `<div class="hkr"><div class="hks" role="group" aria-label="Chili della serie ${a.i + 1}"><button type="button" data-a="hkStep" data-k="${k}" data-v="-1" aria-label="Meno peso">−</button><button type="button" class="m" data-a="hkOpen" data-k="${k}" aria-label="${n ? wTx(n) + ' chili' : 'Peso da scrivere'}: apri il righello"><b>${n ? wTx(n) : '–'}</b><small>kg</small></button><button type="button" data-a="hkStep" data-k="${k}" data-v="1" aria-label="Più peso">+</button></div>
+    <div class="hkh" role="group" aria-label="Serie ${a.i + 1}, le volte prima: tocca un peso per usarlo">${h.length ? h.map(x => `<button type="button" data-a="hkUse" data-k="${k}" data-v="${x.v}"${x.v === n ? ' class="on"' : ''} aria-label="${wTx(x.v)} chili, ${x.d}: usa questo peso"><b>${wTx(x.v)}</b><i style="height:${Math.round(5 + 15 * (x.v - lo) / Math.max(.1, mx - lo))}px"></i><span>${x.d}</span></button>`).join('') : '<p>I pesi delle volte prima compariranno qui.</p>'}</div></div>`;
+}
+/* righello che sale dal basso */
+function hkSheet() {
+  const k = S.hks, a = hkAt(k); if (!a) return '';
+  const v = kgNum(hkVal(k)) || 0, l = wVals('kg', { kg: v }), nw = S.hksNew; S.hksNew = false;
+  return `<div class="hkp${nw ? ' in' : ''}" role="dialog" aria-label="Peso della serie ${a.i + 1}"><button type="button" class="bk" data-a="hkClose" aria-label="Chiudi"></button><div>
+    <div class="hkp-h"><span><b>${esc(a.b.name)}</b>Serie ${a.i + 1}</span><label><input inputmode="decimal" data-hkin="${k}" value="${v ? wTx(v) : ''}" placeholder="–" aria-label="Scrivi i chili">kg</label><button type="button" data-a="hkClose">Fatto</button></div>
+    <div class="wr" data-hk2="${k}" data-k="kg" tabindex="0" role="slider" aria-label="Chili serie ${a.i + 1}" aria-valuemin="0" aria-valuemax="300" aria-valuenow="${v}"><div>${wTicks(l, wNear(l, v))}</div><small>kg, trascina di lato</small></div></div></div>`;
+}
 function hxSet(x, d, bi, live) {
   const P = d + ':' + bi + ':', tot = (x.sets | 0) + (x.opt | 0) || 1;
   let cur = 0; for (let i = 0; i < tot; i++) if (S.done[P + 'n' + i]) cur = i;
@@ -2118,9 +2148,8 @@ function hxSet(x, d, bi, live) {
   const edge = f === 0 ? ' l' : f === 1 ? ' r' : '';
   return `<div class="hxs-w${first ? ' first' : f !== f0 ? ' move' : ''}${edge}" style="--f:${f.toFixed(3)};--f0:${f0.toFixed(3)}"><span class="hxs-tab" aria-hidden="true"></span>
     ${trackHtml(P, x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, null, true)}
-    <div class="hxs" role="group" aria-label="Serie ${cur + 1}: peso e com'è andata">
-      <span class="eyebrow">Serie ${cur + 1} · peso</span>
-      <div class="hxo-kg"><label class="hxo-now"><small>Oggi</small><span class="tpk-in"><input inputmode="decimal" data-in="hkg" data-k="${k}" data-hk="${k}" value="${esc(hubKg(d, bi, cur, x))}" aria-label="Chili di oggi, serie ${cur + 1}. Tieni premuto: su copia la serie prima, giù scegli scorrendo"><i>kg</i></span></label><span class="hxs-tip">Tocca per scrivere · tieni premuto: ↑ copia la serie prima, ↓ scegli scorrendo</span></div>
+    <div class="hxs" role="group" data-hkc="${k}" aria-label="Serie ${cur + 1}: peso e com'è andata">
+      ${hkRow(k)}
       ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span><div class="nrow hfb"><span class="nfaces" role="group" aria-label="Serie ${cur + 1}: com'è andata?">${faces(k, fb.v)}</span><input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Nota serie ${cur + 1}" aria-label="Nota serie ${cur + 1}"></div>`}
     </div></div>`;
 }
@@ -2132,10 +2161,8 @@ function hubTable(d, live) {
     const its = b.circuit ? b.items : [b], me = P + bi;
     const tot = Math.max(1, b.circuit ? +b.circuit : +b.sets || 1), pre = b.circuit ? P + bi + ':c' : P + bi + ':';
     let dn = 0; for (let i = 0; i < tot; i++) if (S.done[pre + 'n' + i]) dn++;
-    let anyOpen = false;
     const items = its.map((x, ii) => {
-      const n = b.circuit ? num + String.fromCharCode(97 + ii) : num, ok = me + ':' + ii, open = S.hxo === ok;
-      if (open) anyOpen = true;
+      const n = b.circuit ? num + String.fromCharCode(97 + ii) : num;
       const sets = b.circuit ? b.circuit : (x.opt ? x.sets + '–' + (x.sets + x.opt) : x.sets), kg = kgCell(x);
       let chips = '';
       if (holdOf(x)) { const hk = P + 'h' + bi + ':' + ii; chips += holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk); }
@@ -2143,15 +2170,15 @@ function hubTable(d, live) {
       const sel = live && S.hsel === me && !b.circuit;
       if (!sel && ii === 0) delete HXF[me];
       const extra = (chips ? `<div class="row hxc">${chips}</div>` : '') + (b.circuit ? '' : sel ? hxSet(x, d, bi, live) : trackHtml(P + bi + ':', x.sets, x.opt, +x.rest || 0, 'Serie', d, bi, null, true));
-      return `<div class="hxi${open ? ' open' : ''}">
-        <div class="trw"><button type="button" class="hxn" data-a="hxOpen" data-k="${ok}" aria-expanded="${open}" aria-label="${open ? 'Chiudi' : 'Apri pesi, note e com\'è andata'}: ${esc(x.name)}">${n}</button><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exname">${esc(x.name)}${LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : ''}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${open ? '' : kgBtn(x.name)}</div>
-        ${open ? '' : kgPanel(x.name)}
-        ${open ? hxShape(x, b, d, bi) : exNotes(x)}
+      return `<div class="hxi">
+        <div class="trw"><span class="hxn" aria-hidden="true">${n}</span><a href="#esercizio-${d}-${bi}-${ii}" class="trow" aria-label="${esc(x.name + ': ' + sets + (b.circuit ? ' giri' : ' serie') + ' da ' + x.reps + (kg === '—' ? '' : kg === 'c.l.' ? ', corpo libero' : ', ' + kg + ' kg'))}"><span class="exname">${esc(x.name)}${LCW && LCW[bi] && LCW[bi].items[ii] && LCW[bi].items[ii].lv ? cwBadge(LCW[bi].items[ii]) : ''}</span><span class="c">${esc(sets)}</span><span class="c r">${esc(x.reps)}</span><span class="c k">${kg}</span></a>${kgBtn(x.name)}</div>
+        ${kgPanel(x.name)}
+        ${exNotes(x)}
         ${extra ? `<div class="hxl"${ina}><div><div class="hxl-in">${extra}</div></div></div>` : ''}
       </div>`;
     }).join('');
     const circ = b.circuit ? `<div class="hxl-in"><span class="eyebrow" style="font-size:10px">Giri</span>${trackHtml(P + bi + ':c', b.circuit, 0, +b.rest || 0, 'Giro', d, bi)}</div>` : '';
-    const fb = anyOpen || !b.circuit ? '' : hxFaces(b, d, bi);
+    const fb = !b.circuit ? '' : hxFaces(b, d, bi);
     const gk = P + 'g' + bi, gon = S.run && S.run.key === gk, gs = gapOf(b);
     const gap = bi < day.blocks.length - 1 && !hid('scheda.gaps') ? `<li class="hxg${gon ? ' run' : ''}"${gon ? ' data-live="rbar"' : ''} style="--i:${bi};--rp:${gon ? (runPct() / 100).toFixed(3) : 0}"><div class="hxl"${ina}><div><div class="gapr hxgr"><button type="button" class="gapb hxrn lp${gon ? ' run' : ''}" data-a="toggleRun" data-pick="gap" data-k="${gk}" data-s="${gs}" data-d="${d}" data-b="${bi}" aria-label="${gon ? 'Ferma il riposo' : 'Avvia riposo ' + esc(restLabel(gs)) + ' prima del prossimo esercizio. Tieni premuto per cambiare il tempo'}"><span class="hxrn-i" aria-hidden="true">${ic('timer',14,2.4)}</span><span class="hxrn-t">${gon ? runSpan() : 'Riposo ' + restLabel(gs)}</span></button></div></div></div></li>` : '';
     return `<li class="hxb${b.circuit ? ' ss' : ''}${live && S.hsel === me ? ' sel' : ''}${dn >= tot ? ' dn' : ''}" style="--i:${bi};--p:${(dn / tot).toFixed(3)}" data-fk="${me}">${b.circuit ? ssHead(b) : ''}${items}${circ || fb ? `<div class="hxl"${ina}><div>${circ}${fb}</div></div>` : ''}</li>${gap}`;
@@ -2488,7 +2515,7 @@ function vAllHub() {
   return `<div class="scroll">
     <header style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 class="h1">Allenamento</h1></header>
     <div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>
-    <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2>${hp.blocks.length ? `<button type="button" role="switch" class="hx-mode${live ? ' on' : ''}" data-a="hubMode" aria-checked="${live}" aria-label="Modalità avanzata: segna serie, pesi e com'è andata senza avviare l'allenamento"><span>Avanzata</span><i class="sw" aria-hidden="true"></i></button>` : ''}</div>
+    <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2>${hp.blocks.length ? `<button type="button" role="switch" class="hx-mode${live ? ' on' : ''}" data-a="hubMode" aria-checked="${live}" aria-label="Diario: segna serie, pesi e com'è andata senza avviare l'allenamento"><span>Diario</span><i class="sw" aria-hidden="true"></i></button>` : ''}</div>
     ${cwBar(hd).replace('class="cwbar"', 'class="cwbar flat"')}
     ${hp.blocks.length ? `<div class="hubv">${hubTable(hd, live)}</div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     <div style="height:72px;flex:none"></div>
@@ -2606,10 +2633,10 @@ function wLive(i) {
 }
 function wrPut(el, g, p) {
   g.p = Math.max(0, Math.min(g.l.length - 1, p)); const c = Math.round(g.p), t = el.firstElementChild;
-  if (c !== g.c) { g.c = c; t.innerHTML = wTicks(g.l, c); el.setAttribute('aria-valuenow', g.l[c]); wSetVal(+el.dataset.i, el.dataset.k, g.l[c]); vib(4); }
+  if (c !== g.c) { g.c = c; t.innerHTML = wTicks(g.l, c); el.setAttribute('aria-valuenow', g.l[c]); if (el.dataset.hk2) hkSet(el.dataset.hk2, g.l[c]); else wSetVal(+el.dataset.i, el.dataset.k, g.l[c]); vib(4); }
   t.style.transform = `translateX(${((c - g.p) * g.u).toFixed(1)}px)`;
 }
-const wrNew = el => { const s = wData(S.w.step).sets[+el.dataset.i], k = el.dataset.k, l = wVals(k, s), c = wNear(l, (k === 'kg' ? kgNum(s.kg) : wInt(s.reps)) || 0); return { el, l, c, p: c, u: el.firstElementChild.offsetWidth / 7 }; };
+const wrNew = el => { const s = el.dataset.hk2 ? { kg: hkVal(el.dataset.hk2) } : wData(S.w.step).sets[+el.dataset.i], k = el.dataset.k, l = wVals(k, s), c = wNear(l, (k === 'kg' ? kgNum(s.kg) : wInt(s.reps)) || 0); return { el, l, c, p: c, u: el.firstElementChild.offsetWidth / 7 }; };
 function wrTo(g, to) {
   const from = g.p, t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   to = Math.max(0, Math.min(g.l.length - 1, Math.round(to)));
@@ -4473,7 +4500,7 @@ function vProfilo() {
         <label class="chk"><span>Prossima prenotazione<small>La prossima lezione o fascia di sala prenotata</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.book" ${hid('oggi.book') ? '' : 'checked'}></label>
         <label class="chk"><span>Spunto<small>Un record recente o un muscolo fermo da tanti giorni</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.tip" ${hid('oggi.tip') ? '' : 'checked'}></label>
         <span class="grp" style="display:block;margin:14px 0 2px">Allenamento</span>
-        <label class="chk"><span>Nuovo allenamento<small>Scheda, Avanzata e Focus con un solo cronometro: pesi e serie si segnano scorrendo il dito. Spento, resta l'allenamento di prima.</small></span><input type="checkbox" data-in="flow2" ${CFG.flow2 ? 'checked' : ''}></label>
+        <label class="chk"><span>Nuovo allenamento<small>Scheda, Diario e Focus con un solo cronometro: pesi e serie si segnano scorrendo il dito. Spento, resta l'allenamento di prima.</small></span><input type="checkbox" data-in="flow2" ${CFG.flow2 ? 'checked' : ''}></label>
         <label class="chk"><span>Le volte precedenti in fondo<small>Sotto le serie, le ultime 3 volte dell'esercizio. Anche senza, tieni premuto su «Ultima volta» di una serie.</small></span><input type="checkbox" data-in="optToggle" data-k="wHist" ${CFG.wHist ? 'checked' : ''}></label>
       </div>
     </section>
@@ -4595,7 +4622,7 @@ function render() {
   app.dataset.view = r.name;
   if (['oggi', 'affollamento', 'allenamento', 'strumenti'].includes(r.name)) crowdLoad();
   S.dirty = false;
-  app.innerHTML = `<div class="view ${anim}">${html}</div>` + (nav ? navHtml(nav) : '') + (['progressi', 'diario'].includes(r.name) && !progTop() ? progNav(r.name === 'diario' ? 'd' : 'p') : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (toast ? toast.outerHTML : '');
+  app.innerHTML = `<div class="view ${anim}">${html}</div>` + (nav ? navHtml(nav) : '') + (['progressi', 'diario'].includes(r.name) && !progTop() ? progNav(r.name === 'diario' ? 'd' : 'p') : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (S.hks && r.name === 'allenamento' && !S.w.active ? hkSheet() : (S.hks = null, '')) + (toast ? toast.outerHTML : '');
   if (mfull) app.appendChild(mfull);
   if (bkm) { if (r.name === 'porta' || r.name === 'entra') { app.appendChild(bkm); const v = app.querySelector('.view'); if (v) v.inert = true; } else { bkm.remove(); BKM.el = null; S.bkOpen = false; } }
   if (r.name === 'prenota' && app.querySelector('.bkp')) { bkmPaint(); const a = app.querySelector('.bkp .bkm-list'), b = app.querySelector('.bkp .bks-r'); if (a) a.scrollTop = bkPos[0]; if (b) b.scrollLeft = bkPos[1]; }
@@ -4897,16 +4924,20 @@ const A = {
     if (sw) { sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); }
     t.querySelectorAll('.hxb.sel').forEach(x => x.classList.remove('sel'));
     t.querySelectorAll('.hxl').forEach(x => { if (on) x.removeAttribute('inert'); else x.setAttribute('inert', ''); });
-    clearTimeout(S.hxT); t.classList.remove('ovf');
+    S.kgx = {}; t.querySelectorAll('.kgp').forEach(x => x.remove()); t.querySelectorAll('.kgx.on').forEach(x => x.classList.remove('on'));
+    clearTimeout(S.hxT); clearTimeout(S.hxR); t.classList.remove('ovf'); t.classList.toggle('reveal', on);
     void t.offsetHeight; t.classList.toggle('live', on);
-    if (on) S.hxT = setTimeout(() => t.classList.add('ovf'), 700);
+    if (on) { S.hxT = setTimeout(() => t.classList.add('ovf'), 900); S.hxR = setTimeout(() => t.classList.remove('reveal'), 2200); }
   },
-  hxOpen(el) {
-    const k = el.dataset.k, cur = app.querySelector('.hxi.open');
-    if (CFG.hubLive) { const me = k.split(':').slice(0, 2).join(':'); S.hxo = null; S.hsel = S.hsel === me ? null : me; vib(8); softRender(); return; }
-    if (S.hxo === k && cur) { cur.classList.add('shut'); setTimeout(() => { S.hxo = null; softRender(); }, 230); return; }
-    S.hxo = k; vib(8); softRender();
+  hkStep(el) { const k = el.dataset.k, v = kgNum(hkVal(k)) || 0, up = +el.dataset.v > 0, l = up ? KG_VALS : KG_VALS.slice().reverse(), n = l.find(x => up ? x > v : x < v); if (n == null) return; vib(5); hkSet(k, n); },
+  hkUse(el) { vib(8); hkSet(el.dataset.k, +el.dataset.v); },
+  hkOpen(el) {
+    S.hks = el.dataset.k; S.hksNew = true; vib(6); render();
+    /* la scheda della serie resta visibile sopra al righello */
+    const c = app.querySelector(`[data-hkc="${S.hks}"]`), p = app.querySelector('.hkp>div'), sc = app.querySelector('.scroll'); if (!c || !p || !sc) return;
+    const d = c.getBoundingClientRect().bottom - (app.getBoundingClientRect().bottom - p.offsetHeight - 14); if (d > 0) sc.scrollBy({ top: d, behavior: 'smooth' });
   },
+  hkClose() { const p = app.querySelector('.hkp'); S.hks = null; const a = document.activeElement; if (a && a.blur) a.blur(); if (p) { p.classList.add('out'); setTimeout(() => p.remove(), 290); } if (S.dirty) setTimeout(softRender, 300); },
   wDelSet() { const d = wData(S.w.step); for (let i = d.sets.length - 1; i >= 0; i--) if (d.sets[i].added) { d.sets.splice(i, 1); break; } render(); },
   wPrevClose() { S.wPrev = null; render(); },
   pickDay(el) { if (el.dataset.go) { S.day = +el.dataset.d; return; }
@@ -5270,7 +5301,9 @@ app.addEventListener('pointerdown', e => {
 app.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.wprev,.track.kg .tset')) e.preventDefault(); });
 app.addEventListener('click', e => {
   const li = e.target.closest && e.target.closest('.hx.live .hxb'); if (!li || e.target.closest('button,a,input,textarea,label,.wpeek')) return;
-  if (S.hsel !== li.dataset.fk) { S.hsel = li.dataset.fk; render(); }
+  if (e.target.closest('.trw,.hxs,.ss-h')) return; /* numero e nome non aprono niente */
+  if (li.classList.contains('ss')) return;
+  S.hsel = S.hsel === li.dataset.fk ? null : li.dataset.fk; render();
 });
 let TPL = null;
 app.addEventListener('pointerdown', e => {
@@ -5581,11 +5614,17 @@ function hintCheck() {
   } catch (e) {} }, 900);
 }
 document.addEventListener('pointerdown', () => { if (HINT) hintClose(); }, true);
+/* Diario: peso scritto a mano nel righello */
+app.addEventListener('input', e => {
+  const t = e.target, k = t.dataset && t.dataset.hkin; if (!k) return;
+  const v = kgNum(t.value); hkSet(k, v == null ? '' : v);
+  const w = app.querySelector('.hkp .wr'); if (w && v != null) { const l = wVals('kg', { kg: v }); w.firstElementChild.innerHTML = wTicks(l, wNear(l, v)); w.setAttribute('aria-valuenow', v); }
+});
 /* Allenamento classico: il righello segue il dito e si ferma sul valore più vicino */
 app.addEventListener('pointerdown', e => {
   const el = e.target.closest && e.target.closest('.wr'); if (!el || e.button > 0) return;
   cancelAnimationFrame(WR.raf); try { el.setPointerCapture(e.pointerId); } catch (er) {}
-  const a = document.activeElement; if (a && a.matches && a.matches('.cell')) a.blur();
+  const a = document.activeElement; if (a && a.matches && a.matches('.cell,[data-hkin]')) a.blur();
   const g = WR.g && WR.g.el === el ? WR.g : wrNew(el);
   g.id = e.pointerId; g.x = e.clientX; g.p0 = g.p; g.mv = false; g.lx = e.clientX; g.lt = performance.now(); g.v = 0; g.z = el.getBoundingClientRect().width / el.offsetWidth || 1; WR.g = g;
 });
@@ -5858,7 +5897,7 @@ function vFlow() {
   const full = mine && run ? hp.blocks.filter((_, i) => nfFull(i)).length : 0;
   return `<div class="nf${run ? ' run' : ''}${run && NF.foc ? ' foc' : ''}${NF.casc ? ' casc' : ''}"><div class="scroll nf-sc">
     <header class="nf-hd"><h1 class="h1">Allenamento</h1><div role="tablist" aria-label="Giorni della scheda" class="sx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div></header>
-    <div class="nf-tt"><div><h2 class="sx-big">${esc(dayTitle(hd))}</h2><span class="nf-su">${run && mine ? full + (full === 1 ? ' esercizio fatto su ' : ' esercizi fatti su ') + n : blockCount(hd)}</span></div>${n && mine ? `<button type="button" role="switch" class="nf-sw${adv ? ' on' : ''}" data-a="nfAdv" aria-checked="${adv}" aria-label="Avanzata: apre gli esercizi come un diario">Avanzata<i aria-hidden="true"></i></button>` : ''}</div>
+    <div class="nf-tt"><div><h2 class="sx-big">${esc(dayTitle(hd))}</h2><span class="nf-su">${run && mine ? full + (full === 1 ? ' esercizio fatto su ' : ' esercizi fatti su ') + n : blockCount(hd)}</span></div>${n && mine ? `<button type="button" role="switch" class="nf-sw${adv ? ' on' : ''}" data-a="nfAdv" aria-checked="${adv}" aria-label="Diario: apre gli esercizi uno sotto l'altro">Diario<i aria-hidden="true"></i></button>` : ''}</div>
     ${run ? '' : cwBar(hd).replace('class="cwbar"', 'class="cwbar flat"')}
     <div class="nf-sk" data-key="sk"><div class="nf-fo${run ? ' op' : ''}"><div>${run ? nfStrip(false) : ''}</div></div></div>
     ${n ? `<div class="nf-th" aria-hidden="true" data-key="th"><span></span><span>Esercizio</span><span>Serie</span><span>Rip.</span><span>Kg</span></div><ol class="nf-ls" data-key="ls">${hp.blocks.map((b, i) => nfRow(b, i, hd, mine, adv)).join('')}</ol>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
