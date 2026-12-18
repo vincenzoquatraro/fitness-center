@@ -521,22 +521,20 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .hx .track>:nth-child(2){--q:1}.hx .track>:nth-child(3){--q:2}.hx .track>:nth-child(4){--q:3}.hx .track>:nth-child(5){--q:4}.hx .track>:nth-child(6){--q:5}.hx .track>:nth-child(n+7){--q:6}
 @keyframes diPop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}@keyframes diLine{from{transform:scaleX(0)}to{transform:none}}@keyframes diIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hx.reveal *,.hx *::before,.hxb::before{animation:none!important;transition:none!important}}
-/* peso della serie: − valore +, e a destra le volte prima (un tocco le riusa) */
+/* peso della serie: si trascina di lato o si tocca per scrivere; a destra le volte prima (un tocco le riusa) */
 .hkr{display:flex;align-items:stretch;gap:12px;min-width:0}
-.hks{flex:none;display:grid;grid-template-columns:40px 66px 40px;height:56px;border-radius:16px;background:var(--hi);overflow:hidden}
-.hks button{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:var(--text)}.hks button:active{background:var(--hi)}
-.hks .m{flex-direction:column;gap:1px;line-height:1}.hks .m b{font-family:var(--cond);font-weight:800;font-size:29px;font-variant-numeric:tabular-nums}.hks .m small{font-size:11px;font-weight:600;color:var(--muted)}html.f-soft .hks .m b{font-size:24px}
+.hks.wr{flex:none;width:150px;height:56px;border-radius:16px;background:var(--hi);touch-action:pan-y}
+.hks.wr>div{top:1px;height:40px;width:364px;margin-left:-182px;grid-template-columns:repeat(7,52px);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 41%,#000 59%,transparent 70%);mask-image:linear-gradient(90deg,transparent 30%,#000 41%,#000 59%,transparent 70%)}
+.hks.wr>div>span{font-size:15px}.hks.wr>div>span:nth-child(4){font-size:28px}html.f-soft .hks.wr>div>span:nth-child(4){font-size:21px}html.f-soft .hks.wr>div>span{font-size:13px}
+.hks.wr>small{bottom:5px;font-size:11px;font-weight:600}
+.hks>input{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;padding:0;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 2px var(--red);font-family:var(--cond);font-weight:800;font-size:28px;text-align:center;opacity:0;pointer-events:none}.hks>input:focus{opacity:1;outline:none;pointer-events:auto}
+/* chiude il riquadro della serie */
+.hxs-x{display:flex;align-items:center;justify-content:center;gap:5px;height:40px;margin:0 -12px -10px;font-size:13px;font-weight:600;color:var(--muted)}
 .hkh{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:flex-end;gap:5px}
 .hkh button{flex:1;max-width:46px;min-width:0;height:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--muted);white-space:nowrap}
 .hkh b{font-size:13px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}.hkh i{width:100%;border-radius:4px 4px 0 0;background:var(--line3)}.hkh .on b{color:var(--redt)}.hkh .on i{background:var(--red)}
 .hkh p{margin:auto 0;flex:1;font-size:12px;line-height:1.35;color:var(--dim)}
-.hkp{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end}.hkp>.bk{flex:1;width:100%}
-.hkp>div{background:var(--card2);border-radius:26px 26px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -14px 44px var(--shadow)}.hkp.in>div{animation:kgUp .42s cubic-bezier(.32,.72,0,1)}.hkp.out{pointer-events:none}.hkp.out>div{animation:kgDown .3s cubic-bezier(.32,.72,0,1) forwards}
-.hkp-h{display:flex;align-items:center;gap:10px}.hkp-h>span{flex:1;min-width:0;font-size:13px;color:var(--muted)}.hkp-h>span b{display:block;font-size:16px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hkp-h label{flex:none;display:flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:13px;background:var(--hi);font-size:13px;color:var(--muted)}.hkp-h input{width:52px;border:0;background:none;color:var(--text);font-size:17px;font-weight:700;text-align:center;padding:0}.hkp-h input:focus{outline:none}.hkp-h label:focus-within{box-shadow:0 0 0 2px var(--red)}
-.hkp-h button{flex:none;height:44px;padding:0 18px;border-radius:13px;background:var(--red);color:#fff;font-size:15px;font-weight:700}
-.hkp .wr{height:92px;background:var(--hi)}.hkp .wr>div{height:64px;width:588px;margin-left:-294px;grid-template-columns:repeat(7,84px)}.hkp .wr>div>span:nth-child(4){font-size:44px}.hkp .wr>div>span{font-size:23px}
-@media (max-width:350px){.hkr{gap:8px}.hks{grid-template-columns:34px 56px 34px}.hks .m b{font-size:25px}.hkh button:first-child:nth-last-child(4){display:none}}
+@media (max-width:350px){.hkr{gap:8px}.hks.wr{width:120px}.hkh button:first-child:nth-last-child(4){display:none}}
 .hxb{border-bottom-color:transparent}
 .hxb > *{position:relative}
 .hxg{position:relative}
@@ -2123,22 +2121,28 @@ function hkSet(k, v) {
   if (!S.hkf || S.hkf.k !== k) { const o = hkVal(k), n = (a.b.sets | 0) + (a.b.opt | 0), f = []; for (let j = a.i + 1; j < n; j++) { const q = a.d + ':' + a.bi + ':n' + j; if (!S.done[q] && hkVal(q) === o) f.push(q); } S.hkf = { k, f }; }
   [k].concat(S.hkf.f).forEach(q => { hkgAll()[q] = wTx(v); }); hkgSave();
   if (S.done[k]) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(a.d), 800); }
-  const c = app.querySelector(`[data-hkc="${k}"] .hkr`); if (c) c.outerHTML = hkRow(k);
-  const i = app.querySelector('.hkp input'); if (i && i !== document.activeElement) i.value = wTx(v);
+  const c = app.querySelector(`[data-hkc="${k}"] .hkh`); if (c) c.innerHTML = hkHist(k);
 }
-function hkRow(k) {
-  const a = hkAt(k), v = hkVal(k), n = kgNum(v), h = exHistory(a.b.name).filter(r => r.date < todayIso() && r.sets[a.i] && kgNum(r.sets[a.i].kg)).slice(-4).map(r => ({ d: fdIt(r.date).split(' ').slice(0, 2).join(' '), v: kgNum(r.sets[a.i].kg) }));
+function hkHist(k) {
+  const a = hkAt(k), n = kgNum(hkVal(k)), h = exHistory(a.b.name).filter(r => r.date < todayIso() && r.sets[a.i] && kgNum(r.sets[a.i].kg)).slice(-4).map(r => ({ d: fdIt(r.date).split(' ').slice(0, 2).join(' '), v: kgNum(r.sets[a.i].kg) }));
   const mx = Math.max(1, ...h.map(x => x.v)), lo = Math.min(...h.map(x => x.v), mx) * .85;
-  return `<div class="hkr"><div class="hks" role="group" aria-label="Chili della serie ${a.i + 1}"><button type="button" data-a="hkStep" data-k="${k}" data-v="-1" aria-label="Meno peso">−</button><button type="button" class="m" data-a="hkOpen" data-k="${k}" aria-label="${n ? wTx(n) + ' chili' : 'Peso da scrivere'}: apri il righello"><b>${n ? wTx(n) : '–'}</b><small>kg</small></button><button type="button" data-a="hkStep" data-k="${k}" data-v="1" aria-label="Più peso">+</button></div>
-    <div class="hkh" role="group" aria-label="Serie ${a.i + 1}, le volte prima: tocca un peso per usarlo">${h.length ? h.map(x => `<button type="button" data-a="hkUse" data-k="${k}" data-v="${x.v}"${x.v === n ? ' class="on"' : ''} aria-label="${wTx(x.v)} chili, ${x.d}: usa questo peso"><b>${wTx(x.v)}</b><i style="height:${Math.round(5 + 15 * (x.v - lo) / Math.max(.1, mx - lo))}px"></i><span>${x.d}</span></button>`).join('') : '<p>I pesi delle volte prima compariranno qui.</p>'}</div></div>`;
+  return h.length ? h.map(x => `<button type="button" data-a="hkUse" data-k="${k}" data-v="${x.v}"${x.v === n ? ' class="on"' : ''} aria-label="${wTx(x.v)} chili, ${x.d}: usa questo peso"><b>${wTx(x.v)}</b><i style="height:${Math.round(5 + 15 * (x.v - lo) / Math.max(.1, mx - lo))}px"></i><span>${x.d}</span></button>`).join('') : '<p>I pesi delle volte prima compariranno qui.</p>';
 }
-/* righello che sale dal basso */
-function hkSheet() {
-  const k = S.hks, a = hkAt(k); if (!a) return '';
-  const v = kgNum(hkVal(k)) || 0, l = wVals('kg', { kg: v }), nw = S.hksNew; S.hksNew = false;
-  return `<div class="hkp${nw ? ' in' : ''}" role="dialog" aria-label="Peso della serie ${a.i + 1}"><button type="button" class="bk" data-a="hkClose" aria-label="Chiudi"></button><div>
-    <div class="hkp-h"><span><b>${esc(a.b.name)}</b>Serie ${a.i + 1}</span><label><input inputmode="decimal" data-hkin="${k}" value="${v ? wTx(v) : ''}" placeholder="–" aria-label="Scrivi i chili">kg</label><button type="button" data-a="hkClose">Fatto</button></div>
-    <div class="wr" data-hk2="${k}" data-k="kg" tabindex="0" role="slider" aria-label="Chili serie ${a.i + 1}" aria-valuemin="0" aria-valuemax="300" aria-valuenow="${v}"><div>${wTicks(l, wNear(l, v))}</div><small>kg, trascina di lato</small></div></div></div>`;
+const hkTicks = k => { const v = kgNum(hkVal(k)) || 0, l = wVals('kg', { kg: v }); return wTicks(l, wNear(l, v)); };
+function hkRow(k) {
+  const a = hkAt(k), v = kgNum(hkVal(k)) || 0;
+  return `<div class="hkr"><div class="wr hks" data-hk2="${k}" data-k="kg" tabindex="0" role="slider" aria-label="Chili della serie ${a.i + 1}: trascina di lato, o tocca per scrivere" aria-valuemin="0" aria-valuemax="300" aria-valuenow="${v}"><div>${hkTicks(k)}</div><small>kg</small><input inputmode="decimal" enterkeyhint="done" tabindex="-1" data-hkin="${k}" aria-label="Scrivi i chili"></div>
+    <div class="hkh" role="group" aria-label="Serie ${a.i + 1}, le volte prima: tocca un peso per usarlo">${hkHist(k)}</div></div>`;
+}
+/* rimette il righello sul peso salvato */
+function hkSync(k) { const w = app.querySelector(`.hks[data-hk2="${k}"]`); if (!w) return; w.firstElementChild.innerHTML = hkTicks(k); w.firstElementChild.style.transform = ''; w.setAttribute('aria-valuenow', kgNum(hkVal(k)) || 0); }
+/* richiude il riquadro della serie, poi ridisegna */
+function hxShut() {
+  const w = app.querySelector('.hxs-w'), x = w && w.querySelector('.hxs'), t = w && w.querySelector('.hxs-tab'), end = () => { S.hsel = null; softRender(); };
+  if (!x || !x.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { end(); return; }
+  x.style.overflow = 'hidden'; const o = { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }, c = getComputedStyle(x);
+  t.animate([{ opacity: 1 }, { opacity: 0 }], o);
+  x.animate([{ height: x.offsetHeight + 'px', opacity: 1, marginTop: c.marginTop, paddingTop: c.paddingTop, paddingBottom: c.paddingBottom }, { height: 0, opacity: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }], o).onfinish = end;
 }
 function hxSet(x, d, bi, live) {
   const P = d + ':' + bi + ':', tot = (x.sets | 0) + (x.opt | 0) || 1;
@@ -2151,6 +2155,7 @@ function hxSet(x, d, bi, live) {
     <div class="hxs" role="group" data-hkc="${k}" aria-label="Serie ${cur + 1}: peso e com'è andata">
       ${hkRow(k)}
       ${hid('scheda.feedback') ? '' : `<div class="hxo-sep"></div><span class="eyebrow">Com'è andata</span><div class="nrow hfb"><span class="nfaces" role="group" aria-label="Serie ${cur + 1}: com'è andata?">${faces(k, fb.v)}</span><input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Nota serie ${cur + 1}" aria-label="Nota serie ${cur + 1}"></div>`}
+      <button type="button" class="hxs-x" data-a="hxClose">${ic('up', 15, 2.6)}Chiudi</button>
     </div></div>`;
 }
 function hubTable(d, live) {
@@ -4622,7 +4627,7 @@ function render() {
   app.dataset.view = r.name;
   if (['oggi', 'affollamento', 'allenamento', 'strumenti'].includes(r.name)) crowdLoad();
   S.dirty = false;
-  app.innerHTML = `<div class="view ${anim}">${html}</div>` + (nav ? navHtml(nav) : '') + (['progressi', 'diario'].includes(r.name) && !progTop() ? progNav(r.name === 'diario' ? 'd' : 'p') : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (S.hks && r.name === 'allenamento' && !S.w.active ? hkSheet() : (S.hks = null, '')) + (toast ? toast.outerHTML : '');
+  app.innerHTML = `<div class="view ${anim}">${html}</div>` + (nav ? navHtml(nav) : '') + (['progressi', 'diario'].includes(r.name) && !progTop() ? progNav(r.name === 'diario' ? 'd' : 'p') : '') + chrome + (S.panel ? vPanel() : '') + (S.picker ? pickerHtml() : '') + (toast ? toast.outerHTML : '');
   if (mfull) app.appendChild(mfull);
   if (bkm) { if (r.name === 'porta' || r.name === 'entra') { app.appendChild(bkm); const v = app.querySelector('.view'); if (v) v.inert = true; } else { bkm.remove(); BKM.el = null; S.bkOpen = false; } }
   if (r.name === 'prenota' && app.querySelector('.bkp')) { bkmPaint(); const a = app.querySelector('.bkp .bkm-list'), b = app.querySelector('.bkp .bks-r'); if (a) a.scrollTop = bkPos[0]; if (b) b.scrollLeft = bkPos[1]; }
@@ -4929,15 +4934,8 @@ const A = {
     void t.offsetHeight; t.classList.toggle('live', on);
     if (on) { S.hxT = setTimeout(() => t.classList.add('ovf'), 900); S.hxR = setTimeout(() => t.classList.remove('reveal'), 2200); }
   },
-  hkStep(el) { const k = el.dataset.k, v = kgNum(hkVal(k)) || 0, up = +el.dataset.v > 0, l = up ? KG_VALS : KG_VALS.slice().reverse(), n = l.find(x => up ? x > v : x < v); if (n == null) return; vib(5); hkSet(k, n); },
-  hkUse(el) { vib(8); hkSet(el.dataset.k, +el.dataset.v); },
-  hkOpen(el) {
-    S.hks = el.dataset.k; S.hksNew = true; vib(6); render();
-    /* la scheda della serie resta visibile sopra al righello */
-    const c = app.querySelector(`[data-hkc="${S.hks}"]`), p = app.querySelector('.hkp>div'), sc = app.querySelector('.scroll'); if (!c || !p || !sc) return;
-    const d = c.getBoundingClientRect().bottom - (app.getBoundingClientRect().bottom - p.offsetHeight - 14); if (d > 0) sc.scrollBy({ top: d, behavior: 'smooth' });
-  },
-  hkClose() { const p = app.querySelector('.hkp'); S.hks = null; const a = document.activeElement; if (a && a.blur) a.blur(); if (p) { p.classList.add('out'); setTimeout(() => p.remove(), 290); } if (S.dirty) setTimeout(softRender, 300); },
+  hkUse(el) { const k = el.dataset.k; vib(8); hkSet(k, +el.dataset.v); hkSync(k); },
+  hxClose() { vib(6); hxShut(); },
   wDelSet() { const d = wData(S.w.step); for (let i = d.sets.length - 1; i >= 0; i--) if (d.sets[i].added) { d.sets.splice(i, 1); break; } render(); },
   wPrevClose() { S.wPrev = null; render(); },
   pickDay(el) { if (el.dataset.go) { S.day = +el.dataset.d; return; }
@@ -4955,7 +4953,7 @@ const A = {
     if (S.run && S.run.key === k) S.run = null;
     else {
       const s = +el.dataset.s; if (!s) return; S.run = { key:k, phases:[['', s]], idx:0, left:s };
-      if (el.dataset.pick === 'gap') { S.focus = el.dataset.d + ':' + (+el.dataset.b + 1); S.scrollFocus = true; }
+      if (el.dataset.pick === 'gap') { S.focus = el.dataset.d + ':' + (+el.dataset.b + 1); S.scrollFocus = true; if (S.hsel && app.querySelector('.hxs-w')) { el.classList.add('run'); hxShut(); return; } }
     }
     render();
   },
@@ -5303,7 +5301,8 @@ app.addEventListener('click', e => {
   const li = e.target.closest && e.target.closest('.hx.live .hxb'); if (!li || e.target.closest('button,a,input,textarea,label,.wpeek')) return;
   if (e.target.closest('.trw,.hxs,.ss-h')) return; /* numero e nome non aprono niente */
   if (li.classList.contains('ss')) return;
-  S.hsel = S.hsel === li.dataset.fk ? null : li.dataset.fk; render();
+  if (S.hsel === li.dataset.fk) { hxShut(); return; }
+  S.hsel = li.dataset.fk; render();
 });
 let TPL = null;
 app.addEventListener('pointerdown', e => {
@@ -5614,15 +5613,18 @@ function hintCheck() {
   } catch (e) {} }, 900);
 }
 document.addEventListener('pointerdown', () => { if (HINT) hintClose(); }, true);
-/* Diario: peso scritto a mano nel righello */
-app.addEventListener('input', e => {
-  const t = e.target, k = t.dataset && t.dataset.hkin; if (!k) return;
-  const v = kgNum(t.value); hkSet(k, v == null ? '' : v);
-  const w = app.querySelector('.hkp .wr'); if (w && v != null) { const l = wVals('kg', { kg: v }); w.firstElementChild.innerHTML = wTicks(l, wNear(l, v)); w.setAttribute('aria-valuenow', v); }
+/* Diario: un tocco sul peso apre la tastiera */
+app.addEventListener('click', e => {
+  const w = e.target.closest && e.target.closest('.hks'); if (!w || WR.mv || e.target.tagName === 'INPUT') return;
+  const i = w.querySelector('input'), v = kgNum(hkVal(w.dataset.hk2)); i.value = v ? wTx(v) : ''; i.focus(); i.select();
 });
+app.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.hkin; if (!k) return; const v = kgNum(t.value); hkSet(k, v == null ? '' : v); });
+app.addEventListener('keydown', e => { if (e.target.dataset && e.target.dataset.hkin && e.key === 'Enter') e.target.blur(); });
+app.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.hkin; if (k) hkSync(k); });
 /* Allenamento classico: il righello segue il dito e si ferma sul valore più vicino */
 app.addEventListener('pointerdown', e => {
-  const el = e.target.closest && e.target.closest('.wr'); if (!el || e.button > 0) return;
+  const el = e.target.closest && e.target.closest('.wr'); if (!el || e.button > 0 || e.target.tagName === 'INPUT') return;
+  WR.mv = false;
   cancelAnimationFrame(WR.raf); try { el.setPointerCapture(e.pointerId); } catch (er) {}
   const a = document.activeElement; if (a && a.matches && a.matches('.cell,[data-hkin]')) a.blur();
   const g = WR.g && WR.g.el === el ? WR.g : wrNew(el);
@@ -5630,12 +5632,13 @@ app.addEventListener('pointerdown', e => {
 });
 document.addEventListener('pointermove', e => {
   const g = WR.g; if (!g || g.id !== e.pointerId) return;
-  const dx = (e.clientX - g.x) / g.z; if (!g.mv && Math.abs(dx) < 4) return; g.mv = true;
+  const dx = (e.clientX - g.x) / g.z; if (!g.mv && Math.abs(dx) < 4) return; g.mv = WR.mv = true;
   const n = performance.now(); g.v = .6 * (e.clientX - g.lx) / Math.max(8, n - g.lt) + .4 * g.v; g.lx = e.clientX; g.lt = n;
   wrPut(g.el, g, g.p0 - dx / g.u);
 });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => {
   const g = WR.g; if (!g || g.id !== e.pointerId) return; g.id = null;
+  if (!g.mv && g.el.dataset.hk2) { wrTo(g, g.p); return; } /* nel Diario il tocco apre la tastiera */
   if (!g.mv && ev === 'pointerup') { const b = g.el.getBoundingClientRect(), o = (e.clientX - b.left - b.width / 2) / g.z / g.u; wrTo(g, g.p + (Math.abs(o) > .45 ? Math.round(o) || Math.sign(o) : 0)); return; }
   wrTo(g, g.p - (performance.now() - g.lt < 80 ? Math.max(-3, Math.min(3, g.v * 130 / g.u)) : 0));
 }));
