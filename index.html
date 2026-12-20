@@ -421,11 +421,10 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 /* cerchio e riquadro sono una forma sola, con un bordo unico */
 .us{position:relative;--pd:8px;--pt:32px}.us>.ufo{position:relative}
 .ubg{position:absolute;inset:0 calc(var(--pd)*-1);opacity:0;transition:opacity .25s;filter:drop-shadow(1.5px 0 0 var(--red)) drop-shadow(-1.5px 0 0 var(--red)) drop-shadow(0 1.5px 0 var(--red)) drop-shadow(0 -1.5px 0 var(--red))}.us.pan .ubg{opacity:1}
-.upn{position:absolute;left:0;right:0;top:calc(var(--ds) + var(--pt) + 10px);bottom:2px;border-radius:20px;background:var(--card2);transition:border-radius .3s}
+.upn{position:absolute;left:0;right:0;top:calc(var(--ds) + var(--pt) + 10px);bottom:2px;border-radius:var(--rl,20px) var(--rr,20px) 20px 20px;background:var(--card2);transition:border-radius .3s}
 .utb{position:absolute;left:var(--x);top:calc(var(--pt) - var(--pd));width:calc(var(--ds) + var(--pd)*2);height:calc(var(--ds) + 30px);border-radius:calc(var(--ds)/2 + var(--pd)) calc(var(--ds)/2 + var(--pd)) 0 0;background:var(--card2);opacity:0;transition:left .45s cubic-bezier(.32,.72,0,1),opacity .2s}.us.sel .utb{opacity:1}
-.utb::before,.utb::after{content:'';position:absolute;bottom:calc(20px - var(--pd));width:14px;height:14px}.utb::before{left:-13.5px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--card2) 14px)}.utb::after{right:-13.5px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--card2) 14px)}
-.us.l .utb::before,.us.r .utb::after{display:none}.us.l .upn{border-top-left-radius:0}.us.r .upn{border-top-right-radius:0}
-.utr{position:relative;display:flex;align-items:center;width:var(--gw);padding:var(--pt) 0 10px}
+.utb::before,.utb::after{content:'';position:absolute;bottom:calc(20px - var(--pd))}.utb::before{width:var(--il,14px);height:var(--il,14px);left:calc(.5px - var(--il,14px));background:radial-gradient(circle at 0 0,transparent calc(var(--il,14px) - .5px),var(--card2) var(--il,14px))}.utb::after{width:var(--ir,14px);height:var(--ir,14px);right:calc(.5px - var(--ir,14px));background:radial-gradient(circle at 100% 0,transparent calc(var(--ir,14px) - .5px),var(--card2) var(--ir,14px))}
+.utr{position:relative;display:flex;align-items:center;width:var(--gw);margin:0 auto;padding:var(--pt) 0 10px}
 .ud{position:relative;flex:none;width:var(--ds);height:var(--ds);border-radius:50%;background:var(--card2);color:var(--soft);font-family:var(--cond);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s,opacity .3s,box-shadow .3s}
 .udv{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:1px}.udv b{font-size:calc(var(--ds)*.38);font-weight:800}.udv b.lg{font-size:calc(var(--ds)*.32)}.udv small{font-size:calc(var(--ds)*.33)}
 .ud.ok{background:var(--red);color:#fff}.ud.opt:not(.ok){background:none;box-shadow:inset 0 0 0 1.5px var(--line3)}.ud.cu{background:var(--text);color:var(--bg)}.ud.cu.ok{background:var(--red);color:#fff;box-shadow:0 0 0 2.5px var(--text)}
@@ -466,7 +465,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .uni.cmp .hstk{min-height:42px;padding:6px 20px}.uni.cmp .hstk .sx-big{font-size:20px}.cmp .urp{height:30px;padding:0 11px;font-size:18px}
 .cmp .ug{grid-template-columns:minmax(0,1fr) 28px 40px 40px 13px;min-height:44px}.cmp .uth{min-height:0;font-size:11px;padding-bottom:2px}.cmp .exname{font-size:14px}.cmp .ug .c{font-size:17px}.cmp .ug.it{min-height:24px;padding-bottom:2px}.cmp .ug.it .exname{font-size:13px}.cmp .ug.it .c{font-size:15px}
 .cmp .ux.now .uxn{font-size:16px}.cmp .udk{width:16px;height:16px;margin-left:6px}.cmp .uex .exnotes,.cmp .uch{margin-bottom:4px}
-.cmp .us{--pd:6px;--pt:27px}.cmp .utr{padding-bottom:8px}.cmp .upn{border-radius:16px}.cmp .ud{font-size:17px}.cmp .udv svg{width:16px;height:16px}.cmp .udv b{font-size:calc(var(--ds)*.4)}.cmp .udv b.lg{font-size:calc(var(--ds)*.34)}
+.cmp .us{--pd:6px;--pt:27px}.cmp .utr{padding-bottom:8px}.cmp .upn{border-radius:var(--rl,16px) var(--rr,16px) 16px 16px}.cmp .ud{font-size:17px}.cmp .udv svg{width:16px;height:16px}.cmp .udv b{font-size:calc(var(--ds)*.4)}.cmp .udv b.lg{font-size:calc(var(--ds)*.34)}
 .cmp .ud .fm.badge{width:19px;height:19px;right:-9px;bottom:-7px}.cmp .ud .fm.badge svg{width:16px;height:16px}.cmp .ugp{font-size:11px}.cmp .us .ugp.on b{font-size:18px}
 .cmp .upa{padding:8px 0 8px}.cmp .uwh{gap:6px}.cmp .hks.wr{height:52px;border-radius:12px}.cmp .hks.wr>div{top:3px;height:32px}.cmp .hks.wr>div>span{font-size:13px}.cmp .hks.wr>div>span:nth-child(4){font-size:25px}html.f-soft .cmp .hks.wr>div>span:nth-child(4){font-size:21px}.cmp .hks.wr>small{bottom:5px;font-size:10.5px}.cmp .hks>input{font-size:25px}
 .cmp .ufb{margin:3px 0 0}.cmp .ufb .nface{width:38px;height:38px}.cmp .ufb .nface svg{width:23px;height:23px}.cmp .ufb .snote{height:38px;font-size:14px}.cmp .ubt{margin-top:3px;gap:6px}.cmp .ubt button{height:40px;border-radius:20px;font-size:14.5px;padding:0 14px}.cmp .ubt svg{width:17px;height:17px}
@@ -477,6 +476,9 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 
 .nav.snk .nt a.mid{justify-content:center;padding-bottom:0;color:var(--redt);font-weight:600}.nav.snk .mc{position:static;width:21px;height:21px;margin:0;border:0;border-radius:0;background:none!important;color:inherit!important;transform:none}.nav.snk .mc svg{width:23px;height:23px;flex:none}
 @media (max-width:350px){.tc-go{white-space:nowrap}html.f-soft .tc-go{font-size:16px;padding:0 14px}}
+/* la barra dell'allenamento scende nel menu e abbraccia Allenati, che diventa «In corso» */
+.nf-wb.gl{overflow:visible;background:none;z-index:21;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}.wk-bg{position:absolute;left:0;right:0;top:0;height:156px;background:var(--redx);pointer-events:none}.wk-bg>i{position:absolute;inset:0;background:var(--redd);transform-origin:0 50%;transition:transform 1s linear}
+.wk-g{position:absolute;top:104px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.gl~.nav a.mid{visibility:hidden}
 .hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
 .hub-x:active{transform:scale(.95)}
 .hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
@@ -2172,9 +2174,11 @@ function uRows(d) {
     let dn = 0; for (let i = 0; i < req; i++) if (S.done[uK(d, bi, i)]) dn++;
     const sel = op && U.j != null && U.j < n ? U.j : -1; if (sel >= 0) U.pj[bi] = sel;
     const pj = sel >= 0 ? sel : U.pj[bi] != null && U.pj[bi] < n ? U.pj[bi] : Math.max(0, uNext(d, bi, -1));
-    /* cerchi vicini: passo fisso; se sono tanti si stringono */
-    const gw0 = cmp ? 26 : 30, ds = Math.round(Math.max(cmp ? 28 : 30, Math.min(cmp ? 38 : 50, (W - (n - 1) * gw0) / n)));
-    let gp = n > 1 ? Math.min(gw0, (W - n * ds) / (n - 1)) : 0, gw = n * ds + (n - 1) * gp; if (n > 1 && W - gw < 24) { gp = (W - n * ds) / (n - 1); gw = W; }
+    /* cerchi centrati, sempre alla stessa distanza; se sono tanti si stringono */
+    const ds = Math.round(Math.max(cmp ? 28 : 30, Math.min(cmp ? 38 : 50, (W - (n - 1) * (cmp ? 24 : 28)) / n)));
+    let gp = n > 1 ? Math.min(cmp ? 34 : 42, (W - n * ds) / (n - 1)) : 0, gw = n * ds + (n - 1) * gp; if (n > 1 && W - gw < 10) { gp = (W - n * ds) / (n - 1); gw = W; }
+    /* spalle del riquadro: si adattano a quanto il cerchio è vicino al bordo */
+    const ux = (W - gw) / 2 + pj * (ds + gp), sh = o => o < 4 ? [0, 0] : [Math.min(cmp ? 16 : 20, o * .58), Math.min(14, o * .42)], sl = sh(ux), sr = sh(W - ux - ds);
     const cq = ii => dn < req && LCW && LCW[bi] && LCW[bi].items[ii] || null, cw = ii => { const q = cq(ii); return q ? `<i class="ucw l${q.lv}" role="img" aria-label="${CW_TXT[q.lv]}"></i>` : ''; };
     const cell = x => { const kg = kgCell(x); return `<span class="c">${esc(x.reps)}</span><span class="c">${kg}</span>`; };
     const sets = b.circuit ? b.circuit : b.opt ? b.sets + '–' + (b.sets + b.opt) : b.sets;
@@ -2190,12 +2194,12 @@ function uRows(d) {
       return (holdOf(x) ? holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk) : '') + (x.tempo ? `<span class="pill xchip tempo">${ic('pause', 14, 2.4)}${esc(x.tempo)}</span>` : '');
     }).join(''), notes = its.map(exNotes).join('');
     const gk = d + ':g' + bi, gon = !!S.run && S.run.key === gk, gs = gapOf(b), last = bi === day.blocks.length - 1, gap = gon || (live && U.rg === bi);
-    const pan = sel >= 0 || (op && ask), edge = pj === 0 ? ' l' : pj === n - 1 && gw > W - 1 ? ' r' : '';
+    const pan = sel >= 0 || (op && ask);
     return `<li class="ux${op ? ' op' : ''}${nw ? ' now' : ''}${dn >= req ? ' ok' : ''}" data-key="u${bi}" data-bi="${bi}" style="--p:${(dn / req).toFixed(3)}">
       <div class="urw">${head}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
       <div class="ufo${op ? ' op' : ''}"${op ? '' : ' inert'}><div>
         <div class="uex">${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
-        <div class="us${sel >= 0 ? ' sel' + edge : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${(pj * (ds + gp)).toFixed(1)}px"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
+        <div class="us${sel >= 0 ? ' sel' : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${ux.toFixed(1)}px${sel >= 0 ? `;--rl:${sl[0].toFixed(1)}px;--il:${sl[1].toFixed(1)}px;--rr:${sr[0].toFixed(1)}px;--ir:${sr[1].toFixed(1)}px` : ''}"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
           <div class="utr" role="group" aria-label="${b.circuit ? 'Giri e recuperi' : 'Serie e recuperi'}">${uTrack(d, bi, b, sel)}</div>
           <div class="ufo${pan ? ' op' : ''}"${pan ? '' : ' inert'}><div>${ask ? uAskH(b) : uPanel(d, bi, b, pj)}</div></div></div>
         ${op && its.some((x, ii) => cq(ii) && cq(ii).lv) ? `<div class="udt">${its.map((x, ii) => { const q = cq(ii); return q && q.lv ? `<a href="#affollamento" class="ucr l${q.lv}"><i></i>${b.circuit ? esc(x.name) + ': ' : ''}${CW_TXT[q.lv]}${q.n >= .5 ? ', ' + cwPeople(q.n) : ''}</a>` : ''; }).join('')}</div>` : ''}</div></div>
@@ -2241,7 +2245,9 @@ const uGo = () => { uSave(); render(); };
 function uBar() {
   const r = S.run && S.run.u ? S.run : null, d = U.d, m = r && String(r.key).match(/^\d+:g?(\d+)/), bi = U.o != null ? U.o : m ? +m[1] : (uNextB(d, -1) || 0), b = PLAN[d].blocks[bi]; if (!b) return '';
   const j = U.j != null ? U.j : uNext(d, bi, -1), nm = b.circuit ? b.label || b.items.map(x => x.name).join(' + ') : b.name, up = !wkOn; wkOn = true;
-  return `<div class="nf-wb wk2 on${up ? ' in' : ''}" role="group" aria-label="Allenamento in corso"><i${r ? ' data-live="rbar"' : ''} style="--rp:${r ? (runPct() / 100).toFixed(3) : 0};transform:scaleX(calc(1 - var(--rp)))"></i>
+  const tb = NAV.filter(([id]) => !hid('nav.' + id)), ti = tb.findIndex(x => x[0] === 'allenamento'), sm = matchMedia('(max-width:350px)').matches, B = (app.offsetWidth || 390) - (sm ? 16 : 28), nl = sm ? 5 : 7, cw = (B - 2 * nl) / tb.length, x1 = nl + ti * cw, x2 = x1 + cw, gl = ti >= 0, q = v => +v.toFixed(1);
+  const shp = `M24 0H${q(B - 24)}A24 24 0 0 1 ${q(B)} 24V74A24 24 0 0 1 ${q(B - 24)} 98H${q(x2 + 8)}A8 8 0 0 0 ${q(x2)} 106V136A20 20 0 0 1 ${q(x2 - 20)} 156H${q(x1 + 20)}A20 20 0 0 1 ${q(x1)} 136V106A8 8 0 0 0 ${q(x1 - 8)} 98H24A24 24 0 0 1 0 74V24A24 24 0 0 1 24 0Z`;
+  return `<div class="nf-wb wk2 on${gl ? ' gl' : ''}${up ? ' in' : ''}" role="group" aria-label="Allenamento in corso">${gl ? `<span class="wk-bg" style="clip-path:path('${shp}')">` : ''}<i${r ? ' data-live="rbar"' : ''} style="--rp:${r ? (runPct() / 100).toFixed(3) : 0};transform:scaleX(calc(1 - var(--rp)))"></i>${gl ? `</span><a href="#allenamento" class="wk-g" style="left:${q(x1)}px;width:${q(cw)}px" aria-label="In corso: torna all'allenamento">${ic('dumbbell', 22, 2.4)}<span>In corso</span></a>` : ''}
     <a href="#allenamento" class="wk-a" aria-label="Torna all'allenamento: ${esc(nm)}"><span class="wk-n"><b>${esc(nm)}</b><span>${bi + 1} di ${PLAN[d].blocks.length}</span></span>
       <span class="wk-s">${j < 0 ? 'Serie finite' : (b.circuit ? 'Giro ' : 'Serie ') + (j + 1) + ' di ' + uTot(b)}</span>
       <span class="wk-t">${r ? `<span><b data-live="run">${fmt(r.left)}</b><small>Recupero</small></span>` : ''}<span><b data-live="uel">${fmt(uSecs())}</b><small>${U.pause ? 'In pausa' : 'Totale'}</small></span></span></a>
