@@ -403,19 +403,27 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .uni .hstk{min-height:54px}
 .uhd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
 .uhd .h1{min-width:0}.uck{flex:none;height:40px;padding:0 12px 0 16px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:8px;color:var(--muted)}.uck b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
-.urp{flex:none;height:38px;padding:0 14px;border-radius:19px;background:var(--red);color:#fff;font-family:var(--cond);font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
-.ug{display:grid;grid-template-columns:minmax(0,1fr) 41px 41px 41px 15px;column-gap:4px;align-items:center;width:100%;min-height:56px;text-align:center}
-.ug .exname{text-align:left}.ug .c{font-family:var(--cond);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.ug>svg{color:var(--dim);justify-self:end;transition:transform .4s cubic-bezier(.32,.72,0,1)}
-.uth{min-height:0;padding:0 0 6px;font-size:12px;color:var(--muted)}.uth>:first-child{text-align:left}
-.uls{list-style:none;margin:0;padding:0}.urw{position:relative}.uhit{position:absolute;inset:0 -10px;width:calc(100% + 20px);border-radius:12px}.uif{position:relative;z-index:1;display:inline-flex;margin-left:7px;color:var(--muted);vertical-align:-3px}.uif::before{content:'';position:absolute;inset:-13px -14px}.ug.it .uif::before{inset:-7px -14px}.ux.op .urw .ug>svg{transform:rotate(180deg)}
-.ug.it{min-height:30px;padding-bottom:4px}.ug.it .exname{font-size:14px;font-weight:500;color:var(--soft)}.ug.it .c{font-size:17px}
-.udk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:7px;border-radius:50%;background:var(--red);color:#fff;vertical-align:-3px}
+.uls{list-style:none;margin:0;padding:0}.urw{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 0}.uhit{position:absolute;inset:0 -10px;width:calc(100% + 20px);border-radius:12px}.uif{position:relative;z-index:1;display:inline-flex;margin-left:7px;color:var(--muted);vertical-align:-3px}.uif::before{content:'';position:absolute;inset:-13px -14px}
 .ufo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;opacity:0;visibility:hidden;margin:0 -10px;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .26s,visibility 0s .48s}.ufo>div{min-height:0;overflow:hidden;padding:0 10px}
 .ufo.op{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .38s .08s,visibility 0s}
 .uex .exnotes{margin:0 0 6px}.uch{gap:6px;flex-wrap:wrap;margin:0 0 8px}
-/* l'esercizio di adesso: nome grande, numero pieno come il cerchio della serie; gli altri si attenuano */
-.ux>.urw{transition:opacity .35s}.foc>.ux:not(.now)>.urw{opacity:.42}
-.uxn{display:block;transition:font-size .35s cubic-bezier(.32,.72,0,1)}.ux.now .uxn{font-size:17.5px;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:var(--redt)}
+/* riga di un esercizio: nome e una frase. Quello aperto è più grande e in rosso */
+.uni .exname{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.uxs{font-size:15px;line-height:1.35;color:var(--soft)}.uxs b,.uit em b{font-weight:700;color:var(--text)}
+.uxn{display:block;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--text);transition:font-size .35s cubic-bezier(.32,.72,0,1),color .3s}.ux.op .uxn{font-size:23px;font-weight:800;line-height:1.15;color:var(--redt)}.ux.now:not(.op) .uxn{color:var(--redt)}.ux.ok:not(.op) .uxn,.ux.ok:not(.op) .uxs,.ux.ok:not(.op) .uxs b{color:var(--muted)}
+.ust{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--muted)}.ust svg{transition:transform .4s cubic-bezier(.32,.72,0,1)}.ux.op .ust:not(.ok) svg{transform:rotate(180deg)}.ust.ok{background:var(--red);color:#fff}.ust.n{width:auto;min-width:34px;font-size:16px;font-weight:700;color:var(--redt);font-variant-numeric:tabular-nums}
+.uit{list-style:none;margin:0 0 8px;padding:0}.uit li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;font-size:16px;font-weight:600}.uit em{flex:none;font-style:normal;font-weight:400;font-size:15px;color:var(--soft)}
+.uln{height:1px;background:var(--text);opacity:.1;margin:0 12px}.ux.op>.uln{margin-top:14px}.uen{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;flex:none}
+.uen button{height:48px;padding:0 14px;font-size:15px;font-weight:600;color:var(--muted)}
+/* avanzamento: una tacca per esercizio */
+.upg{display:flex;align-items:center;gap:12px;flex:none;margin-top:-8px}.upg>div{flex:1;display:flex;gap:4px}.upg i{flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden}.upg i::before{content:'';display:block;height:100%;border-radius:3px;background:var(--red);transform:scaleX(var(--p));transform-origin:0 50%;transition:transform .5s cubic-bezier(.32,.72,0,1)}.upg>span{flex:none;font-size:15px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.ufb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.ufb .nface{width:auto;height:50px;border-radius:14px;gap:7px;background:var(--hi);color:var(--soft);font-size:14px;font-weight:600;transition:color .25s,box-shadow .25s}.ufb .nface svg{width:23px;height:23px;flex:none}.ufb .nface.on{box-shadow:inset 0 0 0 2px currentColor}.ufb .snote{grid-column:1/-1;min-width:0;height:44px;padding:0 4px;border:0;font-size:16px;color:var(--text)}
+.ubt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:10px}.ubt.one{grid-template-columns:minmax(0,1fr)}.ubt.one .ub1{display:none}.ubt button{height:52px;border-radius:26px;padding:0 18px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .2s,background-color .3s}.ubt button:active{transform:scale(.97)}.ub1{color:var(--soft)}.ubt .ub2{background:var(--red);color:#fff}
+/* la barra in basso: cosa fare adesso */
+.uda{position:absolute;left:14px;right:14px;bottom:94px;z-index:7;height:64px;display:flex;align-items:center;gap:8px;border-radius:32px}.udf{position:absolute;left:0;right:0;bottom:0;height:182px;z-index:6;background:linear-gradient(transparent,var(--bg) 40px);pointer-events:none}
+.udb{flex:1;min-width:0;height:64px;border-radius:32px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;text-align:left;box-shadow:0 6px 18px var(--shadow);transition:transform .2s,background-color .3s}.udb:active,.uds:active{transform:scale(.97)}.udb svg{flex:none}.udb>span{min-width:0}.udb b,.udb small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.udb b{font-size:19px;font-weight:800;line-height:1.2}.udb small{font-size:14px;line-height:1.3;color:rgba(255,255,255,.92)}
+.udb.alt,.udb.un{background:var(--card2);color:var(--text)}.uda.rs{background:var(--card2);padding:0 8px 0 20px;overflow:hidden;box-shadow:0 6px 18px var(--shadow);isolation:isolate}
+.udr{position:absolute;inset:0;z-index:-1;background:var(--red);opacity:.26;transform:scaleX(calc(1 - var(--rp)));transform-origin:0 50%;transition:transform 1s linear}.udc{flex:none;font-family:var(--cond);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.udw{flex:1;min-width:0}.udw b,.udw small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.udw b{font-size:16px}.udw small{font-size:14px;color:var(--soft)}
+.uds{flex:none;height:48px;padding:0 13px;border-radius:24px;font-size:16px;font-weight:700;color:var(--text)}.uds.p{background:var(--text);color:var(--bg);padding:0 18px}.uda.mix{padding-right:6px;gap:14px}.uda.mix .udb{height:52px;border-radius:26px;box-shadow:none;padding:0 14px}.uda.mix .udb b{font-size:17px}.uda.mix .udb small{display:none}
 .utp{display:flex;align-items:center;gap:8px;flex:none;margin-bottom:-8px}.utp .sx-seg{flex:1;min-width:0;margin:0;overflow-x:auto;scrollbar-width:none}.utp .sx-pill{flex:none}
 .ucb{flex:none;width:40px;height:36px;border-radius:13px;background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center}
 /* cerchio e riquadro sono una forma sola, con un bordo unico */
@@ -435,7 +443,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 @keyframes ustamp{0%{opacity:0;transform:translate(5px,-16px) rotate(16deg) scale(2.7);animation-timing-function:cubic-bezier(.6,0,.9,.5)}34%{opacity:1;transform:rotate(-10deg) scale(.8);animation-timing-function:ease-out}58%{transform:rotate(-10deg) scale(1.12)}100%{opacity:1;transform:rotate(-10deg)}}
 @keyframes upress{0%,32%{transform:none}42%{transform:scale(.9)}100%{transform:none}}
 @keyframes uink{0%,32%{opacity:0;transform:scale(.8)}36%{opacity:.8}100%{opacity:0;transform:scale(1.9)}}
-.ugp{position:relative;flex:1;min-width:0;height:var(--ds);font-size:12px;color:var(--muted)}.ugp::before{content:'';position:absolute;inset:-8px 0}
+.ugp{position:relative;flex:1;min-width:0;height:var(--ds);font-size:14px;color:var(--muted)}.ugp::before{content:'';position:absolute;inset:-8px 0}
 .ugp i{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--line3);overflow:hidden}.ugp i::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(var(--rp,0));transform-origin:0 50%;transition:transform 1s linear}.ugp.ok i::after{transform:none;transition-duration:.3s}
 .ugp b{position:absolute;left:50%;top:50%;padding:0 4px;font-weight:500;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;transform:translate(-50%,calc(-50% - 13px));transition:transform .5s cubic-bezier(.3,1.3,.5,1),color .3s,opacity .2s}
 .ugp.ok b{opacity:0}.ugp.on b{padding:0;background:none;color:var(--redt);font-family:var(--cond);font-weight:800;font-size:21px;transform:translate(-50%,calc(-50% - var(--ds)/2 - 12px))}
@@ -443,34 +451,24 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .us.sel .ud.cu+.ugp.on b{margin-left:13px}.us.sel .ugp.on:has(+.ud.cu) b{margin-left:-13px}
 /* riquadro della serie */
 .upa{padding:12px 0 14px;margin:0}.uwh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.hks.wr{height:84px;border-radius:16px;background:var(--hi);touch-action:pan-y}.hks.wr>div{width:434px;margin-left:-217px;grid-template-columns:repeat(7,62px);top:4px;height:54px;-webkit-mask-image:linear-gradient(90deg,transparent 29%,#000 42%,#000 58%,transparent 71%);mask-image:linear-gradient(90deg,transparent 29%,#000 42%,#000 58%,transparent 71%)}.hks.wr>div>span{font-size:16px}.hks.wr>div>span:nth-child(4){font-size:35px}html.f-soft .hks.wr>div>span:nth-child(4){font-size:27px}html.f-soft .hks.wr>div>span{font-size:14px}.hks.wr>small{bottom:8px;font-size:12px}
+.hks.wr{height:84px;border-radius:16px;background:var(--hi);touch-action:pan-y}.hks.wr>div{width:434px;margin-left:-217px;grid-template-columns:repeat(7,62px);top:4px;height:54px;-webkit-mask-image:linear-gradient(90deg,transparent 29%,#000 42%,#000 58%,transparent 71%);mask-image:linear-gradient(90deg,transparent 29%,#000 42%,#000 58%,transparent 71%)}.hks.wr>div>span{font-size:16px}.hks.wr>div>span:nth-child(4){font-size:35px}html.f-soft .hks.wr>div>span:nth-child(4){font-size:27px}html.f-soft .hks.wr>div>span{font-size:14px}.hks.wr>small{bottom:7px;font-size:14px}
 .hks>input{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;padding:0;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 2px var(--red);font-family:var(--cond);font-weight:800;font-size:34px;text-align:center;opacity:0;pointer-events:none}.hks>input:focus{opacity:1;outline:none;pointer-events:auto}
-.ufb{display:flex;align-items:center;margin:6px 0 2px -6px}.ufb .nface{flex:none;width:42px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:color .25s,transform .22s}.ufb .nface.on{transform:scale(1.18)}.ufb .snote{flex:1;min-width:0;height:44px;margin-left:6px;border:0;font-size:16px;color:var(--text)}
-.ubt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:6px}.ubt.one{grid-template-columns:minmax(0,1fr)}.ubt.one .ub1{display:none}.ubt button{height:50px;border-radius:25px;padding:0 18px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .2s,background-color .3s}.ubt button:active{transform:scale(.97)}.ub1{color:var(--soft)}.ub2{background:var(--red);color:#fff}.ub2.un{background:var(--hi);color:var(--text)}
 .uas{text-align:center}.uas>b{display:block;font-size:16px}.uas>p{margin:2px 0 10px;font-size:13px;color:var(--muted)}.uas .ubt{margin-top:10px}
 .udt{display:flex;flex-wrap:wrap;gap:0 16px;padding:4px 0 2px}.udt a{display:inline-flex;align-items:center;gap:3px;min-height:40px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none}
 /* tra un esercizio e l'altro: una riga leggera. A esercizio finito si apre e compare l'orologio del riposo */
-.ux.op>.uln:not(.ck){margin-top:14px}.cmp .ux.op>.uln:not(.ck){margin-top:8px}
-.uln{position:relative;display:flex;justify-content:center;align-items:center;height:1px;--rp:0;transition:height .4s cubic-bezier(.32,.72,0,1)}.uln>i{position:absolute;left:12px;right:12px;top:50%;height:1px;overflow:hidden}.uln>i::before{content:'';position:absolute;inset:0;background:var(--text);opacity:.1}.uln>i::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(var(--rp));transform-origin:0 50%;transition:transform 1s linear}
-.uln.ck{height:60px}.uln button{position:relative;height:42px;padding:0 16px;display:flex;align-items:center;gap:7px;border-radius:21px;background:var(--bg);color:var(--redt);box-shadow:inset 0 0 0 1.5px var(--red);animation:uck .4s cubic-bezier(.3,1.4,.5,1) both;transition:background-color .35s,color .35s}.uln button b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.uln em{font-style:normal;font-size:13px;font-weight:700;padding-left:8px;margin-left:3px;border-left:1.5px solid rgba(255,255,255,.4)}
-@keyframes uck{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.uln.on>i{height:3px;margin-top:-1.5px;border-radius:2px}.uln.on button{background:var(--red);color:#fff}.uln.on button b{font-family:var(--cond);font-weight:800;font-size:24px}
+
 /* affluenza: segno a lato, più alto e più caldo se l'attrezzo è occupato */
-.ug{position:relative}.ucw{position:absolute;left:-12px;top:50%;width:4px;height:8px;border-radius:2px;background:var(--good);transform:translateY(-50%)}.ucw.l1{height:18px;background:var(--amber)}.ucw.l2{height:30px;background:var(--bad)}
+.ucw{position:absolute;left:-12px;top:50%;width:4px;height:8px;border-radius:2px;background:var(--good);transform:translateY(-50%)}.ucw.l1{height:18px;background:var(--amber)}.ucw.l2{height:30px;background:var(--bad)}
 .udt .ucr{gap:6px}.ucr i{width:7px;height:7px;border-radius:50%;background:var(--good)}.ucr.l1 i{background:var(--amber)}.ucr.l2 i{background:var(--bad)}
 .uen{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}.uen button{height:44px;padding:0 14px;font-size:14px;font-weight:600;color:var(--muted)}
-.ufi,.uen{flex:none}.ufi{padding:18px;text-align:center;display:flex;flex-direction:column;gap:12px}.ufi>b{font-family:var(--cond);font-weight:800;font-size:26px}
 /* vista compatta: stesse forme, tutto in scala */
 .cmp .scroll{gap:10px}.cmp .uhd{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.cmp .utp{margin-bottom:-4px}.cmp .uck{height:36px;padding:0 10px 0 12px;border-radius:13px}.cmp .uck b{font-size:15px}
-.uni.cmp .hstk{min-height:42px;padding:6px 20px}.uni.cmp .hstk .sx-big{font-size:20px}.cmp .urp{height:30px;padding:0 11px;font-size:18px}
-.cmp .ug{grid-template-columns:minmax(0,1fr) 38px 38px 38px 14px;min-height:44px}.cmp .uth{min-height:0;font-size:11px;padding-bottom:2px}.cmp .exname{font-size:14px}.cmp .ug .c{font-size:17px}.cmp .ug.it{min-height:24px;padding-bottom:2px}.cmp .ug.it .exname{font-size:13px}.cmp .ug.it .c{font-size:15px}
-.cmp .ux.now .uxn{font-size:16px}.cmp .udk{width:16px;height:16px;margin-left:6px}.cmp .uex .exnotes,.cmp .uch{margin-bottom:4px}
+.cmp .uex .exnotes,.cmp .uch{margin-bottom:4px}
 .cmp .us{--pd:6px;--pt:27px}.cmp .utr{padding-bottom:8px}.cmp .upn{border-radius:var(--rl,16px) var(--rr,16px) 16px 16px}.cmp .ud{font-size:17px}.cmp .udv svg{width:16px;height:16px}.cmp .udv b{font-size:calc(var(--ds)*.4)}.cmp .udv b.lg{font-size:calc(var(--ds)*.34)}
 .cmp .ud .fm.badge{width:19px;height:19px;right:-9px;bottom:-7px}.cmp .ud .fm.badge svg{width:16px;height:16px}.cmp .ugp{font-size:11px}.cmp .us .ugp.on b{font-size:18px}
 .cmp .upa{padding:8px 0 8px}.cmp .uwh{gap:6px}.cmp .hks.wr{height:52px;border-radius:12px}.cmp .hks.wr>div{top:3px;height:32px}.cmp .hks.wr>div>span{font-size:13px}.cmp .hks.wr>div>span:nth-child(4){font-size:25px}html.f-soft .cmp .hks.wr>div>span:nth-child(4){font-size:21px}.cmp .hks.wr>small{bottom:5px;font-size:10.5px}.cmp .hks>input{font-size:25px}
-.cmp .ufb{margin:3px 0 0}.cmp .ufb .nface{width:38px;height:38px}.cmp .ufb .nface svg{width:23px;height:23px}.cmp .ufb .snote{height:38px;font-size:14px}.cmp .ubt{margin-top:3px;gap:6px}.cmp .ubt button{height:40px;border-radius:20px;font-size:14.5px;padding:0 14px}.cmp .ubt svg{width:17px;height:17px}
+
 .cmp .uas>b{font-size:15px}.cmp .uas>p{margin:0 0 6px;font-size:12px}.cmp .uas .ubt{margin-top:6px}.cmp .udt{padding:0}.cmp .udt a{min-height:34px;font-size:12px}
-.cmp .uln.ck{height:48px}.cmp .uln button{height:34px;padding:0 13px}.cmp .uln svg{width:16px;height:16px}.cmp .uln button b{font-size:13.5px}.cmp .uln.on button b{font-size:20px}.cmp .ucw.l1{height:15px}.cmp .ucw.l2{height:24px}.cmp .ufi{padding:14px;gap:10px}.cmp .ufi>b{font-size:22px}
 @media (max-width:350px){.uwh .hks.wr>div{width:336px;margin-left:-168px;grid-template-columns:repeat(7,48px)}.uwh .hks.wr>div>span:nth-child(4){font-size:28px}html.f-soft .uwh .hks.wr>div>span:nth-child(4){font-size:22px}html.f-soft .uhd .h1{font-size:22px}.uhd .h1{font-size:26px}.uck{padding:0 10px 0 12px}.ubt button{padding:0 12px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.uni *,.uni *::before,.uni *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 
@@ -481,6 +479,9 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .wk-g{position:absolute;top:64px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.gl~.nav a.mid{visibility:hidden}
 .nf-wb.mn{height:58px;border-radius:26px}.mn .wk-a{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 62px 0 20px;color:#fff;text-decoration:none}.mn-n{flex:1;min-width:0}.mn-n b,.mn-n small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mn-n b{font-size:15px;font-weight:700;line-height:1.25}.mn-n small{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.85)}.mn-t{flex:none;font-family:var(--cond);font-weight:800;font-size:25px;font-variant-numeric:tabular-nums}html.f-soft .mn-t{font-size:21px}
 .nf-wb.mn .k{position:absolute;right:7px;top:7px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}@media (max-width:350px){.mn .wk-a{padding-left:16px;gap:8px}}
+.cmp .ucw.l1{height:15px}.cmp .ucw.l2{height:24px}.cmp .urw{min-height:56px;padding:7px 0}.cmp .uxn{font-size:16px}.cmp .ux.op .uxn{font-size:19px}.cmp .uxs{font-size:14px}.cmp .ufb{margin-top:6px;gap:6px}.cmp .ufb .nface{height:40px;font-size:13px}.cmp .ufb .snote{height:36px}.cmp .hks.wr>small{font-size:12px}.uni.cmp .hstk{min-height:42px;padding:6px 20px}
+.utp .sx-pill,.uni .utp .sx-pill{flex:1;width:auto;height:46px;margin:0;font-size:24px;transition:background-color .3s,color .3s}.utp .sx-seg{gap:8px}.uni .hstk{border:0}.uni .hstk .sx-big{font-size:26px}.uni.cmp .hstk .sx-big{font-size:21px}.uni.cmp .utp .sx-pill{height:38px}
+@media (max-width:350px){.udb{padding:0 14px;gap:9px}.udb b{font-size:17px}.uda{left:8px;right:8px}.uds{padding:0 9px}.uds.p{padding:0 14px}.udc{font-size:29px}.uda.rs{padding-left:14px}.ufb .nface{font-size:12.5px;gap:4px}.uni .hstk .sx-big{font-size:22px}}html.f-soft .udc{font-size:28px}
 .hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
 .hub-x:active{transform:scale(.95)}
 .hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
@@ -2040,7 +2041,7 @@ function liveBlocks(d, fk, hub) {
    Il tempo totale conta dall'orologio del telefono: resta giusto anche a schermo spento. */
 const UKEY = 'fc-uni', GKEY = 'fc-gen';
 const U = { on: false, d: 0, el: 0, t0: 0, pause: false, o: null, j: null, pj: {}, ask: null, kg: 0, show: null, rg: null, ed: {} }; /* rg = esercizio appena finito: sotto compare l'orologio del riposo; ed = serie non ancora fatte di cui hai cambiato i numeri */
-ICON.inf = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/>'; ICON.dense = '<path d="M7 3l5 5 5-5M7 21l5-5 5 5M4 12h16"/>'; ICON.loose = '<path d="M7 8l5-5 5 5M7 16l5 5 5-5M4 12h16"/>';
+ICON.undo = '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'; ICON.inf = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/>'; ICON.dense = '<path d="M7 3l5 5 5-5M7 21l5-5 5 5M4 12h16"/>'; ICON.loose = '<path d="M7 8l5-5 5 5M7 16l5 5 5-5M4 12h16"/>';
 const uFull = () => !!CFG.fullw; /* allenamento a schermo intero (Focus): per ora spento */
 const uSecs = () => U.on ? U.el + (U.pause ? 0 : Math.max(0, Math.floor((Date.now() - U.t0) / 1000))) : 0;
 const uSig = d => PLAN[d] ? PLAN[d].blocks.map(b => (b.name || b.label || '') + '|' + (b.circuit || b.sets)).join('~') : '';
@@ -2163,8 +2164,8 @@ function uPanel(d, bi, b, j) {
   const k = uK(d, bi, j), dn = !!S.done[k], w = b.circuit ? 'giro' : 'serie', lb = w + ' ' + (j + 1), fb = fbGet(k), hold = !b.circuit && holdOf(b);
   return `<div class="upa" data-key="set" role="group" aria-label="${b.circuit ? 'Giro' : 'Serie'} ${j + 1}">
     ${b.circuit ? '' : `<div class="uwh">${hkWheel(k, 'kg', 'kg', 'Chili della ' + lb)}${hkWheel(k, 'reps', hold ? 'secondi' : 'ripetizioni', (hold ? 'Secondi' : 'Ripetizioni') + ' della ' + lb)}</div>`}
-    ${hid('scheda.feedback') ? '' : `<div class="ufb" role="group" aria-label="Com'è andata">${FACES.map(([n, l], i) => `<button type="button" class="nface${fb.v === i ? ' on' : ''}" data-a="fb" data-k="${k}" data-v="${i}" data-f="${i}" aria-pressed="${fb.v === i}" aria-label="${l}">${ic(n, 27, 2)}</button>`).join('')}<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Scrivi una nota" aria-label="Nota ${lb}"></div>`}
-    <div class="ubt"><button type="button" class="ub1" data-a="uClose">Chiudi</button><button type="button" class="ub2${dn ? ' un' : ''}" data-a="uDone" data-b="${bi}" data-j="${j}">${dn ? 'Togli il segno' : ic('check', 20, 3) + (b.circuit ? 'Fatto, ' + (j + 1) + '° giro' : 'Fatto, ' + (j + 1) + 'ª serie')}</button></div></div>`;
+    ${hid('scheda.feedback') ? '' : `<div class="ufb" role="group" aria-label="Com'è andata">${FACES.map(([n, l], i) => `<button type="button" class="nface${fb.v === i ? ' on' : ''}" data-a="fb" data-k="${k}" data-v="${i}" data-f="${i}" aria-pressed="${fb.v === i}">${ic(n, 27, 2)}<span>${l}</span></button>`).join('')}<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Scrivi una nota" aria-label="Nota ${lb}"></div>`}
+  </div>`;
 }
 const uAskH = b => { const old = uOld(b); return `<div class="upa uas" data-key="ask" role="group" aria-label="Peso per la prossima volta"><b>Che peso tengo per la prossima volta?</b><p>${old ? 'Finora ' + kgTxt(old) + ' kg' : 'Finora nessun peso segnato'}</p>
     ${hkWheel('ask', 'kg', 'kg', 'Peso per la prossima volta')}
@@ -2177,51 +2178,78 @@ function uRows(d) {
     const sel = op && U.j != null && U.j < n ? U.j : -1; if (sel >= 0) U.pj[bi] = sel;
     const pj = sel >= 0 ? sel : U.pj[bi] != null && U.pj[bi] < n ? U.pj[bi] : Math.max(0, uNext(d, bi, -1));
     /* cerchi centrati, sempre alla stessa distanza; se sono tanti si stringono */
-    const ds = Math.round(Math.max(cmp ? 28 : 30, Math.min(cmp ? 38 : 50, (W - (n - 1) * (cmp ? 24 : 28)) / n)));
+    const ds = Math.round(Math.max(cmp ? 28 : 30, Math.min(cmp ? 40 : 54, (W - (n - 1) * (cmp ? 24 : 28)) / n)));
     let gp = n > 1 ? Math.min(cmp ? 66 : 64, (W - n * ds) / (n - 1)) : 0, gw = n * ds + (n - 1) * gp; if (n > 1 && W - gw < 10) { gp = (W - n * ds) / (n - 1); gw = W; }
     /* spalle del riquadro: si adattano a quanto il cerchio è vicino al bordo */
     const ux = (W - gw) / 2 + pj * (ds + gp), sh = o => o < 4 ? [0, 0] : [Math.min(cmp ? 16 : 20, o * .58), Math.min(14, o * .42)], sl = sh(ux), sr = sh(W - ux - ds);
     const cq = ii => dn < req && LCW && LCW[bi] && LCW[bi].items[ii] || null, cw = ii => { const q = cq(ii); return q ? `<i class="ucw l${q.lv}" role="img" aria-label="${CW_TXT[q.lv]}"></i>` : ''; };
-    const cell = x => { const kg = kgCell(x); return `<span class="c">${esc(x.reps)}</span><span class="c">${kg}</span>`; };
+    const say = x => { const k = lastKg(x); return `<b>${esc(x.reps)}</b> rip.${k == null ? '' : +k === 0 ? ' · corpo libero' : ` · <b>${kgTxt(k)}</b> kg`}`; };
     const sets = b.circuit ? b.circuit : b.opt ? b.sets + '–' + (b.sets + b.opt) : b.sets;
     const nw = now === bi, live = U.on && U.d === d;
-    const dk = dn >= req ? `<i class="udk">${ic('check', 12, 3.6)}</i>` : '', ch = ic('down', 17, 2.4);
-    const inf = (x, ii) => `<a class="uif" href="#esercizio-${d}-${bi}-${ii}" aria-label="Come si fa: ${esc(x.name)}">${ic('inf', 17, 2)}</a>`;
-    const nm = (t, i) => `<span class="exname"><span class="uxn">${t}${dk}${i}</span></span>`;
-    const head = b.circuit
-      ? `<span class="ug">${nm(esc(b.label || 'Superset'), '')}<span class="c">${esc(sets)}</span><span></span><span></span>${ch}</span>${b.items.map((x, ii) => `<span class="ug it">${cw(ii)}<span class="exname">${esc(x.name)}${inf(x, ii)}</span><span></span>${cell(x)}<span></span></span>`).join('')}`
-      : `<span class="ug">${cw(0)}${nm(esc(b.name), inf(b, 0))}<span class="c">${esc(sets)}</span>${cell(b)}${ch}</span>`;
+    const inf = (x, ii) => `<a class="uif" href="#esercizio-${d}-${bi}-${ii}" aria-label="Come si fa: ${esc(x.name)}">${ic('inf', 19, 2)}</a>`;
+    const tail = (x, ii) => { const w = x.name.split(' '), l = w.pop(); return `${w.length ? esc(w.join(' ')) + ' ' : ''}<span style="white-space:nowrap">${esc(l)}${inf(x, ii)}</span>`; }; /* la (i) non va mai a capo da sola */
+    const head = `${its.map((x, ii) => ii ? '' : cw(ii)).join('')}<span class="exname"><span class="uxn">${b.circuit ? esc(b.label || 'Superset') : tail(b, 0)}</span><span class="uxs">${b.circuit ? `<b>${esc(sets)}</b> giri${op ? '' : ' · ' + b.items.map(x => esc(x.name)).join(' + ')}` : `<b>${esc(sets)}</b> serie · ${say(b)}`}</span></span>`;
+    const stt = dn >= req ? `<i class="ust ok">${ic('check', 17, 3.4)}</i>` : dn && !op ? `<i class="ust n">${dn}/${req}</i>` : `<i class="ust">${ic('down', 20, 2.4)}</i>`;
+    const list = b.circuit ? `<ul class="uit">${b.items.map((x, ii) => `<li><span>${tail(x, ii)}</span><em>${say(x)}</em></li>`).join('')}</ul>` : '';
     const extra = its.map((x, ii) => {
       const hk = d + ':h' + bi + ':' + ii;
       return (holdOf(x) ? holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk) : '') + (x.tempo ? `<span class="pill xchip tempo">${ic('pause', 14, 2.4)}${esc(x.tempo)}</span>` : '');
     }).join(''), notes = its.map(exNotes).join('');
-    const gk = d + ':g' + bi, gon = !!S.run && S.run.key === gk, gs = gapOf(b), last = bi === day.blocks.length - 1, gap = gon || (live && U.rg === bi);
+    const last = bi === day.blocks.length - 1;
     const pan = sel >= 0 || (op && ask);
     return `<li class="ux${op ? ' op' : ''}${nw ? ' now' : ''}${dn >= req ? ' ok' : ''}" data-key="u${bi}" data-bi="${bi}" style="--p:${(dn / req).toFixed(3)}">
-      <div class="urw">${head}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
+      <div class="urw">${head}${stt}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
       <div class="ufo${op ? ' op' : ''}"${op ? '' : ' inert'}><div>
-        <div class="uex">${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
+        <div class="uex">${list}${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
         <div class="us${sel >= 0 ? ' sel' : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${ux.toFixed(1)}px${sel >= 0 ? `;--rl:${sl[0].toFixed(1)}px;--il:${sl[1].toFixed(1)}px;--rr:${sr[0].toFixed(1)}px;--ir:${sr[1].toFixed(1)}px` : ''}"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
           <div class="utr" role="group" aria-label="${b.circuit ? 'Giri e recuperi' : 'Serie e recuperi'}">${uTrack(d, bi, b, sel)}</div>
           <div class="ufo${pan ? ' op' : ''}"${pan ? '' : ' inert'}><div>${ask ? uAskH(b) : uPanel(d, bi, b, pj)}</div></div></div>
         ${op && its.some((x, ii) => cq(ii) && cq(ii).lv) ? `<div class="udt">${its.map((x, ii) => { const q = cq(ii); return q && q.lv ? `<a href="#affollamento" class="ucr l${q.lv}"><i></i>${b.circuit ? esc(x.name) + ': ' : ''}${CW_TXT[q.lv]}${q.n >= .5 ? ', ' + cwPeople(q.n) : ''}</a>` : ''; }).join('')}</div>` : ''}</div></div>
-      ${last ? '' : `<div class="uln${gon ? ' ck on' : gap ? ' ck' : ''}"${gon ? ' data-live="rbar"' : ''} style="--rp:${gon ? (runPct() / 100).toFixed(3) : 0}"><i></i>${gap ? `<button type="button" class="lp" data-a="uRest" data-pick="gap" data-u="1" data-k="${gk}" data-d="${d}" data-b="${bi}" data-s="${gs}" aria-label="${gon ? 'Salta il riposo' : 'Avvia il riposo di ' + esc(restLabel(gs)) + ' prima del prossimo esercizio'}. Tieni premuto per cambiare il tempo">${ic('timer', 18, 2.2)}<b>${gon ? runSpan() : 'Riposo ' + restLabel(gs)}</b>${gon ? '<em>Salta</em>' : ''}</button>` : ''}</div>`}</li>`;
+      ${last ? '' : '<div class="uln"></div>'}</li>`;
   }).join('');
+}
+/* la barra in basso: un tasto solo, sempre lì, che dice cosa fare adesso */
+function uDock(d) {
+  const day = PLAN[d], live = U.on && U.d === d, r = S.run && S.run.u ? S.run : null, nmB = b => esc(b.circuit ? b.label || 'Superset' : b.name);
+  const box = (h, c, x) => `<div class="uda${c || ''}" data-key="dock" role="group" aria-label="Cosa fare adesso"${x || ''}>${h}</div>`;
+  const cta = (a, i, t, sub, at, c) => `<button type="button" class="udb${c || ''}" data-a="${a}" ${at || ''}>${ic(i, 24, 2.8)}<span><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  const which = (b, j) => (b.circuit ? 'Giro ' : 'Serie ') + (j + 1) + ' di ' + uTot(b);
+  if (!day.blocks.length) return '';
+  if (U.on && !live) return box(cta('pickDay', 'play', 'Torna al giorno ' + PLAN[U.d].letter, 'È quello in corso', `data-d="${U.d}"`));
+  const b = U.o != null && day.blocks[U.o], open = b && U.j != null && U.j < uTot(b), dn = open && S.done[uK(d, U.o, U.j)];
+  const go = open ? cta('uDone', dn ? 'undo' : 'check', dn ? 'Togli il segno' : b.circuit ? 'Fatto, ' + (U.j + 1) + '° giro' : 'Fatto, ' + (U.j + 1) + 'ª serie', dn ? '' : nmB(b), `data-b="${U.o}" data-j="${U.j}"`, ' ub2' + (dn ? ' un' : '')) : '';
+  if (r) {
+    const m = String(r.key).match(/^\d+:(g?)(\d+)/), g = !!m[1], bi = +m[2], nb = g ? uNextB(d, bi) : bi, nj = nb == null ? -1 : uNext(d, nb, -1), tm = `<b class="udc" role="timer">${runSpan()}</b>`;
+    const bar = `<i class="udr" data-live="rbar" style="--rp:${(runPct() / 100).toFixed(3)}"></i>`;
+    if (open) return box(bar + tm + go, ' rs mix');
+    return box(`${bar}${tm}<span class="udw"><b>${g ? 'Riposo' : 'Recupero'}</b><small>${nj < 0 ? '' : g ? 'Poi ' + nmB(day.blocks[nb]) : which(day.blocks[nb], nj)}</small></span><button type="button" class="uds" data-a="uMore" aria-label="Aggiungi 30 secondi">+30"</button><button type="button" class="uds p" data-a="uRest" data-pick="${g ? 'gap' : 'rest'}" data-k="${r.key}" data-d="${d}" data-b="${bi}" data-s="${r.phases[0][1]}">Salta</button>`, ' rs');
+  }
+  if (go) return box(go);
+  if (U.rg != null) {
+    const gb = U.rg, s = gapOf(day.blocks[gb]), nb = uNextB(d, gb);
+    const rest = `<button type="button" class="udb lp${U.ask == null ? ' alt' : ''}" data-a="uRest" data-pick="gap" data-u="1" data-k="${d}:g${gb}" data-d="${d}" data-b="${gb}" data-s="${s}" aria-label="Avvia il riposo di ${esc(restLabel(s))}. Tieni premuto per cambiare il tempo">${ic('timer', 24, 2.4)}<span><b>Riposo ${restLabel(s)}</b></span></button>`;
+    return box(rest + (U.ask == null && nb != null ? cta('uNx', 'play', 'Prossimo', nmB(day.blocks[nb])) : ''));
+  }
+  if (U.ask != null) return '';
+  if (live && uAll(d)) return box(cta('uFinish', 'check', 'Salva allenamento', 'Hai finito tutti gli esercizi', `data-d="${d}"`));
+  if (!U.on && !hubStarted(d)) return box(cta('wStart', 'play', 'Inizia ' + day.letter, day.blocks.length + ' esercizi', `data-d="${d}"`, ' ust0'));
+  const nb = U.o != null && uNext(d, U.o, -1) >= 0 ? U.o : uNextB(d, -1); if (nb == null) return box(cta('uFinish', 'check', 'Salva allenamento', '', `data-d="${d}"`));
+  return box(cta('uNx', 'play', 'Continua', nmB(day.blocks[nb]) + ', ' + which(day.blocks[nb], uNext(d, nb, -1)).toLowerCase()));
 }
 function vAllHub() {
   if (U.show != null) setTimeout(uShow, 80);
-  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], mine = U.on && U.d === hd, st = mine || hubStarted(hd), all = st && uAll(hd) && U.ask == null, r = S.run && S.run.u ? S.run : null, cmp = !!CFG.ucmp;
+  const td = TD(), hd = Math.min(S.day, PLAN.length - 1), hp = PLAN[hd], mine = U.on && U.d === hd, st = mine || hubStarted(hd), all = st && uAll(hd) && U.ask == null, nEx = hp.blocks.filter((b, i) => uNext(hd, i, -1) < 0).length, cmp = !!CFG.ucmp;
   const h1 = '<h1 class="h1">Allenamento</h1>', ck = U.on ? `<button type="button" class="uck" data-a="uPause" aria-label="${U.pause ? 'Riprendi il tempo' : 'Metti in pausa'}"><b data-live="uel">${fmt(uSecs())}</b>${ic(U.pause ? 'play' : 'pause', 16, 2.6)}</button>` : '';
   return `<div class="uni${cmp ? ' cmp' : ''}" data-d="${hd}"><div class="scroll">
     <header class="uhd" data-key="hd">${h1}${cmp ? '' : ck}</header>
-    <div class="utp"><div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div><button type="button" class="ucb" data-a="uCmp" aria-pressed="${cmp}" aria-label="${cmp ? 'Passa alla vista ampia' : 'Passa alla vista compatta'}">${ic(cmp ? 'loose' : 'dense', 18, 2.2)}</button>${cmp ? ck : ''}</div>
-    <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2>${r ? `<button type="button" class="urp" data-a="uGo" aria-label="Recupero in corso: vai all'esercizio">${runSpan()}</button>` : ''}</div>
-    ${hp.blocks.length ? `<div class="hubv"><div class="ug uth" aria-hidden="true"><span>Esercizio</span><span>Serie</span><span>Rip.</span><span>Kg</span><span></span></div><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
-    ${all ? `<section class="card ufi" data-key="fin"><b>Allenamento finito</b><button type="button" class="btn-primary" data-a="uFinish" data-d="${hd}">Salva e vedi il riepilogo</button></section>` : ''}
+    <div class="utp"><div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>${cmp ? ck : ''}</div>
+    <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2></div>
+    ${hp.blocks.length ? `<div class="upg" data-key="pg" role="img" aria-label="${nEx} di ${hp.blocks.length} esercizi fatti"><div>${hp.blocks.map((b, i) => { const n = uReq(b); let q = 0; for (let j = 0; j < n; j++) if (S.done[uK(hd, i, j)]) q++; return `<i style="--p:${(q / n).toFixed(2)}"></i>`; }).join('')}</div><span>${nEx} di ${hp.blocks.length}</span></div>` : ''}
+    ${hp.blocks.length ? `<div class="hubv"><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     ${st ? `<div class="uen" data-key="end"><button type="button" data-a="hubCancel" data-d="${hd}">Annulla allenamento</button>${all ? '' : `<button type="button" data-a="uFinish" data-d="${hd}">Termina e salva</button>`}</div>` : ''}
-    <div style="height:72px;flex:none"></div>
+    <div style="height:166px;flex:none"></div>
   </div>
-  ${hp.blocks.length && (st ? uFull() : !U.on) ? `<div class="hub-fabs">${st ? `<button type="button" class="play-fab hub-go" data-a="wFromHub" data-d="${hd}">${ic('play', 20)}<span>Focus<small>a schermo intero</small></span></button>` : `<button type="button" class="play-fab" data-a="wStart" data-d="${hd}" aria-label="Inizia l'allenamento del giorno ${hp.letter}">${ic('play', 22)}Inizia ${hp.letter}</button>`}</div>` : ''}</div>`;
+  ${st && uFull() ? `<div class="hub-fabs"><button type="button" class="play-fab hub-go" data-a="wFromHub" data-d="${hd}">${ic('play', 20)}<span>Focus<small>a schermo intero</small></span></button></div>` : ''}<i class="udf" data-key="df"></i>${uDock(hd)}</div>`;
 }
 /* ridisegna senza sostituire la pagina, così le aperture scorrono */
 const uCan = r => { const a = app.querySelector('.uni'); return !!a && !nfOn() && !S.w.active && !GATE && !S.land && !S.fadeIn && r.name === 'allenamento' && lastRoute === 'allenamento' && +a.dataset.d === S.day && !S.edit && !S.panel && !S.picker && !(API && !SY.hash) && !app.querySelector('.panel,.picker,.editbar'); };
@@ -2236,7 +2264,7 @@ function uShow() {
   const stop = () => cancelAnimationFrame(U.raf); sc.addEventListener('pointerdown', stop, { once: true });
   const f = t => {
     const li = sc.querySelector(`[data-bi="${bi}"]`); if (!li) return;
-    const z = sc.getBoundingClientRect(), q = li.getBoundingClientRect(), k = z.width / sc.offsetWidth || 1, top = (q.top - z.top) / k - 74, bot = (q.bottom - z.top) / k - sc.clientHeight + 104;
+    const z = sc.getBoundingClientRect(), q = li.getBoundingClientRect(), k = z.width / sc.offsetWidth || 1, top = (q.top - z.top) / k - 74, bot = (q.bottom - z.top) / k - sc.clientHeight + 176;
     const dy = top < 0 ? top : bot > 0 ? Math.min(bot, top) : 0; if (dy) sc.scrollTop += still ? dy : dy * .2;
     if (t - t0 < 700) U.raf = requestAnimationFrame(f);
   };
@@ -2261,6 +2289,8 @@ const UA = {
     U.o = bi; U.j = r || n < 0 || U.ask === bi ? null : n; U.show = bi; uGo();
   },
   uDot(el) { const bi = +el.dataset.b, j = +el.dataset.j; vib(6); S.hkf = null; if (U.o === bi && U.j === j) U.j = null; else { U.o = bi; U.j = j; U.show = bi; } uGo(); },
+  uMore() { const r = S.run; if (!r || !r.u) return; r.phases[0][1] += 30; r.left += 30; r.end += 30000; r.a = false; vib(8); uGo(); },
+  uNx() { const d = S.day, nb = U.rg != null ? uNextB(d, U.rg) : U.o != null && uNext(d, U.o, -1) >= 0 ? U.o : uNextB(d, -1); if (nb == null) return; vib(8); if (!uStart(d)) return; U.rg = null; U.o = nb; U.j = uNext(d, nb, -1); U.show = nb; S.hkf = null; uGo(); },
   uClose() { vib(6); U.j = null; uGo(); },
   uDone(el) {
     const d = S.day, bi = +el.dataset.b, j = +el.dataset.j, b = uBlk(bi), k = uK(d, bi, j); if (!b) return;
@@ -4643,7 +4673,7 @@ function vProfilo() {
         <label class="chk"><span>Spunto<small>Un record recente o un muscolo fermo da tanti giorni</small></span><input type="checkbox" data-in="hidToggle" data-k="oggi.tip" ${hid('oggi.tip') ? '' : 'checked'}></label>
         <span class="grp" style="display:block;margin:14px 0 2px">Allenamento</span>
         <label class="chk"><span>Nuovo allenamento<small>Scheda, Diario e Focus con un solo cronometro: pesi e serie si segnano scorrendo il dito. Spento, resta l'allenamento di prima.</small></span><input type="checkbox" data-in="flow2" ${CFG.flow2 ? 'checked' : ''}></label>
-        <label class="chk"><span>Vista compatta<small>La scheda occupa meno spazio. Si cambia anche dalla pagina Allenamento, col tasto accanto ai giorni.</small></span><input type="checkbox" data-in="optToggle" data-k="ucmp" ${CFG.ucmp ? 'checked' : ''}></label>
+        <label class="chk"><span>Vista compatta<small>La scheda occupa meno spazio</small></span><input type="checkbox" data-in="optToggle" data-k="ucmp" ${CFG.ucmp ? 'checked' : ''}></label>
         <label class="chk"><span>Focus a schermo intero<small>Una serie alla volta a schermo intero, come prima. Spento, l'allenamento si fa tutto dalla scheda.</small></span><input type="checkbox" data-in="optToggle" data-k="fullw" ${CFG.fullw ? 'checked' : ''}></label>
         <label class="chk"><span>Le volte precedenti in fondo<small>Sotto le serie, le ultime 3 volte dell'esercizio. Anche senza, tieni premuto su «Ultima volta» di una serie.</small></span><input type="checkbox" data-in="optToggle" data-k="wHist" ${CFG.wHist ? 'checked' : ''}></label>
       </div>
@@ -4863,7 +4893,7 @@ function toast(msg) {
   let el = app.querySelector('.toast');
   if (!el) { el = document.createElement('div'); el.className = 'toast'; app.appendChild(el); }
   el.setAttribute('role', 'status');
-  el.style.cssText = 'position:absolute;left:20px;right:20px;bottom:' + (app.querySelector('.wk2') ? 188 : app.classList.contains('hasmini') ? 156 : 100) + 'px;z-index:90;background:var(--inv);color:var(--invt);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px var(--shadow);text-align:center';
+  el.style.cssText = 'position:absolute;left:20px;right:20px;bottom:' + (app.querySelector('.uda') ? 172 : app.querySelector('.wk2') ? 188 : app.classList.contains('hasmini') ? 156 : 100) + 'px;z-index:90;background:var(--inv);color:var(--invt);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px var(--shadow);text-align:center';
   el.textContent = msg;
   el.classList.remove('seen'); void el.offsetWidth;
   setTimeout(() => { const x = app.querySelector('.toast'); if (x) x.classList.add('seen'); }, 450);
@@ -5706,7 +5736,7 @@ const lpKind = el => el.matches('.wprev') ? 'prev' : el.matches('input.cell.kg,i
 const HINTS = [
   ['kg', 'input.cell.kg', 'Tieni premuto sui kg: trascina su per copiare la serie prima, giù per scegliere scorrendo'],
   ['rest', '.trest[data-pick],.ufo.op .ugp[data-pick]', 'Tieni premuto sul recupero per cambiare il tempo'],
-  ['gap', '.gapb[data-pick],.uln button[data-pick]', 'Tieni premuto sul riposo per cambiare il tempo'],
+  ['gap', '.gapb[data-pick],.uda .lp[data-pick]', 'Tieni premuto sul riposo per cambiare il tempo'],
   ['prev', '.wprev', 'Tieni premuto su «Ultima volta» per vedere le volte precedenti']
 ];
 let HSEEN = {}; try { HSEEN = JSON.parse(localStorage.getItem('fc-hints')) || {}; } catch (e) {}

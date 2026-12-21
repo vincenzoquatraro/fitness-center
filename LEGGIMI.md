@@ -92,7 +92,7 @@ Insieme a Demo Prova nascono altri **10 iscritti demo** (Demo Luca, Demo Sara, D
 
 ## Il gestionale (`gestione.html`)
 
-In alto ci sono cinque sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** (per un allenatore si chiama **I miei iscritti**) e **Mappa**.
+Il **titolare** trova cinque sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenatori** e **Mappa**, più il tasto **Area allenatori**. Gli **allenatori** col loro PIN entrano direttamente nella loro area (vedi sotto).
 
 - **Home**: le cose più importanti in riquadri. Con **Personalizza** sposti i riquadri con le frecce, scegli metà o intera larghezza e nascondi quelli che non usi (**Ripristina** torna com'era). Ognuno ha la sua Home sul suo computer. I riquadri:
   - numeri di oggi: in palestra adesso, ingressi, iscritti attivi, incassi del mese (solo titolare);
@@ -104,13 +104,13 @@ In alto ci sono cinque sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenato
   - **Scadenze**, chi non si vede da più di 14 giorni, ingressi di oggi.
 - **Iscritti**: la tabella di tutti gli iscritti con ricerca, filtri (Tutti, In palestra, Da sistemare, Sospesi, trainer), abbonamento, certificato, presenze e ultime faccine. **Nuovo iscritto** è qui. Toccando un nome si apre la sua pagina; a sinistra resta l'elenco per passare da uno all'altro, in alto il tasto per tornare da dove eri.
 - **Ingressi**: tentativi di ingresso e **Fai entrare** in alto, poi l'elenco di oggi, 7, 30 o 90 giorni, con **Copia per Excel**.
-- **Allenatori** (per l'allenatore: **I miei iscritti**, solo i suoi):
+- **Allenatori** (nell'area allenatori si chiama **Andamento** e mostra solo i propri iscritti):
   - in alto il titolare sceglie l'allenatore o **Tutti**, e il periodo (4, 8 o 12 settimane);
   - numeri e grafici cumulativi: iscritti seguiti, allenamenti registrati, allenamenti a settimana per iscritto, percentuale di serie andate bene;
   - con **Tutti**, la tabella **Per allenatore** per confrontarli (toccando una riga si vede quell'allenatore);
   - la tabella degli iscritti seguiti: scheda attiva (da quando, quanti esercizi, **da rinnovare** dopo 8 settimane), allenamenti settimana per settimana, ultimo allenamento, faccine e note. Toccando un nome si aprono i suoi grafici, i feedback degli ultimi allenamenti e i tasti per aprire la scheda, tutti i feedback e le presenze;
   - **Accessi e PIN** (solo titolare): creare gli allenatori, i PIN e i ruoli.
-- **Mappa**: l'editor della pianta che gli iscritti vedono nell'app (Palestra › Mappa). Gli allenatori la vedono, **solo il titolare la salva**.
+- **Mappa**: l'editor della pianta che gli iscritti vedono nell'app (Palestra › Mappa). La apre e la salva solo il titolare.
   - **Seleziona**: tocca un attrezzo, un muro, una porta o un pilastro e trascinalo. Il pallino rosso in basso a destra cambia le misure, quello in alto ruota. Nel riquadro a destra si scrivono nome, larghezza, profondità e altezza in metri, rotazione e zona.
   - **Muro**, **Porta**: trascina da un punto all'altro (si aggancia agli angoli e resta dritto; Alt per toglierlo). Selezionato un muro, si spostano i due capi; scrivendo la sua **misura vera** si sistema la scala di tutta la pianta.
   - **Pilastro**: tocca dove si trova. **Area**: trascina un rettangolo, per esempio la zona stretching (nell'app è tratteggiata). **Scritta**: il nome di una zona sul pavimento. **Pavimento**: sposta gli angoli della sala; il pallino + a metà di un lato aggiunge un angolo.
@@ -121,7 +121,7 @@ In alto ci sono cinque sezioni: **Home**, **Iscritti**, **Ingressi**, **Allenato
   - **Profilo**: anagrafica, stato (attivo o sospeso), abbonamento (tipo, dal, al), certificato medico (tipo, scadenza), note della reception;
   - **Presenze**: calendario delle ultime 18 settimane, giorni per mese, elenco degli ingressi;
   - **Pagamenti**: registra una quota e, con la spunta **Rinnova l'abbonamento**, sposta la scadenza (le date si calcolano dalla causale: mensile, trimestrale…);
-  - **Scheda**: in alto le versioni della scheda. **Salva nel foglio** corregge la scheda attiva; **Salva come nuova scheda** archivia quella attuale e ne inizia una nuova. Le schede archiviate si possono vedere e usare come base;
+  - **Scheda**: si compila come nell'area allenatori (vedi sotto). **Salva** corregge la scheda attiva; **Salva come nuova scheda** archivia quella attuale e ne inizia una nuova da oggi (o dalla data che scrivi). Le schede archiviate sono in fondo: si possono vedere e usare come base;
   - **Feedback**: faccine e note dell'iscritto.
 
 Filtri dell'elenco iscritti: Tutti, In palestra, Da sistemare (scadenze o certificato mancante), Sospesi, e il menu dei **trainer** (il trainer si sceglie nel Profilo dell'iscritto). In Presenze c'è anche la tabella degli **allenamenti** registrati dall'app. Il pallino verde vuol dire "in palestra adesso", il triangolo vuol dire "da sistemare".
@@ -155,20 +155,21 @@ La vecchia scheda **Schede** si legge ancora per chi non è stato risalvato: al 
   - se è **Completo** il tasto diventa **In lista**: quando qualcuno disdice, il primo in attesa prende il posto da solo;
   - **Prenota** in Palestra e la prossima prenotazione nella Home aprono gli stessi orari come pagina dell'app (`#prenota`), senza tornare alla schermata d'ingresso.
 - Per uscire: **Profilo › Esci dalla palestra**. Senza uscita registrata, dopo 4 ore l'ingresso si chiude da solo.
-- Menu in basso: **Oggi · Progressi · Allenati · Palestra · Profilo**. **Allenati** è il tasto al centro e apre la pagina Allenamento: i tasti dei giorni, il **nome della scheda** (resta fermo in alto scorrendo) e la **scheda come tabella** (esercizio, serie, ripetizioni, kg). **Inizia** in basso a destra apre il primo esercizio da fare e avvia il tempo totale; parte da solo anche al primo **Fatto**.
+- Menu in basso: **Oggi · Progressi · Allenati · Palestra · Profilo**. **Allenati** è il tasto al centro e apre la pagina Allenamento: i tasti dei giorni, il **nome della scheda** (resta fermo in alto scorrendo) l'**avanzamento** (una tacca per esercizio) e gli **esercizi**, ognuno con una frase: "4 serie · 6/8 rip. · 100 kg".
+  - **Il tasto grande in basso** sta sempre nello stesso punto e dice cosa fare adesso: **Inizia**, **Fatto, 1ª serie**, il **recupero** (tempo grande, **+30"** e **Salta**), **Riposo** e **Prossimo** a fine esercizio, **Salva allenamento** quando hai finito.
   - **Un tocco su un esercizio** lo apre sul posto: note e cerchi delle serie, **centrati e alla stessa distanza**, con i recuperi sopra la linea. La **(i)** accanto al nome apre la pagina dell'esercizio (come si fa). Se ne apre uno alla volta; un altro tocco lo richiude.
-  - **Un tocco su un cerchio** apre il riquadro di quella serie. Cerchio e riquadro sono una forma sola, con lo stesso bordo. Dentro: **kg** e **ripetizioni** (si trascinano di lato, o si toccano per scriverli), **faccine**, **nota**, **Chiudi** e **Fatto, 1ª serie**. I kg valgono anche per le serie dopo non ancora fatte, se avevano lo stesso peso; le ripetizioni solo per quella serie.
-  - **Esercizio di adesso**: il nome è in **rosso** e più grande; gli altri si attenuano ma restano toccabili.
+  - **Un tocco su un cerchio** apre il riquadro di quella serie. Cerchio e riquadro sono una forma sola, con lo stesso bordo. Dentro: **kg** e **ripetizioni** (si trascinano di lato, o si toccano per scriverli), le tre **faccine** con il nome (Male, Così così, Bene) e la **nota**. La serie si conferma col tasto grande in basso; un altro tocco sul cerchio chiude il riquadro. I kg valgono anche per le serie dopo non ancora fatte, se avevano lo stesso peso; le ripetizioni solo per quella serie.
+  - **Esercizio di adesso**: il nome è in **rosso** e più grande; quelli finiti hanno la spunta rossa.
   - Cambiando peso o ripetizioni, i numeri nuovi compaiono **nel cerchio** al posto del numero della serie, anche prima di Fatto. La **faccina** scelta cade sul cerchio come un timbro.
-  - **Vista compatta**: il tasto accanto ai giorni (o **Profilo › Opzioni › Allenamento**) riduce tutto in scala e toglie il titolo della pagina. La scelta resta salvata.
-  - **Serie fatta**: nel cerchio restano peso e ripetizioni, la faccina sta in basso a destra col suo colore. Riaprendola si correggono i numeri o si toglie il segno.
+  - **Vista compatta**: **Profilo › Opzioni › Allenamento** riduce tutto in scala e toglie il titolo della pagina. La scelta resta salvata.
+  - **Serie fatta**: nel cerchio restano peso e ripetizioni, la faccina sta in basso a destra col suo colore. Riaprendola si correggono i numeri, oppure col tasto in basso si toglie il segno.
   - **Recupero tra le serie**: parte con **Fatto**. Il tempo sale sopra la linea, diventa rosso, e la linea si riempie di rosso. Un tocco lo salta (o lo avvia), **tenendo premuto** si cambia il tempo: se sta già scorrendo, continua col tempo nuovo.
   - **La serie dopo non si apre subito**: la apri tu toccando il cerchio, oppure si apre da sola **5 secondi prima** della fine del recupero (o quando lo salti). Se hai aperto altro, l'app non ti sposta.
-  - **Tra un esercizio e l'altro** c'è solo una riga sottile. Quando finisci un esercizio lì compare l'**orologio del riposo**: un tocco lo avvia, diventa rosso col conto alla rovescia e la riga si riempie; un altro tocco lo salta, tenendo premuto si cambia il tempo. Se non lo usi, apri tu l'esercizio dopo. Gli esercizi non sono numerati; quelli finiti hanno una spunta rossa accanto al nome.
+  - **Tra un esercizio e l'altro**: finito un esercizio, il tasto in basso propone il **Riposo** (tenendo premuto si cambia il tempo) o il **Prossimo** esercizio.
   - **Fine esercizio**: l'app chiede **che peso tenere per la prossima volta** (propone il più alto usato). Il peso scelto resta su quel telefono e vale finché il trainer non cambia il carico in scheda. L'esercizio dopo si apre 5 secondi prima della fine del riposo.
   - **Affluenza**: un segno colorato a sinistra dell'esercizio dice se l'attrezzo è libero (verde, corto), forse occupato (arancione) o probabilmente occupato (rosso, alto). Se non è libero, aprendo l'esercizio è scritto a parole; un tocco apre il dettaglio dell'affollamento. Quante persone sono in sala si vede in **Palestra**.
   - **Tempo totale** in alto a destra, con la pausa (ferma anche il recupero). Conta anche a schermo spento, e riaprendo l'app nello stesso giorno si ritrovano serie, tempo e recupero.
-  - In fondo: **Annulla allenamento** (chiede conferma e toglie le serie segnate) e **Termina e salva** (riepilogo e progressi). Nelle altre pagine una **barra sopra il menu** alta quanto il menu, mostra esercizio, serie, un solo tempo (il recupero se è in corso, altrimenti il totale) e pausa: un tocco riporta alla scheda. La barra **scende nel menu e abbraccia Allenati**, che diventa **In corso**: una forma sola, e durante il recupero il colore si svuota su tutta la forma.
+  - In fondo: **Annulla allenamento** (chiede conferma e toglie le serie segnate) e **Termina e salva** (riepilogo e progressi). Nelle altre pagine una **barra sopra il menu**, alta quanto il menu, mostra esercizio, serie, un solo tempo (il recupero se è in corso, altrimenti il totale) e pausa: un tocco riporta alla scheda. La barra **scende nel menu e abbraccia Allenati**, che diventa **In corso**: una forma sola, e durante il recupero il colore si svuota su tutta la forma.
   - **Focus a schermo intero**: per ora spento. Si riaccende da **Profilo › Opzioni › Allenamento**.
   - **Pressione lunga, come si capisce**: appena appoggi il dito su qualcosa che si può tenere premuto (kg, cerchi delle serie, recuperi, riposo, «Ultima volta»), attorno al dito parte un anello rosso che si riempie: quando è pieno il telefono vibra e si apre la funzione. Le prime due volte che compare uno di questi elementi, un fumetto spiega cosa fa la pressione lunga lì, con un cerchio che pulsa sopra l'elemento; sparisce da solo o al primo tocco. Una volta usata la pressione lunga, il fumetto di quel tipo non compare più.
   - **Palestra**: quattro righe. Persone in sala adesso (con lo stato degli attrezzi di oggi; tocca per l'affollamento), **Mappa**, **Prenota** (apre le prenotazioni come pagina dell'app, con la stessa grafica della finestra dell'ingresso), **Timer**. Il calendario degli allenamenti è in **Progressi › Calendario**: si passa dall'uno all'altro con le pillole in basso o scorrendo di lato.
@@ -269,6 +270,23 @@ Dalla versione 2.1 l'APK è firmato con la chiave della palestra (`apk/release`,
 
 Dalla versione 2.0 l'APK apre l'app dal sito GitHub Pages, quindi si aggiorna da solo quando aggiorni i file su GitHub. Senza rete usa la copia che ha dentro. Va ricompilato solo se cambia l'indirizzo del sito, oppure per cambiare il widget o l'icona.
 
+## Area allenatori
+
+Stesso indirizzo del gestionale: il PIN decide dove si entra. Il titolare la apre col tasto **Area allenatori** e torna indietro con **Torna al gestionale**.
+
+- **Iscritti**: in alto le **Schede da fare** (chi non ha una scheda o ce l'ha da almeno 8 settimane), poi i propri iscritti, con **Tutti** per vedere anche gli altri. Un tocco apre subito la scheda. Da qui si crea anche un **Nuovo iscritto**.
+- **Compilare una scheda**:
+  - i giorni sono in alto (**A, B, C…**, fino a 6): **+** ne aggiunge uno, l'icona accanto al titolo lo duplica;
+  - **Aggiungi esercizi** apre l'elenco (circa 80 esercizi più quelli già usati in palestra), con ricerca e gruppi muscolari: si toccano uno dopo l'altro. Se manca, si scrive il nome e si crea. Serie, ripetizioni, recupero, muscoli e attrezzo arrivano già compilati e si correggono;
+  - ogni esercizio ha **serie, ripetizioni, recupero, kg**; aprendo i dettagli ci sono attrezzo, muscoli, tempo di esecuzione, dettaglio, timer di tenuta, nota per l'iscritto, schemi pronti (forza, massa, definizione, riscaldamento) e lo spostamento in un altro giorno;
+  - **Unisci in superset** lega due esercizi vicini: giri e recupero valgono per tutto il gruppo;
+  - sotto al titolo: esercizi, serie, durata stimata e serie per muscolo;
+  - **Parti da…**: una scheda pronta, la scheda di un altro iscritto, una scheda vuota, oppure Excel;
+  - **Vista tabella** è la vecchia griglia, comoda al computer per modificare tante righe.
+- **Schede pronte**: modelli condivisi tra gli allenatori (scheda **Modelli** del foglio, si crea da sola). **Dai a un iscritto** la copia nella sua scheda, da controllare e salvare. Un modello lo modifica o elimina chi l'ha fatto, o il titolare; gli altri ne fanno una copia.
+- **Stampa**: il modulo cartaceo della palestra, fronte e retro, già compilato (istruttore, nome, cognome, data, allenamenti, note). Si sceglie **A4 o A5**, se mostrare kg e recuperi, e le **caselle delle sedute** da barrare quando avanza un riquadro. **Modulo vuoto** stampa quello da scrivere a mano. Si stampa ciò che si vede, anche se non è ancora salvato.
+- **Andamento** e **Ingressi**: come nel gestionale; Andamento mostra solo i propri iscritti.
+
 ## Allenatori e accessi
 
 Ognuno entra nel gestionale con il suo accesso:
@@ -276,9 +294,9 @@ Ognuno entra nel gestionale con il suo accesso:
 | Chi | Come entra | Cosa vede |
 |---|---|---|
 | Titolare | password del titolare (menu 2), oppure un PIN con ruolo "titolare" | tutto, compresi pagamenti, incassi, tutti gli allenatori e Accessi e PIN |
-| Allenatore | il suo PIN di 6 cifre | Home (senza incassi), ingressi, tutti gli iscritti e le schede, **I miei iscritti** con i suoi. Non vede pagamenti, gli altri allenatori e i PIN |
+| Allenatore | il suo PIN di 6 cifre | la sua **Area allenatori**: iscritti, schede, schede pronte, andamento dei suoi, ingressi. Non vede pagamenti, incassi, gli altri allenatori e i PIN |
 
-- L'allenatore parte dai **suoi** iscritti (filtro già impostato) ma può scegliere "Tutti i trainer".
+- L'allenatore parte dai **suoi** iscritti ma può scegliere **Tutti**.
 - Il trainer dell'iscritto si sceglie da un **menu a tendina** con i nomi del foglio Trainer: niente doppioni come "Marco" e "marco R.".
 - Un iscritto creato da un allenatore gli viene assegnato in automatico.
 - Ogni scheda ricorda **chi l'ha fatta** e **chi l'ha modificata per ultimo** (colonne "Creata da" e "Modificata da" in Piani, e nello storico della tab Scheda).

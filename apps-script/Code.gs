@@ -24,6 +24,9 @@ const HEAD = ['Giorno', 'Titolo giorno', 'Circuito', 'Esercizio', 'Serie / giri'
   'Timer tenuta (s)', 'Per lato', 'Tempo esecuzione', 'Dettaglio', 'Nota del trainer', 'Muscoli'];
 const T_PIANI = 'Piani', T_ALLEN = 'Allenamenti';
 const H_PIANI = ['ID', 'Iscritto', 'Nome', 'Trainer', 'Dal', 'Fino al', 'Stato', 'Giorni', 'Esercizi', 'Aggiornata', 'Scheda (dati)', 'Creata da', 'Modificata da'];
+/* Schede pronte: modelli condivisi tra gli allenatori */
+const T_MODELLI = 'Modelli';
+const H_MODELLI = ['ID', 'Nome', 'Fatto da', 'Aggiornato', 'Giorni', 'Esercizi', 'Scheda (dati)'];
 const T_TRAINER = 'Trainer';
 const H_TRAINER = ['Nome', 'PIN', 'Ruolo', 'Attivo', 'Note'];
 const RUOLI = ['allenatore', 'titolare'];
@@ -186,6 +189,9 @@ function route_(q) {
     case 'payments': boss(); return { ok: true, list: payments_(q.code, q.days || 400) };
     case 'version': return { ok: true, rows: versionRows_(q.code, q.id) };
     case 'logs': return { ok: true, sessions: logList_(q.code, q.days || 180) };
+    case 'models': return { ok: true, list: models_(), used: usedEx_() };
+    case 'modelSave': return modelSave_(q, me);
+    case 'modelDel': return modelDel_(q.id, me);
     case 'map': return { ok: true, map: mapGet_(), use: mapUse_() };
     case 'mapSave': boss(); return mapSave_(q.map, me.name);
   }
@@ -412,10 +418,10 @@ function members_() {
     if (Date.now() - new Date(f.at).getTime() < 14 * 864e5) o.count14++;
   });
   const v = tab_(T_ISCRITTI, H_ISCRITTI).getDataRange().getDisplayValues().slice(1);
-  const counts = {};
+  const counts = {}, planOn = {};
   tab_(T_SCHEDE, H_SCHEDE).getDataRange().getDisplayValues().slice(1).forEach(r => { const c = norm_(r[0]); if (c) counts[c] = (counts[c] || 0) + 1; });
   const pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow();
-  if (pl > 1) pi.getRange(2, 1, pl - 1, 9).getDisplayValues().forEach(r => { if (r[6] === 'attiva') counts[norm_(r[1])] = +r[8] || 0; });
+  if (pl > 1) pi.getRange(2, 1, pl - 1, 12).getDisplayValues().forEach(r => { if (r[6] === 'attiva') { const c = norm_(r[1]), d = r[0].match(/^(\d{4})(\d{2})(\d{2})/); counts[c] = +r[8] || 0; planOn[c] = { on: d ? d[1] + '-' + d[2] + '-' + d[3] : '', days: +r[7] || 0, by: r[11] || '' }; } });
   const visits = {};
   const ing = ingressi_(null, 30);
   const inside = {};
@@ -425,7 +431,7 @@ function members_() {
   const members = v.filter(r => norm_(r[0])).map((r, i) => {
     const c = norm_(r[0]);
     const m = rowToMember_(r, i + 2);
-    return { code: c, name: r[1], since: r[2], active: m.active, updated: r[6], exercises: counts[c] || 0, fb: by[c] || null,
+    return { code: c, name: r[1], since: r[2], active: m.active, updated: r[6], exercises: counts[c] || 0, planOn: planOn[c] || null, fb: by[c] || null,
       phone: m.phone, plan: m.plan, trainer: m.trainer, status: status_(m), visits: visits[c] || { last: '', n30: 0 }, inside: inside[c] || '' };
   });
   const tl = trainers_(false);
@@ -674,6 +680,67 @@ function writeVersion_(m, rows, since, nuova, by) {
   // la scheda è passata al formato nuovo: via le righe vecchie (dal basso, così i numeri di riga restano validi)
   const old = tab_(T_SCHEDE, H_SCHEDE);
   rowsFor_(old, 1, m.code, 1).map(x => x.row).sort((a, b) => b - a).forEach(r => old.deleteRow(r));
+}
+
+/* ---------------- Schede pronte (modelli) ---------------- */
+
+const planClean_ = rows => (Array.isArray(rows) ? rows : []).slice(0, 300).map(r => {
+  const row = [];
+  for (let i = 0; i < HEAD.length; i++) row.push(clean_(r[i], 600).replace(/^'(?=[=+\-@])/, ''));
+  return row;
+}).filter(r => r[3]);
+
+function models_() {
+  const sh = tab_(T_MODELLI, H_MODELLI), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, 1, last - 1, H_MODELLI.length).getValues().map((r, i) => {
+    let rows = []; try { rows = JSON.parse(String(r[6] || '[]')); } catch (e) {}
+    return { row: i + 2, id: String(r[0]), name: String(r[1]), by: String(r[2]), updated: isoDate_(r[3]) || String(r[3]), days: +r[4] || 0, n: +r[5] || 0, rows: rows };
+  }).filter(x => x.id).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+}
+/* Un modello lo cambia o lo elimina chi l'ha fatto, oppure il titolare */
+function modelMine_(m, me) { if (me.role !== 'titolare' && m.by !== me.name) throw new Error('Questo modello è di ' + m.by + ': salvalo con un altro nome'); }
+function modelSave_(q, me) {
+  const name = clean_(q.name, 80), rows = planClean_(q.rows);
+  if (!name) throw new Error('Scrivi il nome del modello');
+  if (!rows.length) throw new Error('Il modello non ha esercizi');
+  const data = JSON.stringify(rows);
+  if (data.length > 45000) throw new Error('Scheda troppo lunga: dividila in meno esercizi');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = tab_(T_MODELLI, H_MODELLI), old = q.id ? models_().filter(m => m.id === String(q.id))[0] : null, days = {};
+    if (old) modelMine_(old, me);
+    rows.forEach(r => { days[String(r[0]).trim().toUpperCase() || 'A'] = 1; });
+    const id = old ? old.id : 'M' + Date.now().toString(36).toUpperCase();
+    const row = [id, name, old ? old.by : me.name, today_(), String(Object.keys(days).length), String(rows.length), data];
+    sh.getRange(old ? old.row : sh.getLastRow() + 1, 1, 1, row.length).setNumberFormat('@').setValues([row]);
+    return { ok: true, id: id, list: models_() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+function modelDel_(id, me) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const m = models_().filter(x => x.id === String(id))[0];
+    if (!m) throw new Error('Modello non trovato');
+    modelMine_(m, me);
+    tab_(T_MODELLI, H_MODELLI).deleteRow(m.row);
+    return { ok: true, list: models_() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+/* Esercizi già usati nelle schede attive: [nome, attrezzo, muscoli]. Servono a completare l'elenco quando si compila una scheda */
+function usedEx_() {
+  const pi = tab_(T_PIANI, H_PIANI), pl = pi.getLastRow(), got = {}, out = [];
+  if (pl > 1) pi.getRange(2, 7, pl - 1, 5).getValues().forEach(r => {
+    if (String(r[0]) !== 'attiva') return;
+    try { JSON.parse(String(r[4] || '[]')).forEach(x => { const n = String(x[3] || '').trim(), k = n.toLowerCase(); if (n && !got[k]) { got[k] = 1; out.push([n, String(x[8] || ''), String(x[14] || '')]); } }); } catch (e) {}
+  });
+  return out.slice(0, 600);
 }
 
 /* ---------------- Allenamenti (registro dell'app) ---------------- */

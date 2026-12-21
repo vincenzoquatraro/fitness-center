@@ -79,6 +79,7 @@ textarea.fi{height:auto;padding:9px 11px;resize:vertical;line-height:1.4}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .day{padding:14px;display:flex;flex-direction:column;gap:10px}
 .dayh{display:flex;align-items:center;gap:10px}
+.g3.xmeta{grid-template-columns:minmax(0,240px) minmax(0,1fr);max-width:860px}
 .tag{background:var(--red);color:#fff;font-family:var(--cond);font-weight:900;font-style:italic;font-size:22px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
 .tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
 table.grid{border-collapse:separate;border-spacing:0 4px;min-width:1240px;width:100%}
@@ -202,7 +203,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
   .wrap.sel .side{display:none}
   .back{display:inline-flex}
   .main{padding:16px 14px 120px}
-  .g3{grid-template-columns:1fr}
+  .g3,.g3.xmeta{grid-template-columns:1fr}
   .fline{grid-template-columns:minmax(0,1fr) 70px 24px;}
   .fline .nt{grid-column:1/-1}
   .secnav{margin-left:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
@@ -285,6 +286,46 @@ html.light .me-eq rect{fill:#E9E4DD}
 .m3-area span{font-size:15px;font-weight:700;color:var(--m3lbl);white-space:nowrap}
 .m3-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--dim)}
 @media (max-width:1000px){.mped{grid-template-columns:minmax(0,1fr)}.mes{position:static;max-height:none}.me-canvas{height:62vh;min-height:360px}}
+/* --- Area allenatori --- */
+.wr{flex-wrap:wrap}.btn.sm{height:36px;padding:0 12px;font-size:14px}.btn.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.fi.big{height:48px;font-size:16px;border-radius:12px;padding:0 14px}.chips.big button{height:44px;border-radius:22px;padding:0 16px;font-size:15px}
+.lr.big{padding:12px 0}.lr.big .grow{display:flex;flex-direction:column;gap:2px}.lr.big b{font-size:16px}.lr.big small{font-size:14px;color:var(--muted)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.mcards.w{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.mcard{display:flex;flex-direction:column;gap:6px;padding:16px;text-align:left;min-width:0}button.mcard:hover{border-color:var(--line3)}.mct{display:flex;align-items:center;justify-content:space-between;gap:8px}.mct b{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}.mcs{font-size:15px;color:var(--soft)}.mcs.no{color:var(--sad);font-weight:600}.mcard small{font-size:14px;color:var(--muted);line-height:1.4}.mcard .row{margin-top:6px}
+.xbar{display:flex;gap:8px;flex-wrap:wrap}.xfr{display:flex;flex-direction:column;gap:8px;min-width:0}
+.xdays{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.xdays button{flex:1 0 110px;max-width:230px;height:56px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:10px;text-align:left;min-width:0}.xdays b{font-family:var(--cond);font-weight:800;font-style:italic;font-size:25px}.xdays span{min-width:0;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xdays .on{background:var(--red);border-color:var(--red);color:#fff}.xdays .on span{color:#fff}.xdays .add{flex:none;width:56px;justify-content:center;padding:0;color:var(--muted)}
+.xday{display:flex;flex-direction:column;gap:10px;max-width:860px}.xt{height:48px;font-size:17px;font-weight:600}.xs{margin:0;font-size:15px;color:var(--soft);line-height:1.5}.xs b{color:var(--text)}.xm{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px;font-size:14px;color:var(--muted)}.xm i{font-style:normal}
+.xc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 6px;min-width:0}.xh{display:flex;align-items:center;gap:8px}.xn{flex:1;min-width:0;height:42px;border:0;background:none;font-size:18px;font-weight:700;padding:0;border-bottom:1px solid transparent;text-overflow:ellipsis}.xn:focus{outline:none;border-bottom-color:var(--red)}.xb{display:flex;flex:none}.xb .ib,.xday .ib{width:38px;height:40px}.ib:disabled{opacity:.25}
+.xg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}.xgrp .xg4{grid-template-columns:minmax(0,1fr)}
+.xf{display:flex;flex-direction:column;gap:4px;min-width:0}.xf>span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xf input,.xf select,.xf textarea{width:100%;min-width:0;height:46px;border-radius:11px;border:1px solid var(--line2);background:var(--field);padding:0 12px;font-size:17px;font-weight:600}.xf textarea{height:auto;padding:10px 12px;font-weight:400;font-size:16px;resize:vertical}.xo input,.xo select{font-size:16px!important;font-weight:500!important}
+.xd{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;color:var(--muted);font-size:14px;text-align:left}.xd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xd svg{flex:none}
+.xo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 12px}.xo .wide{grid-column:1/-1}.xk{display:flex;align-items:center;gap:10px;font-size:15px;align-self:end;min-height:46px}.xk .ck{margin:0;flex:none}
+.xj{align-self:center;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;font-size:13px;font-weight:600;color:var(--muted);margin:-4px 0}.xj:hover{color:var(--text)}
+.xgrp{border:1.5px solid var(--red);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px}.xgh{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:8px;align-items:end}.xgh .btn{height:46px}
+.xadd{height:54px;justify-content:center;border-radius:16px;font-size:17px;margin-top:4px}
+.ovl{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.45)}.cat{position:fixed;right:0;top:0;bottom:0;z-index:12;width:min(440px,100vw);background:var(--bg);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}.cat header{display:flex;align-items:center;justify-content:space-between;gap:10px}.cat .chips button{height:36px;border-radius:18px;font-size:14px;padding:0 13px}.cat-l{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -8px}
+.cat-i{width:100%;display:flex;align-items:center;gap:12px;padding:11px 8px;text-align:left;border-radius:10px;border-bottom:1px solid var(--line)}.cat-i:hover{background:var(--card)}.cat-i span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.cat-i b{font-size:16px;font-weight:600}.cat-i small{font-size:13px;color:var(--muted)}.cat-i svg{flex:none;color:var(--redt)}
+.trn .secnav button{font-size:15px;height:40px}
+@media (max-width:860px){.cat{width:100vw;border:0}.cat .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none;margin:0 -16px;padding:0 16px}.cat .chips button{flex:none}.savebar>div{flex-wrap:wrap;justify-content:center}}
+@media (max-width:560px){.xc:not(.op) .xb{position:absolute;right:4px;bottom:6px}.xc:not(.op) .xd{width:calc(100% - 152px)}.xc.op .xh{flex-wrap:wrap;gap:0}.xc.op .xn{flex:1 1 100%}.xc.op .xb{margin-left:-10px}.xgh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.xgh .xf:first-child{grid-column:1/-1}.xgh .btn{grid-column:1/-1;height:40px;justify-content:center}.xo{grid-template-columns:minmax(0,1fr)}.xg4{gap:6px}.xg4 .xf input{padding:0 8px;text-align:center}.xg4 .xf>span{font-size:12px}.mcards,.mcards.w{grid-template-columns:minmax(0,1fr)}}
+/* --- Stampa: modulo della palestra. Tutto in --u, un duecentodecimo della larghezza del foglio --- */
+html.prn{overflow:hidden}#pr{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg);--u:1mm}#pr.A5{--u:.70476mm}
+.prbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}.prbar .pri{order:3;margin-left:auto}.prh{margin:12px 16px 0;font-size:14px;color:var(--muted);text-align:center}
+.prs{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:16px 0 40px}
+.pg{position:relative;flex:none;width:calc(210*var(--u));height:calc(296.8*var(--u));overflow:hidden;background:#fff;color:#111;font-family:'Barlow Condensed','Arial Narrow',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 8px 30px var(--shadow)}
+.pg *{font-style:normal!important}.pband{position:absolute;left:0;right:0;top:calc(10*var(--u));height:calc(33*var(--u));background:#000}.bk .pband{height:calc(20*var(--u))}
+.pg>img{position:absolute;right:calc(18*var(--u));top:calc(12*var(--u));height:calc(29*var(--u))}.bk>img{right:calc(12*var(--u));top:calc(12.5*var(--u));height:calc(15*var(--u))}
+.ptag{position:absolute;left:calc(12*var(--u));top:0;width:calc(62*var(--u));height:calc(60*var(--u));background:#c4c4c4;color:#4a4a4a;display:flex;align-items:center;padding:0 calc(4*var(--u));font-weight:800;font-size:calc(10.4*var(--u));line-height:1.05}.fr::after{content:'';position:absolute;left:0;top:calc(60*var(--u));width:calc(80*var(--u));height:calc(1.6*var(--u));background:#8f8f8f}
+.pf{position:absolute;font-size:calc(5.6*var(--u))}.pf p{margin:0 0 calc(3*var(--u));display:flex;align-items:flex-end;gap:calc(2*var(--u))}.pf b{font-weight:800;line-height:1}.pf span{flex:1;min-width:0;border-bottom:calc(.35*var(--u)) solid #222;font-family:Inter,Arial,sans-serif;font-size:calc(5*var(--u));font-weight:600;line-height:1.25;min-height:calc(6.4*var(--u));white-space:nowrap;overflow:hidden}
+.ist{left:calc(94*var(--u));right:calc(18*var(--u));top:calc(50*var(--u))}.nom{left:calc(14*var(--u));width:calc(105*var(--u));top:calc(67*var(--u))}.dat{left:calc(136*var(--u));right:calc(18*var(--u));top:calc(76.4*var(--u))}
+.psx{position:absolute;left:0;right:0;top:calc(91*var(--u));bottom:calc(6*var(--u));display:flex;flex-direction:column;gap:calc(5*var(--u))}.bk .psx{top:calc(38*var(--u))}
+.ps{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.ps header,.pn header{flex:none;height:calc(8*var(--u));background:#a3a3a3;color:#fff;display:flex;align-items:center;padding-left:calc(14*var(--u));font-weight:800;font-size:calc(5.6*var(--u))}.ps em{margin-left:calc(2.5*var(--u));background:#4a4a4a;height:100%;min-width:calc(8*var(--u));display:flex;align-items:center;justify-content:center;font-size:calc(7*var(--u));line-height:1}.ps header span{flex:1;min-width:0;padding:0 calc(3*var(--u));font-size:calc(5*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg u{text-decoration:none;flex:none;width:calc(25*var(--u));text-align:center}
+.pr{--f:min(calc(4.7*var(--u)),calc(64*var(--u)/var(--n)));flex:1 1 0;min-height:0;display:flex;align-items:stretch;border-bottom:calc(.25*var(--u)) solid #9a9a9a;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:var(--f)}.pr>*{display:flex;align-items:center;min-width:0}.pr>span{flex:1;padding-left:calc(6*var(--u));gap:calc(2.5*var(--u));white-space:nowrap;overflow:hidden}.pr small{font-size:.76em;font-weight:400;color:#444;overflow:hidden;text-overflow:ellipsis}.pr u{justify-content:center;border-left:calc(.4*var(--u)) solid #8f8f8f;white-space:nowrap;overflow:hidden}
+.pr.h{font-weight:800}.pr.c>span{padding-left:calc(9*var(--u));box-shadow:inset calc(6*var(--u)) 0 #fff,inset calc(7*var(--u)) 0 #4a4a4a}
+.pb{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:0 calc(14*var(--u))}.pb p{margin:0;display:flex;align-items:center;gap:calc(4*var(--u))}.pb b{width:calc(9*var(--u));font-size:calc(9*var(--u));font-weight:800;line-height:1}.pb i{flex:1;height:calc(10*var(--u));border:calc(.4*var(--u)) solid #777;border-radius:calc(1*var(--u))}
+.pn{flex:none;height:calc(56*var(--u));display:flex;flex-direction:column}.pn div{flex:1;min-height:0;overflow:hidden;margin:0 calc(14*var(--u));font-family:Inter,Arial,sans-serif;font-size:calc(4*var(--u));line-height:calc(8*var(--u));white-space:pre-line;background:repeating-linear-gradient(transparent 0 calc(7.75*var(--u)),#9a9a9a calc(7.75*var(--u)) calc(8*var(--u)))}.pn .sm{font-size:calc(2.9*var(--u));line-height:calc(4.4*var(--u));background:none;padding-top:calc(1.5*var(--u))}
+@media screen and (max-width:830px){.prs{zoom:var(--pz,.46)}}
+@media print{html,body{background:#fff!important}html.prn{overflow:visible}html.prn #root,.toast,.tip,.prbar,.prh{display:none!important}#pr{position:static;overflow:visible;background:none}.prs{display:block;padding:0;zoom:1}.pg{box-shadow:none;break-after:page;break-inside:avoid}.pg:last-child{break-after:auto}}
 </style>
 </head>
 <body>
@@ -316,6 +357,7 @@ const ICON = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',
+  print:'<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>',
   undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', redo:'<path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/>', fit:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
 };
 /* tema: automatico (segue il computer), chiaro o scuro */
@@ -380,7 +422,7 @@ const T = {
   trainers:[], trainerF:'', versions:[], log:[], preview:null, me:null, trF0:false, tl:null, trAdding:false, showPin:{},
   sec:'dash', dash:null, ing:null, ingDays:1, filter:'all', plans:[],
   st:null, visits:[], inside:null, pays:[], p:null, pdirty:false, payForm:false, refused:null,
-  hEdit:false, att:null, deskQ:'', coach:null, coachT:'', coachW:8, coachOpen:{}, from:'mem'
+  hEdit:false, att:null, deskQ:'', coach:null, coachT:'', coachW:8, coachOpen:{}, from:'mem', asTr:false, mineAll:false, models:null, usedEx:[], md:null, mdUse:null
 };
 const root = document.getElementById('root');
 
@@ -474,8 +516,8 @@ function tsvOf(days) {
 /* ---------- Caricamenti ---------- */
 const loadMembers = () => api({ a:'members' }).then(j => {
   T.members = j.members; T.equip = j.equip || []; T.plans = j.plans || []; T.trainers = j.trainers || []; T.me = j.me || { name:'', role:'titolare' }; T.authed = true;
-  // l'allenatore parte dai suoi iscritti (può sempre scegliere "Tutti i trainer")
-  if (!T.trF0) { T.trF0 = true; if (T.me.role !== 'titolare' && T.trainers.includes(T.me.name)) T.trainerF = T.me.name; }
+  // l'allenatore entra nella sua area e parte dai suoi iscritti (può sempre scegliere "Tutti")
+  if (!T.trF0) { T.trF0 = true; if (T.me.role !== 'titolare') T.sec = 'mine'; if (T.me.role !== 'titolare' && T.trainers.includes(T.me.name)) T.trainerF = T.me.name; }
 });
 const boss = () => !T.me || T.me.role === 'titolare';
 const loadTrainers = () => api({ a:'trainers' }).then(j => { T.tl = j.list; });
@@ -489,7 +531,7 @@ const PKEYS = ['name','phone','email','birth','plan','planFrom','planTo','cert',
 function setMemberData(j) {
   T.versions = j.versions || []; T.log = j.log || []; T.preview = null;
   T.m = j.member; T.st = j.status; T.visits = j.visits || []; T.inside = j.inside || null; T.pays = j.payments || [];
-  if (T.tab === 'pagamenti' && !boss()) T.tab = 'profilo';
+  if (T.tab === 'pagamenti' && inTr()) T.tab = 'profilo';
   T.p = {}; PKEYS.forEach(k => { T.p[k] = j.member[k]; }); T.pdirty = false;
 }
 async function openMember(code, tab) {
@@ -497,7 +539,7 @@ async function openMember(code, tab) {
   if (!T.sel) T.from = T.sec;
   await run('Carico…', async () => {
     const j = await api({ a:'member', code, days: T.fbDays });
-    if (T.sel !== code) { T.tab = 'profilo'; T.payForm = false; T.refused = null; }
+    if (T.sel !== code) { E.d = 0; E.open = -1; E.from = false; E.cat = false; T.md = null; T.tab = inTr() ? 'scheda' : 'profilo'; T.payForm = false; T.refused = null; }
     if (tab) T.tab = tab;
     T.sel = code; setMemberData(j); T.days = toDays(j.rows); T.fb = j.feedback; T.dirty = false; T.paste = false;
     if (!T.days.length) T.days = [{ key:'A', title:'', rows:[newRow()] }];
@@ -510,7 +552,7 @@ function vLogin() {
   return `<form class="card login" data-form="login">
     <img src="assets/logo.png" alt="" width="64" height="64" style="border-radius:50%;align-self:center">
     <h1 class="h1" style="text-align:center">Gestionale</h1>
-    <p class="sub" style="text-align:center">Area della palestra: iscritti, ingressi, abbonamenti, certificati e schede. I dati stanno nel Google Sheet della palestra.</p>
+    <p class="sub" style="text-align:center">Il PIN o la password ti portano alla tua area: la palestra per il titolare, iscritti e schede per gli allenatori.</p>
     <label class="fl">Password o PIN<input class="fi" type="password" name="pw" autocomplete="current-password" required autofocus></label>
     <p class="hint" style="margin:0">Il titolare usa la sua password. Ogni allenatore usa il suo PIN di 6 cifre.</p>
     ${T.err ? `<p class="err" role="alert">${esc(T.err)}</p>` : ''}
@@ -897,7 +939,7 @@ function vVersions() {
   const pv = T.preview;
   return `<section class="card box" aria-label="Storico schede">
       <header><span class="h2">Schede</span><span class="sub">${act ? 'Attiva dal ' + esc(act.since || '—') + (act.by ? ' · fatta da ' + esc(act.by) : '') + ' · aggiornata ' + fd(act.updated) + (act.editBy && act.editBy !== act.by ? ' da ' + esc(act.editBy) : '') : 'Scheda non ancora salvata nel formato nuovo'}</span></header>
-      <p class="hint"><b>Salva nel foglio</b> corregge la scheda attiva. <b>Salva come nuova scheda</b> archivia quella attuale (resta nello storico dell'iscritto, con allenamenti e feedback) e ne inizia una nuova dalla data "Scheda valida dal".</p>
+      <p class="hint"><b>Salva</b> corregge la scheda attiva. <b>Salva come nuova scheda</b> archivia quella attuale (resta nello storico dell'iscritto, con allenamenti e feedback) e ne inizia una nuova dalla data "Scheda valida dal".</p>
       ${old.length ? `<div class="lst">${old.map(v => `<div class="lr"><span class="grow">Dal ${esc(v.since || '—')} al ${fd(v.until)}</span><span class="t">${v.days} giorni · ${v.n} esercizi${v.by ? ' · fatta da ' + esc(v.by) : v.trainer ? ' · ' + esc(v.trainer) : ''}</span>
         <button type="button" class="btn ghost" style="height:32px" data-a="verView" data-id="${esc(v.id)}">${pv && pv.id === v.id ? 'Chiudi' : 'Vedi'}</button></div>`).join('')}</div>` : '<p class="hint">Nessuna scheda precedente.</p>'}
       ${pv ? `<div style="background:var(--card2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
@@ -1021,15 +1063,16 @@ function vTrainers() {
 function vMember() {
   const m = T.m;
   const nFb = T.fb.length;
-  const TABS = [['profilo','Profilo'],['presenze','Presenze'],['pagamenti','Pagamenti'],['scheda','Scheda'],['feedback','Feedback' + (nFb ? ' · ' + nFb : '')]].filter(t => t[0] !== 'pagamenti' || boss());
-  const body = { profilo: vProfilo, presenze: vPresenze, pagamenti: boss() ? vPagamenti : vProfilo,
-    scheda: () => `${vVersions()}<section class="g3" style="grid-template-columns:minmax(0,220px) minmax(0,1fr)">
+  const TABS = [['profilo','Profilo'],['presenze','Presenze'],['pagamenti','Pagamenti'],['scheda','Scheda'],['feedback','Feedback' + (nFb ? ' · ' + nFb : '')]].filter(t => t[0] !== 'pagamenti' || !inTr());
+  if (inTr()) { TABS.splice(0, 0, TABS.splice(TABS.findIndex(t => t[0] === 'scheda'), 1)[0]); TABS.splice(1, 0, TABS.pop()); }
+  const body = { profilo: vProfilo, presenze: vPresenze, pagamenti: inTr() ? vProfilo : vPagamenti,
+    scheda: () => `<section class="g3 xmeta">
         <label class="fl">Scheda valida dal<input class="fi" data-in="meta" data-k="since" value="${esc(m.since)}" placeholder="es. 30 novembre 2026"></label>
-        <label class="fl">Messaggio del trainer (compare nella schermata Oggi dell'app)<input class="fi" data-in="meta" data-k="msg" value="${esc(m.msg)}" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento."></label>
-      </section>${vPlan()}`,
+        <label class="fl">Messaggio per l'iscritto (lo vede aprendo l'app)<input class="fi" data-in="meta" data-k="msg" value="${esc(m.msg)}" placeholder="es. Croci ai cavi: tieni 2 secondi in allungamento."></label>
+      </section>${vEditor()}${vVersions()}`,
     feedback: () => `<p class="sub">Ultimi ${T.fbDays} giorni.</p>${fbGroups(T.fb, false)}` }[T.tab] || vProfilo;
   return `<header style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" class="btn ghost" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}${({ dash:'Home', ing:'Ingressi', coach: boss() ? 'Allenatori' : 'I miei iscritti' })[T.from] || 'Iscritti'}</button>
+      <button type="button" class="btn ghost" data-a="home" style="align-self:flex-start;padding:0 4px">${ic('back',16)}${({ dash:'Home', ing:'Ingressi', mine:'Iscritti', models:'Schede pronte', coach: inTr() ? 'Andamento' : 'Allenatori' })[T.from] || 'Iscritti'}</button>
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div style="display:flex;flex-direction:column;gap:6px"><h1 class="h1">${esc(m.name)}${m.active ? '' : ' <span class="st" data-s="none" style="vertical-align:middle;font-style:normal;font-family:Inter,sans-serif;text-transform:none">Sospeso</span>'}</h1>
           <span class="row" style="gap:8px;flex-wrap:wrap"><span class="code">${esc(m.code)}</span>${m.phone ? `<a class="sub" href="tel:${esc(m.phone.replace(/[^\d+]/g, ''))}">${esc(m.phone)}</a>` : ''}<span class="sub">${m.updated ? 'Aggiornato il ' + esc(m.updated) : ''}</span></span></div>
@@ -1054,21 +1097,23 @@ function render() {
   if (!T.authed) { root.innerHTML = vLogin(); return; }
   const y = window.scrollY;
   const pend = pendN();
-  const SECS = [['dash','Home'],['mem','Iscritti'],['ing','Ingressi', pend],['coach', boss() ? 'Allenatori' : 'I miei iscritti'],['map','Mappa']];
+  const tr = inTr(), SECS = tr ? [['mine','Iscritti'],['models','Schede pronte'],['coach','Andamento'],['ing','Ingressi', pend]] : [['dash','Home'],['mem','Iscritti'],['ing','Ingressi', pend],['coach','Allenatori'],['map','Mappa']];
+  const cs = root.querySelector('.cat-l'), csy = cs ? cs.scrollTop : 0, dsx = (root.querySelector('.xdays') || {}).scrollLeft || 0;
   const cur = T.sec === 'tr' ? 'coach' : T.sec;
-  const main = T.sel && T.m ? vMember() : T.sec === 'mem' ? vMembers() : T.sec === 'ing' ? vIngressi() : T.sec === 'coach' ? vCoach() : T.sec === 'tr' && boss() ? vTrainers() : T.sec === 'map' ? vMapEd() : vDash();
-  root.innerHTML = `<header class="top"><img src="assets/logo.png" alt=""><span class="h2" style="flex:none">Gestionale</span>
+  const main = T.sel && T.m ? vMember() : T.sec === 'mine' ? vMine() : T.sec === 'models' ? vModels() : T.sec === 'mem' ? vMembers() : T.sec === 'ing' ? vIngressi() : T.sec === 'coach' ? vCoach() : T.sec === 'tr' && boss() ? vTrainers() : T.sec === 'map' ? vMapEd() : vDash();
+  root.innerHTML = `<div class="${tr ? 'trn' : ''}"><header class="top"><img src="assets/logo.png" alt=""><span class="h2" style="flex:none">${tr ? 'Allenatori' : 'Gestionale'}</span>
       <nav class="secnav" aria-label="Sezioni">${SECS.map(([k, l, n]) => `<button type="button" class="${!T.sel && cur === k ? 'on' : ''}" ${!T.sel && cur === k ? 'aria-current="page"' : ''} data-a="sec" data-s="${k}">${l}${n ? `<span class="badge" aria-label="${n} tentativi da gestire">${n}</span>` : ''}</button>`).join('')}</nav>
       <span class="sp" style="flex:1"></span>
       ${T.busy ? `<span class="sub" role="status" style="white-space:nowrap">${esc(T.busy)}</span>` : ''}
       ${T.me ? `<span class="me" title="${T.me.role === 'titolare' ? 'Titolare: vede tutto' : 'Allenatore'}">${esc(T.me.name)}</span>` : ''}
-      ${thBtn()}<button type="button" class="btn ghost" data-a="logout">Esci</button></header>
-    <div class="wrap${T.sel ? ' sel' : ' nosel'}">${T.sel ? vSide() : ''}<main class="main">${main}</main></div>
+      ${boss() ? `<button type="button" class="btn sm" data-a="asTr">${tr ? 'Torna al gestionale' : 'Area allenatori'}</button>` : ''}${thBtn()}<button type="button" class="btn ghost" data-a="logout">Esci</button></header>
+    <div class="wrap${T.sel && !tr ? ' sel' : ' nosel'}">${T.sel && !tr ? vSide() : ''}<main class="main">${main}</main></div>
     ${T.dirty ? `<div class="savebar"><div role="region" aria-label="Salvataggio">Modifiche non salvate
       <button type="button" class="btn ghost" data-a="discard" style="color:var(--mid)">Annulla</button>
-      ${T.tab === 'scheda' ? `<button type="button" class="btn" data-a="save" data-new="1" style="color:var(--bg);border-color:var(--strong)" ${T.busy ? 'disabled' : ''}>Salva come nuova scheda</button>` : ''}
-      <button type="button" class="btn pri" data-a="save" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva nel foglio'}</button></div></div>` : ''}`;
+      ${T.tab === 'scheda' && !T.md && T.versions.some(v => v.state === 'attiva') ? `<button type="button" class="btn" data-a="save" data-new="1" style="color:var(--bg);border-color:var(--strong)" ${T.busy ? 'disabled' : ''}>Salva come nuova scheda</button>` : ''}
+      <button type="button" class="btn pri" data-a="${T.md ? 'mdSave' : 'save'}" ${T.busy ? 'disabled' : ''}>${T.busy === 'Salvo…' ? 'Salvo…' : 'Salva'}</button></div></div>` : ''}</div>`;
   window.scrollTo(0, y);
+  const c2 = root.querySelector('.cat-l'), x2 = root.querySelector('.xdays'); if (c2) c2.scrollTop = csy; if (x2) x2.scrollLeft = dsx;
   if (T.sec === 'map' && !T.sel) { if (!M.L && !T.busy) run('Carico la mappa…', loadMap); else m3fit(); }
 }
 function dirty() {
@@ -1077,12 +1122,343 @@ function dirty() {
   render();
 }
 
+
+/* ---------- Area allenatori: compilare le schede ---------- */
+/* Catalogo: gruppo | esercizio | muscoli | attrezzo | ripetizioni | recupero (s). L'attrezzo si propone solo se c'è nel foglio Attrezzi. */
+const CAT = `Petto|Panca piana con bilanciere|Petto, Tricipiti|Panca piana|6/8|120
+Petto|Panca piana con manubri|Petto, Tricipiti|Panca regolabile 1|8/10|90
+Petto|Panca inclinata con bilanciere|Petto alto, Deltoidi|Multipower|6/8|120
+Petto|Panca inclinata con manubri|Petto alto, Deltoidi|Panca regolabile 1|8/10|90
+Petto|Chest press|Petto, Tricipiti|Chest press|8/10|90
+Petto|Chest press inclinata|Petto alto, Deltoidi|Chest press|8/10|90
+Petto|Croci ai cavi|Petto|Stazione cavi 1|10/12|60
+Petto|Croci con manubri|Petto|Panca regolabile 1|10/12|60
+Petto|Pec fly|Petto|Pec fly|10/12|60
+Petto|Piegamenti sulle braccia|Petto, Tricipiti|Area tappetini|MAX|60
+Petto|Dips|Petto, Tricipiti|Parallele dip|6/8|120
+Dorso|Trazioni|Dorsali, Bicipiti|Sbarra trazioni|6/8|120
+Dorso|Trazioni presa inversa|Dorsali, Bicipiti|Sbarra trazioni|6/8|120
+Dorso|Lat machine|Dorsali, Bicipiti|Stazione cavi 1|8/10|90
+Dorso|Lat machine presa inversa|Dorsali, Bicipiti|Stazione cavi 1|8/10|90
+Dorso|Pulley|Dorsali, Romboidi|Pulley|8/10|90
+Dorso|Rematore T-bar|Dorsali, Romboidi|T-bar row|8/10|90
+Dorso|Rematore con bilanciere|Dorsali, Romboidi|Pedana bilancieri|6/8|120
+Dorso|Rematore con manubrio|Dorsali, Romboidi|Panca piana|8/10|90
+Dorso|Pullover ai cavi|Dorsali|Stazione cavi 1|10/12|60
+Dorso|Face pull|Deltoide posteriore, Romboidi|Stazione cavi 1|12/15|60
+Dorso|Stacco da terra|Femorali, Glutei, Dorsali|Pedana bilancieri|5|180
+Dorso|Iperestensioni|Lombari, Glutei|Panca lombari|12/15|60
+Spalle|Shoulder press con manubri|Deltoidi, Tricipiti|Panca regolabile 1|8/10|90
+Spalle|Lento avanti con bilanciere|Deltoidi, Tricipiti|Multipower|6/8|120
+Spalle|Distensioni 60° con manubri|Deltoidi, Petto alto|Panca regolabile 2|6/8|120
+Spalle|Alzate laterali con manubri|Deltoide laterale|Rastrelliera manubri|10/12|60
+Spalle|Alzate laterali ai cavi|Deltoide laterale|Stazione cavi 1|10/12|60
+Spalle|Alzate frontali|Deltoidi|Rastrelliera manubri|10/12|60
+Spalle|Alzate a 90°|Deltoide posteriore|Rastrelliera manubri|12/15|60
+Spalle|Rear delt ai cavi|Deltoide posteriore|Stazione cavi 1|12/15|60
+Spalle|Tirate al mento|Deltoidi, Trapezi|Stazione cavi 1|10/12|60
+Spalle|Scrollate|Trapezi|Rastrelliera manubri|12/15|60
+Bicipiti|Curl con bilanciere|Bicipiti|Pedana bilancieri|8/10|90
+Bicipiti|Curl con bilanciere EZ|Bicipiti|Pedana bilancieri|8/10|90
+Bicipiti|Curl con manubri|Bicipiti|Rastrelliera manubri|10/12|60
+Bicipiti|Curl a martello|Bicipiti, Avambracci|Rastrelliera manubri|10/12|60
+Bicipiti|Curl su panca 60°|Bicipiti|Panca regolabile 1|8/10|90
+Bicipiti|Curl machine|Bicipiti|Curl machine|10/12|60
+Bicipiti|Curl ai cavi|Bicipiti|Stazione cavi 1|10/12|60
+Bicipiti|Bayesian curl|Bicipiti|Stazione cavi 1|10/12|60
+Tricipiti|Pushdown con sbarra|Tricipiti|Stazione cavi 1|10/12|60
+Tricipiti|Pushdown con corda|Tricipiti|Stazione cavi 1|10/12|60
+Tricipiti|Pushdown a un braccio|Tricipiti|Stazione cavi 2|10/12|60
+Tricipiti|Overhead extension ai cavi|Tricipiti|Stazione cavi 1|10/12|60
+Tricipiti|French press|Tricipiti|Panca piana|8/10|90
+Tricipiti|Panca presa stretta|Tricipiti, Petto|Panca piana|6/8|120
+Tricipiti|Kick back|Tricipiti|Rastrelliera manubri|12/15|60
+Gambe|Squat con bilanciere|Quadricipiti, Glutei|Pedana bilancieri|6/8|150
+Gambe|Squat al multipower|Quadricipiti, Glutei|Multipower|8/10|120
+Gambe|Belt squat|Quadricipiti, Glutei|Belt squat|8/10|120
+Gambe|Hack squat|Quadricipiti, Glutei|Hack squat|8/10|120
+Gambe|Pressa|Quadricipiti, Glutei|Hack squat|8/10|120
+Gambe|Leg extension|Quadricipiti|Leg extension|10/12|60
+Gambe|Leg curl|Femorali|Leg curl|10/12|60
+Gambe|Affondi con manubri|Quadricipiti, Glutei|Rastrelliera manubri|10+10|90
+Gambe|Squat bulgaro|Quadricipiti, Glutei|Panca piana|10+10|90
+Gambe|Step up|Quadricipiti, Glutei|Panca piana|10+10|60
+Gambe|Stacco rumeno|Femorali, Glutei|Pedana bilancieri|8/10|120
+Gambe|Stacco con Q-bar|Femorali, Glutei, Dorsali|Pedana bilancieri|6/8|120
+Gambe|Hip thrust|Glutei, Femorali|Panca piana|8/10|90
+Gambe|Adduttori|Adduttori|Adduttori|12/15|60
+Gambe|Abduttori|Glutei|Adduttori|12/15|60
+Gambe|Calf in piedi|Polpacci|Calf in piedi|12/15|60
+Gambe|Calf seduto|Polpacci||12/15|60
+Gambe|Kettlebell swing|Glutei, Femorali|Area tappetini|15|60
+Addome|Crunch|Addominali|Area tappetini|15/20|45
+Addome|Crunch alla macchina|Addominali|Crunch machine|12/15|60
+Addome|Crunch ai cavi|Addominali|Stazione cavi 1|12/15|60
+Addome|Sit-up|Addominali|Area tappetini|15|45
+Addome|Leg raises|Addominali bassi|Area tappetini|12/15|60
+Addome|Ab wheel|Addominali, Core|Area tappetini|10|60
+Addome|Plank|Core|Area tappetini|30"|45|30
+Addome|Side plank|Obliqui, Core|Area tappetini|30+30"|45|30
+Addome|Russian twist|Obliqui|Area tappetini|20|45
+Addome|Dead bug|Core|Area tappetini|8+8|45
+Addome|Bird dog|Core, Lombari|Area tappetini|10+10|45
+Addome|Lombari con peso|Lombari|Panca lombari|12/15|60
+Cardio|Tapis roulant, camminata||Tapis roulant 1|10'|0
+Cardio|Tapis roulant, corsa||Tapis roulant 1|10'|0
+Cardio|Bicicletta||Bicicletta 1|10'|0
+Cardio|Burpees|Core|Area tappetini|10|60
+Cardio|Jumping jack||Area tappetini|30"|30
+Mobilità|Mobilità spalle||Area tappetini|10|0
+Mobilità|Mobilità anche||Area tappetini|10|0
+Mobilità|Cat cow||Area tappetini|10|0
+Mobilità|Stretching finale||Area tappetini|5'|0`.split('\n').map(l => { const p = l.split('|'); return { g: p[0], name: p[1], mus: p[2], eq: p[3], reps: p[4], rest: p[5], hold: p[6] || '' }; });
+const CATG = ['Petto', 'Dorso', 'Spalle', 'Bicipiti', 'Tricipiti', 'Gambe', 'Addome', 'Cardio', 'Mobilità'];
+const SCHEMI = [['Forza', '4', '4/6', '150'], ['Massa', '3', '8/10', '90'], ['Definizione', '3', '12/15', '60'], ['Riscaldamento', '1', '15', '30']];
+/* chi vede l'area allenatori: gli allenatori sempre, il titolare quando la apre dal menu */
+const inTr = () => !boss() || !!T.asTr;
+const E = { d: 0, open: -1, view: 'cards', cat: false, q: '', g: '', from: false, fq: '' };
+const eqOf = n => { const q = String(n || '').toLowerCase(); return q ? T.equip.find(x => x.toLowerCase() === q) || T.equip.find(x => x.toLowerCase().startsWith(q)) || '' : ''; };
+const secsOf = v => { v = String(v || '').trim().replace(/["”s]+$/, ''); const m = v.match(/^(\d+)[:'](\d{1,2})?$/); return m ? +m[1] * 60 + (+m[2] || 0) : parseInt(v, 10) || 0; };
+const restTx = v => { const s = secsOf(v); return !s ? '' : s < 60 ? s + '"' : s % 60 ? Math.floor(s / 60) + "'" + String(s % 60).padStart(2, '0') + '"' : s / 60 + "'"; };
+const setsN = v => parseInt(v, 10) || 0;
+const circOf = r => String(r.circ || '').trim();
+const blank = r => !String(r.name || '').trim();
+/* righe vicine con lo stesso nome di circuito = un superset */
+function groups(rows) {
+  const out = []; rows.forEach((r, i) => { const c = circOf(r), l = out[out.length - 1]; if (c && l && l.c === c) l.b = i; else out.push({ c, a: i, b: i }); });
+  return out;
+}
+function dayStat(d) {
+  let sets = 0, sec = 0; const mus = {};
+  groups(d.rows).forEach(g => {
+    const f = d.rows[g.a], l = d.rows.slice(g.a, g.b + 1).filter(r => !blank(r)); if (!l.length) return;
+    const n = setsN(f.sets) || 3; sets += n; sec += n * (l.length * 45 + secsOf(f.rest));
+    l.forEach(r => { const m = String(r.mus || '').split(',')[0].trim(); if (m) mus[m] = (mus[m] || 0) + n; });
+  });
+  return { ex: d.rows.filter(r => !blank(r)).length, sets, min: Math.round(sec / 60), mus: Object.entries(mus).sort((a, b) => b[1] - a[1]) };
+}
+const vSum = d => { const s = dayStat(d); return !s.ex ? 'Ancora nessun esercizio.' : `<b>${s.ex}</b> esercizi · <b>${s.sets}</b> serie · circa <b>${s.min}</b> min${s.mus.length ? `<span class="xm">${s.mus.map(([m, n]) => `<i>${esc(m)} <b>${n}</b></i>`).join('')}</span>` : ''}`; };
+const fld = (di, ri, r, k, l, ex = '') => `<label class="xf"><span>${l}</span><input data-in="cell" data-d="${di}" data-r="${ri}" data-k="${k}" value="${esc(r[k])}" ${ex}></label>`;
+const gfl = (di, g, r, k, l, ex = '') => `<label class="xf"><span>${l}</span><input data-in="grp" data-d="${di}" data-r="${g.a}" data-e="${g.b}" data-k="${k}" value="${esc(r[k])}" ${ex}></label>`;
+function vEx(d, di, r, ri, g) {
+  const op = E.open === ri, c = !!g.c, det = [r.eq, r.hold && 'timer ' + r.hold + '"' + (r.sides ? ' per lato' : ''), r.tempo, r.extra, r.note && 'nota: ' + r.note].filter(Boolean);
+  const b = (a, i, l, x = '', cl = '') => `<button type="button" class="ib${cl}" data-a="${a}" data-d="${di}" data-r="${ri}" ${x} aria-label="${l}" title="${l}">${ic(i, 18)}</button>`;
+  return `<article class="xc${op ? ' op' : ''}">
+    <div class="xh"><input class="xn" data-in="cell" data-d="${di}" data-r="${ri}" data-k="name" value="${esc(r.name)}" placeholder="Nome dell'esercizio" aria-label="Esercizio ${ri + 1}" list="exl">
+      <span class="xb">${b('rowMove', 'up', 'Sposta su', `data-v="-1"${ri || di ? '' : ' disabled'}`)}${b('rowMove', 'down', 'Sposta giù', `data-v="1"${ri < d.rows.length - 1 || di < T.days.length - 1 ? '' : ' disabled'}`)}${b('rowDup', 'copy', 'Duplica')}${b('rowDel', 'x', 'Elimina', '', ' del')}</span></div>
+    <div class="xg4">${c ? '' : fld(di, ri, r, 'sets', 'Serie')}${fld(di, ri, r, 'reps', 'Ripetizioni')}${c ? '' : fld(di, ri, r, 'rest', 'Recupero (s)')}${c ? '' : fld(di, ri, r, 'kg', 'Kg', 'inputmode="decimal" placeholder="—"')}</div>
+    <button type="button" class="xd" data-a="exOpen" data-r="${ri}" aria-expanded="${op}">${ic(op ? 'up' : 'down', 16)}<span>${op ? 'Chiudi i dettagli' : det.length ? esc(det.join(' · ')) : 'Attrezzo, note e altro'}</span></button>
+    ${op ? `<div class="xo">
+      <label class="xf"><span>Attrezzo</span>${eqSel(di, ri, r.eq)}</label>
+      ${fld(di, ri, r, 'mus', 'Muscoli', 'placeholder="es. Petto, Tricipiti"')}
+      ${fld(di, ri, r, 'tempo', 'Tempo di esecuzione', 'placeholder="es. 2&quot; in allungamento"')}
+      ${fld(di, ri, r, 'extra', 'Dettaglio', 'placeholder="es. per braccio"')}
+      ${fld(di, ri, r, 'hold', 'Timer di tenuta (s)', 'inputmode="numeric" placeholder="es. 30 per il plank"')}
+      <label class="xk"><input type="checkbox" class="ck" data-in="cell" data-d="${di}" data-r="${ri}" data-k="sides" ${r.sides ? 'checked' : ''}>Il timer va fatto per lato</label>
+      <label class="xf wide"><span>Nota per l'iscritto</span><textarea rows="2" data-in="cell" data-d="${di}" data-r="${ri}" data-k="note">${esc(r.note)}</textarea></label>
+      ${c ? '' : `<div class="wide row wr"><span class="hint">Schema pronto</span>${SCHEMI.map((s, i) => `<button type="button" class="btn sm" data-a="exSch" data-d="${di}" data-r="${ri}" data-i="${i}">${s[0]} ${s[1]}×${s[2]}</button>`).join('')}</div>`}
+      ${T.days.length > 1 ? `<div class="wide row wr"><span class="hint">Sposta nel giorno</span>${T.days.map((x, i) => i === di ? '' : `<button type="button" class="btn sm" data-a="exDay" data-d="${di}" data-r="${ri}" data-v="${i}">${letter(i)}</button>`).join('')}</div>` : ''}
+    </div>` : ''}</article>`;
+}
+function vEditor() {
+  if (E.d >= T.days.length) E.d = T.days.length - 1;
+  const di = E.d, d = T.days[di], gs = groups(d.rows);
+  const pasteBox = T.paste ? `<section class="card box"><span class="h2">Incolla da Excel</span><p class="hint">Nel file Excel della scheda seleziona tutte le celle, intestazioni comprese, copia e incolla qui. Sostituisce la scheda aperta: salvi tu dopo aver controllato.</p>
+      <textarea class="fi" rows="5" data-in="paste" placeholder="Incolla qui">${esc(T.pasteTxt)}</textarea><div class="row"><button type="button" class="btn pri" data-a="pasteApply">Usa questa scheda</button><button type="button" class="btn ghost" data-a="pasteToggle">Annulla</button></div></section>` : '';
+  const bar = `<div class="xbar"><button type="button" class="btn" data-a="prOpen">${ic('print', 17)}Stampa</button>
+      <button type="button" class="btn" data-a="edFrom" aria-expanded="${E.from}">${ic('copy', 17)}Parti da…</button>
+      <button type="button" class="btn ghost" data-a="edView" style="margin-left:auto">${E.view === 'cards' ? 'Vista tabella' : 'Vista semplice'}</button></div>${E.from ? vFrom() : ''}`;
+  if (E.view === 'table') return bar + vPlan();
+  return `${bar}${pasteBox}
+    <div class="xdays" role="tablist" aria-label="Giorni">${T.days.map((x, i) => `<button type="button" role="tab" aria-selected="${i === di}" class="${i === di ? 'on' : ''}" data-a="edDay" data-d="${i}"><b>${letter(i)}</b><span>${esc(x.title) || 'Senza titolo'}</span></button>`).join('')}${T.days.length < 6 ? `<button type="button" class="add" data-a="edDayAdd" aria-label="Aggiungi un giorno" title="Aggiungi un giorno">${ic('plus', 20)}</button>` : ''}</div>
+    <section class="xday" aria-label="Giorno ${letter(di)}">
+      <div class="row"><input class="fi xt" data-in="title" data-d="${di}" value="${esc(d.title)}" placeholder="Titolo del giorno, es. Petto · Bicipiti" aria-label="Titolo del giorno ${letter(di)}">
+        <button type="button" class="ib" data-a="edDayDup" data-d="${di}" ${T.days.length < 6 ? '' : 'disabled'} aria-label="Duplica il giorno" title="Duplica il giorno">${ic('copy', 18)}</button><button type="button" class="ib del" data-a="dayDel" data-d="${di}" aria-label="Elimina il giorno ${letter(di)}" title="Elimina il giorno">${ic('x', 18)}</button></div>
+      <p class="xs" data-sum>${vSum(d)}</p>
+      ${gs.map((g, gi) => {
+        const nx = gs[gi + 1], join = nx && !blank(d.rows[g.b]) && !blank(d.rows[nx.a]) ? `<button type="button" class="xj" data-a="exJoin" data-d="${di}" data-r="${g.b}">${ic('link', 15)}Unisci in superset</button>` : '';
+        const cards = d.rows.slice(g.a, g.b + 1).map((r, k) => vEx(d, di, r, g.a + k, g)).join('');
+        return (g.c ? `<div class="xgrp"><div class="xgh">${gfl(di, g, d.rows[g.a], 'circ', 'Superset')}${gfl(di, g, d.rows[g.a], 'sets', 'Giri', 'inputmode="numeric"')}${gfl(di, g, d.rows[g.a], 'rest', 'Recupero (s)')}<button type="button" class="btn sm" data-a="exSplit" data-d="${di}" data-r="${g.a}" data-e="${g.b}">Separa</button></div>${cards}</div>` : cards) + join;
+      }).join('')}
+      <button type="button" class="btn pri xadd" data-a="catOpen">${ic('plus', 20)}Aggiungi esercizi</button>
+    </section>
+    <datalist id="exl">${CAT.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>${E.cat ? vCat() : ''}`;
+}
+/* elenco degli esercizi: quelli del catalogo più quelli già usati nelle schede della palestra */
+function catList() {
+  const have = new Set(CAT.map(x => x.name.toLowerCase())), mine = (T.usedEx || []).filter(u => !have.has(u[0].toLowerCase())).map(u => ({ g: 'Usati in palestra', name: u[0], eq: u[1], mus: u[2], reps: '10/12', rest: '90' }));
+  const nz = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), w = nz(E.q).split(/\s+/).filter(Boolean);
+  return CAT.concat(mine).filter(x => (!E.g || x.g === E.g) && w.every(q => nz(x.name + ' ' + x.mus + ' ' + x.g).includes(q)));
+}
+function catItems() {
+  const l = catList(), q = E.q.trim(), has = new Set(T.days[E.d].rows.map(r => String(r.name).toLowerCase()));
+  return l.map(x => { const on = has.has(x.name.toLowerCase()); return `<button type="button" class="cat-i${on ? ' in' : ''}" data-a="catAdd" data-n="${esc(x.name)}"><span><b>${esc(x.name)}</b><small>${esc(x.mus || x.g)}${on ? ' · già nel giorno' : ''}</small></span>${ic(on ? 'check' : 'plus', 20)}</button>`; }).join('')
+    + (q && !l.some(x => x.name.toLowerCase() === q.toLowerCase()) ? `<button type="button" class="cat-i new" data-a="catNew"><span><b>Aggiungi «${esc(q)}»</b><small>Non è in elenco: lo crei tu</small></span>${ic('plus', 20)}</button>` : '') || '<p class="hint">Nessun esercizio.</p>';
+}
+function vCat() {
+  const gr = CATG.concat((T.usedEx || []).length ? ['Usati in palestra'] : []);
+  return `<div class="ovl" data-a="catClose"></div><aside class="cat" role="dialog" aria-label="Aggiungi esercizi">
+    <header><div><b class="h2">Aggiungi esercizi</b><p class="hint">Giorno ${letter(E.d)}. Toccali uno dopo l'altro.</p></div><button type="button" class="btn pri" data-a="catClose">Fatto</button></header>
+    <input class="fi big" data-in="catQ" type="search" value="${esc(E.q)}" placeholder="Cerca esercizio o muscolo" aria-label="Cerca esercizio">
+    <div class="chips">${['', ...gr].map(g => `<button type="button" class="${E.g === g ? 'on' : ''}" aria-pressed="${E.g === g}" data-a="catG" data-g="${esc(g)}">${g || 'Tutti'}</button>`).join('')}</div>
+    <div class="cat-l">${catItems()}</div></aside>`;
+}
+function vFrom() {
+  const ms = T.models || [], q = E.fq.trim().toLowerCase(), pl = (T.members || []).filter(m => m.exercises && m.code !== T.sel && (!q || m.name.toLowerCase().includes(q))).slice(0, 8);
+  return `<section class="card box"><div class="g2">
+      <div class="xfr"><b>Schede pronte</b><div class="lst">${T.models === null ? '<p class="hint">Carico…</p>' : ms.map(m => `<div class="lr"><span class="grow">${esc(m.name)}</span><span class="t">${m.days} giorni</span><button type="button" class="btn sm" data-a="fromMd" data-id="${esc(m.id)}">Usa</button></div>`).join('') || '<p class="hint">Ancora nessuna. Compila una scheda e salvala come scheda pronta.</p>'}</div>
+        ${T.sel ? '<button type="button" class="btn sm" data-a="mdFromPlan" style="align-self:flex-start">Salva questa come scheda pronta</button>' : ''}</div>
+      <div class="xfr"><b>Scheda di un altro iscritto</b><input class="fi" data-in="fromQ" value="${esc(E.fq)}" placeholder="Cerca iscritto" aria-label="Cerca iscritto"><div class="lst">${pl.map(m => `<div class="lr"><span class="grow">${esc(m.name)}</span><span class="t">${m.exercises} esercizi</span><button type="button" class="btn sm" data-a="fromMem" data-c="${esc(m.code)}">Copia</button></div>`).join('') || '<p class="hint">Nessun iscritto con una scheda.</p>'}</div></div>
+    </div><div class="row wr"><button type="button" class="btn sm" data-a="fromNew">Scheda vuota</button><button type="button" class="btn sm" data-a="pasteToggle">Incolla da Excel</button><button type="button" class="btn sm" data-a="exportTsv">Copia per Excel</button></div></section>`;
+}
+const loadModels = () => api({ a: 'models' }).then(j => { T.models = j.list; T.usedEx = j.used || []; });
+let mdBusy = false;
+function needModels() { if (T.models != null || mdBusy) return; mdBusy = true; loadModels().catch(e => { T.models = []; toast(e.message); }).then(() => { mdBusy = false; softR(); }); }
+/* ridisegna senza far perdere il cursore a chi sta scrivendo */
+function softR() { const a = document.activeElement; let s = null; try { s = a && a.selectionStart; } catch (e) {} render(); restoreFocus(a, s); }
+
+/* ---- le pagine dell'area allenatori ---- */
+const weeksOn = m => m.planOn && m.planOn.on ? Math.max(0, Math.floor((Date.now() - Date.parse(m.planOn.on)) / 6048e5)) : null;
+const planTx = m => { if (!m.exercises) return 'Senza scheda'; const w = weeksOn(m); return w == null ? 'Scheda attiva' : w < 1 ? 'Scheda nuova' : 'Scheda da ' + w + (w === 1 ? ' settimana' : ' settimane'); };
+const PLAN_OLD = 8; /* settimane dopo cui una scheda va rinnovata */
+function vMine() {
+  const nm = T.me ? T.me.name : '', all = (T.members || []).filter(m => m.active), own = boss() ? all : all.filter(m => m.trainer === nm), q = T.q.trim().toLowerCase();
+  const list = (T.mineAll ? all : own).filter(m => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)).sort((a, b) => !!b.inside - !!a.inside || a.name.localeCompare(b.name, 'it'));
+  const todo = own.filter(m => !m.exercises || weeksOn(m) >= PLAN_OLD).sort((a, b) => !!a.exercises - !!b.exercises || !!b.inside - !!a.inside || (weeksOn(b) || 0) - (weeksOn(a) || 0));
+  return `<header class="row wr" style="justify-content:space-between;gap:12px"><h1 class="h1">${boss() ? 'Area allenatori' : 'Ciao, ' + esc(nm.split(' ')[0])}</h1>
+      ${T.adding ? '' : `<button type="button" class="btn pri" data-a="addOpen">${ic('plus', 17)}Nuovo iscritto</button>`}</header>
+    ${T.adding ? addForm() : ''}
+    ${todo.length && !q ? `<section class="card box"><header><span class="h2">Schede da fare</span><span class="sub">${todo.length > 5 ? '5 di ' + todo.length : ''}</span></header><div class="lst">${todo.slice(0, 5).map(m => `<div class="lr big"><span class="grow"><b>${esc(m.name)}</b><small>${planTx(m)}</small></span><button type="button" class="btn" data-a="mineOpen" data-c="${esc(m.code)}" data-t="scheda">${m.exercises ? 'Rinnova' : 'Crea scheda'}</button></div>`).join('')}</div></section>` : ''}
+    <div class="row wr"><input class="fi big" data-in="q" type="search" value="${esc(T.q)}" placeholder="Cerca un iscritto" aria-label="Cerca un iscritto" style="flex:1 1 220px;width:auto">
+      ${boss() ? '' : `<div class="chips big"><button type="button" class="${T.mineAll ? '' : 'on'}" aria-pressed="${!T.mineAll}" data-a="mineAll" data-v="">I miei · ${own.length}</button><button type="button" class="${T.mineAll ? 'on' : ''}" aria-pressed="${!!T.mineAll}" data-a="mineAll" data-v="1">Tutti · ${all.length}</button></div>`}</div>
+    <div class="mcards">${list.map(m => `<button type="button" class="card mcard" data-a="mineOpen" data-c="${esc(m.code)}" data-t="scheda">
+        <span class="mct"><b>${esc(m.name)}</b>${m.inside ? '<span class="st" data-s="in">In palestra</span>' : ''}</span>
+        <span class="mcs${m.exercises ? '' : ' no'}">${planTx(m)}${m.planOn && m.planOn.days ? ' · ' + m.planOn.days + ' giorni' : ''}</span>
+        <small>${m.visits && m.visits.last ? 'Ultimo ingresso ' + fdShort(m.visits.last) : 'Nessun ingresso negli ultimi 30 giorni'}</small></button>`).join('')}</div>${list.length ? '' : `<p class="empty">${q ? 'Nessun risultato.' : 'Non hai ancora iscritti assegnati: guarda «Tutti» o creane uno.'}</p>`}`;
+}
+function vModels() {
+  if (T.models == null) setTimeout(needModels, 0);
+  if (T.md) return `<header style="display:flex;flex-direction:column;gap:10px"><button type="button" class="btn ghost" data-a="mdBack" style="align-self:flex-start;padding:0 4px">${ic('back', 16)}Schede pronte</button>
+      <label class="fl" style="max-width:520px">Nome della scheda pronta<input class="fi big" data-in="mdName" value="${esc(T.md.name)}" placeholder="es. Principiante, 3 giorni"></label></header>${vEditor()}`;
+  return `<header class="row wr" style="justify-content:space-between;gap:12px"><div><h1 class="h1">Schede pronte</h1><p class="sub" style="margin-top:6px">Le prepari una volta e le dai a chi vuoi. Le vedono tutti gli allenatori.</p></div><button type="button" class="btn pri" data-a="mdNew">${ic('plus', 17)}Nuova scheda pronta</button></header>
+    ${T.models === null ? '<p class="sub">Carico…</p>' : T.models.length ? `<div class="mcards w">${T.models.map(m => { const mine = boss() || m.by === (T.me || {}).name; return `<article class="card mcard"><span class="mct"><b>${esc(m.name)}</b></span><span class="mcs">${m.days} giorni · ${m.n} esercizi · di ${esc(m.by)}</span><small>${toDays(m.rows).map((d, i) => letter(i) + ' ' + esc(d.title)).join(', ')}</small>
+        <span class="row wr"><button type="button" class="btn pri sm" data-a="mdUse" data-id="${esc(m.id)}">Dai a un iscritto</button><button type="button" class="btn sm" data-a="mdEdit" data-id="${esc(m.id)}">${mine ? 'Modifica' : 'Copia e modifica'}</button>${mine ? `<button type="button" class="btn sm ghost" data-a="mdDel" data-id="${esc(m.id)}">Elimina</button>` : ''}</span>
+        ${T.mdUse === m.id ? `<label class="fl">A chi?<select class="fi" data-in="mdTo" data-id="${esc(m.id)}"><option value="">Scegli l'iscritto</option>${(T.members || []).filter(x => x.active).sort((a, b) => a.name.localeCompare(b.name, 'it')).map(x => `<option value="${esc(x.code)}">${esc(x.name)}</option>`).join('')}</select></label>` : ''}</article>`; }).join('')}</div>` : '<p class="empty">Ancora nessuna scheda pronta.</p>'}`;
+}
+function setPlan(rows, msg) {
+  if (toRows(T.days).length && !confirm('Sostituire la scheda aperta? Quella salvata non cambia finché non premi Salva.')) return;
+  T.days = toDays(rows); if (!T.days.length) T.days = [{ key: 'A', title: '', rows: [newRow()] }];
+  E.d = 0; E.open = -1; E.from = false; T.dirty = true; render(); toast(msg);
+}
+
+/* ---------- Stampa: il modulo «Scheda allenamento» della palestra, fronte e retro ---------- */
+const PR = { on: false, size: 'A4', kg: true, rest: true, sed: true, blank: false };
+function prLines(d) {
+  const out = [];
+  groups(d.rows).forEach(g => {
+    const l = d.rows.slice(g.a, g.b + 1).filter(r => !blank(r)); if (!l.length) return;
+    if (g.c) out.push({ h: 1, n: g.c, s: l[0].sets, x: PR.rest && restTx(l[0].rest) ? 'rec. ' + restTx(l[0].rest) : '' });
+    l.forEach(r => out.push({ c: !!g.c, n: r.name, s: g.c ? '' : r.sets, r: r.reps, k: r.kg, x: [r.extra, r.tempo, PR.rest && !g.c && restTx(r.rest) ? 'rec. ' + restTx(r.rest) : ''].filter(Boolean).join(' · ') }));
+  });
+  return out;
+}
+const prDate = s => { const g = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'], m = String(s || '').match(/(\d{1,2})\s+([a-zà]+)\s+(\d{4})/i), i = m ? g.indexOf(m[2].toLowerCase()) : -1; return i >= 0 ? m[1] + '/' + (i + 1) + '/' + m[3] : s || new Date().toLocaleDateString('it-IT'); };
+function prPages() {
+  const m = T.md ? {} : T.m || {}, no = PR.blank, days = no ? [] : T.days.filter(d => d.rows.some(r => !blank(r)));
+  const parts = String(no ? '' : m.name || '').trim().split(/\s+/), nome = parts.shift() || '', act = T.md ? null : T.versions.find(v => v.state === 'attiva'), me = T.me && T.me.name !== 'Titolare' ? T.me.name : '';
+  const who = no ? '' : !boss() ? me : m.trainer || (act && act.by !== 'Titolare' && act.by) || me;
+  const sec = no ? [1, 2, 3, 4].map(i => ({ l: String(i) })) : days.map((d, i) => ({ l: letter(i), d }));
+  if (!no) { if (PR.sed && days.length && (sec.length % 2 || sec.length < 3)) sec.push({ sed: 1 }); }
+  const box = x => {
+    if (x.sed) return `<section class="ps"><header><b>sedute</b></header><div class="pb">${days.map((d, i) => `<p><b>${letter(i)}</b>${'<i></i>'.repeat(10)}</p>`).join('')}</div></section>`;
+    const l = x.d ? prLines(x.d) : [], n = Math.max(12, l.length);
+    return `<section class="ps" style="--n:${n}"><header><b>allenamento</b><em>${x.l}</em><span>${x.d ? esc(x.d.title) : ''}</span><u>serie</u><u>reps</u><u>kg</u></header>${Array.from({ length: n }, (_, i) => { const r = l[i] || {}; return `<div class="pr${r.h ? ' h' : ''}${r.c ? ' c' : ''}"><span>${esc(r.n)}${r.x ? `<small>${esc(r.x)}</small>` : ''}</span><u>${r.h ? esc(r.s) + ' giri' : esc(r.s)}</u><u>${esc(r.r)}</u><u>${PR.kg ? esc(r.k) : ''}</u></div>`; }).join('')}</section>`;
+  };
+  const notes = [];
+  if (!no) { if (m.msg) notes.push(m.msg); days.forEach((d, i) => d.rows.forEach(r => { if (!blank(r) && String(r.note || '').trim()) notes.push(letter(i) + ' · ' + r.name + ': ' + r.note.trim()); })); }
+  const nt = notes.join('\n'), note = `<section class="pn"><header><b>note</b></header><div class="${nt.length > 420 || notes.length > 6 ? 'sm' : ''}">${esc(nt)}</div></section>`;
+  const f = (l, v) => `<p><b>${l}</b><span>${esc(v)}</span></p>`, logo = '<img src="assets/logo-stampa.png" alt="Fitness Center">', fill = l => l.map(box).join('') + (l.length === 1 ? '<section class="ps void"></section>' : '');
+  const pages = [`<div class="pg fr"><div class="pband"></div><div class="ptag">SCHEDA<br>ALLENAMENTO</div>${logo}<div class="pf ist">${f('ISTRUTTORE', who)}</div><div class="pf nom">${f('NOME', nome)}${f('COGNOME', parts.join(' '))}</div><div class="pf dat">${f('DATA', no ? '' : prDate(m.since))}</div><div class="psx">${fill(sec.slice(0, 2))}</div></div>`];
+  const back = sec.slice(2);
+  for (let i = 0; i < Math.max(1, back.length); i += 2) pages.push(`<div class="pg bk"><div class="pband"></div>${logo}<div class="psx">${fill(back.slice(i, i + 2))}${i + 2 >= back.length ? note : ''}</div></div>`);
+  return pages.join('');
+}
+function prShow() {
+  let el = document.getElementById('pr');
+  document.documentElement.classList.toggle('prn', PR.on);
+  if (!PR.on) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'pr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Anteprima di stampa'); document.body.appendChild(el);
+    el.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p; if (k === 'go') { prGo(); return; } if (k === 'x') PR.on = false; else if (k === 'A4' || k === 'A5') PR.size = k; else PR[k] = !PR[k]; prShow(); });
+  }
+  const t = (k, l, on) => `<button type="button" class="btn sm${on ? ' on' : ''}" data-p="${k}" aria-pressed="${!!on}">${l}</button>`;
+  el.className = PR.size;
+  el.style.setProperty('--pz', Math.min(1, (innerWidth - 20) / (PR.size === 'A4' ? 794 : 560)).toFixed(3));
+  el.innerHTML = `<style>@page{size:${PR.size} portrait;margin:0}</style><div class="prbar"><button type="button" class="btn ghost" data-p="x">${ic('back', 17)}Chiudi</button><button type="button" class="btn pri" data-p="go">${ic('print', 18)}Stampa</button><span class="row wr">${t('A4', 'A4', PR.size === 'A4')}${t('A5', 'A5', PR.size === 'A5')}${PR.blank ? '' : t('kg', 'Kg', PR.kg) + t('rest', 'Recuperi', PR.rest) + t('sed', 'Caselle sedute', PR.sed)}${t('blank', 'Modulo vuoto', PR.blank)}</span></div><p class="prh">È fronte e retro: nella finestra di stampa scegli «Stampa su entrambi i lati».</p><div class="prs">${prPages()}</div>`;
+}
+const prGo = () => { const im = [...document.querySelectorAll('#pr img')]; Promise.all([...im.map(i => i.decode ? i.decode().catch(() => 0) : 0), document.fonts ? document.fonts.ready : 0]).then(() => window.print()); };
+
+/* campi che non toccano la scheda salvata */
+const UI = {
+  catQ(el) { E.q = el.value; const l = root.querySelector('.cat-l'); if (l) { l.innerHTML = catItems(); l.scrollTop = 0; } },
+  fromQ(el) { E.fq = el.value; softR(); },
+  mdName(el) { T.md.name = el.value; if (!T.dirty) { T.dirty = true; softR(); } },
+  mdTo(el) { const m = (T.models || []).find(x => x.id === el.dataset.id), c = el.value; if (!m || !c || T.busy) return; T.mdUse = null; openMember(c, 'scheda').then(() => { if (T.sel === c) setPlan(m.rows, 'Scheda «' + m.name + '» pronta: controlla e salva'); }); }
+};
+const TRA = {
+  asTr() { if (!leaveOk()) return; T.asTr = !T.asTr; T.sel = null; T.m = null; T.md = null; T.dirty = T.pdirty = false; T.sec = T.asTr ? 'mine' : 'dash'; T.dash = null; T.q = ''; render(); window.scrollTo(0, 0); },
+  mineAll(el) { T.mineAll = !!el.dataset.v; render(); },
+  mineOpen(el) { openMember(el.dataset.c, el.dataset.t); },
+  edDay(el) { E.d = +el.dataset.d; E.open = -1; render(); },
+  edDayAdd() { T.days.push({ key: letter(T.days.length), title: '', rows: [newRow()] }); E.d = T.days.length - 1; E.open = -1; T.dirty = true; render(); const t = root.querySelector('.xt'); if (t) t.focus(); },
+  edDayDup(el) { const d = +el.dataset.d; T.days.splice(d + 1, 0, JSON.parse(JSON.stringify(T.days[d]))); E.d = d + 1; E.open = -1; T.dirty = true; render(); toast('Giorno duplicato: è il ' + letter(E.d)); },
+  edView() { E.view = E.view === 'cards' ? 'table' : 'cards'; E.cat = false; render(); },
+  edFrom() { E.from = !E.from; render(); if (E.from) needModels(); },
+  exOpen(el) { const r = +el.dataset.r; E.open = E.open === r ? -1 : r; render(); },
+  exSch(el) { const s = SCHEMI[+el.dataset.i]; Object.assign(T.days[+el.dataset.d].rows[+el.dataset.r], { sets: s[1], reps: s[2], rest: s[3] }); T.dirty = true; render(); },
+  exDay(el) { const v = +el.dataset.v, fr = T.days[+el.dataset.d].rows, r = fr.splice(+el.dataset.r, 1)[0], to = T.days[v].rows; if (to.length === 1 && blank(to[0])) to.pop(); r.circ = ''; to.push(r); if (!fr.length) fr.push(newRow()); E.open = -1; T.dirty = true; render(); toast((r.name || 'Esercizio') + ' spostato nel giorno ' + letter(v)); },
+  /* unisce l'esercizio (o il superset) a quello dopo */
+  exJoin(el) {
+    const rows = T.days[+el.dataset.d].rows, i = +el.dataset.r, gs = groups(rows), a = gs.findIndex(g => g.b === i), g = gs[a], h = gs[a + 1]; if (!g || !h) return;
+    let n = g.c || h.c; if (!n) { let k = 1; while (rows.some(r => circOf(r) === 'Superset ' + k)) k++; n = 'Superset ' + k; }
+    const f = rows[g.c || !h.c ? g.a : h.a], st = f.sets, rs = f.rest;
+    for (let q = g.a; q <= h.b; q++) Object.assign(rows[q], { circ: n, sets: st, rest: rs });
+    T.dirty = true; render();
+  },
+  exSplit(el) { const rows = T.days[+el.dataset.d].rows; for (let q = +el.dataset.r; q <= +el.dataset.e; q++) rows[q].circ = ''; T.dirty = true; render(); },
+  catOpen() { E.cat = true; E.q = ''; render(); needModels(); if (matchMedia('(min-width:861px)').matches) { const i = root.querySelector('.cat .fi'); if (i) i.focus(); } },
+  catClose() { E.cat = false; render(); },
+  catG(el) { E.g = el.dataset.g; render(); const l = root.querySelector('.cat-l'); if (l) l.scrollTop = 0; },
+  catAdd(el) { const x = catList().find(q => q.name === el.dataset.n); if (x) TRA.catPut(x); },
+  catNew() { const n = E.q.trim(); if (!n) return; E.q = ''; TRA.catPut({ name: n[0].toUpperCase() + n.slice(1), reps: '10/12', rest: '90', eq: '', mus: '' }); },
+  catPut(x) { const rows = T.days[E.d].rows, r = Object.assign(newRow(), { name: x.name, reps: x.reps, rest: x.rest, eq: eqOf(x.eq), mus: x.mus, hold: x.hold || '', sides: /\+/.test(x.reps) && !!x.hold, sets: x.rest === '0' ? '1' : '3' }); if (rows.length === 1 && blank(rows[0])) rows.pop(); rows.push(r); T.dirty = true; render(); toast(x.name + ' aggiunto'); },
+  fromMd(el) { const m = (T.models || []).find(x => x.id === el.dataset.id); if (m) setPlan(m.rows, 'Scheda «' + m.name + '» caricata: controlla e salva'); },
+  async fromMem(el) { const c = el.dataset.c, m = (T.members || []).find(x => x.code === c); let j = null; await run('Carico…', async () => { j = await api({ a: 'member', code: c, days: 1 }); }); if (j) setPlan(j.rows, 'Scheda di ' + (m ? m.name : c) + ' copiata: controlla e salva'); },
+  fromNew() { setPlan([], 'Scheda vuota: aggiungi gli esercizi'); },
+  mdFromPlan() {
+    const rows = toRows(T.days); if (!rows.length) { toast('La scheda è vuota'); return; }
+    const n = prompt('Nome della scheda pronta:', T.days.map(d => d.title).filter(Boolean).join(', ').slice(0, 60)); if (!n || !n.trim()) return;
+    run('Salvo…', async () => { const j = await api({ a: 'modelSave', name: n, rows: rows.map(r => r.map((c, i) => i === 7 ? '' : c)) }); T.models = j.list; E.from = false; toast('Salvata tra le schede pronte, senza i kg'); });
+  },
+  mdNew() { T.md = { id: '', name: '' }; T.days = [{ key: 'A', title: '', rows: [newRow()] }]; E.d = 0; E.open = -1; E.from = false; T.dirty = false; render(); window.scrollTo(0, 0); },
+  mdEdit(el) { const m = T.models.find(x => x.id === el.dataset.id); if (!m) return; const mine = boss() || m.by === T.me.name; T.md = { id: mine ? m.id : '', name: mine ? m.name : m.name + ' (copia)' }; T.days = toDays(m.rows); E.d = 0; E.open = -1; E.from = false; T.dirty = !mine; render(); window.scrollTo(0, 0); },
+  mdDel(el) { const m = T.models.find(x => x.id === el.dataset.id); if (!m || !confirm('Eliminare la scheda pronta «' + m.name + '»? Le schede già date agli iscritti restano.')) return; run('Elimino…', async () => { const j = await api({ a: 'modelDel', id: m.id }); T.models = j.list; toast('Eliminata'); }); },
+  mdUse(el) { T.mdUse = T.mdUse === el.dataset.id ? null : el.dataset.id; render(); },
+  mdBack() { if (!leaveOk()) return; T.md = null; T.dirty = false; render(); },
+  mdSave() {
+    const rows = toRows(T.days); if (!String(T.md.name).trim()) { toast('Scrivi il nome della scheda pronta'); const i = root.querySelector('[data-in="mdName"]'); if (i) i.focus(); return; }
+    run('Salvo…', async () => { const j = await api({ a: 'modelSave', id: T.md.id, name: T.md.name, rows }); T.models = j.list; T.md.id = j.id; T.dirty = false; toast('Scheda pronta salvata'); });
+  },
+  prOpen() { PR.on = true; PR.blank = false; prShow(); }
+};
+
 /* ---------- Azioni ---------- */
 const A = {
   theme() { const o = ['auto', 'light', 'dark'], n = o[(o.indexOf(thGet()) + 1) % 3]; try { localStorage.setItem(TH_KEY, n); } catch (e) {} applyMode(); render(); toast(THL[n]); },
   open(el) { openMember(el.dataset.c); },
   home() { if (!leaveOk()) return; T.sec = T.from || 'mem'; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; render(); },
-  sec(el) { if (!leaveOk()) return; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; T.hEdit = false; T.sec = el.dataset.s; if (T.sec === 'dash') T.dash = null; if (T.sec === 'ing') { T.ing = null; T.att = null; } if (T.sec === 'coach') T.coach = null; if (T.sec === 'tr') { T.tl = null; T.showPin = {}; } render(); window.scrollTo(0, 0); },
+  ...TRA,
+  sec(el) { if (!leaveOk()) return; T.md = null; T.mdUse = null; E.cat = false; if (T.sec !== el.dataset.s) T.q = ''; T.sel = null; T.m = null; T.dirty = false; T.pdirty = false; T.hEdit = false; T.sec = el.dataset.s; if (T.sec === 'dash') T.dash = null; if (T.sec === 'ing') { T.ing = null; T.att = null; } if (T.sec === 'coach') T.coach = null; if (T.sec === 'tr') { T.tl = null; T.showPin = {}; } render(); window.scrollTo(0, 0); },
   hEdit() { T.hEdit = !T.hEdit; render(); },
   hMove(el) {
     const L = hLoad(), shown = L.order.filter(k => !L.hidden[k]), k = el.dataset.k, i = shown.indexOf(k), j = i + (+el.dataset.v);
@@ -1131,14 +1507,15 @@ const A = {
     });
   },
   payToggle() { T.payForm = !T.payForm; render(); },
-  logout() { if (!leaveOk()) return; sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; T.me = null; T.trF0 = false; T.trainerF = ''; T.tl = null; T.showPin = {}; T.sec = 'dash'; T.dash = null; T.coach = null; T.coachT = ''; T.att = null; T.hEdit = false; render(); },
+  logout() { if (!leaveOk()) return; sessionStorage.removeItem('fc-trainer-pw'); T.pw = ''; T.authed = false; T.members = null; T.sel = null; T.m = null; T.dirty = false; T.me = null; T.trF0 = false; T.trainerF = ''; T.tl = null; T.showPin = {}; T.sec = 'dash'; T.dash = null; T.coach = null; T.coachT = ''; T.att = null; T.hEdit = false; T.asTr = false; T.md = null; T.models = null; T.usedEx = []; T.q = ''; E.view = 'cards'; render(); },
   addOpen() { T.adding = true; render(); },
   addCancel() { T.adding = false; render(); },
   tab(el) { if (T.pdirty && el.dataset.t !== 'profilo' && !confirm('Il profilo ha modifiche non salvate. Le perdi?')) return; if (el.dataset.t !== 'profilo' && T.pdirty) { T.pdirty = false; PKEYS.forEach(k => { T.p[k] = T.m[k]; }); } T.tab = el.dataset.t; render(); },
+  /* la vista semplice tiene aperti i dettagli di una riga: se le righe si spostano, li chiude */
   rowAdd(el) { T.days[+el.dataset.d].rows.push(newRow()); dirty(); render(); const ins = root.querySelectorAll(`[data-d="${el.dataset.d}"][data-k="name"]`); if (ins.length) ins[ins.length - 1].focus(); },
-  rowDel(el) { const rows = T.days[+el.dataset.d].rows; rows.splice(+el.dataset.r, 1); if (!rows.length) rows.push(newRow()); dirty(); render(); },
-  rowDup(el) { const rows = T.days[+el.dataset.d].rows, i = +el.dataset.r; rows.splice(i + 1, 0, Object.assign({}, rows[i])); dirty(); render(); },
-  rowMove(el) {
+  rowDel(el) { E.open = -1; const rows = T.days[+el.dataset.d].rows; rows.splice(+el.dataset.r, 1); if (!rows.length) rows.push(newRow()); dirty(); render(); },
+  rowDup(el) { E.open = -1; const rows = T.days[+el.dataset.d].rows, i = +el.dataset.r; rows.splice(i + 1, 0, Object.assign({}, rows[i])); dirty(); render(); },
+  rowMove(el) { E.open = -1;
     let d = +el.dataset.d, i = +el.dataset.r, v = +el.dataset.v, rows = T.days[d].rows;
     const j = i + v;
     if (j >= 0 && j < rows.length) [rows[i], rows[j]] = [rows[j], rows[i]];
@@ -1158,7 +1535,7 @@ const A = {
     try {
       const { days, meta } = parsePaste(T.pasteTxt);
       T.days = days; if (meta.since) T.m.since = meta.since;
-      T.paste = false; T.pasteTxt = ''; T.dirty = true; render();
+      T.paste = false; T.pasteTxt = ''; T.dirty = true; E.d = 0; E.open = -1; render();
       toast('Scheda incollata: ' + days.length + ' giorni. Controlla e premi Salva.');
     } catch (e) { toast(e.message); }
   },
@@ -1170,9 +1547,10 @@ const A = {
     const u = appUrl(T.m.code);
     navigator.clipboard.writeText(u).then(() => toast('Link copiato: mandalo all\'iscritto'), () => prompt('Copia il link:', u));
   },
-  discard() { if (confirm('Annullare le modifiche non salvate?')) { T.dirty = false; T.pdirty = false; openMember(T.sel); } },
+  discard() { if (confirm('Annullare le modifiche non salvate?')) { if (T.md) { T.dirty = false; const m = (T.models || []).find(x => x.id === T.md.id); if (m) A.mdEdit({ dataset: { id: m.id } }); else { T.md = null; render(); } return; } T.dirty = false; T.pdirty = false; openMember(T.sel); } },
   save(el) {
     const rows = toRows(T.days), nuova = !!(el && el.dataset.new);
+    if (nuova) { const ac = T.versions.find(v => v.state === 'attiva'), n = new Date(); if (!T.m.since || (ac && T.m.since === ac.since)) T.m.since = n.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }); } /* scheda rinnovata: parte da oggi, se non hai scritto un'altra data */
     if (nuova && !confirm('Archiviare la scheda attuale e iniziarne una nuova dal ' + (T.m.since || 'oggi') + '?')) return;
     run('Salvo…', async () => {
       await api({ a:'save', code: T.m.code, name: T.m.name, since: T.m.since, msg: T.m.msg, active: T.m.active, rows, newVersion: nuova });
@@ -1684,6 +2062,7 @@ root.addEventListener('submit', e => {
 root.addEventListener('input', e => {
   const el = e.target, k = el.dataset.in;
   if (!k) return;
+  if (UI[k]) { UI[k](el); return; }
   if (k === 'q' || k === 'deskQ') { T[k] = el.value; if (k === 'deskQ') T.refused = null; const pos = el.selectionStart; render(); const i = root.querySelector(`[data-in="${k}"]`); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; }
   if (k === 'coachT') { T.coachT = el.value; T.coach = null; T.coachOpen = {}; render(); return; }
   if (k === 'paste') { T.pasteTxt = el.value; return; }
@@ -1715,8 +2094,18 @@ root.addEventListener('input', e => {
     r[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
     if (el.dataset.k === 'circ') { const tr = el.closest('tr'); if (tr) tr.classList.toggle('circ', !!el.value.trim()); }
   }
+  else if (k === 'grp') { const rows = T.days[+el.dataset.d].rows; for (let i = +el.dataset.r; i <= +el.dataset.e; i++) rows[i][el.dataset.k] = el.value || (el.dataset.k === 'circ' ? 'Superset' : ''); }
+  const sm = root.querySelector('[data-sum]'); if (sm && T.days[E.d]) sm.innerHTML = vSum(T.days[E.d]);
+  if (k === 'title') { const t = root.querySelector(`.xdays [data-d="${el.dataset.d}"] span`); if (t) t.textContent = el.value || 'Senza titolo'; }
   if (!T.dirty) { T.dirty = true; const a = document.activeElement, s = a && a.selectionStart; render(); restoreFocus(a, s); }
 });
+/* nome preso dall'elenco: si completano attrezzo e muscoli, se mancano */
+root.addEventListener('change', e => {
+  const el = e.target; if (!el.classList || !el.classList.contains('xn')) return;
+  const x = CAT.find(c => c.name.toLowerCase() === el.value.trim().toLowerCase()), r = T.days[+el.dataset.d] && T.days[+el.dataset.d].rows[+el.dataset.r];
+  if (!x || !r || r.eq || r.mus) return; r.eq = eqOf(x.eq); r.mus = x.mus; const sm = root.querySelector('[data-sum]'); if (sm) sm.innerHTML = vSum(T.days[E.d]);
+});
+window.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PR.on) { PR.on = false; prShow(); } else if (E.cat) TRA.catClose(); });
 root.addEventListener('keydown', e => {
   const el = e.target;
   if (e.key === 'Enter' && el.dataset && el.dataset.in === 'deskQ') { e.preventDefault(); const h = deskHits().filter(m => !m.inside); if (h.length === 1) desk(h[0].code, false); else if (h.length) toast('Più iscritti: premi Entra su quello giusto'); }
