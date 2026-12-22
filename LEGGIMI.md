@@ -309,12 +309,26 @@ Ognuno entra nel gestionale con il suo accesso:
 
 ## Laboratorio: biomeccanica (prova)
 
-Pagina di prova separata dall'app: `lab/squat/` (sul sito: `…/fitness-center/lab/squat/`). Il telefono riprende lo squat **di lato**, conta le ripetizioni e misura per ognuna l'angolo minimo del ginocchio, i secondi di discesa e di salita e l'inclinazione del busto. Alla fine mostra il riepilogo, compresa la "fatica": quanto l'ultima salita è più lenta della più veloce. Con "Prova con un video" analizza un video già girato.
+Pagina di prova separata dall'app: `lab/` (sul sito: `…/fitness-center/lab/`; il vecchio indirizzo `lab/squat/` rimanda lì). Si sceglie l'esercizio, il telefono lo riprende, conta le ripetizioni e misura ognuna. Alla fine mostra il riepilogo, compresa la "fatica": quanto l'ultima salita è più lenta della più veloce. Con "Prova con un video" analizza un video già girato.
 
+| Esercizio | Come riprendere | Cosa misura |
+|---|---|---|
+| **Squat** | di lato, corpo intero | angolo minimo del ginocchio, discesa/salita, inclinazione del busto |
+| **Curl bicipiti** | di fronte (due braccia, anche alternate) o di lato (un braccio) | angolo minimo del gomito, salita/discesa, slancio del busto, gomiti che vanno avanti; ripetizioni per braccio |
+| **Alzate laterali** | di fronte | altezza del braccio (90° = parallelo al pavimento), salita/discesa, differenza sinistro-destro, slancio |
+
+- Quando le due braccia lavorano insieme, la ripetizione conta una volta (S+D). Alternate, conta ogni braccio.
+- La pagina non riconosce l'esercizio: conta quello scelto. Una ripetizione parte solo dopo aver visto la posizione di riposo (in piedi, braccia distese, braccia lungo i fianchi).
 - **Tutto sul telefono**: la posa la trova MediaPipe Pose Landmarker (licenza Apache 2.0, uso commerciale libero) dentro il browser. Il video non viene inviato a nessuno, si tengono solo i numeri.
-- **Pronto per l'app vera**: `lab/biomech/core.js` fa solo i calcoli (filtro One-Euro, angoli, conteggio, riepilogo, portati da padel-vision) e non dipende dal browser. `lab/biomech/pose.js` collega MediaPipe. Nell'app nativa si sostituisce solo `pose.js` con ML Kit Pose, che usa gli stessi 33 punti.
-- **Prova dei calcoli**: `node lab/biomech/core.test.mjs` (serie di squat simulata con rumore e fotogrammi persi).
-- **Limiti**: una sola telecamera, quindi i numeri sono stime. Confrontali tra serie riprese nello stesso modo. Serve una pagina https (il sito lo è). Nell'APK non funziona ancora: va aggiunto il permesso della fotocamera.
+- **Pronto per l'app vera**:
+  - `lab/biomech/core.js` fa i calcoli: filtro One-Euro, angoli e conteggio, portati da padel-vision.
+  - `lab/biomech/exercises.js` descrive gli esercizi. Uno nuovo è una voce in più.
+  - Nessuno dei due dipende dal browser. `lab/biomech/pose.js` collega MediaPipe; nell'app nativa si sostituisce con ML Kit Pose, che usa gli stessi 33 punti.
+- **Prova dei calcoli**: `node lab/biomech/core.test.mjs`. Contiene serie simulate di squat, alzate a due braccia, curl alternati e curl con slancio, con rumore e fotogrammi persi.
+- **Limiti**:
+  - Una sola telecamera, quindi i numeri sono stime: confrontali tra serie riprese nello stesso modo.
+  - Serve una pagina https (il sito lo è).
+  - Nell'APK non funziona ancora: va aggiunto il permesso della fotocamera.
 - I modelli YOLO usati in padel-vision hanno licenza AGPL e per un'app venduta alle palestre non vanno bene senza licenza a pagamento. Per questo qui si usa MediaPipe.
 
 ## Limiti di questo primo approccio

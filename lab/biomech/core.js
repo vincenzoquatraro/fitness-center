@@ -55,7 +55,7 @@ export class PoseSmoother {
 }
 
 /* ---------- geometria ---------- */
-const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: (a.z || 0) - (b.z || 0) });
+export const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: (a.z || 0) - (b.z || 0) });
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 const norm = a => Math.sqrt(dot(a, a));
 const deg = r => r * 180 / Math.PI;
@@ -73,143 +73,130 @@ export function vecAngle(v1, v2) {
   if (n < 1e-9) return null;
   return deg(Math.acos(Math.max(-1, Math.min(1, dot(v1, v2) / n))));
 }
-const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: ((a.z || 0) + (b.z || 0)) / 2 });
+export const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: ((a.z || 0) + (b.z || 0)) / 2 });
 
-/* ---------- lettura di un fotogramma per lo squat ---------- */
-/* Lato più visibile alla telecamera (nella ripresa di lato quello lontano è nascosto). */
-export function sideVisibility(kp) {
-  const s = (a, b, c) => (kp[a].v + kp[b].v + kp[c].v) / 3;
-  return { L: s(LM.L_HIP, LM.L_KN, LM.L_AN), R: s(LM.R_HIP, LM.R_KN, LM.R_AN) };
-}
-
-/* Inquadratura: di lato, di fronte, o non riconoscibile; quanto del corpo è dentro. */
-export function viewInfo(kp, w, h) {
-  const need = [LM.L_SH, LM.R_SH, LM.L_HIP, LM.R_HIP, LM.L_KN, LM.R_KN, LM.L_AN, LM.R_AN];
+/* ---------- inquadratura ---------- */
+/* Di lato, di fronte o obliqua (dal rapporto larghezza spalle / lunghezza busto) e se i punti
+ * richiesti (parts) sono tutti dentro l'immagine. */
+export function viewInfo(kp, w, h, parts) {
+  const need = parts || [LM.L_SH, LM.R_SH, LM.L_HIP, LM.R_HIP, LM.L_KN, LM.R_KN, LM.L_AN, LM.R_AN];
   const vis = need.reduce((s, i) => s + kp[i].v, 0) / need.length;
   const sh = mid(kp[LM.L_SH], kp[LM.R_SH]), hp = mid(kp[LM.L_HIP], kp[LM.R_HIP]);
   const torso = Math.hypot(sh.x - hp.x, sh.y - hp.y);
   const shW = Math.abs(kp[LM.L_SH].x - kp[LM.R_SH].x);
   const ratio = torso > 1 ? shW / torso : 0;          // ~0.6-0.8 di fronte, < 0.35 di lato
-  const ys = need.filter(i => kp[i].v >= VIS_MIN).map(i => kp[i].y);
-  const xs = need.filter(i => kp[i].v >= VIS_MIN).map(i => kp[i].x);
-  const inFrame = xs.length >= 6 && Math.min(...xs) > w * 0.02 && Math.max(...xs) < w * 0.98 && Math.min(...ys) > h * 0.02 && Math.max(...ys) < h * 0.98;
-  const height = ys.length ? (Math.max(...ys) - Math.min(...ys)) / h : 0; // quota dell'altezza immagine occupata
-  return { vis, view: ratio < 0.4 ? 'lato' : ratio > 0.5 ? 'fronte' : 'obliqua', ratio, inFrame, height };
+  const seen = need.filter(i => kp[i].v >= VIS_MIN);
+  const ys = seen.map(i => kp[i].y), xs = seen.map(i => kp[i].x);
+  const inFrame = seen.length >= Math.ceil(need.length * 0.7) && Math.min(...xs) > w * 0.02 && Math.max(...xs) < w * 0.98 && Math.min(...ys) > h * 0.02 && Math.max(...ys) < h * 0.98;
+  return { vis, view: ratio < 0.4 ? 'lato' : ratio > 0.5 ? 'fronte' : 'obliqua', ratio, inFrame };
 }
 
-/* Angoli e indicatori di un fotogramma.
- * ginocchio: angolo interno anca-ginocchio-caviglia (180 = gamba tesa), in 3D se c'è "world"
- *            (meno dipendente dal punto di vista), altrimenti 2D.
- * anca:      angolo spalla-anca-ginocchio (180 = busto e coscia allineati).
- * busto:     inclinazione del busto rispetto alla verticale dell'immagine (telefono dritto).
- * sottoParallelo: anca all'altezza del ginocchio o più in basso (stima 2D).
- */
-export function squatFrame(pose) {
-  const { kp, world } = pose;
-  const sv = sideVisibility(kp);
-  const side = sv.L >= sv.R ? 'L' : 'R';
-  const I = side === 'L' ? { sh: LM.L_SH, hip: LM.L_HIP, kn: LM.L_KN, an: LM.L_AN } : { sh: LM.R_SH, hip: LM.R_HIP, kn: LM.R_KN, an: LM.R_AN };
-  const ok = i => kp[i].v >= VIS_MIN;
-  const src = world || kp;
-  const P = i => (ok(i) ? src[i] : null);
-  const knee = angleAt(P(I.hip), P(I.kn), P(I.an));
-  const hip = angleAt(P(I.sh), P(I.hip), P(I.kn));
-  // ginocchio dell'altro lato, solo se ben visibile (per la simmetria)
-  const O = side === 'L' ? [LM.R_HIP, LM.R_KN, LM.R_AN] : [LM.L_HIP, LM.L_KN, LM.L_AN];
-  const otherVis = Math.min(...O.map(i => kp[i].v));
-  const kneeOther = otherVis >= 0.8 ? angleAt(src[O[0]], src[O[1]], src[O[2]]) : null;
-  let trunk = null;
-  if (ok(I.sh) && ok(I.hip)) trunk = vecAngle(sub(kp[I.sh], kp[I.hip]), { x: 0, y: -1, z: 0 });
-  const below = ok(I.hip) && ok(I.kn) ? kp[I.hip].y >= kp[I.kn].y : null;
-  return { t: pose.t, side, knee, hip, trunk, below, kneeOther, vis: (sv.L >= sv.R ? sv.L : sv.R) };
+/* Inclinazione del busto dalla verticale (gradi). 2D in pixel, oppure 3D con i punti "world". */
+export function trunkLean(pts, side) {
+  const S = side === 'L' ? LM.L_SH : side === 'R' ? LM.R_SH : null, Hh = side === 'L' ? LM.L_HIP : side === 'R' ? LM.R_HIP : null;
+  const sh = S != null ? pts[S] : mid(pts[LM.L_SH], pts[LM.R_SH]);
+  const hp = Hh != null ? pts[Hh] : mid(pts[LM.L_HIP], pts[LM.R_HIP]);
+  return vecAngle(sub(sh, hp), { x: 0, y: -1, z: 0 });
 }
 
-/* ---------- conteggio delle ripetizioni ---------- */
-/* Macchina a stati sull'angolo del ginocchio, con soglie relative alla posizione in piedi
- * (calibrata da sola: massimo degli ultimi secondi). Una ripetizione conta se il ginocchio
- * si piega di almeno minFlex gradi e poi torna su. */
-export class SquatCounter {
+/* ---------- conteggio delle ripetizioni (qualsiasi esercizio) ----------
+ * Macchina a stati su un angolo. "rest" dice dov'è la posizione di partenza:
+ *   'max' = l'angolo è grande a riposo e si chiude (squat: ginocchio; curl: gomito)
+ *   'min' = l'angolo è piccolo a riposo e si apre (alzate laterali: braccio dal fianco)
+ * La posizione di partenza si calibra da sola (estremo degli ultimi secondi, limitato da
+ * restLimit). Una ripetizione conta se l'angolo si sposta di almeno minRange gradi e torna.
+ * I fotogrammi della ripetizione vengono passati a metrics() per gli indicatori
+ * dell'esercizio. Fasi: t1 = da riposo al punto estremo, t2 = dal punto estremo a riposo. */
+export class RepCounter {
   constructor(opts = {}) {
-    this.minFlex = opts.minFlex ?? 40;     // gradi di piegamento minimi per contare
-    this.startDrop = opts.startDrop ?? 15; // gradi sotto "in piedi" per dire che sta scendendo
-    this.topBand = opts.topBand ?? 10;     // entro questi gradi da "in piedi" = è su
-    this.standWin = opts.standWin ?? 15;   // secondi di memoria per la posizione in piedi
+    this.sign = opts.rest === 'min' ? -1 : 1;
+    this.restLimit = opts.restLimit ?? (this.sign > 0 ? 140 : 45);
+    this.minRange = opts.minRange ?? 40;
+    this.startDrop = opts.startDrop ?? 15;
+    this.topBand = opts.topBand ?? 10;
+    this.restWin = opts.restWin ?? 15;
     this.lostAfter = opts.lostAfter ?? 1.0;
+    this.restRecent = opts.restRecent ?? 3;
+    this.metrics = opts.metrics || null;
     this.onRep = opts.onRep || null;
+    this.tag = opts.tag ?? null;
     this.reset();
   }
   reset() {
-    this.hist = []; this.state = 'top'; this.reps = []; this.partials = 0;
-    this.lastTopT = null; this.cur = null; this.lastSeen = null; this.stand = null;
+    this.hist = []; this.state = 'rest'; this.reps = []; this.partials = 0;
+    this.lastRestT = null; this.cur = null; this.lastSeen = null; this.restS = null;
   }
-  standAngle(t) {
-    while (this.hist.length && this.hist[0].t < t - this.standWin) this.hist.shift();
-    let m = -1; for (const h of this.hist) if (h.k > m) m = h.k;
-    return m < 0 ? null : Math.max(m, 140);
+  get rest() { return this.restS == null ? null : this.sign * this.restS; }
+  _rest(t) {
+    while (this.hist.length && this.hist[0].t < t - this.restWin) this.hist.shift();
+    let m = -Infinity; for (const h of this.hist) if (h.s > m) m = h.s;
+    return m === -Infinity ? null : Math.max(m, this.sign * this.restLimit);
   }
   push(f) {
     const t = f.t;
-    if (f.knee == null) {
-      if (this.lastSeen != null && t - this.lastSeen > this.lostAfter && this.state !== 'top') { this.state = 'top'; this.cur = null; }
-      return { state: this.state, stand: this.stand };
+    if (f.value == null) {
+      if (this.lastSeen != null && t - this.lastSeen > this.lostAfter && this.state !== 'rest') { this.state = 'rest'; this.cur = null; }
+      return { state: this.state, rest: this.rest };
     }
     this.lastSeen = t;
-    this.hist.push({ t, k: f.knee });
-    const stand = this.stand = this.standAngle(t);
-    const k = f.knee;
-    if (k >= stand - this.topBand) this.lastTopT = t;
+    const s = this.sign * f.value;
+    this.hist.push({ t, s });
+    const R = this.restS = this._rest(t);
+    if (s >= R - this.topBand) this.lastRestT = t;
     let rep = null;
-    if (this.state === 'top') {
-      if (k < stand - this.startDrop) {
-        this.state = 'down';
-        this.cur = { tStart: this.lastTopT ?? t, min: k, tMin: t, below: !!f.below, trunkMax: f.trunk ?? null, hipMin: f.hip, sym: [], stand };
+    if (this.state === 'rest') {
+      // parte solo da una posizione di riposo vista davvero (non a metà movimento o con l'esercizio sbagliato)
+      if (s < R - this.startDrop && this.lastRestT != null && t - this.lastRestT < this.restRecent) {
+        this.state = 'go';
+        this.cur = { tStart: this.lastRestT ?? t, min: s, tMin: t, iMin: 0, R, frames: [f] };
       }
     } else {
       const c = this.cur;
-      if (f.trunk != null) c.trunkMax = Math.max(c.trunkMax ?? 0, f.trunk);
-      if (f.below) c.below = true;
-      if (k < c.min) { c.min = k; c.tMin = t; c.hipMin = f.hip; this.state = 'down'; }
-      if (f.kneeOther != null) c.sym.push(Math.abs(k - f.kneeOther));
-      if (this.state === 'down' && k > c.min + 10) this.state = 'up';
-      if (k >= stand - this.topBand) {
-        if (c.stand - c.min >= this.minFlex) {
+      c.frames.push(f);
+      if (s < c.min) { c.min = s; c.tMin = t; c.iMin = c.frames.length - 1; this.state = 'go'; }
+      if (this.state === 'go' && s > c.min + 10) this.state = 'back';
+      if (s >= R - this.topBand) {
+        if (c.R - c.min >= this.minRange) {
           rep = {
-            n: this.reps.length + 1,
-            kneeMin: round(c.min, 0), flex: round(c.stand - c.min, 0), hipMin: c.hipMin == null ? null : round(c.hipMin, 0),
-            below: c.below, trunkMax: c.trunkMax == null ? null : round(c.trunkMax, 0),
-            ecc: round(c.tMin - c.tStart, 2), conc: round(t - c.tMin, 2), t: round(t, 2),
-            asym: c.sym.length >= 5 ? round(median(c.sym), 0) : null,
+            n: this.reps.length + 1, arm: this.tag,
+            peak: round(this.sign * c.min, 0), range: round(c.R - c.min, 0),
+            t1: round(c.tMin - c.tStart, 2), t2: round(t - c.tMin, 2), t: round(t, 2),
+            ...(this.metrics ? this.metrics(c.frames, c.iMin) : {}),
           };
           this.reps.push(rep);
           if (this.onRep) this.onRep(rep);
         } else this.partials++;
-        this.state = 'top'; this.cur = null;
+        this.state = 'rest'; this.cur = null;
       }
     }
-    return { state: this.state, stand, rep };
+    return { state: this.state, rest: this.rest, rep };
   }
 }
 
-/* ---------- riepilogo della serie ---------- */
-export function summarize(reps) {
+/* ---------- riepilogo della serie ----------
+ * conc: quale fase è la salita (concentrica): 1 o 2. keys: indicatori dell'esercizio da mediare. */
+export function summarize(reps, { conc = 2, keys = [] } = {}) {
   if (!reps.length) return { reps: 0 };
   const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
-  const conc = reps.map(r => r.conc), ecc = reps.map(r => r.ecc), knee = reps.map(r => r.kneeMin);
-  const fastest = Math.min(...conc.slice(0, Math.max(2, Math.ceil(conc.length / 2))));
-  const last = conc[conc.length - 1];
-  const trunk = reps.map(r => r.trunkMax).filter(x => x != null);
-  return {
+  const pk = reps.map(r => r.peak);
+  const cc = reps.map(r => (conc === 1 ? r.t1 : r.t2));
+  const fastest = Math.min(...cc.slice(0, Math.max(2, Math.ceil(cc.length / 2))));
+  const last = cc[cc.length - 1];
+  const out = {
     reps: reps.length,
-    kneeMinAvg: round(avg(knee), 0),
-    kneeMinSpread: round(Math.max(...knee) - Math.min(...knee), 0),
-    belowCount: reps.filter(r => r.below).length,
-    eccAvg: round(avg(ecc), 2),
-    concAvg: round(avg(conc), 2),
+    peakAvg: round(avg(pk), 0),
+    peakSpread: round(Math.max(...pk) - Math.min(...pk), 0),
+    t1Avg: round(avg(reps.map(r => r.t1)), 2),
+    t2Avg: round(avg(reps.map(r => r.t2)), 2),
     // rallentamento della salita: ultima ripetizione rispetto alla più veloce della prima metà
     slowdownPct: reps.length >= 3 && fastest > 0 ? round((last / fastest - 1) * 100, 0) : null,
-    trunkMaxAvg: trunk.length ? round(avg(trunk), 0) : null,
   };
+  for (const k of keys) {
+    const v = reps.map(r => r[k]).filter(x => x != null && typeof x === 'number');
+    out[k + 'Avg'] = v.length ? round(avg(v), 0) : null;
+  }
+  return out;
 }
 
-function round(x, d) { const p = 10 ** d; return Math.round(x * p) / p; }
-function median(a) { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+export function round(x, d) { const p = 10 ** d; return Math.round(x * p) / p; }
+export function median(a) { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
