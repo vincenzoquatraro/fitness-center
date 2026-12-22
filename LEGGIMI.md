@@ -307,6 +307,16 @@ Ognuno entra nel gestionale con il suo accesso:
 - Dopo 10 PIN sbagliati, da chiunque, i PIN si bloccano per 15 minuti. La password del titolare funziona sempre.
 - I PIN sono scritti nel foglio Trainer: il foglio lo apre solo il titolare. Gli allenatori usano il gestionale, non il foglio.
 
+## Laboratorio: biomeccanica (prova)
+
+Pagina di prova separata dall'app: `lab/squat/` (sul sito: `…/fitness-center/lab/squat/`). Il telefono riprende lo squat **di lato**, conta le ripetizioni e misura per ognuna l'angolo minimo del ginocchio, i secondi di discesa e di salita e l'inclinazione del busto. Alla fine mostra il riepilogo, compresa la "fatica": quanto l'ultima salita è più lenta della più veloce. Con "Prova con un video" analizza un video già girato.
+
+- **Tutto sul telefono**: la posa la trova MediaPipe Pose Landmarker (licenza Apache 2.0, uso commerciale libero) dentro il browser. Il video non viene inviato a nessuno, si tengono solo i numeri.
+- **Pronto per l'app vera**: `lab/biomech/core.js` fa solo i calcoli (filtro One-Euro, angoli, conteggio, riepilogo, portati da padel-vision) e non dipende dal browser. `lab/biomech/pose.js` collega MediaPipe. Nell'app nativa si sostituisce solo `pose.js` con ML Kit Pose, che usa gli stessi 33 punti.
+- **Prova dei calcoli**: `node lab/biomech/core.test.mjs` (serie di squat simulata con rumore e fotogrammi persi).
+- **Limiti**: una sola telecamera, quindi i numeri sono stime. Confrontali tra serie riprese nello stesso modo. Serve una pagina https (il sito lo è). Nell'APK non funziona ancora: va aggiunto il permesso della fotocamera.
+- I modelli YOLO usati in padel-vision hanno licenza AGPL e per un'app venduta alle palestre non vanno bene senza licenza a pagamento. Per questo qui si usa MediaPipe.
+
 ## Limiti di questo primo approccio
 
 - L'ingresso con lo swipe si fida del telefono: chi ha il codice di un altro potrebbe registrarne l'ingresso. Per una prova va bene; con il tornello il controllo vero lo farà il tornello.

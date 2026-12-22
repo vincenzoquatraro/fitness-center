@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="noindex">
+<title>Squat · prova biomeccanica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--card:#151517;--card2:#1E1E21;--line:#2E2E33;--tx:#F4F4F5;--mut:#A1A1AA;--red:#E5161E;--redt:#FF4148;--ok:#3FCB7E;--warn:#F2B53A;
+  --num:'Barlow Condensed',system-ui,sans-serif;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:500 15px/1.45 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hide{display:none!important}
+
+/* --- schermata iniziale --- */
+#intro{max-width:520px;margin:0 auto;padding:calc(18px + var(--st)) 18px calc(24px + var(--sb))}
+.kick{font:800 12px/1 Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--redt)}
+h1{font:800 italic 40px/1 var(--num);letter-spacing:.01em;margin:8px 0 6px;text-transform:uppercase}
+.lead{color:var(--mut);margin:0 0 18px}
+.how{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none;counter-reset:h}
+.how li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border-radius:14px;padding:12px 14px}
+.how li::before{counter-increment:h;content:counter(h);font:800 18px/28px var(--num);text-align:center;border-radius:50%;background:var(--card2);color:var(--redt)}
+.how b{display:block;font-weight:800}.how span{color:var(--mut);font-size:14px}
+.pic{display:block;width:100%;height:auto;margin:0 0 18px;border-radius:14px;background:var(--card)}
+.opts{background:var(--card);border-radius:14px;margin:0 0 18px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.opt:first-child{border-top:0}.opt small{display:block;color:var(--mut);font-size:13px}
+.seg{display:flex;background:var(--card2);border-radius:10px;padding:3px;flex:none}
+.seg button{padding:7px 11px;border-radius:8px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--tx);color:#111}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;font-weight:800;font-size:17px}
+.btn.pri{background:var(--red);color:#fff}.btn.sec{background:var(--card2);margin-top:10px}
+.note{color:var(--mut);font-size:13px;margin:14px 2px 0}
+.err{background:#3A1214;color:#FFD5D6;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+
+/* --- ripresa --- */
+#live{position:fixed;inset:0;background:#000;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mir video,.mir canvas{transform:scaleX(-1)}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--st)) 12px 0;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:8px 13px;font-weight:800;font-size:14px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--warn);flex:none}
+.chip.ok i{background:var(--ok)}.chip.no i{background:var(--redt)}
+.x{pointer-events:auto;margin-left:auto;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.62);font-size:22px;line-height:40px}
+.count{position:absolute;right:14px;top:calc(60px + var(--st));text-align:right;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.count b{display:block;font:800 96px/.85 var(--num)}
+.count span{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ddd}
+.count b.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1.35);color:var(--redt)}100%{transform:scale(1)}}
+.dock{background:var(--bg);padding:12px 14px calc(12px + var(--sb));display:grid;gap:10px}
+.gauge{position:relative;height:34px;border-radius:10px;background:var(--card);overflow:hidden}
+.gauge .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5b0a0e,var(--red));width:0;transition:width .08s linear}
+.gauge .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--tx);opacity:.7}
+.gauge .mk.best{background:var(--ok);opacity:1}
+.gauge label{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:800;font-size:13px}
+.gauge label em{font:800 20px/1 var(--num);font-style:normal}
+.last{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-height:30px}
+.last::-webkit-scrollbar{display:none}
+.last div{flex:none;background:var(--card);border-radius:9px;padding:6px 10px;font-size:13px;color:var(--mut);white-space:nowrap}
+.last div b{color:var(--tx);font-weight:800}
+.last .empty{background:none;padding:6px 0}
+.meta{font-size:11px;color:#71717A;text-align:center}
+
+/* --- risultati --- */
+#res{max-width:560px;margin:0 auto;padding:calc(18px + var(--st)) 18px calc(24px + var(--sb))}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.tile{background:var(--card);border-radius:14px;padding:12px 14px}
+.tile span{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.tile b{font:800 36px/1.05 var(--num)}.tile b small{font-size:18px;margin-left:2px;color:var(--mut)}
+.tile p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:9px 6px;text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:12px}th:last-child,td:last-child{padding-right:12px}
+td{border-top:1px solid var(--line)}tr:nth-child(2) td{border-top:0}
+td b{font-weight:800}
+.legend{color:var(--mut);font-size:13px;margin:12px 2px 18px;display:grid;gap:4px}
+.legend b{color:var(--tx)}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--sb));transform:translateX(-50%);background:var(--tx);color:#111;font-weight:800;padding:10px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <div class="kick">Laboratorio · prova</div>
+  <h1>Squat</h1>
+  <p class="lead">Il telefono guarda lo squat, conta le ripetizioni e misura profondità e ritmo. Il video resta sul telefono: non viene inviato a nessuno.</p>
+  <div id="err" class="err hide"></div>
+  <svg class="pic" viewBox="0 0 320 120" aria-hidden="true">
+    <rect width="320" height="120" fill="#151517"/>
+    <line x1="20" y1="104" x2="300" y2="104" stroke="#2E2E33" stroke-width="2"/>
+    <rect x="44" y="84" width="11" height="20" rx="2" fill="#F4F4F5"/><rect x="46" y="87" width="7" height="13" rx="1" fill="#0B0B0C"/>
+    <path d="M58 92 L218 40 M58 96 L218 104" stroke="#E5161E" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+    <circle cx="230" cy="30" r="7" fill="#F4F4F5"/>
+    <path d="M230 38 L236 64 L214 74 L226 102 M236 64 L222 52 M226 102 L236 102" stroke="#F4F4F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="118" y="24" fill="#A1A1AA" font-size="11" font-family="Nunito" font-weight="700">2–3 metri, di lato</text>
+  </svg>
+  <ol class="how">
+    <li><div><b>Telefono a terra o su una panca, in verticale</b><span>All'altezza delle ginocchia, a 2–3 metri.</span></div></li>
+    <li><div><b>Mettiti di lato</b><span>Il telefono deve vedere il fianco: testa e piedi dentro l'inquadratura.</span></div></li>
+    <li><div><b>Stai fermo in piedi un secondo, poi parti</b><span>Le ripetizioni si contano da sole. Alla fine tocca "Fine serie".</span></div></li>
+  </ol>
+  <div class="opts">
+    <div class="opt"><div>Fotocamera</div><div class="seg" data-k="cam"><button data-v="environment">Posteriore</button><button data-v="user">Frontale</button></div></div>
+    <div class="opt"><div>Conta a voce</div><div class="seg" data-k="voice"><button data-v="1">Sì</button><button data-v="0">No</button></div></div>
+    <div class="opt"><div>Modello<small>"Veloce" se il telefono va a scatti</small></div><div class="seg" data-k="model"><button data-v="full">Preciso</button><button data-v="lite">Veloce</button></div></div>
+  </div>
+  <button class="btn pri" id="go">Avvia fotocamera</button>
+  <button class="btn sec" id="file">Prova con un video</button>
+  <input type="file" id="fin" accept="video/*" class="hide">
+  <p class="note">Versione di prova: i numeri sono stime da una sola telecamera. Confrontali tra serie riprese nello stesso modo.</p>
+</section>
+
+<section id="live" class="hide">
+  <div class="stage" id="stage">
+    <video id="vid" playsinline muted></video>
+    <canvas id="cv"></canvas>
+    <div class="top"><div class="chip" id="hint"><i></i><span>Carico…</span></div><button class="x" id="stop" aria-label="Chiudi">×</button></div>
+    <div class="count"><b id="n">0</b><span>ripetizioni</span></div>
+  </div>
+  <div class="dock">
+    <div class="gauge" id="gauge"><div class="fill"></div><div class="mk best hide"></div><label><span>Ginocchio</span><em id="ang">–</em></label></div>
+    <div class="last" id="last"><div class="empty">Le ripetizioni appariranno qui</div></div>
+    <button class="btn pri" id="end">Fine serie</button>
+    <div class="meta" id="meta"></div>
+  </div>
+</section>
+
+<section id="res" class="hide">
+  <div class="kick">Squat · risultato</div>
+  <h1 id="rh">0 ripetizioni</h1>
+  <div class="tiles" id="tiles"></div>
+  <table id="tab"></table>
+  <div class="legend">
+    <div><b>Ginocchio</b>: angolo più chiuso raggiunto. Più è basso, più sei sceso (il parallelo è intorno a 55–65°).</div>
+    <div><b>Discesa / Salita</b>: secondi di ogni fase. Se la salita si allunga ripetizione dopo ripetizione, ti stai avvicinando al cedimento.</div>
+    <div><b>Busto</b>: inclinazione massima in avanti, in gradi dalla verticale.</div>
+  </div>
+  <button class="btn pri" id="again">Nuova serie</button>
+  <button class="btn sec" id="copy">Copia i dati</button>
+  <button class="btn sec" id="home">Torna all'inizio</button>
+</section>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { PoseSmoother, squatFrame, SquatCounter, summarize, viewInfo, LM } from '../biomech/core.js';
+import { createPose, BONES } from '../biomech/pose.js';
+
+const $ = s => document.querySelector(s);
+const KEY = 'fc-lab-squat';
+const cfg = Object.assign({ cam: 'environment', voice: '1', model: 'full' }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const saveCfg = () => localStorage.setItem(KEY, JSON.stringify(cfg));
+document.querySelectorAll('.seg').forEach(sg => {
+  const k = sg.dataset.k, paint = () => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg[k]));
+  sg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfg[k] = b.dataset.v; saveCfg(); paint(); });
+  paint();
+});
+
+const vid = $('#vid'), cv = $('#cv'), ctx = cv.getContext('2d');
+let pose = null, poseModel = null, stream = null, running = false, mode = 'cam', wakeLock = null;
+let smoother, counter, lastVT = -1, frames = 0, fpsT = 0, fps = 0, hintState = null, hintSince = 0, best = null, firstT = null;
+
+function show(id) { for (const s of ['intro', 'live', 'res']) $('#' + s).classList.toggle('hide', s !== id); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); }
+function fail(m) { running = false; stopMedia(); show('intro'); const e = $('#err'); e.textContent = m; e.classList.remove('hide'); }
+
+function say(text) {
+  if (cfg.voice !== '1' || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'it-IT'; u.rate = 1.1;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+async function ensurePose() {
+  if (pose && poseModel === cfg.model) return;
+  if (pose) pose.close();
+  pose = await createPose({ model: cfg.model, onStatus: m => setHint(m || 'Pronto', 'wait', true) });
+  poseModel = cfg.model;
+}
+
+function resetSet() {
+  smoother = new PoseSmoother();
+  counter = new SquatCounter({ onRep });
+  best = null; firstT = null;
+  $('#n').textContent = '0';
+  $('#last').innerHTML = '<div class="empty">Le ripetizioni appariranno qui</div>';
+  $('#gauge .best').classList.add('hide');
+}
+
+async function start(src) {
+  $('#err').classList.add('hide');
+  if (!window.isSecureContext && src === 'cam') return fail('La fotocamera funziona solo da un indirizzo https.');
+  show('live'); resetSet(); setHint('Carico il modello…', 'wait', true);
+  if (cfg.voice === '1' && 'speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance('')); // sblocca la voce su iPhone
+  try {
+    mode = src === 'cam' ? 'cam' : 'file';
+    if (mode === 'cam') {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: cfg.cam, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+      vid.srcObject = stream; vid.loop = false;
+      $('#stage').classList.toggle('mir', cfg.cam === 'user');
+      await vid.play();          // l'anteprima parte mentre il modello si carica
+      await ensurePose();
+    } else {
+      vid.srcObject = null; vid.src = src; vid.loop = false;
+      $('#stage').classList.remove('mir');
+      await ensurePose();        // il video parte solo quando il modello è pronto
+      vid.playbackRate = +(new URLSearchParams(location.search).get('rate') || 1);
+      await vid.play();
+    }
+  } catch (e) {
+    console.error(e);
+    return fail(e && e.name === 'NotAllowedError' ? 'Non ho il permesso di usare la fotocamera. Consentilo dalle impostazioni del browser e riprova.'
+      : e && e.name === 'NotFoundError' ? 'Non trovo una fotocamera su questo dispositivo.'
+      : 'Non riesco a partire: ' + (e && e.message || e));
+  }
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) {}
+  running = true; lastVT = -1; frames = 0; fpsT = performance.now();
+  tick();
+}
+
+function schedule() { if (!running) return; vid.requestVideoFrameCallback ? vid.requestVideoFrameCallback(tick) : requestAnimationFrame(tick); }
+function tick() {
+  if (!running) return;
+  if (vid.readyState >= 2 && vid.currentTime !== lastVT && vid.videoWidth) {
+    lastVT = vid.currentTime;
+    try { step(); } catch (e) { console.error(e); }
+  }
+  schedule();
+}
+
+function step() {
+  const w = vid.videoWidth, h = vid.videoHeight;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const t = mode === 'cam' ? performance.now() / 1000 : vid.currentTime;
+  const raw = pose.detect(vid, t, w, h);
+  frames++; const now = performance.now();
+  if (now - fpsT > 1000) { fps = frames * 1000 / (now - fpsT); frames = 0; fpsT = now; $('#meta').textContent = `${fps.toFixed(0)} fotogrammi/s · ${pose.delegate} · ${pose.model}`; }
+  ctx.clearRect(0, 0, w, h);
+  if (!raw) { counter.push({ t, knee: null }); smoother.reset(); setHint('Non vedo nessuno', 'no'); gauge(null); return; }
+  const p = smoother.apply(raw);
+  const f = squatFrame(p), vi = viewInfo(p.kp, w, h);
+  const r = counter.push(f);
+  if (firstT == null) firstT = t;
+  draw(p, f, w, h);
+  gauge(f.knee, r.stand);
+  if (!vi.inFrame) setHint('Entra tutto: testa e piedi', 'no');
+  else if (vi.view === 'fronte') setHint('Girati di lato', 'no');
+  else if (f.vis < 0.6) setHint('Ti vedo poco: più luce o avvicinati', 'no');
+  else if (r.state !== 'top') setHint(r.state === 'down' ? 'Giù…' : 'Su!', 'ok');
+  else setHint(counter.reps.length ? 'Vai così' : 'Pronto, parti quando vuoi', 'ok');
+}
+
+function setHint(text, kind, force) {
+  const now = performance.now();
+  if (!force && hintState && hintState.text !== text && now - hintSince < 500 && kind !== 'ok') return; // niente sfarfallio
+  if (!hintState || hintState.text !== text) hintSince = now;
+  hintState = { text, kind };
+  const el = $('#hint'); el.className = 'chip' + (kind === 'ok' ? ' ok' : kind === 'no' ? ' no' : '');
+  el.querySelector('span').textContent = text;
+}
+
+function gauge(knee, stand) {
+  const g = $('#gauge');
+  // 0% = in piedi, 100% = ginocchio a 50°
+  const top = stand || 175, pct = k => Math.max(0, Math.min(100, (top - k) / (top - 50) * 100));
+  g.querySelector('.fill').style.width = knee == null ? '0%' : pct(knee) + '%';
+  $('#ang').textContent = knee == null ? '–' : Math.round(knee) + '°';
+  const b = g.querySelector('.best');
+  if (best != null) { b.classList.remove('hide'); b.style.left = pct(best) + '%'; }
+}
+
+function draw(p, f, w, h) {
+  const kp = p.kp, s = Math.max(w, h) / 900, vis = i => kp[i].v >= 0.5;
+  const act = f.side === 'L' ? [LM.L_SH, LM.L_HIP, LM.L_KN, LM.L_AN] : [LM.R_SH, LM.R_HIP, LM.R_KN, LM.R_AN];
+  ctx.lineCap = 'round';
+  for (const [a, b] of BONES) {
+    if (!vis(a) || !vis(b)) continue;
+    const on = act.includes(a) && act.includes(b);
+    ctx.strokeStyle = on ? '#E5161E' : 'rgba(255,255,255,.75)'; ctx.lineWidth = (on ? 7 : 4) * s;
+    ctx.beginPath(); ctx.moveTo(kp[a].x, kp[a].y); ctx.lineTo(kp[b].x, kp[b].y); ctx.stroke();
+  }
+  for (let i = 11; i < 33; i++) {
+    if (!vis(i)) continue;
+    ctx.fillStyle = act.includes(i) ? '#fff' : 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.arc(kp[i].x, kp[i].y, (act.includes(i) ? 6 : 4) * s, 0, 7); ctx.fill();
+  }
+  // arco e valore all'altezza del ginocchio
+  const [, H, K, A] = act;
+  if (f.knee != null && vis(H) && vis(K) && vis(A)) {
+    const a1 = Math.atan2(kp[H].y - kp[K].y, kp[H].x - kp[K].x), a2 = Math.atan2(kp[A].y - kp[K].y, kp[A].x - kp[K].x);
+    let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    ctx.strokeStyle = '#FF4148'; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.arc(kp[K].x, kp[K].y, 34 * s, a1, a1 + d, d < 0); ctx.stroke();
+    const mirror = $('#stage').classList.contains('mir');
+    const lx = kp[K].x + (kp[K].x > (kp[H].x + kp[A].x) / 2 ? 46 : -46) * s, ly = kp[K].y;
+    ctx.save(); ctx.translate(lx, ly); if (mirror) ctx.scale(-1, 1);
+    ctx.font = `800 ${30 * s}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const txt = Math.round(f.knee) + '°', tw = ctx.measureText(txt).width + 14 * s;
+    ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.beginPath(); ctx.roundRect(-tw / 2, -18 * s, tw, 36 * s, 8 * s); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(txt, 0, 1 * s); ctx.restore();
+  }
+}
+
+function onRep(r) {
+  const n = $('#n'); n.textContent = r.n; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+  best = best == null ? r.kneeMin : Math.min(best, r.kneeMin);
+  say(String(r.n));
+  if (navigator.vibrate) navigator.vibrate(40);
+  const last = $('#last'); if (r.n === 1) last.innerHTML = '';
+  const d = document.createElement('div');
+  d.innerHTML = `<b>${r.n}</b> · ${r.kneeMin}° · giù ${fmtS(r.ecc)} · su ${fmtS(r.conc)}`;
+  last.prepend(d);
+}
+const fmtS = x => x.toFixed(1).replace('.', ',') + ' s';
+
+function stopMedia() {
+  running = false;
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  vid.pause(); if (vid.src && vid.src.startsWith('blob:')) URL.revokeObjectURL(vid.src);
+  vid.removeAttribute('src'); vid.srcObject = null;
+  try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null;
+}
+
+let lastResult = null;
+function finish() {
+  stopMedia();
+  const reps = counter.reps, s = summarize(reps);
+  lastResult = { esercizio: 'squat', data: new Date().toISOString(), sorgente: mode === 'cam' ? 'fotocamera' : 'video',
+    modello: pose ? pose.model + '/' + pose.delegate : null, ripetizioni: reps, riepilogo: s, parziali: counter.partials };
+  $('#rh').textContent = s.reps === 1 ? '1 ripetizione' : `${s.reps} ripetizioni`;
+  const tile = (l, v, u, p) => `<div class="tile"><span>${l}</span><b>${v}${u ? `<small>${u}</small>` : ''}</b>${p ? `<p>${p}</p>` : ''}</div>`;
+  $('#tiles').innerHTML = !s.reps ? '' :
+    tile('Ginocchio, media', s.kneeMinAvg, '°', s.reps > 1 ? `tra la più profonda e la meno: ${s.kneeMinSpread}°` : '') +
+    tile('Ritmo medio', `${fmtN(s.eccAvg)} / ${fmtN(s.concAvg)}`, 's', 'secondi in discesa / in salita') +
+    tile('Fatica', s.slowdownPct == null ? '–' : (s.slowdownPct > 0 ? '+' : '') + s.slowdownPct, s.slowdownPct == null ? '' : '%', s.slowdownPct == null ? 'servono almeno 3 ripetizioni' : 'ultima salita rispetto alla più veloce: ' + (s.slowdownPct >= 40 ? 'molto più lenta: vicino al cedimento' : s.slowdownPct >= 20 ? 'si sente la fatica' : 'ritmo tenuto')) +
+    tile('Busto, media', s.trunkMaxAvg == null ? '–' : s.trunkMaxAvg, s.trunkMaxAvg == null ? '' : '°', 'inclinazione in avanti');
+  $('#tab').innerHTML = !reps.length ? '<tr><td style="padding:14px">Nessuna ripetizione riconosciuta. Controlla di essere di lato e tutto nell\'inquadratura.</td></tr>' :
+    '<tr><th>#</th><th>Ginocchio</th><th>Discesa</th><th>Salita</th><th>Busto</th></tr>' +
+    reps.map(r => `<tr><td><b>${r.n}</b></td><td>${r.kneeMin}°</td><td>${fmtS(r.ecc)}</td><td>${fmtS(r.conc)}</td><td>${r.trunkMax == null ? '–' : r.trunkMax + '°'}</td></tr>`).join('');
+  show('res'); scrollTo(0, 0);
+}
+const fmtN = x => x.toFixed(1).replace('.', ',');
+
+$('#go').onclick = () => start('cam');
+$('#file').onclick = () => $('#fin').click();
+$('#fin').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) start(URL.createObjectURL(f)); };
+$('#end').onclick = finish;
+vid.addEventListener('ended', () => { if (running && mode === 'file') finish(); });
+$('#stop').onclick = () => { stopMedia(); show('intro'); };
+$('#again').onclick = () => start('cam');
+$('#home').onclick = () => show('intro');
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(lastResult, null, 2)); toast('Dati copiati'); } catch (e) { toast('Non riesco a copiare'); }
+};
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && running && !wakeLock) try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) {} });
+
+// per le prove automatiche: ?video=indirizzo
+const qv = new URLSearchParams(location.search).get('video');
+if (qv) start(qv);
+window.__lab = { get counter() { return counter; }, get pose() { return pose; }, get result() { return lastResult; } };
+</script>
+</body>
+</html>
