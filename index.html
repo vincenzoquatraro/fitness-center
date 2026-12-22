@@ -403,13 +403,13 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .uni .hstk{min-height:54px}
 .uhd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
 .uhd .h1{min-width:0}.uck{flex:none;height:40px;padding:0 12px 0 16px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:8px;color:var(--muted)}.uck b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
-.uls{list-style:none;margin:0;padding:0}.urw{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 0}.uhit{position:absolute;inset:0 -10px;width:calc(100% + 20px);border-radius:12px}.uif{position:relative;z-index:1;display:inline-flex;margin-left:7px;color:var(--muted);vertical-align:-3px}.uif::before{content:'';position:absolute;inset:-13px -14px}
+.uls{list-style:none;margin:0;padding:0}.urw{position:relative;padding:6px 0}.uhit{position:absolute;inset:0 -10px;width:calc(100% + 20px);border-radius:12px}.uif{position:relative;z-index:1;display:inline-flex;margin-left:7px;color:var(--muted);vertical-align:-3px}.uif::before{content:'';position:absolute;inset:-13px -14px}
 .ufo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;opacity:0;visibility:hidden;margin:0 -10px;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .26s,visibility 0s .48s}.ufo>div{min-height:0;overflow:hidden;padding:0 10px}
 .ufo.op{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .48s cubic-bezier(.32,.72,0,1),opacity .38s .08s,visibility 0s}
 .uex .exnotes{margin:0 0 6px}.uch{gap:6px;flex-wrap:wrap;margin:0 0 8px}
 /* riga di un esercizio: nome e una frase. Quello aperto è più grande e in rosso */
 .uni .exname{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.uxs{font-size:15px;line-height:1.35;color:var(--soft)}.uxs b,.uit em b{font-weight:700;color:var(--text)}
-.uxn{display:block;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--text);transition:font-size .35s cubic-bezier(.32,.72,0,1),color .3s}.ux.op .uxn{font-size:23px;font-weight:800;line-height:1.15;color:var(--redt)}.ux.now:not(.op) .uxn{color:var(--redt)}.ux.ok:not(.op) .uxn,.ux.ok:not(.op) .uxs,.ux.ok:not(.op) .uxs b{color:var(--muted)}
+.uxn{display:block;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--text);transition:font-size .35s cubic-bezier(.32,.72,0,1),color .3s}.ux.op .uxn{font-size:20px;font-weight:800;line-height:1.15;color:var(--redt)}.ux.now:not(.op) .uxn{color:var(--redt)}.ux.ok:not(.op) .uxn,.ux.ok:not(.op) .uxs,.ux.ok:not(.op) .uxs b{color:var(--muted)}
 .ust{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--muted)}.ust svg{transition:transform .4s cubic-bezier(.32,.72,0,1)}.ux.op .ust:not(.ok) svg{transform:rotate(180deg)}.ust.ok{background:var(--red);color:#fff}.ust.n{width:auto;min-width:34px;font-size:16px;font-weight:700;color:var(--redt);font-variant-numeric:tabular-nums}
 .uit{list-style:none;margin:0 0 8px;padding:0}.uit li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;font-size:16px;font-weight:600}.uit em{flex:none;font-style:normal;font-weight:400;font-size:15px;color:var(--soft)}
 .uln{height:1px;background:var(--text);opacity:.1;margin:0 12px}.ux.op>.uln{margin-top:14px}.uen{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;flex:none}
@@ -506,6 +506,18 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 .uvg b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;transition:color .3s}.uvg.ok b{opacity:0}.uvg.on b{font-family:var(--cond);font-weight:800;font-size:19px;color:var(--redt)}
 .cmp .uvr{min-height:44px}.cmp .uvn{width:28px;height:28px;font-size:15px}.cmp .uvg{height:22px;padding-left:13px}.cmp .uvt,.cmp .uvv{font-size:15px}
 @media (max-width:350px){.umd button{font-size:13.5px}.uvt,.uvv{font-size:15px}}
+
+/* tabella: Esercizio · Serie · Rip. · Kg, e le serie aperte usano le stesse colonne */
+.ug{display:grid;grid-template-columns:minmax(0,1fr) 41px 41px 41px 34px;column-gap:4px;align-items:center;width:100%;min-height:56px;text-align:center}
+.ug .exname{text-align:left}.ug .c{font-family:var(--cond);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}.ux.ok:not(.op) .ug .c{color:var(--muted)}
+.uth{min-height:0;padding:0 0 6px;font-size:12px;color:var(--muted)}.uth>:first-child{text-align:left}
+.ug.it{min-height:30px;padding-bottom:4px}.ug.it .exname{font-size:15px;font-weight:500;color:var(--soft)}.ug.it .c{font-size:17px}
+.ug .uxn .fm{display:inline-flex;margin-left:6px;vertical-align:-3px}
+.uvr.ug{min-height:52px;column-gap:4px}.uvr .uvt{text-align:left;font-size:15px;font-weight:600;color:var(--soft)}.uvc.cu .uvt{color:var(--text)}.uvr .uvn{justify-self:center}.uvv{display:contents}.uvf{justify-self:center;display:flex}
+.uvc.ok:not(.cu) .uvr .c,.uvc.ok:not(.cu) .uvt{color:var(--muted)}.uvc.cu .uvr .c{font-size:21px}
+.uvg.ug{min-height:0;height:28px;padding:0}.uvg b{text-align:left}.uvg i{justify-self:center;height:100%}
+.cmp .ug{grid-template-columns:minmax(0,1fr) 38px 38px 38px 30px;min-height:44px}.cmp .uth{min-height:0;font-size:11px;padding-bottom:2px}.cmp .ug .c{font-size:17px}.cmp .ug.it{min-height:24px}.cmp .ug.it .c{font-size:15px}.cmp .uvr.ug{min-height:44px}.cmp .uvg.ug{height:22px}
+@media (max-width:350px){.ug{grid-template-columns:minmax(0,1fr) 36px 38px 38px 30px;column-gap:2px}.ug .c{font-size:17px}}
 .hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
 .hub-x:active{transform:scale(.95)}
 .hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
@@ -2164,7 +2176,7 @@ const uYes = () => (U.ask != null && uBlk(U.ask) && +U.kg === uOld(uBlk(U.ask)) 
 const uDone = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'); return (kg ? `<b${String(kg).length > 3 ? ' class="lg"' : ''}>${wTx(kg)}</b>` : '') + (r !== '' ? `<small>×${esc(r)}</small>` : kg ? '' : ic('check', 18, 3)); };
 /* numero della serie; se hai già cambiato peso o ripetizioni, quelli */
 const uNum = (k, j) => S.done[k] || (U.ed[k] && (kgNum(hkVal(k)) || hkVal(k, 'reps') !== '')) ? uDone(k) : String(j + 1);
-const uVal = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'), rp = r !== '' ? `<b>${esc(r)}</b>` : ''; return kg == null ? (rp ? rp + ' rip.' : '') : (kg ? `<b>${kgTxt(kg)}</b> kg` : 'corpo libero') + (rp ? ' × ' + rp : ''); };
+const uVal = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'); return `<span class="c">${r !== '' ? esc(r) : '–'}</span><span class="c">${kg == null ? '–' : kgTxt(kg)}</span>`; }; /* ripetizioni e peso nelle loro colonne */
 const uStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* la faccina cade sul cerchio come un timbro */
 function uStamp(k) {
@@ -2204,10 +2216,10 @@ function uCol(d, bi, b, sel, ask) {
   let h = '';
   for (let j = 0; j < n; j++) {
     const k = uK(d, bi, j), dn = !!S.done[k], v = fbGet(k).v, cu = j === sel;
-    h += `<div class="uvc${dn ? ' ok' : ''}${cu ? ' cu' : ''}${j >= req ? ' opt' : ''}${j === nx && sel < 0 && U.on ? ' nx' : ''}"><button type="button" class="uvr" data-a="uDot" data-b="${bi}" data-j="${j}" aria-expanded="${cu}" aria-label="${w + (j + 1)}${j >= req ? ' (facoltativa)' : ''}${dn ? ', fatta' : ''}${v != null && FACES[v] ? ', ' + FACES[v][1].toLowerCase() : ''}"><span class="uvn">${dn ? ic('check', 17, 3.2) : j + 1}</span><span class="uvt">${w + (j + 1)}${j >= req ? ' <small>facoltativa</small>' : ''}</span>${b.circuit ? '' : `<span class="uvv" data-uv="${k}">${uVal(k)}</span>`}${faceMini(v)}</button>${cu ? uPanel(d, bi, b, j) : ''}</div>`;
+    h += `<div class="uvc${dn ? ' ok' : ''}${cu ? ' cu' : ''}${j >= req ? ' opt' : ''}${j === nx && sel < 0 && U.on ? ' nx' : ''}"><button type="button" class="uvr ug" data-a="uDot" data-b="${bi}" data-j="${j}" aria-expanded="${cu}" aria-label="${w + (j + 1)}${j >= req ? ' (facoltativa)' : ''}${dn ? ', fatta' : ''}${v != null && FACES[v] ? ', ' + FACES[v][1].toLowerCase() : ''}"><span class="uvt">${w + (j + 1)}${j >= req ? ' <small>facoltativa</small>' : ''}</span><span class="uvn">${dn ? ic('check', 17, 3.2) : j + 1}</span>${b.circuit ? '<span></span><span></span>' : `<span class="uvv" data-uv="${k}">${uVal(k)}</span>`}<span class="uvf">${faceMini(v)}</span></button>${cu ? uPanel(d, bi, b, j) : ''}</div>`;
     if (j < n - 1) {
       const rk = uR(d, bi, j), on = !!S.run && S.run.key === rk, past = !on && dn && !!S.done[uK(d, bi, j + 1)];
-      h += `<button type="button" class="uvg lp${on ? ' on' : past ? ' ok' : ''}" data-a="uRest" data-pick="rest" data-u="1" data-k="${rk}" data-p="${d}:${bi}:${b.circuit ? 'c' : ''}" data-i="${j}" data-d="${d}" data-b="${bi}" data-s="${sec}"${on ? ' data-live="rbar"' : ''} style="--rp:${on ? (runPct() / 100).toFixed(3) : 0}" aria-label="${on ? 'Salta il recupero' : 'Avvia il recupero di ' + esc(restLabel(sec))}. Tieni premuto per cambiare il tempo"><i></i><b>${on ? 'Recupero ' + runSpan() : sec ? 'Recupero ' + restLabel(sec) : ''}</b></button>`;
+      h += `<button type="button" class="uvg ug lp${on ? ' on' : past ? ' ok' : ''}" data-a="uRest" data-pick="rest" data-u="1" data-k="${rk}" data-p="${d}:${bi}:${b.circuit ? 'c' : ''}" data-i="${j}" data-d="${d}" data-b="${bi}" data-s="${sec}"${on ? ' data-live="rbar"' : ''} style="--rp:${on ? (runPct() / 100).toFixed(3) : 0}" aria-label="${on ? 'Salta il recupero' : 'Avvia il recupero di ' + esc(restLabel(sec))}. Tieni premuto per cambiare il tempo"><b>${on ? 'Recupero ' + runSpan() : sec ? 'Recupero ' + restLabel(sec) : ''}</b><i></i><span></span><span></span><span></span></button>`;
     }
   }
   if (ask) h += `<div class="uvc cu">${uAskH(b)}</div>`;
@@ -2242,9 +2254,13 @@ function uRows(d) {
     const sdn = () => { const k0 = uK(d, bi, 0), kg = b.circuit ? null : kgNum(hkVal(k0)), v = fbGet(k0).v; return [kg == null ? '' : kg ? `<b>${kgTxt(kg)}</b> kg` : 'Corpo libero', v != null && FACES[v] ? FACES[v][1] : ''].filter(Boolean).join(' · ') || 'Fatto'; };
     const inf = (x, ii) => `<a class="uif" href="#esercizio-${d}-${bi}-${ii}" aria-label="Come si fa: ${esc(x.name)}">${ic('inf', 19, 2)}</a>`;
     const tail = (x, ii) => { const w = x.name.split(' '), l = w.pop(); return `${w.length ? esc(w.join(' ')) + ' ' : ''}<span style="white-space:nowrap">${esc(l)}${inf(x, ii)}</span>`; }; /* la (i) non va mai a capo da sola */
-    const head = `${its.map((x, ii) => ii ? '' : cw(ii)).join('')}<span class="exname"><span class="uxn">${b.circuit ? esc(b.label || 'Superset') : tail(b, 0)}</span><span class="uxs">${sim && dn >= req ? sdn() : b.circuit ? `<b>${esc(sets)}</b> giri${op ? '' : ' · ' + b.items.map(x => esc(x.name)).join(' + ')}` : `<b>${esc(sets)}</b> serie · ${say(b)}`}</span></span>`;
     const stt = sim && dn < req ? `<i class="ust">${ic('down', 20, 2.4)}</i>` : dn >= req ? `<i class="ust ok">${ic('check', 17, 3.4)}</i>` : dn && !op ? `<i class="ust n">${dn}/${req}</i>` : `<i class="ust">${ic('down', 20, 2.4)}</i>`;
-    const list = b.circuit ? `<ul class="uit">${b.items.map((x, ii) => `<li><span>${tail(x, ii)}</span><em>${say(x)}</em></li>`).join('')}</ul>` : '';
+    const kgC = x => { if (sim && dn >= req && !b.circuit) { const v = kgNum(hkVal(uK(d, bi, 0))); return v == null ? '–' : kgTxt(v); } const k = lastKg(x); return k == null ? '–' : kgTxt(k); };
+    const fc = sim && dn >= req ? faceMini(fbGet(uK(d, bi, 0)).v) : '';
+    const head = b.circuit
+      ? `<span class="ug">${cw(0)}<span class="exname"><span class="uxn">${esc(b.label || 'Superset')}</span></span><span class="c">${esc(sets)}</span><span></span><span></span>${stt}</span>${b.items.map((x, ii) => `<span class="ug it"><span class="exname">${tail(x, ii)}</span><span></span><span class="c">${esc(x.reps)}</span><span class="c">${kgC(x)}</span><span></span></span>`).join('')}`
+      : `<span class="ug">${cw(0)}<span class="exname"><span class="uxn">${tail(b, 0)}${fc}</span></span><span class="c">${esc(sets)}</span><span class="c">${esc(b.reps)}</span><span class="c">${kgC(b)}</span>${stt}</span>`;
+    const list = '';
     const extra = its.map((x, ii) => {
       const hk = d + ':h' + bi + ':' + ii;
       return (holdOf(x) ? holdPill(x, `data-a="toggleHold" data-k="${hk}" data-d="${d}" data-b="${bi}" data-i="${ii}"`, S.run && S.run.key === hk) : '') + (x.tempo ? `<span class="pill xchip tempo">${ic('pause', 14, 2.4)}${esc(x.tempo)}</span>` : '');
@@ -2252,7 +2268,7 @@ function uRows(d) {
     const last = bi === day.blocks.length - 1;
     const pan = sel >= 0 || (op && ask);
     return `<li class="ux${op ? ' op' : ''}${nw ? ' now' : ''}${dn >= req ? ' ok' : ''}" data-key="u${bi}" data-bi="${bi}" style="--p:${(dn / req).toFixed(3)}">
-      <div class="urw">${head}${stt}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
+      <div class="urw">${head}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
       <div class="ufo${op ? ' op' : ''}"${op ? '' : ' inert'}><div>
         <div class="uex">${list}${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
         ${sim ? uSimP(d, bi, b) : uVert() ? uCol(d, bi, b, sel, ask) : `<div class="us${sel >= 0 ? ' sel' : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${ux.toFixed(1)}px${sel >= 0 ? `;--rl:${sl[0].toFixed(1)}px;--il:${sl[1].toFixed(1)}px;--rr:${sr[0].toFixed(1)}px;--ir:${sr[1].toFixed(1)}px` : ''}"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
@@ -2307,7 +2323,7 @@ function vAllHub() {
     <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2></div>
     ${hp.blocks.length ? `<div class="upg" data-key="pg" role="img" aria-label="${nEx} di ${hp.blocks.length} esercizi fatti"><div>${hp.blocks.map((b, i) => { const n = uReq(b); let q = 0; for (let j = 0; j < n; j++) if (S.done[uK(hd, i, j)]) q++; return `<i style="--p:${(q / n).toFixed(2)}"></i>`; }).join('')}</div><span>${nEx} di ${hp.blocks.length}</span></div>` : ''}
     ${hp.blocks.length ? `<div class="umd" role="radiogroup" aria-label="Come segni l'allenamento">${[['Pallini', 0], ['In colonna', 2], ['Semplice', 1]].map(([l, v]) => `<button type="button" role="radio" aria-checked="${uMode() === v}" class="${uMode() === v ? 'on' : ''}" data-a="uSimS" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
-    ${hp.blocks.length ? `<div class="hubv"><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
+    ${hp.blocks.length ? `<div class="hubv"><div class="ug uth" aria-hidden="true"><span>Esercizio</span><span>Serie</span><span>Rip.</span><span>Kg</span><span></span></div><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     ${st ? `<div class="uen" data-key="end"><button type="button" data-a="hubCancel" data-d="${hd}">Annulla allenamento</button>${all ? '' : `<button type="button" data-a="uFinish" data-d="${hd}">Termina e salva</button>`}</div>` : ''}
     <div style="height:166px;flex:none"></div>
   </div>
