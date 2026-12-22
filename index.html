@@ -486,11 +486,26 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical;font-size:13px;line-he
 /* gli altri esercizi si fanno da parte: quello di adesso si vede subito */
 .uls .ux{transition:opacity .35s}.uls.foc .ux:not(.op):not(.now){opacity:.55}.uls.foc .ux.ok:not(.op){opacity:.7}
 /* interruttore: serie per serie / semplice */
-.umd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:none;padding:4px;border-radius:16px;background:var(--card);margin-top:-4px}.umd button{height:40px;border-radius:12px;font-size:15px;font-weight:600;color:var(--muted);transition:background-color .25s,color .25s}.umd button.on{background:var(--card2);color:var(--text);box-shadow:0 2px 8px var(--shadow)}
+.umd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none;padding:4px;border-radius:16px;background:var(--card);margin-top:-4px}.umd button{height:40px;border-radius:12px;font-size:15px;font-weight:600;color:var(--muted);transition:background-color .25s,color .25s}.umd button.on{background:var(--card2);color:var(--text);box-shadow:0 2px 8px var(--shadow)}
 .cmp .umd{border-radius:13px;padding:3px}.cmp .umd button{height:34px;font-size:14px;border-radius:10px}
 /* riquadro della vista semplice */
 .usp{margin:2px 0 16px;padding:14px 14px 16px;border-radius:20px;background:var(--card2);box-shadow:0 10px 22px var(--shadow)}.usl{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--soft)}.usl small{font-weight:400;color:var(--muted)}.usp .hks+.usl{margin-top:14px}.usp .ufb{margin-top:0}
 .cmp .usp{padding:10px 10px 12px;border-radius:16px;margin-bottom:10px}.cmp .usl{font-size:13px;margin-bottom:6px}.cmp .usp .hks+.usl{margin-top:10px}
+
+/* serie in colonna: una riga per serie, il recupero è il tratto tra due righe */
+.uvl{display:flex;flex-direction:column;margin:0 0 14px}
+.uvc{border-radius:20px;transition:background-color .3s,box-shadow .3s}.uvc.cu{margin:4px -10px;padding:0 10px 2px;background:var(--card2);box-shadow:0 10px 22px var(--shadow)}
+.uvr{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--text)}
+.uvn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:800;font-size:17px;color:var(--soft);transition:background-color .3s,color .3s}
+.uvc.ok .uvn{background:var(--red);color:#fff}.uvc.cu .uvn{background:var(--text);color:var(--bg)}.uvc.nx .uvn{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--line3)}.uvc.opt:not(.ok) .uvn{background:none;box-shadow:inset 0 0 0 1.5px var(--line3)}
+.uvt{flex:1;min-width:0;font-size:16px;font-weight:600}.uvt small{font-size:13px;font-weight:400;color:var(--muted)}.uvv{flex:none;font-size:16px;color:var(--soft);font-variant-numeric:tabular-nums}.uvv b{font-weight:700;color:var(--text)}
+.uvc.ok:not(.cu) .uvt,.uvc.ok:not(.cu) .uvv,.uvc.ok:not(.cu) .uvv b{color:var(--muted)}.uvc.cu .uvt{font-size:17px;font-weight:700}.uvc.cu .uvv{font-size:17px}
+.uvr .fm{flex:none}.uvc .upa{padding-top:2px}
+.uvg{position:relative;width:100%;height:30px;display:flex;align-items:center;gap:14px;padding:0 0 0 15px;color:var(--muted)}.uvg::before{content:'';position:absolute;inset:-4px 0}
+.uvg i{flex:none;position:relative;width:2px;height:100%;background:var(--line3);overflow:hidden}.uvg i::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleY(var(--rp,0));transform-origin:50% 0;transition:transform 1s linear}.uvg.ok i::after{transform:none;transition-duration:.3s}
+.uvg b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;transition:color .3s}.uvg.ok b{opacity:0}.uvg.on b{font-family:var(--cond);font-weight:800;font-size:19px;color:var(--redt)}
+.cmp .uvr{min-height:44px}.cmp .uvn{width:28px;height:28px;font-size:15px}.cmp .uvg{height:22px;padding-left:13px}.cmp .uvt,.cmp .uvv{font-size:15px}
+@media (max-width:350px){.umd button{font-size:13.5px}.uvt,.uvv{font-size:15px}}
 .hub-x{height:56px;padding:0 16px 0 12px;border-radius:28px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--text);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line2);box-shadow:0 8px 24px var(--shadow);transition:transform .2s}
 .hub-x:active{transform:scale(.95)}
 .hub-go span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
@@ -2052,7 +2067,9 @@ const UKEY = 'fc-uni', GKEY = 'fc-gen';
 const U = { on: false, d: 0, el: 0, t0: 0, pause: false, o: null, j: null, pj: {}, ask: null, kg: 0, show: null, rg: null, ed: {} }; /* rg = esercizio appena finito: sotto compare l'orologio del riposo; ed = serie non ancora fatte di cui hai cambiato i numeri */
 ICON.undo = '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'; ICON.inf = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/>'; ICON.dense = '<path d="M7 3l5 5 5-5M7 21l5-5 5 5M4 12h16"/>'; ICON.loose = '<path d="M7 8l5-5 5 5M7 16l5 5 5-5M4 12h16"/>';
 const uFull = () => !!CFG.fullw;
-const uSim = () => !!CFG.usim; /* vista semplice: niente serie, solo peso finale e com'è andata */
+const uSim = () => !!CFG.usim;
+const uVert = () => !CFG.usim && !!CFG.uvert; /* serie in colonna invece che in fila */
+const uMode = () => uSim() ? 1 : uVert() ? 2 : 0; /* vista semplice: niente serie, solo peso finale e com'è andata */
 const uGen = (b, v) => { genAll()[b.name] = { kg: v, p: String(b.kg == null ? '' : b.kg), at: todayIso() }; try { localStorage.setItem(GKEY, JSON.stringify(GEN)); } catch (e) {} }; /* allenamento a schermo intero (Focus): per ora spento */
 const uSecs = () => U.on ? U.el + (U.pause ? 0 : Math.max(0, Math.floor((Date.now() - U.t0) / 1000))) : 0;
 const uSig = d => PLAN[d] ? PLAN[d].blocks.map(b => (b.name || b.label || '') + '|' + (b.circuit || b.sets)).join('~') : '';
@@ -2130,6 +2147,7 @@ function hkSet(k, v, f) {
   hkgSave();
   if (uSim() && a.i === 0 && S.done[k] && kgNum(v) != null) uGen(a.b, kgNum(v));
   if (!S.done[k]) { U.ed[k] = 1; if (U.on) uSave(); }
+  [k].concat(f === 'reps' || !S.hkf ? [] : S.hkf.f).forEach(q => { const e = app.querySelector(`.uni [data-uv="${q}"]`); if (e) e.innerHTML = uVal(q); });
   const e = app.querySelector(`.uni [data-ud="${k}"]`), t = uNum(k, a.i);
   if (e && e.dataset.t !== hkVal(k) + '×' + hkVal(k, 'reps')) { e.innerHTML = t; e.dataset.t = hkVal(k) + '×' + hkVal(k, 'reps'); if (e.animate && !uStill()) e.animate([{ transform: 'scale(.82)' }, { transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
   if (S.done[k]) { clearTimeout(logInTimer); logInTimer = setTimeout(() => logBuild(a.d), 800); }
@@ -2146,6 +2164,7 @@ const uYes = () => (U.ask != null && uBlk(U.ask) && +U.kg === uOld(uBlk(U.ask)) 
 const uDone = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'); return (kg ? `<b${String(kg).length > 3 ? ' class="lg"' : ''}>${wTx(kg)}</b>` : '') + (r !== '' ? `<small>×${esc(r)}</small>` : kg ? '' : ic('check', 18, 3)); };
 /* numero della serie; se hai già cambiato peso o ripetizioni, quelli */
 const uNum = (k, j) => S.done[k] || (U.ed[k] && (kgNum(hkVal(k)) || hkVal(k, 'reps') !== '')) ? uDone(k) : String(j + 1);
+const uVal = k => { const kg = kgNum(hkVal(k)), r = hkVal(k, 'reps'), rp = r !== '' ? `<b>${esc(r)}</b>` : ''; return kg == null ? (rp ? rp + ' rip.' : '') : (kg ? `<b>${kgTxt(kg)}</b> kg` : 'corpo libero') + (rp ? ' × ' + rp : ''); };
 const uStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* la faccina cade sul cerchio come un timbro */
 function uStamp(k) {
@@ -2179,6 +2198,20 @@ function uPanel(d, bi, b, j) {
     ${b.circuit ? '' : `<div class="uwh">${hkWheel(k, 'kg', 'kg', 'Chili della ' + lb)}${hkWheel(k, 'reps', hold ? 'secondi' : 'ripetizioni', (hold ? 'Secondi' : 'Ripetizioni') + ' della ' + lb)}</div>`}
     ${hid('scheda.feedback') ? '' : `<div class="ufb" role="group" aria-label="Com'è andata">${FACES.map(([n, l], i) => `<button type="button" class="nface${fb.v === i ? ' on' : ''}" data-a="fb" data-k="${k}" data-v="${i}" data-f="${i}" aria-pressed="${fb.v === i}">${ic(n, 27, 2)}<span>${l}</span></button>`).join('')}${fb.v != null || fb.note ? `<input class="snote" data-in="fbNote" data-k="${k}" value="${esc(fb.note || '')}" placeholder="Vuoi aggiungere una nota?" aria-label="Nota ${lb}">` : ''}</div>`}
   </div>`;
+}
+function uCol(d, bi, b, sel, ask) {
+  const n = uTot(b), req = uReq(b), w = b.circuit ? 'Giro ' : 'Serie ', sec = +b.rest || 0, nx = uNext(d, bi, -1);
+  let h = '';
+  for (let j = 0; j < n; j++) {
+    const k = uK(d, bi, j), dn = !!S.done[k], v = fbGet(k).v, cu = j === sel;
+    h += `<div class="uvc${dn ? ' ok' : ''}${cu ? ' cu' : ''}${j >= req ? ' opt' : ''}${j === nx && sel < 0 && U.on ? ' nx' : ''}"><button type="button" class="uvr" data-a="uDot" data-b="${bi}" data-j="${j}" aria-expanded="${cu}" aria-label="${w + (j + 1)}${j >= req ? ' (facoltativa)' : ''}${dn ? ', fatta' : ''}${v != null && FACES[v] ? ', ' + FACES[v][1].toLowerCase() : ''}"><span class="uvn">${dn ? ic('check', 17, 3.2) : j + 1}</span><span class="uvt">${w + (j + 1)}${j >= req ? ' <small>facoltativa</small>' : ''}</span>${b.circuit ? '' : `<span class="uvv" data-uv="${k}">${uVal(k)}</span>`}${faceMini(v)}</button>${cu ? uPanel(d, bi, b, j) : ''}</div>`;
+    if (j < n - 1) {
+      const rk = uR(d, bi, j), on = !!S.run && S.run.key === rk, past = !on && dn && !!S.done[uK(d, bi, j + 1)];
+      h += `<button type="button" class="uvg lp${on ? ' on' : past ? ' ok' : ''}" data-a="uRest" data-pick="rest" data-u="1" data-k="${rk}" data-p="${d}:${bi}:${b.circuit ? 'c' : ''}" data-i="${j}" data-d="${d}" data-b="${bi}" data-s="${sec}"${on ? ' data-live="rbar"' : ''} style="--rp:${on ? (runPct() / 100).toFixed(3) : 0}" aria-label="${on ? 'Salta il recupero' : 'Avvia il recupero di ' + esc(restLabel(sec))}. Tieni premuto per cambiare il tempo"><i></i><b>${on ? 'Recupero ' + runSpan() : sec ? 'Recupero ' + restLabel(sec) : ''}</b></button>`;
+    }
+  }
+  if (ask) h += `<div class="uvc cu">${uAskH(b)}</div>`;
+  return `<div class="uvl" role="group" aria-label="${b.circuit ? 'Giri e recuperi' : 'Serie e recuperi'}">${h}</div>`;
 }
 function uSimP(d, bi, b) {
   const k = uK(d, bi, 0), v = fbGet(k).v;
@@ -2222,7 +2255,7 @@ function uRows(d) {
       <div class="urw">${head}${stt}<button type="button" class="uhit" data-a="uTap" data-b="${bi}" aria-expanded="${op}"${nw ? ' aria-current="step"' : ''} aria-label="${esc(b.circuit ? b.label || 'Superset' : b.name)}: ${dn} di ${req} ${b.circuit ? 'giri fatti' : 'serie fatte'}"></button></div>
       <div class="ufo${op ? ' op' : ''}"${op ? '' : ' inert'}><div>
         <div class="uex">${list}${extra ? `<div class="row uch">${extra}</div>` : ''}${notes}</div>
-        ${sim ? uSimP(d, bi, b) : `<div class="us${sel >= 0 ? ' sel' : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${ux.toFixed(1)}px${sel >= 0 ? `;--rl:${sl[0].toFixed(1)}px;--il:${sl[1].toFixed(1)}px;--rr:${sr[0].toFixed(1)}px;--ir:${sr[1].toFixed(1)}px` : ''}"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
+        ${sim ? uSimP(d, bi, b) : uVert() ? uCol(d, bi, b, sel, ask) : `<div class="us${sel >= 0 ? ' sel' : ''}${pan ? ' pan' : ''}" style="--ds:${ds}px;--gw:${gw.toFixed(1)}px;--x:${ux.toFixed(1)}px${sel >= 0 ? `;--rl:${sl[0].toFixed(1)}px;--il:${sl[1].toFixed(1)}px;--rr:${sr[0].toFixed(1)}px;--ir:${sr[1].toFixed(1)}px` : ''}"><span class="ubg" aria-hidden="true"><i class="utb"></i><i class="upn"></i></span>
           <div class="utr" role="group" aria-label="${b.circuit ? 'Giri e recuperi' : 'Serie e recuperi'}">${uTrack(d, bi, b, sel)}</div>
           <div class="ufo${pan ? ' op' : ''}"${pan ? '' : ' inert'}><div>${ask ? uAskH(b) : uPanel(d, bi, b, pj)}</div></div></div>`}
         ${op && its.some((x, ii) => cq(ii) && cq(ii).lv) ? `<div class="udt">${its.map((x, ii) => { const q = cq(ii); return q && q.lv ? `<a href="#affollamento" class="ucr l${q.lv}"><i></i>${b.circuit ? esc(x.name) + ': ' : ''}${CW_TXT[q.lv]}${q.n >= .5 ? ', ' + cwPeople(q.n) : ''}</a>` : ''; }).join('')}</div>` : ''}</div></div>
@@ -2273,7 +2306,7 @@ function vAllHub() {
     <div class="utp"><div role="tablist" aria-label="Giorni della scheda" class="sx-seg hx-seg">${PLAN.map((p, i) => `<button type="button" role="tab" class="sx-pill${i === hd ? ' on' : ''}${i === td ? ' td' : ''}" aria-selected="${i === hd}" aria-label="Giorno ${p.letter}: ${esc(dayTitle(i))}${i === td ? ', oggi' : ''}" data-a="pickDay" data-d="${i}">${p.letter}</button>`).join('')}</div>${cmp ? ck : ''}</div>
     <div class="hstk"><h2 class="sx-big">${esc(dayTitle(hd))}</h2></div>
     ${hp.blocks.length ? `<div class="upg" data-key="pg" role="img" aria-label="${nEx} di ${hp.blocks.length} esercizi fatti"><div>${hp.blocks.map((b, i) => { const n = uReq(b); let q = 0; for (let j = 0; j < n; j++) if (S.done[uK(hd, i, j)]) q++; return `<i style="--p:${(q / n).toFixed(2)}"></i>`; }).join('')}</div><span>${nEx} di ${hp.blocks.length}</span></div>` : ''}
-    ${hp.blocks.length ? `<div class="umd" role="radiogroup" aria-label="Come segni l'allenamento">${[['Serie per serie', 0], ['Semplice', 1]].map(([l, v]) => `<button type="button" role="radio" aria-checked="${+uSim() === v}" class="${+uSim() === v ? 'on' : ''}" data-a="uSimS" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
+    ${hp.blocks.length ? `<div class="umd" role="radiogroup" aria-label="Come segni l'allenamento">${[['Pallini', 0], ['In colonna', 2], ['Semplice', 1]].map(([l, v]) => `<button type="button" role="radio" aria-checked="${uMode() === v}" class="${uMode() === v ? 'on' : ''}" data-a="uSimS" data-v="${v}">${l}</button>`).join('')}</div>` : ''}
     ${hp.blocks.length ? `<div class="hubv"><ol class="uls${uNow(hd) != null ? ' foc' : ''}">${uRows(hd)}</ol></div>` : '<p class="sub" style="text-align:center;padding:16px 0">Nessun esercizio in questo giorno.</p>'}
     ${st ? `<div class="uen" data-key="end"><button type="button" data-a="hubCancel" data-d="${hd}">Annulla allenamento</button>${all ? '' : `<button type="button" data-a="uFinish" data-d="${hd}">Termina e salva</button>`}</div>` : ''}
     <div style="height:166px;flex:none"></div>
@@ -2352,7 +2385,7 @@ const UA = {
     uRun(k, s); U.j = null; if (el.dataset.pick === 'gap' && U.ask !== +el.dataset.b) U.o = null; uGo();
   },
   uGo() { S.day = U.d; const m = S.run && String(S.run.key).match(/^\d+:(g?)(\d+)/); if (!m) return; const nb = m[1] && U.ask == null ? U.o != null ? U.o : uNextB(S.day, +m[2]) : +m[2]; if (nb != null) { U.o = nb; U.show = nb; } uGo(); },
-  uSimS(el) { const v = el.dataset.v === '1'; if (v === uSim()) return; CFG.usim = v; vib(8); save(); S.hkf = null; U.ask = null; if (v) { U.j = null; U.rg = null; if (S.run && S.run.u) S.run = null; } if (U.o != null) U.show = U.o; uGo(); },
+  uSimS(el) { const m = +el.dataset.v; if (m === uMode()) return; const v = m === 1; CFG.usim = v; CFG.uvert = m === 2; vib(8); save(); S.hkf = null; U.ask = null; if (v) { U.j = null; U.rg = null; if (S.run && S.run.u) S.run = null; } if (U.o != null) U.show = U.o; uGo(); },
   uSimF(el) {
     const d = S.day, bi = +el.dataset.b, b = uBlk(bi), v = +el.dataset.v; if (!b) return;
     const nv = fbGet(uK(d, bi, 0)).v === v ? null : v, at = new Date().toISOString();
@@ -4726,6 +4759,7 @@ function vProfilo() {
         <label class="chk"><span>Nuovo allenamento<small>Scheda, Diario e Focus con un solo cronometro: pesi e serie si segnano scorrendo il dito. Spento, resta l'allenamento di prima.</small></span><input type="checkbox" data-in="flow2" ${CFG.flow2 ? 'checked' : ''}></label>
         <label class="chk"><span>Vista compatta<small>La scheda occupa meno spazio</small></span><input type="checkbox" data-in="optToggle" data-k="ucmp" ${CFG.ucmp ? 'checked' : ''}></label>
         <label class="chk"><span>Vista semplice<small>Per ogni esercizio segni solo il peso usato e come sei stato, senza le singole serie. Si cambia anche in cima alla scheda.</small></span><input type="checkbox" data-in="optToggle" data-k="usim" ${CFG.usim ? 'checked' : ''}></label>
+        <label class="chk"><span>Serie in colonna<small>Le serie una sotto l'altra, con peso e ripetizioni scritti per intero, invece dei pallini in fila.</small></span><input type="checkbox" data-in="optToggle" data-k="uvert" ${CFG.uvert ? 'checked' : ''}></label>
         <label class="chk"><span>Focus a schermo intero<small>Una serie alla volta a schermo intero, come prima. Spento, l'allenamento si fa tutto dalla scheda.</small></span><input type="checkbox" data-in="optToggle" data-k="fullw" ${CFG.fullw ? 'checked' : ''}></label>
         <label class="chk"><span>Le volte precedenti in fondo<small>Sotto le serie, le ultime 3 volte dell'esercizio. Anche senza, tieni premuto su «Ultima volta» di una serie.</small></span><input type="checkbox" data-in="optToggle" data-k="wHist" ${CFG.wHist ? 'checked' : ''}></label>
       </div>
@@ -5787,7 +5821,7 @@ document.addEventListener('scroll', () => lpRingEnd(false), true);
 const lpKind = el => el.matches('.wprev') ? 'prev' : el.matches('input.cell.kg,input[data-hk]') ? 'kg' : el.matches('.tset[data-hk]') ? 'set' : el.matches('[data-pick="gap"]') ? 'gap' : el.matches('[data-pick]') ? 'rest' : '';
 const HINTS = [
   ['kg', 'input.cell.kg', 'Tieni premuto sui kg: trascina su per copiare la serie prima, giù per scegliere scorrendo'],
-  ['rest', '.trest[data-pick],.ufo.op .ugp[data-pick]', 'Tieni premuto sul recupero per cambiare il tempo'],
+  ['rest', '.trest[data-pick],.ufo.op .ugp[data-pick],.ufo.op .uvg[data-pick]', 'Tieni premuto sul recupero per cambiare il tempo'],
   ['gap', '.gapb[data-pick],.uda .lp[data-pick]', 'Tieni premuto sul riposo per cambiare il tempo'],
   ['prev', '.wprev', 'Tieni premuto su «Ultima volta» per vedere le volte precedenti']
 ];
